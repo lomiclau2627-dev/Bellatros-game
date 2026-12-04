@@ -7,7 +7,7 @@ signal murio(quien)
 const CELDA := 72
 const COLUMNAS := 12
 const ANIMS := {
-	"quieto": [[36, 37, 38, 37], 6.0, true],
+	"quieto": [[20], 1.0, true],
 	"correr": [[6, 7, 8, 9, 10, 11], 13.0, true],
 	"saltar": [[29], 1.0, false],
 	"caer": [[35], 1.0, false],

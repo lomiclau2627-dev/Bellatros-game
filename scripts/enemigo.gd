@@ -94,7 +94,12 @@ func morir() -> void:
 	super.morir()
 	collision_layer = 0
 	var color: Color = Datos.COLORES.get(ultimo_elemento, Color.WHITE)
-	VFX.estallido(mundo, global_position + Vector2(0, -20), color, 30, 150, 0.6, 2.5)
+	VFX.estallido(mundo, global_position + Vector2(0, -20), color, 20, 150, 0.6, 2.5)
+	if ultimo_elemento == "fuego":
+		VFX.anim(mundo, "fuego_impacto", global_position + Vector2(0, 2), 14.0, false, 0, -1, 0.9, true, 0.4)
+	elif ultimo_elemento == "viento":
+		VFX.anim(mundo, "viento_ciclon", global_position + Vector2(0, -20), 18.0, false, 0, -1, 0.8, false, 0.2)
+		Magia.hojas(mundo, global_position + Vector2(0, -20), 10)
 	VFX.sacudir(4.0)
 	get_tree().call_group("juego", "enemigo_derrotado", self)
 	var tw := create_tween()

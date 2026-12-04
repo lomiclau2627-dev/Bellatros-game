@@ -38,7 +38,7 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	crear_cuerpo(load("res://assets/sprites/heroe.png"))
+	crear_cuerpo(load("res://assets/sprites/cuerpo_base.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
 	add_child(armas)
@@ -113,7 +113,11 @@ func _physics_process(delta: float) -> void:
 			_tecnica()
 		if Input.is_action_just_pressed("elemento"):
 			Datos.cambiar_elemento()
-			VFX.estallido(mundo, global_position + Vector2(0, -24), Datos.COLORES[Datos.elemento_activo], 20, 90)
+			VFX.estallido(mundo, global_position + Vector2(0, -24), Datos.COLORES[Datos.elemento_activo], 12, 90)
+			if Datos.elemento_activo == "fuego":
+				VFX.anim(mundo, "fuego_vortice", global_position + Vector2(0, -24), 16.0, false, 0, -1, 1.2, false, 0.5)
+			else:
+				VFX.anim(mundo, "viento_rafaga", global_position + Vector2(0, -6), 20.0, false, 0, -1, 1.0)
 
 	move_and_slide()
 	_animar(dir)
@@ -152,7 +156,17 @@ func _atacar() -> void:
 		Magia.tajo_arma(self, _combo)
 	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -alcance, -38), Vector2(alcance, 34))
 	var golpeados := Magia.danar_en(mundo, rect, dano, global_position, 90.0 + _combo * 40.0, color, efecto, elem)
-	VFX.estallido(mundo, global_position + Vector2(mirando * 22, -24), color, 6 + _combo * 3, 80, 0.25, 1.6)
+	VFX.estallido(mundo, global_position + Vector2(mirando * 22, -24), color, 4 + _combo * 2, 80, 0.25, 1.6)
+	if arma_receta == null:
+		# combo de magia: cada golpe suelta un trazo del elemento activo
+		var p := global_position + Vector2(mirando * 20, -24 + (_combo - 2) * 4)
+		var t: AnimatedSprite2D
+		if elem == "fuego":
+			t = VFX.anim(mundo, "fuego_chorro", p, 28.0, false, 0, -1, 0.7 + _combo * 0.15, false, 0.35)
+		else:
+			t = VFX.anim(mundo, "viento_corte", p, 26.0, false, 0, -1, 0.5 + _combo * 0.12)
+		t.flip_h = mirando < 0
+		t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
 	if golpeados > 0:
 		VFX.pausa_golpe(0.05 if _combo < 3 else 0.09)
 		VFX.sacudir(1.5 + _combo)

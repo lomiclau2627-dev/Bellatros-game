@@ -22,16 +22,43 @@ static func danar_en(mundo: Node, rect: Rect2, dano: int, desde: Vector2, empuje
 			e.ultimo_elemento = elem
 			var emp := empuje * (1.8 if efecto == "empuje" else 1.0)
 			e.recibir(dano, desde, emp, color, efecto)
-			VFX.impacto(mundo, caja.get_center() + Vector2(randf_range(-4, 4), randf_range(-6, 6)), color)
+			var punto := caja.get_center() + Vector2(randf_range(-4, 4), randf_range(-6, 6))
+			VFX.impacto(mundo, punto, color, 0.7)
+			golpe_elemental(mundo, punto, desde, elem)
 			ya.append(e)
 			n += 1
 	return n
 
 
+## Golpe con la esencia de cada elemento: el fuego revienta en llamarada, el viento corta en abanico.
+static func golpe_elemental(mundo: Node, punto: Vector2, desde: Vector2, elem: String) -> void:
+	match elem:
+		"fuego":
+			VFX.anim(mundo, "fuego_bola_loop", punto, 18.0, false, 3, 5, 0.75, false, 0.35)
+			VFX.estallido(mundo, punto, Color(1, 0.5, 0.1), 8, 90, 0.5, 1.6, -60)
+		"viento":
+			var a := VFX.anim(mundo, "viento_impacto", punto, 24.0, false, 0, -1, 0.7)
+			a.offset.y = -12
+			a.rotation = (punto - desde).angle() + PI / 2.0
+			hojas(mundo, punto, 5)
+
+
+## Hojas que salen volando (el viento de la Llanura del Orio arrastra hojas).
+static func hojas(mundo: Node, pos: Vector2, n: int) -> void:
+	VFX.estallido(mundo, pos, Color(0.45, 0.7, 0.35), n, 110, 0.8, 1.6, 40, false)
+
+
 static func lanzar(h: Heroe, r: Dictionary, ranura: String) -> void:
 	var mundo := h.mundo
 	var color := color_de(r["elemento"])
-	VFX.estallido(mundo, h.global_position + Vector2(h.mirando * 14, -26), color, 16, 110, 0.35, 2.0)
+	var mano := h.global_position + Vector2(h.mirando * 14, -26)
+	if r["elemento"] == "fuego":
+		VFX.anim(mundo, "fuego_vortice", mano, 20.0, false, 0, -1, 0.8, false, 0.5)
+		VFX.estallido(mundo, mano, color, 10, 90, 0.35, 2.0, -50)
+	else:
+		var g := VFX.anim(mundo, "viento_rafaga", mano, 24.0, false, 0, -1, 0.7)
+		g.rotation = -PI / 2.0 * h.mirando
+		VFX.estallido(mundo, mano, color, 10, 130, 0.3, 1.6)
 	match r["forma"]:
 		"proyectil":
 			var n: int = r["cantidad"]
@@ -107,6 +134,13 @@ static func conjurar_armas(h: Heroe, r: Dictionary) -> void:
 		VFX.halo(a, color, 0.45)
 		var e := VFX.emisor(a, r["elemento"], 0.3)
 		e.amount = 6
+		if r["elemento"] == "fuego":
+			var ll := VFX.anim(a, "fuego_llama", Vector2(0, -6), 12.0, true, 0, 3, 0.5, true, 0.3)
+			ll.frame = i % 4
+		else:
+			var hv := VFX.anim(a, "viento_hojas", Vector2.ZERO, 14.0, true, 0, -1, 0.45)
+			hv.frame = i % 5
+			hv.modulate.a = 0.7
 		h.armas.add_child(a)
 		VFX.estallido(h.mundo, h.global_position + Vector2(0, -26), color, 14, 100)
 
@@ -123,6 +157,16 @@ static func tajo_arma(h: Heroe, combo: int) -> void:
 		tw.tween_interval(0.08)
 		tw.tween_callback(func(): if is_instance_valid(a): a.remove_meta("tajo"))
 		i += 1
+	# tajo dibujado: chorro de llama curvo (fuego) o cortes en diagonal (viento)
+	var centro := h.global_position + Vector2(h.mirando * 22, -26)
+	var t: AnimatedSprite2D
+	if h.arma_receta["elemento"] == "fuego":
+		t = VFX.anim(h.mundo, "fuego_chorro", centro, 30.0, false, 0, -1, 1.0 + i * 0.1, false, 0.4)
+	else:
+		t = VFX.anim(h.mundo, "viento_tajo", centro, 30.0, false, 0, -1, 0.9 + i * 0.08)
+	t.flip_h = h.mirando < 0
+	t.rotation = (0.35 if combo % 2 else -0.35) * h.mirando
+	t.z_index = 8
 	# arco de corte
 	var arco := Line2D.new()
 	var pts := PackedVector2Array()
@@ -130,7 +174,7 @@ static func tajo_arma(h: Heroe, combo: int) -> void:
 		var ang := lerpf(-1.1, 1.0, k / 8.0) * (1 if combo % 2 else -1)
 		pts.append(Vector2(cos(ang) * 26 * h.mirando, sin(ang) * 20))
 	arco.points = pts
-	arco.width = 6.0
+	arco.width = 3.0
 	var c := Curve.new()
 	c.add_point(Vector2(0, 0.1))
 	c.add_point(Vector2(0.5, 1))
@@ -183,33 +227,21 @@ class Proyectil extends Node2D:
 
 	func _ready() -> void:
 		if r["elemento"] == "fuego":
-			var nucleo := Sprite2D.new()
-			nucleo.texture = VFX.brillo()
-			nucleo.material = VFX.aditivo()
-			nucleo.modulate = Color(1, 0.9, 0.6)
-			nucleo.scale = Vector2.ONE * 0.22 * tam
-			add_child(nucleo)
-			VFX.halo(self, Color(1, 0.45, 0.1, 0.9), 0.6 * tam)
-			var e := VFX.emisor(self, "fuego", 0.8 * tam)
+			var nucleo := VFX.anim(self, "fuego_bola_loop", Vector2.ZERO, 12.0, true, 0, 2, 0.9 * tam, false, 0.2)
+			nucleo.z_index = 1
+			VFX.halo(self, Color(1, 0.45, 0.1, 0.35), 0.35 * tam)
+			var e := VFX.emisor(self, "fuego", 0.45 * tam)
+			e.amount = int(10 * tam)
 			e.gravity = Vector2(0, -40)
-			VFX.luz(self, Color(1, 0.55, 0.2), 1.0, 1.5 * tam)
+			VFX.luz(self, Color(1, 0.55, 0.2), 0.7, 1.5 * tam)
 			_forma = nucleo
 		else:
-			var cuchilla := Line2D.new()
-			var pts := PackedVector2Array()
-			for k in 9:
-				var a := lerpf(-1.2, 1.2, k / 8.0)
-				pts.append(Vector2(cos(a) * 7.0, sin(a) * 11.0) * tam)
-			cuchilla.points = pts
-			cuchilla.width = 3.0 * tam
-			var c := Curve.new()
-			c.add_point(Vector2(0, 0.1))
-			c.add_point(Vector2(0.5, 1))
-			c.add_point(Vector2(1, 0.1))
-			cuchilla.width_curve = c
-			cuchilla.default_color = Color(0.85, 1, 0.95)
-			cuchilla.material = VFX.aditivo()
-			add_child(cuchilla)
+			var cuchilla := VFX.anim(self, "viento_cuchilla", Vector2.ZERO, 16.0, true, 0, 3, 0.7 * tam, false, 0.25)
+			cuchilla.flip_h = true
+			cuchilla.z_index = 0
+			var estela := VFX.anim(self, "viento_corte", Vector2(-18 * tam, 0), 14.0, true, 0, -1, 0.6 * tam)
+			estela.modulate.a = 0.6
+			estela.z_index = -1
 			VFX.halo(self, Color(0.4, 1, 0.8, 0.6), 0.45 * tam)
 			var e := VFX.emisor(self, "viento", 0.5 * tam)
 			e.direction = -dir
@@ -225,7 +257,7 @@ class Proyectil extends Node2D:
 		vida -= delta
 		global_position += dir * vel * delta
 		if r["elemento"] == "viento":
-			_forma.rotation += delta * 3.0
+			_forma.rotation = sin(vida * 30.0) * 0.12
 		var rect := Rect2(global_position - Vector2(8, 8) * tam, Vector2(16, 16) * tam)
 		var n := Magia.danar_en(mundo, rect, Magia.dano_de(r), global_position - dir * 20, 110.0, color, r["efecto"], r["elemento"], golpeados)
 		if n > 0:
@@ -242,10 +274,25 @@ class Proyectil extends Node2D:
 			_explotar()
 
 	func _explotar() -> void:
-		VFX.estallido(mundo, global_position, color, int(22 * tam), 140 * tam, 0.45, 2.2)
+		VFX.estallido(mundo, global_position, color, int(14 * tam), 120 * tam, 0.45, 2.0)
 		if r["elemento"] == "fuego":
+			# si toca el suelo, llamarada que sube desde el suelo; en el aire, la bola revienta
+			if _toca_suelo():
+				VFX.anim(mundo, "fuego_impacto", global_position + Vector2(0, 4), 16.0, false, 0, -1, 0.6 * tam + 0.3, true, 0.35)
+			else:
+				VFX.anim(mundo, "fuego_bola_loop", global_position, 16.0, false, 3, 5, tam, false, 0.4)
 			VFX.estallido(mundo, global_position, Color(0.3, 0.2, 0.25), 6, 40, 0.8, 4.0, -40, false)
+		else:
+			var g := VFX.anim(mundo, "viento_rafaga", global_position, 22.0, false, 0, -1, 0.6 * tam)
+			g.rotation = dir.angle() + PI / 2.0
+			Magia.hojas(mundo, global_position, 6)
 		queue_free()
+
+	func _toca_suelo() -> bool:
+		var q := PhysicsPointQueryParameters2D.new()
+		q.position = global_position + Vector2(0, 6)
+		q.collision_mask = 1
+		return not get_world_2d().direct_space_state.intersect_point(q, 1).is_empty()
 
 
 # --- Zona ---------------------------------------------------------------------
@@ -260,6 +307,9 @@ class Zona extends Node2D:
 	var color: Color
 	var anillos: Array = []
 	var ranura := "lado"
+	var pilares: Array = []
+	var tornado: AnimatedSprite2D
+	var _giro := 0.0
 
 	func configurar(m: Node, receta: Dictionary, pos: Vector2, ra: String) -> void:
 		mundo = m
@@ -276,21 +326,35 @@ class Zona extends Node2D:
 		var suelo_brillo := VFX.halo(self, Color(color, 0.55), radio / 30.0)
 		suelo_brillo.scale = Vector2(radio / 22.0, radio / 90.0)
 		if r["elemento"] == "fuego":
-			var e := VFX.emisor(self, "fuego", 1.0 + r["tamano"] * 0.4)
+			# columnas de llamas que brotan del suelo, crecen, arden y se apagan en brasas
+			var n: int = 2 + r["tamano"]
+			for i in n:
+				var x := 0.0 if n == 1 else lerpf(-radio * 0.7, radio * 0.7, float(i) / (n - 1))
+				var esc := alto / 42.0 * (1.0 if absf(x) < radio * 0.3 else 0.75) * randf_range(0.9, 1.05)
+				var p := VFX.anim(self, "fuego_pilar", Vector2(x, 2), randf_range(20.0, 26.0), false, 0, 6, esc, true, 0.3)
+				p.animation_finished.disconnect(p.queue_free)
+				p.animation_finished.connect(_arder.bind(p))
+				pilares.append(p)
+			var e := VFX.emisor(self, "fuego", 0.6 + r["tamano"] * 0.2)
 			e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 			e.emission_rect_extents = Vector2(radio * 0.8, 4)
-			e.amount = int(26 + r["tamano"] * 16 + r["potencia"] * 4)
-			e.initial_velocity_min = 40.0
-			e.initial_velocity_max = 40.0 + alto * 1.2
-			e.gravity = Vector2(0, -alto * 1.5)
-			e.lifetime = 0.6
+			e.amount = int(6 + r["tamano"] * 4)
+			e.initial_velocity_min = 30.0
+			e.initial_velocity_max = 30.0 + alto
+			e.gravity = Vector2(0, -alto)
+			e.lifetime = 0.8
 			VFX.luz(self, Color(1, 0.5, 0.15), 1.4, radio / 14.0).position = Vector2(0, -alto * 0.4)
-			VFX.estallido(mundo, global_position + Vector2(0, -10), color, 20, 160, 0.5, 2.0)
+			VFX.estallido(mundo, global_position + Vector2(0, -10), color, 10, 120, 0.5, 1.6, -80)
+			suelo_brillo.modulate.a = 0.3
 		else:
-			for i in 5:
+			# tornado: nace pequeño, crece y gira (alternando el dibujo), con hojas atrapadas
+			tornado = VFX.anim(self, "viento_vortice", Vector2(0, 2), 16.0, false, 0, -1, alto * 1.25 / 60.0, true)
+			tornado.animation_finished.disconnect(tornado.queue_free)
+			tornado.animation_finished.connect(_girar_tornado)
+			for i in 2:
 				var an := Line2D.new()
 				var pts := PackedVector2Array()
-				var w := radio * (0.4 + i * 0.18)
+				var w := radio * (0.5 + i * 0.35)
 				for k in 17:
 					var a := TAU * k / 16.0
 					pts.append(Vector2(cos(a) * w, sin(a) * w * 0.25))
@@ -298,7 +362,7 @@ class Zona extends Node2D:
 				an.width = 1.5
 				an.default_color = Color(0.8, 1, 0.92, 0.8 - i * 0.1)
 				an.material = VFX.aditivo()
-				an.position = Vector2(0, -i * alto / 5.0 - 4)
+				an.position = Vector2(0, -alto * (0.15 + i * 0.6))
 				add_child(an)
 				anillos.append(an)
 			var e := VFX.emisor(self, "viento", 1.0 + r["tamano"] * 0.3)
@@ -312,9 +376,13 @@ class Zona extends Node2D:
 		t += delta
 		tick -= delta
 		for i in anillos.size():
-			anillos[i].rotation = 0
-			anillos[i].scale.x = 1.0 + 0.2 * sin(t * 12.0 + i)
 			anillos[i].position.x = sin(t * 9.0 + i * 0.8) * 4.0
+		if tornado:
+			_giro -= delta
+			if _giro <= 0.0:
+				_giro = 0.07
+				tornado.flip_h = not tornado.flip_h
+			tornado.position.x = sin(t * 7.0) * 3.0
 		if tick <= 0.0:
 			tick = 0.25
 			var alto := radio * (2.4 if ranura == "arriba" else 1.6)
@@ -322,6 +390,7 @@ class Zona extends Node2D:
 			var dano: int = 2 + r["potencia"] * 2
 			Magia.danar_en(mundo, rect, dano, global_position, 50.0, color, r["efecto"], r["elemento"])
 			if r["elemento"] == "viento":
+				Magia.hojas(mundo, global_position + Vector2(randf_range(-0.5, 0.5) * radio, -alto * 0.5), 2)
 				for e in get_tree().get_nodes_in_group("enemigos"):
 					if not e.muerto and rect.has_point(e.global_position + Vector2(0, -10)):
 						e.velocity.y = -160.0
@@ -329,12 +398,26 @@ class Zona extends Node2D:
 		if t >= dur:
 			set_physics_process(false)
 			var tw := create_tween()
-			tw.tween_property(self, "modulate:a", 0.0, 0.3)
+			tw.tween_property(self, "modulate:a", 0.0, 0.45)
 			for c in get_children():
 				if c is CPUParticles2D:
 					c.emitting = false
+			for p in pilares:
+				if is_instance_valid(p):
+					p.sprite_frames = VFX._sprite_frames("fuego_pilar", 8, 10, 14.0, false)
+					p.play("default")
 			tw.tween_interval(0.5)
 			tw.tween_callback(queue_free)
+
+	func _arder(p: AnimatedSprite2D) -> void:
+		if not is_instance_valid(p) or t >= dur:
+			return
+		p.sprite_frames = VFX._sprite_frames("fuego_pilar", 5, 7, randf_range(9.0, 12.0), true)
+		p.play("default")
+
+	func _girar_tornado() -> void:
+		tornado.sprite_frames = VFX._sprite_frames("viento_vortice", 3, 4, 10.0, true)
+		tornado.play("default")
 
 
 # --- Muro ---------------------------------------------------------------------
@@ -366,21 +449,31 @@ class Muro extends StaticBody2D:
 		forma.shape = rect
 		forma.position = Vector2(0, -alto / 2.0)
 		add_child(forma)
-		var e := VFX.emisor(self, r["elemento"], 1.2)
+		var e := VFX.emisor(self, r["elemento"], 0.55)
 		e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 		e.emission_rect_extents = Vector2(5, alto / 2.0)
 		e.position = Vector2(0, -alto / 2.0)
 		e.amount = int(30 + alto)
+		e.amount = int(6 + alto * 0.2)
 		if r["elemento"] == "fuego":
 			e.gravity = Vector2(0, -120)
 			VFX.luz(self, Color(1, 0.5, 0.15), 1.2, alto / 18.0).position = Vector2(0, -alto / 2.0)
+			# muro de llamas: dos columnas que arden desfasadas
+			for k in 2:
+				var p := VFX.anim(self, "fuego_pilar", Vector2(k * 4 - 2, 2), 10.0 + k * 2.0, true, 5, 7, 1.0, true, 0.3)
+				p.scale = Vector2(0.75, alto / 52.0)
+				p.frame = k
+				p.flip_h = k == 1
 		else:
 			e.direction = Vector2.UP
 			e.initial_velocity_min = 40
 			e.initial_velocity_max = 90
-		var columna := VFX.halo(self, color, 1.0)
-		columna.scale = Vector2(0.3, alto / 40.0)
-		columna.position = Vector2(0, -alto / 2.0)
+			# muro de viento: remolinos de hojas apilados
+			var n := int(ceil(alto / 24.0))
+			for k in n:
+				var hv := VFX.anim(self, "viento_hojas", Vector2(0, -12 - k * 22), 16.0, true, 0, -1, 0.8)
+				hv.frame = k % 5
+				hv.flip_h = k % 2 == 1
 		scale = Vector2(1, 0.1)
 		create_tween().tween_property(self, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK)
 		VFX.estallido(mundo, global_position, color, 20, 120)

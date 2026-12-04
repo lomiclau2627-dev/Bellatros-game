@@ -7,6 +7,10 @@ var _brillo: Texture2D
 var _punto: Texture2D
 var _mat_aditivo: CanvasItemMaterial
 var _fuente: Font
+var _cache_anim := {}
+
+## Hojas de efectos (assets/efectos, sacadas de las hojas de Lomi): nombre -> nº de fotogramas en tira horizontal.
+const FX := {"fuego_llama": 5, "fuego_vortice": 3, "fuego_bola": 4, "fuego_bola_loop": 6, "fuego_chorro": 5, "fuego_chorro_largo": 1, "fuego_impacto": 4, "fuego_destello": 2, "fuego_pilar": 11, "fuego_anillo": 1, "viento_vortice": 5, "viento_rafaga": 5, "viento_cinta": 1, "viento_hojas": 5, "viento_cuchilla": 5, "viento_corte": 3, "viento_impacto": 5, "viento_tajo": 4, "viento_ciclon": 6}
 
 
 func _ready() -> void:
@@ -29,6 +33,58 @@ func _textura_radial(tam: int, colores: Array, offsets: Array) -> Texture2D:
 	t.width = tam
 	t.height = tam
 	return t
+
+
+func _sprite_frames(nombre: String, desde: int, hasta: int, fps: float, bucle: bool) -> SpriteFrames:
+	var clave := "%s_%d_%d_%d_%s" % [nombre, desde, hasta, int(fps), bucle]
+	if _cache_anim.has(clave):
+		return _cache_anim[clave]
+	var tex: Texture2D = load("res://assets/efectos/%s.png" % nombre)
+	var n: int = FX[nombre]
+	var w := tex.get_width() / n
+	var sf := SpriteFrames.new()
+	sf.set_animation_speed("default", fps)
+	sf.set_animation_loop("default", bucle)
+	var fin := n - 1 if hasta < 0 else mini(hasta, n - 1)
+	for i in range(desde, fin + 1):
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(i * w, 0, w, tex.get_height())
+		sf.add_frame("default", at)
+	_cache_anim[clave] = sf
+	return sf
+
+
+func tam_fx(nombre: String) -> Vector2:
+	var tex: Texture2D = load("res://assets/efectos/%s.png" % nombre)
+	return Vector2(tex.get_width() / FX[nombre], tex.get_height())
+
+
+## Animación de efecto dibujada a mano. Si no es en bucle se borra sola al terminar.
+## abajo = el pie del dibujo queda en pos (llamas, estallidos de suelo).
+## resplandor = copia aditiva algo mayor encima, para que el efecto "brille".
+func anim(padre: Node, nombre: String, pos: Vector2, fps: float = 14.0, bucle: bool = false, desde: int = 0, hasta: int = -1, escala: float = 1.0, abajo: bool = false, resplandor: float = 0.0) -> AnimatedSprite2D:
+	var a := AnimatedSprite2D.new()
+	a.sprite_frames = _sprite_frames(nombre, desde, hasta, fps, bucle)
+	a.position = pos
+	a.scale = Vector2.ONE * escala
+	a.z_index = 6
+	if abajo:
+		a.offset.y = -tam_fx(nombre).y / 2.0 + 1.0
+	if resplandor > 0.0:
+		var g := AnimatedSprite2D.new()
+		g.sprite_frames = a.sprite_frames
+		g.material = _mat_aditivo
+		g.modulate = Color(1, 1, 1, resplandor)
+		g.offset = a.offset
+		g.scale = Vector2.ONE * 1.12
+		a.add_child(g)
+		a.frame_changed.connect(func(): g.frame = a.frame)
+	padre.add_child(a)
+	a.play("default")
+	if not bucle:
+		a.animation_finished.connect(a.queue_free)
+	return a
 
 
 func brillo() -> Texture2D:
@@ -55,7 +111,7 @@ func sacudir(fuerza: float) -> void:
 func pausa_golpe(segundos: float = 0.06) -> void:
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(segundos, true, false, true).timeout
-	Engine.time_scale = 1.0
+	Engine.time_scale = Datos.velocidad
 
 
 ## Halo de luz aditivo que se puede pegar a cualquier nodo.

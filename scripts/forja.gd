@@ -128,6 +128,7 @@ func abrir() -> void:
 	_elemento.select(Datos.ELEMENTOS.find(Datos.elemento_activo))
 	_clave.text = Datos.api_key
 	_receta = null
+	_texto.text = ""
 	_aprender.disabled = true
 	_resultado.text = ""
 	_estado.text = ""
@@ -227,6 +228,12 @@ func _fallo(motivo: String) -> void:
 
 
 func _mostrar(bruta: Dictionary) -> void:
+	# si la descripción nombra otro elemento, la forja cambia a ese elemento (se paga con su XP)
+	var pedido := str(bruta.get("elemento", _elem()))
+	if pedido in Datos.ELEMENTOS and pedido != _elem():
+		_elemento.select(Datos.ELEMENTOS.find(pedido))
+		_actualizar_info()
+	bruta["elemento"] = _elem()
 	var r = Receta.validar(bruta)
 	if r == null:
 		_resultado.text = "[color=#ff8080]No se ha podido crear la técnica.[/color]"

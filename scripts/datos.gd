@@ -19,6 +19,7 @@ var elemento_activo := "fuego"
 var tecnicas := {}  # elemento -> ranura -> receta (Dictionary)
 var api_key := ""
 var modelo := "claude-opus-5-5"
+var velocidad := 1.0  # ?lento=0.2 en la URL de la web: cámara lenta para revisar efectos
 
 
 func _ready() -> void:

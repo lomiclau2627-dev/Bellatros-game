@@ -42,3 +42,12 @@ Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta pri
 ## Exportar a web
 
 `godot --headless --export-release "Web" build/web/index.html` (necesita las plantillas de exportación web de Godot 4.5).
+
+## Efectos de magia
+
+Los efectos de `assets/efectos/` salen de las hojas de efectos dibujadas que pasó Lomi (fuego y viento),
+recortadas, limpiadas del fondo blanco y reducidas al tamaño de píxel del juego con `tools/extraer.py`
+y `tools/construir.py`. En el juego se animan con `VFX.anim()`, cada elemento con su movimiento propio:
+el fuego brota del suelo, arde y se apaga en brasas; el viento corta rápido, gira y arrastra hojas.
+
+Para revisar efectos a cámara lenta en la web: añade `?lento=0.2` a la dirección.

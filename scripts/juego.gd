@@ -27,6 +27,11 @@ const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 func _ready() -> void:
 	add_to_group("juego")
 	_mundo = self
+	if OS.has_feature("web"):
+		var lento = JavaScriptBridge.eval("new URLSearchParams(location.search).get('lento')")
+		if lento != null and str(lento).is_valid_float():
+			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
+			Engine.time_scale = Datos.velocidad
 	var tinte := CanvasModulate.new()
 	tinte.color = Color(0.86, 0.8, 0.92)
 	add_child(tinte)
