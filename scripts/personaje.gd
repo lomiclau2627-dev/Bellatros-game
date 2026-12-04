@@ -28,6 +28,7 @@ var vida := 100
 var mirando := 1
 var muerto := false
 var cuerpo: AnimatedSprite2D
+var anims: Dictionary = ANIMS  # cada personaje puede usar su propia tabla de animaciones
 var _mat_destello: ShaderMaterial
 var quemadura := 0.0
 var _tick_quemadura := 0.0
@@ -48,8 +49,8 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 	cuerpo = AnimatedSprite2D.new()
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
-	for nombre in ANIMS:
-		var datos: Array = ANIMS[nombre]
+	for nombre in anims:
+		var datos: Array = anims[nombre]
 		frames.add_animation(nombre)
 		frames.set_animation_speed(nombre, datos[1])
 		frames.set_animation_loop(nombre, datos[2])
@@ -78,9 +79,37 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 	cuerpo.play("quieto")
 
 
-func anim(nombre: String) -> void:
-	if cuerpo.animation != nombre:
+## Estira o aplasta el cuerpo y vuelve a su forma (da peso al saltar y aterrizar).
+func aplastar(escala: Vector2, tiempo: float = 0.14) -> void:
+	cuerpo.scale = escala
+	var tw := cuerpo.create_tween()
+	tw.tween_property(cuerpo, "scale", Vector2.ONE, tiempo).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Imagen fantasma del fotograma actual que se desvanece (estela de movimiento rápido).
+func estela(color: Color, vida: float = 0.22) -> void:
+	var tex := cuerpo.sprite_frames.get_frame_texture(cuerpo.animation, cuerpo.frame)
+	if tex == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.offset = cuerpo.offset
+	s.flip_h = cuerpo.flip_h
+	s.global_position = global_position
+	s.modulate = Color(color.r, color.g, color.b, 0.55)
+	s.material = VFX.aditivo()
+	s.z_index = -1
+	get_parent().add_child(s)
+	var tw := s.create_tween()
+	tw.tween_property(s, "modulate:a", 0.0, vida)
+	tw.tween_callback(s.queue_free)
+
+
+func anim(nombre: String, reiniciar: bool = false) -> void:
+	if reiniciar or cuerpo.animation != nombre:
 		cuerpo.play(nombre)
+		cuerpo.frame = 0
 
 
 func orientar(dir: int) -> void:
