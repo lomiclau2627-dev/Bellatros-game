@@ -1,0 +1,103 @@
+class_name Enemigo
+extends Personaje
+## Bandido de la Llanura del Orio: patrulla, persigue al héroe y ataca con aviso previo.
+
+var objetivo: Heroe
+var mundo: Node2D
+var ultimo_elemento := "fuego"
+var _t_ataque := 0.0
+var _preparando := 0.0
+var _origen_x := 0.0
+var _patrulla := 1
+var _aturdido := 0.0
+var vel := 55.0
+
+
+func _ready() -> void:
+	add_to_group("enemigos")
+	collision_layer = 4
+	collision_mask = 1 | 8
+	vida_max = 42
+	vida = vida_max
+	var forma := CollisionShape2D.new()
+	var caps := CapsuleShape2D.new()
+	caps.radius = 6
+	caps.height = 30
+	forma.shape = caps
+	forma.position = Vector2(0, -15)
+	add_child(forma)
+	crear_cuerpo(load("res://assets/sprites/bandido.png"))
+	_origen_x = global_position.x
+	vel = randf_range(48, 66)
+
+
+func _al_recibir() -> void:
+	_aturdido = 0.35
+	_preparando = 0.0
+	anim("dano")
+
+
+func _physics_process(delta: float) -> void:
+	procesar_estados(delta)
+	velocity.y = min(velocity.y + 900 * delta, 420)
+	if muerto:
+		velocity.x = move_toward(velocity.x, 0, 500 * delta)
+		move_and_slide()
+		return
+	_t_ataque -= delta
+	_aturdido -= delta
+	if _aturdido > 0:
+		velocity.x = move_toward(velocity.x, 0, 400 * delta)
+		move_and_slide()
+		return
+	var dx := objetivo.global_position.x - global_position.x if objetivo else 9999.0
+	var dy := absf(objetivo.global_position.y - global_position.y) if objetivo else 9999.0
+	if _preparando > 0:
+		_preparando -= delta
+		velocity.x = move_toward(velocity.x, 0, 600 * delta)
+		if _preparando <= 0:
+			_golpear()
+	elif objetivo and not objetivo.muerto and absf(dx) < 170 and dy < 60:
+		orientar(int(signf(dx)))
+		if absf(dx) < 28 and _t_ataque <= 0:
+			_preparando = 0.38
+			anim("guardia")
+			destello(Color(1, 0.2, 0.2))
+		elif absf(dx) >= 24:
+			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3, 500 * delta)
+			anim("correr")
+		else:
+			velocity.x = move_toward(velocity.x, 0, 500 * delta)
+			anim("quieto")
+	else:
+		if absf(global_position.x - _origen_x) > 60:
+			_patrulla = int(signf(_origen_x - global_position.x))
+		orientar(_patrulla)
+		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5, 400 * delta)
+		anim("correr")
+	move_and_slide()
+	if is_on_wall() and _preparando <= 0:
+		_patrulla *= -1
+
+
+func _golpear() -> void:
+	_t_ataque = 1.1
+	anim("golpe1")
+	velocity.x = mirando * 90
+	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -30, -36), Vector2(30, 32))
+	VFX.estallido(mundo, global_position + Vector2(mirando * 20, -24), Color(1, 0.6, 0.5), 6, 60, 0.2, 1.4, 0, false)
+	if objetivo and rect.intersects(Rect2(objetivo.global_position + Vector2(-7, -36), Vector2(14, 36))):
+		objetivo.herir(9, global_position)
+
+
+func morir() -> void:
+	super.morir()
+	collision_layer = 0
+	var color: Color = Datos.COLORES.get(ultimo_elemento, Color.WHITE)
+	VFX.estallido(mundo, global_position + Vector2(0, -20), color, 30, 150, 0.6, 2.5)
+	VFX.sacudir(4.0)
+	get_tree().call_group("juego", "enemigo_derrotado", self)
+	var tw := create_tween()
+	tw.tween_interval(0.7)
+	tw.tween_property(self, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(queue_free)

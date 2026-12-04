@@ -1,0 +1,44 @@
+# Belatross
+
+Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta primera entrega es un tramo de la **Llanura del Orio** con magia de fuego y viento y la **Forja de técnicas**: el jugador describe una técnica con sus palabras y el juego la crea.
+
+## Cómo abrirlo
+
+1. Instala Godot 4.5 (gratis): https://godotengine.org/download
+2. Abre Godot, pulsa *Importar* y elige el archivo `project.godot` de esta carpeta.
+3. Pulsa ▶ (F5) para jugar.
+
+## Controles
+
+| Acción | Teclado | Táctil / mando |
+|---|---|---|
+| Moverse | A / D o flechas | ◀ ▶ |
+| Saltar | Espacio | Salto / A |
+| Combo (3 golpes) | J o Z | Combo / X |
+| Técnica | K o X (+ dirección: neutro, lado, arriba, abajo) | Técnica / Y |
+| Cambiar elemento | L o C | Elem. / B |
+| Forja | F o Tab | Forja / Start |
+
+## Cómo funciona la Forja
+
+- Cada técnica es una **receta**: una combinación de piezas programadas a mano (`proyectil`, `arma_conjurada`, `zona`, `muro`) con números (potencia, cantidad, tamaño, velocidad, duración) y un efecto (quemadura, empuje, perforar).
+- La IA **no escribe código**: solo traduce la descripción del jugador a una receta con salida JSON estructurada (`scripts/receta.gd`).
+- El juego valida y recorta la receta, la ajusta al **nivel elemental** del jugador (si se pasa de poder, baja valores) y calcula el **coste de Maná**.
+- Forjar cuesta 30 XP del elemento. Se gana XP derrotando bandidos con ese elemento.
+- Sin clave de API funciona un **intérprete básico** por palabras clave, así la Forja sirve sin conexión.
+- Con clave de la API de Claude (campo en la Forja), la llamada se hace con el modelo `claude-opus-5-5`. En una versión publicada la clave debe ir en un servidor propio, nunca dentro del juego.
+
+## Estructura
+
+- `scripts/juego.gd`: monta el nivel (fondo por capas, suelo, plataformas, luces, bandidos).
+- `scripts/heroe.gd`, `scripts/enemigo.gd`, `scripts/personaje.gd`: personajes y animaciones.
+- `scripts/magia.gd`: ejecuta las recetas (las 4 formas).
+- `scripts/receta.gd`: piezas, límites, costes, intérprete local y esquema para la IA.
+- `scripts/forja.gd`: pantalla de la Forja y llamada a la IA.
+- `scripts/hud.gd`, `scripts/vfx.gd`, `scripts/datos.gd`: interfaz, efectos y guardado.
+- `tools/vestir_personaje.py`: viste el cuerpo base (`assets/sprites/cuerpo_base.png`) para crear héroe y bandido.
+- `tools/generar_fondo.py`: genera las capas de fondo de la Llanura del Orio.
+
+## Exportar a web
+
+`godot --headless --export-release "Web" build/web/index.html` (necesita las plantillas de exportación web de Godot 4.5).

@@ -1,0 +1,149 @@
+class_name Personaje
+extends CharacterBody2D
+## Base para héroe y enemigos: animaciones desde la hoja de 72x72, vida, golpe y destello.
+
+signal murio(quien)
+
+const CELDA := 72
+const COLUMNAS := 12
+const ANIMS := {
+	"quieto": [[36, 37, 38, 37], 6.0, true],
+	"correr": [[6, 7, 8, 9, 10, 11], 13.0, true],
+	"saltar": [[29], 1.0, false],
+	"caer": [[35], 1.0, false],
+	"golpe1": [[12, 13], 16.0, false],
+	"golpe2": [[14, 15], 16.0, false],
+	"golpe3": [[31, 32], 14.0, false],
+	"tecnica": [[59, 66], 12.0, false],
+	"tecnica_arriba": [[44, 42], 12.0, false],
+	"tecnica_abajo": [[30, 40], 12.0, false],
+	"carga": [[67], 1.0, false],
+	"dano": [[47], 1.0, false],
+	"morir": [[47, 49, 46], 8.0, false],
+	"guardia": [[19], 1.0, false],
+}
+
+var vida_max := 100
+var vida := 100
+var mirando := 1
+var muerto := false
+var cuerpo: AnimatedSprite2D
+var _mat_destello: ShaderMaterial
+var quemadura := 0.0
+var _tick_quemadura := 0.0
+var _humo: CPUParticles2D
+
+const SHADER_DESTELLO := """
+shader_type canvas_item;
+uniform float destello : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 color_destello : source_color = vec4(1.0);
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	COLOR = vec4(mix(c.rgb, color_destello.rgb, destello), c.a);
+}
+"""
+
+
+func crear_cuerpo(hoja: Texture2D) -> void:
+	cuerpo = AnimatedSprite2D.new()
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	for nombre in ANIMS:
+		var datos: Array = ANIMS[nombre]
+		frames.add_animation(nombre)
+		frames.set_animation_speed(nombre, datos[1])
+		frames.set_animation_loop(nombre, datos[2])
+		for i in datos[0]:
+			var at := AtlasTexture.new()
+			at.atlas = hoja
+			at.region = Rect2((i % COLUMNAS) * CELDA, (i / COLUMNAS) * CELDA, CELDA, CELDA)
+			frames.add_frame(nombre, at)
+	cuerpo.sprite_frames = frames
+	cuerpo.centered = false
+	cuerpo.offset = Vector2(-CELDA / 2.0, -69)
+	var sh := Shader.new()
+	sh.code = SHADER_DESTELLO
+	_mat_destello = ShaderMaterial.new()
+	_mat_destello.shader = sh
+	cuerpo.material = _mat_destello
+	add_child(cuerpo)
+	# sombra en el suelo
+	var sombra := Sprite2D.new()
+	sombra.texture = VFX.brillo()
+	sombra.modulate = Color(0, 0, 0, 0.45)
+	sombra.scale = Vector2(0.55, 0.12)
+	sombra.position = Vector2(0, 0)
+	sombra.z_index = -1
+	add_child(sombra)
+	cuerpo.play("quieto")
+
+
+func anim(nombre: String) -> void:
+	if cuerpo.animation != nombre:
+		cuerpo.play(nombre)
+
+
+func orientar(dir: int) -> void:
+	if dir != 0:
+		mirando = dir
+		cuerpo.flip_h = dir < 0
+		cuerpo.offset.x = -CELDA / 2.0 if dir > 0 else -CELDA / 2.0
+
+
+func destello(color: Color = Color.WHITE) -> void:
+	_mat_destello.set_shader_parameter("color_destello", color)
+	_mat_destello.set_shader_parameter("destello", 1.0)
+	var tw := create_tween()
+	tw.tween_method(func(v): _mat_destello.set_shader_parameter("destello", v), 0.9, 0.0, 0.18)
+
+
+## Recibir daño. Devuelve true si el golpe lo ha matado.
+func recibir(dano: int, desde: Vector2, empuje: float = 120.0, color: Color = Color.WHITE, efecto: String = "ninguno") -> bool:
+	if muerto:
+		return false
+	vida -= dano
+	destello(color.lightened(0.5))
+	VFX.numero(get_parent(), global_position + Vector2(0, -48), dano, color, dano >= 18)
+	var dir := signf(global_position.x - desde.x)
+	if dir == 0:
+		dir = 1
+	velocity.x = dir * empuje
+	velocity.y = -empuje * 0.45
+	if efecto == "quemadura":
+		quemadura = 3.0
+	if vida <= 0:
+		morir()
+		return true
+	_al_recibir()
+	return false
+
+
+func _al_recibir() -> void:
+	pass
+
+
+func morir() -> void:
+	muerto = true
+	vida = 0
+	anim("morir")
+	murio.emit(self)
+
+
+func procesar_estados(delta: float) -> void:
+	if quemadura > 0.0 and not muerto:
+		quemadura -= delta
+		_tick_quemadura -= delta
+		if _humo == null:
+			_humo = VFX.emisor(self, "fuego", 0.6)
+			_humo.position = Vector2(0, -24)
+		if _tick_quemadura <= 0.0:
+			_tick_quemadura = 0.5
+			vida -= 2
+			VFX.numero(get_parent(), global_position + Vector2(0, -50), 2, Color(1, 0.5, 0.1))
+			if vida <= 0:
+				morir()
+	elif _humo:
+		_humo.emitting = false
+		var h := _humo
+		_humo = null
+		get_tree().create_timer(0.8).timeout.connect(h.queue_free)

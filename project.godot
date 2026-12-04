@@ -1,0 +1,41 @@
+; Belatross - proyecto Godot 4.5
+
+config_version=5
+
+[application]
+
+config/name="Belatross"
+config/description="Plataformas 2D de acción con forja de habilidades por IA"
+run/main_scene="res://escenas/juego.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+Datos="*res://scripts/datos.gd"
+VFX="*res://scripts/vfx.gd"
+
+[display]
+
+window/size/viewport_width=420
+window/size/viewport_height=236
+window/size/window_width_override=1440
+window/size/window_height_override=810
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+environment/defaults/default_clear_color=Color(0.08, 0.07, 0.16, 1)
+
+[physics]
+
+2d/default_gravity=900.0
