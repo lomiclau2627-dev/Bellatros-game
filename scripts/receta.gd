@@ -3,13 +3,13 @@ extends RefCounted
 ## Una técnica es una "receta": combinación de piezas fijas que el juego sabe ejecutar.
 ## La IA (o el intérprete local) solo elige piezas y valores; el juego valida, recorta y pone el coste.
 
-const FORMAS := ["proyectil", "arma_conjurada", "zona", "muro"]
+const FORMAS := ["proyectil", "arma_conjurada", "zona", "muro", "cortina", "oleada", "embestida"]
 const EFECTOS := ["quemadura", "empuje", "perforar", "ninguno"]
 const ARMAS := ["daga", "espada", "lanza", "hacha", "ninguna"]
 const LIMITES := {
 	"potencia": [1, 5], "cantidad": [1, 5], "tamano": [1, 3], "velocidad": [1, 3], "duracion": [1, 10],
 }
-const COSTE_BASE := {"proyectil": 8, "arma_conjurada": 18, "zona": 14, "muro": 12}
+const COSTE_BASE := {"proyectil": 8, "arma_conjurada": 18, "zona": 14, "muro": 12, "cortina": 10, "oleada": 10, "embestida": 10}
 
 
 ## Devuelve una receta limpia y dentro de los límites, o null si no se puede usar.
@@ -53,7 +53,7 @@ static func max_puntos(nivel: int) -> int:
 
 static func coste_mana(r: Dictionary) -> int:
 	var c: int = COSTE_BASE[r["forma"]] + r["potencia"] * 3 + (r["cantidad"] - 1) * 4 + (r["tamano"] - 1) * 4 + (r["velocidad"] - 1) * 2
-	if r["forma"] != "proyectil":
+	if r["forma"] in ["arma_conjurada", "zona", "muro"]:
 		c += r["duracion"]
 	if r["efecto"] != "ninguno":
 		c += 3
@@ -97,6 +97,17 @@ static func interpretar_local(texto: String, elemento: String, ranura: String) -
 	if _hay(t, ["cuchillo", "puñal", "katana", "hoja", "garra"]) and r["forma"] != "arma_conjurada":
 		r["forma"] = "arma_conjurada"
 		r["arma"] = "espada" if "katana" in t else "daga"
+	# cada dirección tiene su movimiento propio salvo que la descripción pida otra cosa
+	if r["forma"] == "proyectil":
+		r["forma"] = {"arriba": "cortina", "abajo": "oleada", "lado": "embestida"}.get(ranura, "proyectil")
+	if _hay(t, ["bola", "esfera", "lanzo", "lanza ", "disparo", "proyectil", "saeta"]) and r["forma"] != "arma_conjurada":
+		r["forma"] = "proyectil"
+	if _hay(t, ["cortina", "ola gigante", "arco", "levanto"]):
+		r["forma"] = "cortina"
+	elif _hay(t, ["onda", "oleada", "expande", "alrededor", "aura"]):
+		r["forma"] = "oleada"
+	elif _hay(t, ["embist", "carga", "dash", "me lanzo", "cometa", "envuelto"]):
+		r["forma"] = "embestida"
 	if _hay(t, ["muro", "pared", "barrera", "escudo", "muralla", "torre"]):
 		r["forma"] = "muro"
 	elif _hay(t, ["lluvia", "zona", "área", "area", "círculo", "circulo", "pilar", "columna", "tornado", "explosión", "explosion", "tormenta", "géiser", "geiser", "remolino", "suelo", "estallido"]):
@@ -143,6 +154,9 @@ static func _nombre_de(texto: String, r: Dictionary) -> String:
 		"arma_conjurada": {"fuego": "%s de fuego", "viento": "%s de viento"},
 		"zona": {"fuego": "Tormenta ígnea", "viento": "Torbellino"},
 		"muro": {"fuego": "Muro de llamas", "viento": "Muralla de aire"},
+		"cortina": {"fuego": "Cortina de llamas", "viento": "Cortina de vendaval"},
+		"oleada": {"fuego": "Oleada ígnea", "viento": "Oleada de viento"},
+		"embestida": {"fuego": "Embestida ígnea", "viento": "Embestida de viento"},
 	}
 	var n: String = nombres[r["forma"]][r["elemento"]]
 	if "%s" in n:
@@ -180,11 +194,15 @@ forma:
 - arma_conjurada: el personaje crea armas del elemento y pega con ellas en sus combos durante un tiempo (dagas de fuego, espada de viento...). Indica el arma: daga, espada, lanza o hacha.
 - zona: un área que hace daño durante un tiempo (pilar de fuego, tornado, lluvia de llamas, explosión).
 - muro: una barrera que bloquea y daña a los enemigos que la tocan.
+- cortina: el personaje levanta los brazos y alza delante una cortina gigante del elemento (típico de la ranura arriba).
+- oleada: el personaje se agacha y el elemento se expande bajo y a ras de suelo hacia los dos lados (típico de la ranura abajo).
+- embestida: el personaje se lanza hacia delante envuelto en el elemento, golpeando lo que atraviesa (típico de la ranura lado).
 valores (enteros): potencia 1-5 (daño), cantidad 1-5 (cuántos), tamano 1-3, velocidad 1-3, duracion 1-10 (segundos que dura, para arma, zona y muro).
 efecto: quemadura (daño continuo, típico del fuego), empuje (aleja, típico del viento), perforar (atraviesa enemigos) o ninguno.
 
 Reglas:
 - Elige la forma que mejor encaje con la idea aunque no sea exacta. No inventes piezas nuevas.
+- Si la ranura es arriba, abajo o lado y la descripción no pide otra cosa, usa cortina, oleada o embestida respectivamente.
 - Respeta el elemento que se indica salvo que la descripción pida claramente el otro.
 - Sé generoso con lo que pide el jugador; el juego ajusta el poder a su nivel después.
 - El nombre va en español, corto y con estilo de fantasía medieval."""

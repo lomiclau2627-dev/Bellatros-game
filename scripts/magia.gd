@@ -8,7 +8,7 @@ static func color_de(elem: String) -> Color:
 
 
 static func dano_de(r: Dictionary) -> int:
-	return 5 + r["potencia"] * 5
+	return int(round((5 + r["potencia"] * 5) * Datos.multiplicador(r["elemento"], r.get("ranura", ""))))
 
 
 ## Daña a todos los enemigos cuyo cuerpo toque el rectángulo. Devuelve cuántos ha golpeado.
@@ -79,6 +79,18 @@ static func lanzar(h: Heroe, r: Dictionary, ranura: String) -> void:
 			VFX.sacudir(1.5)
 		"arma_conjurada":
 			conjurar_armas(h, r)
+		"cortina":
+			var c := Cortina.new()
+			c.configurar(h, r)
+			mundo.add_child(c)
+		"oleada":
+			var o := Oleada.new()
+			o.configurar(h, r)
+			mundo.add_child(o)
+		"embestida":
+			var e := Embestida.new()
+			e.configurar(h, r)
+			mundo.add_child(e)
 		"zona":
 			var z := Zona.new()
 			var pos := h.global_position
@@ -448,7 +460,7 @@ class Zona extends Node2D:
 			tick = 0.25
 			var alto := radio * (2.4 if ranura == "arriba" else 1.6)
 			var rect := Rect2(global_position + Vector2(-radio, -alto), Vector2(radio * 2, alto + 4))
-			var dano: int = 2 + r["potencia"] * 2
+			var dano: int = int(round((2 + r["potencia"] * 2) * Datos.multiplicador(r["elemento"], r["ranura"])))
 			Magia.danar_en(mundo, rect, dano, global_position, 50.0, color, r["efecto"], r["elemento"])
 			if r["elemento"] == "viento":
 				Magia.hojas(mundo, global_position + Vector2(randf_range(-0.5, 0.5) * radio, -alto * 0.5), 2)
@@ -545,7 +557,7 @@ class Muro extends StaticBody2D:
 		if tick <= 0.0:
 			tick = 0.35
 			var rect := Rect2(global_position + Vector2(-12, -alto), Vector2(24, alto))
-			Magia.danar_en(mundo, rect, 2 + r["potencia"] * 2, global_position, 140.0, color, r["efecto"], r["elemento"])
+			Magia.danar_en(mundo, rect, int(round((2 + r["potencia"] * 2) * Datos.multiplicador(r["elemento"], r["ranura"]))), global_position, 140.0, color, r["efecto"], r["elemento"])
 		if t >= dur:
 			set_physics_process(false)
 			collision_layer = 0
@@ -554,4 +566,203 @@ class Muro extends StaticBody2D:
 					c.emitting = false
 			var tw := create_tween()
 			tw.tween_property(self, "modulate:a", 0.0, 0.4)
+			tw.tween_callback(queue_free)
+
+
+# --- Técnicas por dirección ---------------------------------------------------
+# Las tres hacen un golpe por enemigo con el mismo daño base que la técnica neutra (dano_de).
+
+## Arriba: brazos en alto; una llama brota del suelo delante y crece hasta una cortina enorme del elemento.
+class Cortina extends Node2D:
+	var r: Dictionary
+	var h: Heroe
+	var t := 0.0
+	var alto := 70.0
+	var golpeados: Array = []
+	var _alzada := false
+	var _semilla: AnimatedSprite2D
+
+	func configurar(heroe: Heroe, receta: Dictionary) -> void:
+		h = heroe
+		r = receta
+		alto = 54.0 + r["tamano"] * 12.0
+		global_position = h.global_position + Vector2(h.mirando * 26, 0)
+		scale.x = h.mirando
+		z_index = 6
+
+	func _ready() -> void:
+		# 1) chispa en el suelo delante del personaje
+		if r["elemento"] == "fuego":
+			_semilla = VFX.anim(self, "fuego_destello", Vector2(0, 1), 12.0, true, 0, -1, 0.8, true, 0.3)
+		else:
+			_semilla = VFX.anim(self, "viento_vortice", Vector2(0, 1), 18.0, true, 0, 2, 0.4, true)
+			_semilla.modulate = Color(0.55, 0.9, 0.85)
+
+	func _alzar() -> void:
+		_alzada = true
+		_semilla.queue_free()
+		VFX.sacudir(3.0)
+		if r["elemento"] == "fuego":
+			# columnas en arco: la cortina se curva hacia delante como una ola de fuego
+			var curva := [[-4.0, 1.0, 0.0], [4.0, 0.95, 0.12], [12.0, 0.82, 0.26], [19.0, 0.62, 0.42], [24.0, 0.4, 0.6]]
+			for i in curva.size():
+				var p := VFX.anim(self, "fuego_pilar", Vector2(curva[i][0], 2), 24.0 + i * 2.0, false, 0, 6, 1.0, true, 0.3)
+				p.scale = Vector2(0.9, alto * curva[i][1] / 52.0)
+				p.rotation = curva[i][2]  # cada columna se inclina más: la cortina se curva hacia delante
+				p.animation_finished.disconnect(p.queue_free)
+				p.animation_finished.connect(_arder.bind(p))
+			VFX.luz(self, Color(1, 0.5, 0.15), 1.3, alto / 20.0).position = Vector2(6, -alto * 0.5)
+			VFX.estallido(get_parent(), global_position + Vector2(0, -6), Color(1, 0.6, 0.2), 14, 120, 0.5, 1.6, -100)
+		else:
+			# dos torbellinos altos con cortes que suben
+			for i in 2:
+				var tv := VFX.anim(self, "viento_vortice", Vector2(i * 10.0, 2), 14.0 + i * 3.0, true, 3, 4, 1.0, true)
+				tv.scale = Vector2(0.75, alto / 58.0 * (1.0 - i * 0.2))
+				tv.modulate = Color(0.6, 0.92, 0.88, 0.9)
+			for k in 3:
+				var c := VFX.anim(self, "viento_tajo", Vector2(4, -alto * (0.25 + k * 0.25)), 22.0, false, 0, -1, 0.7)
+				c.rotation = -PI / 2.0
+				c.modulate = Color(0.5, 0.88, 0.82)
+			Magia.hojas(get_parent(), global_position + Vector2(0, -alto * 0.5), 10)
+
+	func _arder(p: AnimatedSprite2D) -> void:
+		if is_instance_valid(p):
+			p.sprite_frames = VFX._sprite_frames("fuego_pilar", 5, 7, 12.0, true)
+			p.play("default")
+
+	func _physics_process(delta: float) -> void:
+		t += delta
+		if not _alzada and t >= 0.14:
+			_alzar()
+		if _alzada and t < 0.5:
+			var x0 := global_position.x - (4.0 if scale.x > 0 else 26.0)
+			var rect := Rect2(Vector2(x0, global_position.y - alto), Vector2(30, alto + 4))
+			for e in get_tree().get_nodes_in_group("enemigos"):
+				if not e.muerto and not e in golpeados and rect.intersects(Rect2(e.global_position + Vector2(-9, -40), Vector2(18, 40))):
+					e.velocity.y = -150.0
+			if Magia.danar_en(get_parent(), rect, Magia.dano_de(r), global_position - Vector2(scale.x * 20, 0), 120.0, Magia.color_de(r["elemento"]), r["efecto"], r["elemento"], golpeados) > 0:
+				VFX.pausa_golpe(0.05)
+		if t >= 0.85:
+			set_physics_process(false)
+			for c in get_children():
+				if c is AnimatedSprite2D and r["elemento"] == "fuego":
+					c.sprite_frames = VFX._sprite_frames("fuego_pilar", 8, 10, 14.0, false)
+					c.play("default")
+			var tw := create_tween()
+			tw.tween_property(self, "modulate:a", 0.0, 0.35)
+			tw.tween_callback(queue_free)
+
+
+## Abajo: agachado; el elemento se expande desde el centro hacia los dos lados, bajo y a ras de suelo.
+class Oleada extends Node2D:
+	var r: Dictionary
+	var t := 0.0
+	var alcance := 70.0
+	var dur := 0.38
+	var golpeados: Array = []
+	var _t_rastro := 0.0
+
+	func configurar(heroe: Heroe, receta: Dictionary) -> void:
+		r = receta
+		alcance = 50.0 + r["tamano"] * 15.0
+		global_position = heroe.global_position
+		z_index = 6
+
+	func _ready() -> void:
+		VFX.sacudir(2.5)
+		var anillo := VFX.halo(self, Color(Magia.color_de(r["elemento"]), 0.5), 1.0)
+		anillo.scale = Vector2(0.3, 0.08)
+		anillo.position.y = -2
+		var tw := anillo.create_tween()
+		tw.set_parallel(true)
+		tw.tween_property(anillo, "scale", Vector2(alcance / 26.0, 0.12), dur)
+		tw.tween_property(anillo, "modulate:a", 0.0, dur + 0.2)
+
+	func _physics_process(delta: float) -> void:
+		t += delta
+		var frente := alcance * minf(1.0, t / dur)
+		_t_rastro -= delta
+		if t < dur and _t_rastro <= 0.0:
+			_t_rastro = 0.03
+			for lado in [-1, 1]:
+				var p := global_position + Vector2(lado * frente, 0)
+				if r["elemento"] == "fuego":
+					var f := VFX.anim(get_parent(), "fuego_llama", p + Vector2(0, 1), 16.0, false, randi() % 2, 4, randf_range(0.45, 0.65), true, 0.3)
+					f.flip_h = lado < 0
+				else:
+					var g := VFX.anim(get_parent(), "viento_corte", p + Vector2(0, -5), 24.0, false, 0, -1, 0.45)
+					g.flip_h = lado < 0
+					g.modulate = Color(0.5, 0.88, 0.82)
+					Magia.hojas(get_parent(), p + Vector2(0, -3), 1)
+		if t < dur + 0.05:
+			var rect := Rect2(global_position + Vector2(-frente, -20), Vector2(frente * 2.0, 22))
+			Magia.danar_en(get_parent(), rect, Magia.dano_de(r), global_position, 130.0, Magia.color_de(r["elemento"]), r["efecto"], r["elemento"], golpeados)
+		elif t > dur + 0.4:
+			queue_free()
+
+
+## Lado: el personaje se lanza hacia delante envuelto en el elemento, que le sigue en la dirección del movimiento.
+class Embestida extends Node2D:
+	var r: Dictionary
+	var h: Heroe
+	var t := 0.0
+	var dur := 0.3
+	var golpeados: Array = []
+	var _estela: AnimatedSprite2D
+	var _t_rastro := 0.0
+
+	func configurar(heroe: Heroe, receta: Dictionary) -> void:
+		h = heroe
+		r = receta
+		dur = 0.22 + r["velocidad"] * 0.04
+		z_index = 7
+		h.embestir(dur, 220.0 + r["velocidad"] * 40.0)
+
+	func _ready() -> void:
+		global_position = h.global_position
+		VFX.sacudir(2.0)
+		if r["elemento"] == "fuego":
+			_estela = VFX.anim(self, "fuego_chorro_largo", Vector2.ZERO, 1.0, true, 0, 0, 0.75, false, 0.3)
+		else:
+			_estela = VFX.anim(self, "viento_cinta", Vector2.ZERO, 1.0, true, 0, 0, 0.7)
+			_estela.modulate = Color(0.55, 0.9, 0.85, 0.9)
+		_estela.flip_h = h.mirando < 0
+		var w := VFX.tam_fx("fuego_chorro_largo" if r["elemento"] == "fuego" else "viento_cinta").x
+		_estela.offset.x = (-w / 2.0 + 8.0) * (1 if h.mirando > 0 else -1)
+		_estela.position.y = -22
+		_estela.scale.x = 0.2 * absf(_estela.scale.x)
+		var tw := _estela.create_tween()
+		tw.tween_property(_estela, "scale:x", 0.75, dur * 0.6).set_ease(Tween.EASE_OUT)
+
+	func _physics_process(delta: float) -> void:
+		t += delta
+		if is_instance_valid(h):
+			global_position = h.global_position
+		_t_rastro -= delta
+		if t < dur and _t_rastro <= 0.0:
+			_t_rastro = 0.035
+			var p := global_position + Vector2(-h.mirando * randf_range(6, 26), randf_range(-36, -6))
+			if r["elemento"] == "fuego":
+				var f := VFX.anim(get_parent(), "fuego_llama", p, 18.0, false, randi() % 3, 4, 0.5, false, 0.3)
+				f.rotation = -PI / 2.0 * h.mirando
+			else:
+				var g := VFX.anim(get_parent(), "viento_corte", p, 26.0, false, 0, -1, 0.5)
+				g.flip_h = h.mirando < 0
+				g.modulate = Color(0.5, 0.88, 0.82)
+		if t < dur:
+			var rect := Rect2(global_position + Vector2(-18, -40), Vector2(36, 40))
+			if Magia.danar_en(get_parent(), rect, Magia.dano_de(r), global_position - Vector2(h.mirando * 20, 0), 160.0, Magia.color_de(r["elemento"]), r["efecto"], r["elemento"], golpeados) > 0:
+				VFX.pausa_golpe(0.04)
+		else:
+			set_physics_process(false)
+			var fin := global_position + Vector2(h.mirando * 16, -2)
+			if r["elemento"] == "fuego":
+				var a := VFX.anim(get_parent(), "fuego_impacto", fin + Vector2(0, 2), 16.0, false, 0, -1, 0.7, true, 0.35)
+				a.flip_h = h.mirando < 0
+			else:
+				var a := VFX.anim(get_parent(), "viento_impacto", fin, 22.0, false, 0, -1, 0.7)
+				a.modulate = Color(0.55, 0.9, 0.85)
+				a.offset.y = -12
+			var tw := create_tween()
+			tw.tween_property(self, "modulate:a", 0.0, 0.2)
 			tw.tween_callback(queue_free)

@@ -30,7 +30,7 @@ func _ready() -> void:
 	for i in 4:
 		var l := _etiqueta(Vector2.ZERO, 8)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(74, 24)
+		l.size = Vector2(92, 24)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		panel.add_child(l)
 		_ranuras.append(l)
@@ -76,7 +76,7 @@ func _refrescar() -> void:
 func _colocar() -> void:
 	var vs := panel.get_viewport_rect().size
 	for i in 4:
-		_ranuras[i].position = Vector2(vs.x / 2.0 - 150 + i * 76, vs.y - 30)
+		_ranuras[i].position = Vector2(vs.x / 2.0 - 186 + i * 93, vs.y - 30)
 	for b in _botones:
 		var anclaje: Vector2 = b.get_meta("ancla")
 		var desp: Vector2 = b.get_meta("desp")
@@ -117,7 +117,7 @@ func _dibujar() -> void:
 	if heroe.arma_receta != null:
 		panel.draw_string(ThemeDB.fallback_font, Vector2(12, 84), "%s  %.0fs" % [heroe.arma_receta["nombre"], heroe.arma_tiempo], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Datos.COLORES[heroe.arma_receta["elemento"]].lightened(0.3))
 	var vs := panel.get_viewport_rect().size
-	panel.draw_rect(Rect2(vs.x / 2.0 - 154, vs.y - 33, 308, 30), Color(0.05, 0.03, 0.09, 0.55))
+	panel.draw_rect(Rect2(vs.x / 2.0 - 190, vs.y - 33, 380, 30), Color(0.05, 0.03, 0.09, 0.55))
 
 
 # --- Controles táctiles (también funcionan con el ratón) ----------------------

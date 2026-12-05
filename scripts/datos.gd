@@ -31,6 +31,12 @@ const PIELES := [
 const PIEL_ENEMIGO := [Color8(156, 118, 140), Color8(122, 86, 110), Color8(88, 58, 82)]
 const BONO_AFINIDAD := 1.5
 
+## Árbol de Meditación: nivel de cada mejora por elemento. "elemento" sube el daño de todo el elemento,
+## y cada ranura sube su técnica. Para ampliar el árbol basta con añadir nodos en Meditacion.NODOS.
+const MEJORA_MAX := 3
+const MEJORA_POR_NIVEL := 0.15
+var mejoras := {}
+
 var piel := 0
 var afinidad := ""  # elemento que tocó en la ruleta ("" = aún no ha girado)
 var sacudida := true
@@ -50,16 +56,54 @@ func _tecnicas_base() -> void:
 		"fuego": {
 			"neutro": Receta.validar({"nombre": "Bola de fuego", "elemento": "fuego", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
-			"lado": Receta.validar({"nombre": "Estallido ígneo", "elemento": "fuego", "forma": "zona", "ranura": "lado",
-				"potencia": 2, "cantidad": 1, "tamano": 1, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
+			"lado": Receta.validar({"nombre": "Embestida ígnea", "elemento": "fuego", "forma": "embestida", "ranura": "lado",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
+			"arriba": Receta.validar({"nombre": "Cortina de llamas", "elemento": "fuego", "forma": "cortina", "ranura": "arriba",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
+			"abajo": Receta.validar({"nombre": "Oleada ígnea", "elemento": "fuego", "forma": "oleada", "ranura": "abajo",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
 		},
 		"viento": {
 			"neutro": Receta.validar({"nombre": "Cuchilla de viento", "elemento": "viento", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 1, "velocidad": 3, "duracion": 1, "efecto": "perforar", "arma": "ninguna"}),
-			"lado": Receta.validar({"nombre": "Remolino", "elemento": "viento", "forma": "zona", "ranura": "lado",
-				"potencia": 1, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 2, "efecto": "empuje", "arma": "ninguna"}),
+			"lado": Receta.validar({"nombre": "Embestida de viento", "elemento": "viento", "forma": "embestida", "ranura": "lado",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 3, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
+			"arriba": Receta.validar({"nombre": "Cortina de vendaval", "elemento": "viento", "forma": "cortina", "ranura": "arriba",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
+			"abajo": Receta.validar({"nombre": "Oleada de viento", "elemento": "viento", "forma": "oleada", "ranura": "abajo",
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
 		},
 	}
+
+
+func mejora(elemento: String, nodo: String) -> int:
+	return int(mejoras.get(elemento, {}).get(nodo, 0))
+
+
+func coste_mejora(elemento: String, nodo: String) -> int:
+	return 20 + mejora(elemento, nodo) * 15
+
+
+## Sube un nodo del árbol pagando con XP de ese elemento. Devuelve true si se pudo.
+func mejorar(elemento: String, nodo: String) -> bool:
+	var c := coste_mejora(elemento, nodo)
+	if mejora(elemento, nodo) >= MEJORA_MAX or xp.get(elemento, 0) < c:
+		return false
+	xp[elemento] -= c
+	if not mejoras.has(elemento):
+		mejoras[elemento] = {}
+	mejoras[elemento][nodo] = mejora(elemento, nodo) + 1
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Multiplicador de daño que dan las mejoras del árbol para un elemento y una ranura.
+func multiplicador(elemento: String, ranura: String = "") -> float:
+	var m := 1.0 + MEJORA_POR_NIVEL * mejora(elemento, "elemento")
+	if ranura != "":
+		m += MEJORA_POR_NIVEL * mejora(elemento, ranura)
+	return m
 
 
 func nivel(elemento: String) -> int:
@@ -87,6 +131,7 @@ func aprender(receta: Dictionary) -> void:
 	xp[e] = max(0, xp.get(e, 0) - COSTE_FORJA)
 	if not tecnicas.has(e):
 		tecnicas[e] = {}
+	receta["aprendida"] = true  # solo las aprendidas se guardan; las básicas salen siempre del código
 	tecnicas[e][receta["ranura"]] = receta
 	cambio_estado.emit()
 	guardar()
@@ -101,7 +146,7 @@ func cambiar_elemento() -> void:
 func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo,
+		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil}))
 
 
@@ -119,9 +164,19 @@ func cargar() -> void:
 		for e in d["tecnicas"]:
 			if e in ELEMENTOS and d["tecnicas"][e] is Dictionary:
 				for r in d["tecnicas"][e]:
-					var rec = Receta.validar(d["tecnicas"][e][r])
+					var bruta = d["tecnicas"][e][r]
+					if not (bruta is Dictionary and bruta.get("aprendida", false)):
+						continue
+					var rec = Receta.validar(bruta)
 					if rec:
+						rec["aprendida"] = true
 						tecnicas[e][r] = rec
+	if d.get("mejoras") is Dictionary:
+		for e in d["mejoras"]:
+			if e in ELEMENTOS and d["mejoras"][e] is Dictionary:
+				mejoras[e] = {}
+				for n in d["mejoras"][e]:
+					mejoras[e][n] = clampi(int(d["mejoras"][e][n]), 0, MEJORA_MAX)
 	api_key = str(d.get("api_key", ""))
 	modelo = str(d.get("modelo", modelo))
 	piel = clampi(int(d.get("piel", 0)), 0, PIELES.size() - 1)
@@ -139,6 +194,7 @@ func borrar_partida() -> void:
 	xp = {"fuego": 60, "viento": 60}
 	afinidad = ""
 	piel = 0
+	mejoras = {}
 	elemento_activo = "fuego"
 	_tecnicas_base()
 	guardar()

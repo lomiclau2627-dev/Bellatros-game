@@ -32,6 +32,8 @@ var _en_aire := false
 var _vy_antes := 0.0
 var _paso := -1
 var _t_frenar := 0.0
+var _t_embestida := 0.0
+var _vel_embestida := 0.0
 var _t_vida := 0.0
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
@@ -54,6 +56,10 @@ const ANIMS_HEROE := {
 	"tecnica": [[41, 42, 42], 14.0, false],
 	"tecnica_arriba": [[21, 22, 22], 14.0, false],
 	"tecnica_abajo": [[23, 19, 19], 14.0, false],
+	# técnicas por dirección: de la postura neutra a brazos en alto / agachado / lanzado hacia delante
+	"tec_cortina": [[0, 92, 90], 12.0, false],
+	"tec_oleada": [[0, 1], 14.0, false],
+	"tec_embestida": [[57, 10], 16.0, false],
 	"carga": [[31], 1.0, false],
 	"guardia": [[35], 1.0, false],
 	"dano": [[37], 1.0, false],
@@ -111,6 +117,7 @@ func _physics_process(delta: float) -> void:
 	_t_salto -= delta
 	_t_aterrizar -= delta
 	_t_frenar -= delta
+	_t_embestida -= delta
 	_t_vida += delta
 	if arma_receta != null:
 		arma_tiempo -= delta
@@ -168,6 +175,11 @@ func _physics_process(delta: float) -> void:
 			else:
 				VFX.anim(mundo, "viento_rafaga", global_position + Vector2(0, -6), 20.0, false, 0, -1, 1.0)
 
+	if _t_embestida > 0.0:
+		velocity = Vector2(mirando * _vel_embestida, 0.0)
+		_invulnerable = maxf(_invulnerable, 0.05)
+		if fmod(_t_embestida, 0.06) < delta:
+			estela(Datos.COLORES[Datos.elemento_activo], 0.18)
 	_vy_antes = velocity.y
 	move_and_slide()
 	_aterrizaje()
@@ -230,6 +242,7 @@ func _atacar() -> void:
 	var efecto := "ninguno"
 	if arma_receta != null:
 		dano += 3 + arma_receta["potencia"] * 2
+		dano = int(round(dano * Datos.multiplicador(arma_receta["elemento"])))
 		alcance += 10.0 + arma_receta["tamano"] * 4.0
 		efecto = arma_receta["efecto"]
 		color = Datos.COLORES[arma_receta["elemento"]]
@@ -271,7 +284,7 @@ func _tecnica() -> void:
 	var elem := Datos.elemento_activo
 	var receta = Datos.tecnica(elem, ranura)
 	if receta == null:
-		get_tree().call_group("hud", "aviso", "Ranura %s vacía: crea una técnica en la Forja (F)" % ranura)
+		get_tree().call_group("hud", "aviso", "Ranura %s vacía: crea una técnica en Menú > Meditar" % ranura)
 		return
 	var coste := Receta.coste_mana(receta)
 	if mana < coste:
@@ -283,15 +296,32 @@ func _tecnica() -> void:
 		orientar(1)
 	mana -= coste
 	_t_tecnica = 0.35
-	match ranura:
-		"arriba":
-			anim("tecnica_arriba", true)
-		"abajo":
-			anim("tecnica_abajo", true)
+	match receta["forma"]:
+		"cortina":
+			anim("tec_cortina", true)
+			_t_tecnica = 0.55
+		"oleada":
+			anim("tec_oleada", true)
+			_t_tecnica = 0.45
+			aplastar(Vector2(1.1, 0.9), 0.12)
+		"embestida":
+			anim("tec_embestida", true)
 		_:
-			anim("tecnica", true)
+			match ranura:
+				"arriba":
+					anim("tecnica_arriba", true)
+				"abajo":
+					anim("tecnica_abajo", true)
+				_:
+					anim("tecnica", true)
 	estela(Datos.COLORES[receta["elemento"]])
 	Magia.lanzar(self, receta, ranura)
+
+
+func embestir(duracion: float, velocidad: float) -> void:
+	_t_embestida = duracion
+	_vel_embestida = velocidad
+	_t_tecnica = maxf(_t_tecnica, duracion + 0.08)
 
 
 func _al_recibir() -> void:

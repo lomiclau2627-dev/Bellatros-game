@@ -153,9 +153,50 @@ func _inventario() -> void:
 	v.add_child(UI.etiqueta("Aún no llevas nada. Lo que encuentres aparecerá aquí.", 8, UI.SUAVE))
 
 
-# --- Meditar ------------------------------------------------------------------
+# --- Meditar: árbol de habilidades ----------------------------------------------
+
+## Nodos del árbol (por elemento). Para ampliarlo basta con añadir entradas: id, nombre, padre, posición
+## en el lienzo y tipo ("mejora" sube un nivel de Datos.mejoras; "iluminacion" abre la creación de técnicas).
+const NODOS := [
+	{"id": "elemento", "nombre": "Dominio de %s", "padre": "", "pos": Vector2(90, 18), "tipo": "mejora",
+		"texto": "Todo lo que hagas con este elemento quita más daño."},
+	{"id": "iluminacion", "nombre": "Iluminación", "padre": "elemento", "pos": Vector2(30, 76), "tipo": "iluminacion", "libre": true,
+		"texto": "Describe una técnica nueva y la IA la crea."},
+	{"id": "neutro", "nombre": "Técnica neutra", "padre": "elemento", "pos": Vector2(126, 68), "tipo": "mejora",
+		"texto": "Más daño en la técnica neutra."},
+	{"id": "arriba", "nombre": "Técnica arriba", "padre": "neutro", "pos": Vector2(166, 26), "tipo": "mejora",
+		"texto": "Más daño en la técnica hacia arriba."},
+	{"id": "abajo", "nombre": "Técnica abajo", "padre": "neutro", "pos": Vector2(104, 124), "tipo": "mejora",
+		"texto": "Más daño en la técnica hacia abajo."},
+	{"id": "lado", "nombre": "Técnica lado", "padre": "neutro", "pos": Vector2(162, 120), "tipo": "mejora",
+		"texto": "Más daño en la técnica hacia los lados."},
+]
+
+var _elem_arbol := ""
+var _nodo_sel := "elemento"
+
+
+func _nodo(id: String) -> Dictionary:
+	for n in NODOS:
+		if n["id"] == id:
+			return n
+	return {}
+
+
+func _desbloqueado(n: Dictionary) -> bool:
+	if n.get("libre", false):
+		return true
+	return n["padre"] == "" or Datos.mejora(_elem_arbol, n["padre"]) >= 1 or _nodo(n["padre"])["tipo"] != "mejora"
+
+
+func _nombre_nodo(n: Dictionary) -> String:
+	var t: String = n["nombre"]
+	return t % _elem_arbol.capitalize() if "%s" in t else t
+
 
 func _meditar() -> void:
+	if _elem_arbol == "":
+		_elem_arbol = Datos.elemento_activo
 	_raiz = Control.new()
 	_raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_raiz.theme = UI.tema()
@@ -166,7 +207,6 @@ func _meditar() -> void:
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_raiz.add_child(img)
-	# estrellas que titilan sobre la imagen
 	var estrellas := CPUParticles2D.new()
 	estrellas.amount = 24
 	estrellas.lifetime = 3.0
@@ -185,37 +225,134 @@ func _meditar() -> void:
 	estrellas.color_ramp = g
 	estrellas.material = VFX.aditivo()
 	_raiz.add_child(estrellas)
+
+	# panel izquierdo: elemento, experiencia y detalle del nodo elegido
 	var panel := PanelContainer.new()
-	panel.position = Vector2(8, 8)
-	panel.custom_minimum_size = Vector2(196, 0)
+	panel.position = Vector2(6, 6)
+	panel.custom_minimum_size = Vector2(176, 0)
 	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(0.03, 0.03, 0.08, 0.78)
+	estilo.bg_color = Color(0.03, 0.03, 0.08, 0.8)
 	estilo.border_color = Color(0.55, 0.6, 0.9, 0.6)
 	estilo.set_border_width_all(1)
 	estilo.set_corner_radius_all(3)
-	estilo.set_content_margin_all(6)
+	estilo.set_content_margin_all(5)
 	panel.add_theme_stylebox_override("panel", estilo)
 	_raiz.add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	panel.add_child(v)
 	v.add_child(UI.etiqueta("Meditación", 12, Color(0.8, 0.86, 1.0)))
-	v.add_child(UI.etiqueta("Bajo el árbol viejo repasas lo aprendido.", 8, UI.SUAVE))
-	var nombres := {"neutro": "Neutro", "lado": "Lado", "arriba": "Arriba", "abajo": "Abajo"}
+	var pestanas := HBoxContainer.new()
 	for e in Datos.ELEMENTOS:
-		var afin := "  (afinidad)" if e == Datos.afinidad else ""
-		v.add_child(UI.etiqueta("%s  Nv %d · %d XP%s" % [e.capitalize(), Datos.nivel(e), Datos.xp[e], afin], 9, Datos.COLORES[e].lightened(0.3)))
-		var partes := []
-		for r in Datos.RANURAS:
-			var t = Datos.tecnica(e, r)
-			partes.append("%s: %s" % [nombres[r], t["nombre"] if t else "—"])
-		var l := UI.etiqueta("%s\n%s" % [" · ".join(partes.slice(0, 2)), " · ".join(partes.slice(2, 4))], 7, UI.SUAVE)
+		var b := UI.boton(e.capitalize(), func(): _elem_arbol = e; _mostrar("meditar"))
+		b.toggle_mode = true
+		b.button_pressed = e == _elem_arbol
+		b.add_theme_color_override("font_color", Datos.COLORES[e].lightened(0.2))
+		pestanas.add_child(b)
+	v.add_child(pestanas)
+	var afin := "  (afinidad)" if _elem_arbol == Datos.afinidad else ""
+	v.add_child(UI.etiqueta("%s Nv %d · %d XP para gastar%s" % [_elem_arbol.capitalize(), Datos.nivel(_elem_arbol), Datos.xp[_elem_arbol], afin], 8, Datos.COLORES[_elem_arbol].lightened(0.3)))
+	var sep := HSeparator.new()
+	v.add_child(sep)
+	var n := _nodo(_nodo_sel)
+	v.add_child(UI.etiqueta(_nombre_nodo(n), 10, UI.AMBAR))
+	var desc := UI.etiqueta(n["texto"], 8, UI.SUAVE)
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
+	desc.custom_minimum_size.x = 166
+	v.add_child(desc)
+	if n["tipo"] == "mejora":
+		var nv := Datos.mejora(_elem_arbol, n["id"])
+		var tec = Datos.tecnica(_elem_arbol, n["id"]) if n["id"] != "elemento" else null
+		var linea := "Nivel %d/%d · +%d%% de daño" % [nv, Datos.MEJORA_MAX, int(nv * Datos.MEJORA_POR_NIVEL * 100)]
+		if tec:
+			linea += "\nAhora: " + tec["nombre"]
+		var l := UI.etiqueta(linea, 8)
 		v.add_child(l)
-	var ilum := UI.boton("Intentar alcanzar la Iluminación", _iluminacion)
-	ilum.add_theme_color_override("font_color", Color(1, 0.92, 0.7))
-	v.add_child(ilum)
+		var b: Button
+		if nv >= Datos.MEJORA_MAX:
+			b = UI.boton("Nivel máximo", func(): pass)
+			b.disabled = true
+		elif not _desbloqueado(n):
+			b = UI.boton("Mejora antes: " + _nombre_nodo(_nodo(n["padre"])), func(): pass)
+			b.disabled = true
+		else:
+			var c := Datos.coste_mejora(_elem_arbol, n["id"])
+			b = UI.boton("Mejorar (-%d XP)" % c, _mejorar.bind(n["id"]))
+			b.disabled = Datos.xp[_elem_arbol] < c
+		v.add_child(b)
+	else:
+		var ilum := UI.boton("Intentar alcanzar la Iluminación", _iluminacion)
+		ilum.add_theme_color_override("font_color", Color(1, 0.92, 0.7))
+		v.add_child(ilum)
 	v.add_child(UI.boton("Volver", _mostrar.bind("principal")))
-	ilum.grab_focus()
+
+	# árbol a la derecha, alrededor de la figura que medita
+	var lienzo := Control.new()
+	lienzo.position = Vector2(222, 30)
+	lienzo.size = Vector2(196, 150)
+	lienzo.draw.connect(_dibujar_ramas.bind(lienzo))
+	_raiz.add_child(lienzo)
+	for nodo in NODOS:
+		lienzo.add_child(_boton_nodo(nodo))
+
+
+func _boton_nodo(n: Dictionary) -> Control:
+	var col: Color = Datos.COLORES[_elem_arbol]
+	var nv := Datos.mejora(_elem_arbol, n["id"]) if n["tipo"] == "mejora" else 0
+	var abierto := _desbloqueado(n)
+	var b := Button.new()
+	b.size = Vector2(26, 26)
+	b.position = n["pos"] - Vector2(13, 13)
+	b.focus_mode = Control.FOCUS_ALL
+	b.tooltip_text = _nombre_nodo(n)
+	var relleno := col.darkened(0.55)
+	if n["tipo"] == "iluminacion":
+		relleno = Color(0.35, 0.3, 0.6)
+	elif nv > 0:
+		relleno = col.darkened(0.45 - nv * 0.12)
+	elif not abierto:
+		relleno = Color(0.15, 0.13, 0.18)
+	for estado in ["normal", "hover", "pressed", "focus"]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = relleno.lightened(0.15) if estado == "hover" else relleno
+		st.border_color = UI.AMBAR if (n["id"] == _nodo_sel or estado == "hover") else (col if abierto else Color(0.35, 0.32, 0.4))
+		st.set_border_width_all(2)
+		st.set_corner_radius_all(13)
+		b.add_theme_stylebox_override(estado, st)
+	var simbolo := {"elemento": "E", "iluminacion": "?", "neutro": "N", "arriba": "^", "abajo": "v", "lado": ">"}
+	b.text = simbolo.get(n["id"], "+")
+	b.add_theme_font_size_override("font_size", 10)
+	b.pressed.connect(func(): _nodo_sel = n["id"]; _mostrar("meditar"))
+	if n["tipo"] == "mejora":
+		var pips := Label.new()
+		pips.text = "%d/%d" % [nv, Datos.MEJORA_MAX]
+		pips.add_theme_font_size_override("font_size", 7)
+		pips.add_theme_color_override("font_color", UI.AMBAR if nv > 0 else UI.SUAVE)
+		pips.position = Vector2(4, 26)
+		b.add_child(pips)
+	if n["id"] == _nodo_sel:
+		b.call_deferred("grab_focus")
+	return b
+
+
+func _dibujar_ramas(c: Control) -> void:
+	var col: Color = Datos.COLORES[_elem_arbol]
+	for n in NODOS:
+		if n["padre"] == "":
+			continue
+		var a: Vector2 = _nodo(n["padre"])["pos"]
+		var b: Vector2 = n["pos"]
+		var activa := _desbloqueado(n)
+		c.draw_line(a, b, Color(0.03, 0.02, 0.06, 0.8), 4.0)
+		c.draw_line(a, b, Color(col, 0.9) if activa else Color(0.45, 0.42, 0.5, 0.7), 2.0)
+
+
+func _mejorar(id: String) -> void:
+	if Datos.mejorar(_elem_arbol, id):
+		_mostrar("meditar")
+		var hud = get_tree().get_first_node_in_group("hud")
+		if hud:
+			hud.aviso("%s sube a nivel %d" % [_nombre_nodo(_nodo(id)), Datos.mejora(_elem_arbol, id)])
 
 
 func _iluminacion() -> void:
