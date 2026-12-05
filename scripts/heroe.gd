@@ -31,6 +31,8 @@ var _t_aterrizar := 0.0
 var _en_aire := false
 var _vy_antes := 0.0
 var _paso := -1
+var _t_frenar := 0.0
+var _t_vida := 0.0
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
 ## Orden de la hoja: 0 estático, 1 agachado, 2 inicio de salto, 3 medio salto, 4 cayendo, 5-9 caminar,
@@ -41,11 +43,14 @@ const ANIMS_HEROE := {
 	"salto_inicio": [[2], 1.0, false],
 	"subir": [[3], 1.0, false],
 	"caer": [[4], 1.0, false],
-	"caminar": [[5, 6, 7, 8, 9], 10.0, true],
-	"correr": [[10, 11, 12, 13, 14], 14.0, true],
-	"golpe1": [[15, 16, 16], 20.0, false],
-	"golpe2": [[17, 18, 18], 20.0, false],
-	"golpe3": [[29, 30, 30, 30], 16.0, false],
+	# caminar y correr usan los 6 pasos de la primera hoja (fotogramas 48+), que tiene el ciclo más completo
+	"caminar": [[48, 49, 50, 51, 52, 53], 10.0, true],
+	"correr": [[54, 55, 56, 57, 58, 59], 15.0, true],
+	"frenar": [[1], 1.0, false],
+	# cada golpe: anticipación (guardia), impacto, y se mantiene el impacto
+	"golpe1": [[31, 15, 16, 16, 16], 26.0, false],
+	"golpe2": [[33, 17, 18, 18, 18], 26.0, false],
+	"golpe3": [[28, 29, 30, 30, 30, 30], 22.0, false],
 	"tecnica": [[41, 42, 42], 14.0, false],
 	"tecnica_arriba": [[21, 22, 22], 14.0, false],
 	"tecnica_abajo": [[23, 19, 19], 14.0, false],
@@ -105,6 +110,8 @@ func _physics_process(delta: float) -> void:
 	_t_tecnica -= delta
 	_t_salto -= delta
 	_t_aterrizar -= delta
+	_t_frenar -= delta
+	_t_vida += delta
 	if arma_receta != null:
 		arma_tiempo -= delta
 		if arma_tiempo <= 0:
@@ -127,7 +134,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = SALTO
 		_buffer = 0
 		_coyote = 0
-		VFX.estallido(mundo, global_position, Color(0.9, 0.95, 0.8), 8, 60, 0.3, 1.5, 0, false)
+		VFX.estallido(mundo, global_position, Color(0.92, 0.95, 1.0), 8, 60, 0.3, 1.5, 0, false)
 		_t_salto = 0.09
 		aplastar(Vector2(0.82, 1.18))
 	if not Input.is_action_pressed("saltar") and velocity.y < -120:
@@ -138,6 +145,11 @@ func _physics_process(delta: float) -> void:
 	var agachado := is_on_floor() and not atacando and not bloqueado and Input.is_action_pressed("abajo")
 	if agachado:
 		dir = 0
+	# derrape al cambiar de sentido corriendo
+	if is_on_floor() and not atacando and dir != 0 and signf(velocity.x) == -dir and absf(velocity.x) > 70.0:
+		if _t_frenar <= -0.15:
+			VFX.estallido(mundo, global_position + Vector2(-dir * 6, 0), Color(0.92, 0.95, 1.0), 6, 50, 0.3, 1.4, 0, false)
+		_t_frenar = 0.1
 	var objetivo := dir * VEL * (0.35 if atacando and is_on_floor() else 1.0)
 	velocity.x = move_toward(velocity.x, objetivo, (ACEL if dir != 0 else FRENO) * delta)
 	if not atacando:
@@ -168,7 +180,7 @@ func _aterrizaje() -> void:
 			_t_aterrizar = 0.08
 			var fuerza := clampf(_vy_antes / 420.0, 0.3, 1.0)
 			aplastar(Vector2(1.0 + 0.22 * fuerza, 1.0 - 0.2 * fuerza), 0.16)
-			VFX.estallido(mundo, global_position, Color(0.85, 0.9, 0.75), int(4 + 6 * fuerza), 70, 0.3, 1.4, 0, false)
+			VFX.estallido(mundo, global_position, Color(0.92, 0.95, 1.0), int(4 + 6 * fuerza), 70, 0.3, 1.4, 0, false)
 	_en_aire = not is_on_floor()
 
 
@@ -186,14 +198,19 @@ func _animar(dir: int, agachado: bool) -> void:
 			anim("caer")
 	elif _t_aterrizar > 0.0 or agachado:
 		anim("agachado")
+	elif _t_frenar > 0.0:
+		anim("frenar")
 	elif dir != 0:
 		anim("caminar" if absf(velocity.x) < VEL * 0.6 else "correr")
 		# polvo en cada pisada
 		if cuerpo.animation == "correr" and cuerpo.frame != _paso and cuerpo.frame in [0, 3]:
-			VFX.estallido(mundo, global_position + Vector2(-mirando * 4, 0), Color(0.8, 0.85, 0.7), 3, 30, 0.25, 1.2, 0, false)
+			VFX.estallido(mundo, global_position + Vector2(-mirando * 4, 0), Color(0.92, 0.95, 1.0), 3, 30, 0.25, 1.2, 0, false)
 		_paso = cuerpo.frame
 	else:
 		anim("quieto")
+		# respiración: el pecho sube y baja muy poco
+		if cuerpo.scale.x == 1.0:
+			cuerpo.scale.y = 1.0 + 0.018 * sin(_t_vida * 2.6)
 
 
 func _atacar() -> void:

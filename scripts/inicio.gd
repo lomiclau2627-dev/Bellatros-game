@@ -1,0 +1,224 @@
+extends CanvasLayer
+## Antes de jugar: personalización (de momento solo el tono de piel) y ruleta de afinidad elemental.
+
+signal empezar
+
+const SEGMENTOS := 8  # la ruleta alterna los elementos que ya existen en el juego
+
+var _raiz: Control
+var _vista: TextureRect
+var _mat: ShaderMaterial
+var _nombre_piel: Label
+var _rueda: Control
+var _resultado: Label
+var _girar: Button
+var _empezar: Button
+var _girando := false
+
+
+func _ready() -> void:
+	layer = 30
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	_personaje()
+
+
+func _limpiar() -> void:
+	if _raiz:
+		_raiz.queue_free()
+
+
+# --- Personalización ------------------------------------------------------------
+
+func _personaje() -> void:
+	var p := UI.pantalla(self, 330, 0.82)
+	_raiz = p[0]
+	var v: VBoxContainer = p[1]
+	v.add_child(UI.etiqueta("Crea tu personaje", 13, UI.AMBAR))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	v.add_child(fila)
+	# vista previa grande con la pose de pie
+	var marco := PanelContainer.new()
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0.16, 0.2, 0.3)
+	s.set_corner_radius_all(3)
+	marco.add_theme_stylebox_override("panel", s)
+	_vista = TextureRect.new()
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/sprites/heroe_poses.png")
+	at.region = Rect2(14, 10, 44, 60)  # solo el cuerpo, para verlo grande
+	_vista.texture = at
+	_vista.custom_minimum_size = Vector2(130, 130)
+	_vista.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_vista.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var sh := Shader.new()
+	sh.code = Personaje.SHADER_DESTELLO
+	_mat = ShaderMaterial.new()
+	_mat.shader = sh
+	_vista.material = _mat
+	marco.add_child(_vista)
+	fila.add_child(marco)
+	var der := VBoxContainer.new()
+	der.add_theme_constant_override("separation", 5)
+	der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(der)
+	der.add_child(UI.etiqueta("Tono de piel", 10))
+	var tonos := HBoxContainer.new()
+	tonos.add_theme_constant_override("separation", 4)
+	for i in Datos.PIELES.size():
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(24, 24)
+		b.focus_mode = Control.FOCUS_ALL
+		var col: Color = Datos.PIELES[i][1][1]
+		for estado in ["normal", "hover", "pressed", "focus"]:
+			var st := StyleBoxFlat.new()
+			st.bg_color = col
+			st.border_color = UI.AMBAR if estado != "normal" else Color(0.06, 0.03, 0.1)
+			st.set_border_width_all(2)
+			st.set_corner_radius_all(12)
+			b.add_theme_stylebox_override(estado, st)
+		b.pressed.connect(_elegir_piel.bind(i))
+		tonos.add_child(b)
+	der.add_child(tonos)
+	_nombre_piel = UI.etiqueta("", 9, UI.SUAVE)
+	der.add_child(_nombre_piel)
+	der.add_child(UI.etiqueta("Pronto podrás cambiar el pelo y más.", 7, UI.SUAVE))
+	var sig := UI.boton("Siguiente", _ruleta)
+	sig.add_theme_font_size_override("font_size", 10)
+	der.add_child(sig)
+	_elegir_piel(Datos.piel)
+	sig.grab_focus()
+
+
+func _elegir_piel(i: int) -> void:
+	Datos.piel = i
+	var tonos: Array = Datos.PIELES[i][1]
+	_mat.set_shader_parameter("usar_piel", true)
+	_mat.set_shader_parameter("piel_luz", tonos[0])
+	_mat.set_shader_parameter("piel_media", tonos[1])
+	_mat.set_shader_parameter("piel_sombra", tonos[2])
+	_nombre_piel.text = "Piel: " + Datos.PIELES[i][0]
+
+
+# --- Ruleta de afinidad ---------------------------------------------------------
+
+func _ruleta() -> void:
+	Datos.guardar()
+	_limpiar()
+	var p := UI.pantalla(self, 330, 0.82)
+	_raiz = p[0]
+	var v: VBoxContainer = p[1]
+	v.add_child(UI.etiqueta("Ruleta de afinidad", 13, UI.AMBAR))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	v.add_child(fila)
+	var zona := Control.new()
+	zona.custom_minimum_size = Vector2(130, 130)
+	fila.add_child(zona)
+	_rueda = Control.new()
+	_rueda.size = Vector2(124, 124)
+	_rueda.position = Vector2(3, 5)
+	_rueda.pivot_offset = _rueda.size / 2.0
+	_rueda.draw.connect(_dibujar_rueda)
+	zona.add_child(_rueda)
+	var flecha := Control.new()
+	flecha.size = Vector2(130, 130)
+	flecha.draw.connect(func():
+		flecha.draw_colored_polygon(PackedVector2Array([Vector2(58, 0), Vector2(72, 0), Vector2(65, 14)]), UI.AMBAR)
+		flecha.draw_polyline(PackedVector2Array([Vector2(58, 0), Vector2(72, 0), Vector2(65, 14), Vector2(58, 0)]), Color(0.06, 0.03, 0.1), 1.0))
+	zona.add_child(flecha)
+	var der := VBoxContainer.new()
+	der.add_theme_constant_override("separation", 5)
+	der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(der)
+	var info := UI.etiqueta("La ruleta decide tu elemento afín. Empiezas con él y ganas un 50% más de experiencia de ese elemento.", 8, UI.SUAVE)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD
+	info.custom_minimum_size.x = 170
+	der.add_child(info)
+	_resultado = UI.etiqueta("", 10, UI.AMBAR)
+	_resultado.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_resultado.custom_minimum_size.x = 170
+	der.add_child(_resultado)
+	_girar = UI.boton("Girar la ruleta", _girar_ruleta)
+	_girar.add_theme_font_size_override("font_size", 10)
+	der.add_child(_girar)
+	_empezar = UI.boton("Empezar la aventura", _empezar_juego)
+	_empezar.add_theme_font_size_override("font_size", 10)
+	der.add_child(_empezar)
+	if Datos.afinidad != "":
+		# ya giró en esta partida: la ruleta queda donde cayó
+		_rueda.rotation = _angulo_para(Datos.ELEMENTOS.find(Datos.afinidad), 0.0)
+		_resultado.text = "Tu afinidad: %s" % Datos.afinidad.capitalize()
+		_girar.visible = false
+		_empezar.grab_focus()
+	else:
+		_empezar.visible = false
+		_girar.grab_focus()
+
+
+func _elem_segmento(i: int) -> String:
+	return Datos.ELEMENTOS[i % Datos.ELEMENTOS.size()]
+
+
+func _dibujar_rueda() -> void:
+	var c := _rueda.size / 2.0
+	var r := c.x - 2
+	var paso := TAU / SEGMENTOS
+	_rueda.draw_circle(c, r + 2, Color(0.06, 0.03, 0.1))
+	for i in SEGMENTOS:
+		var a0 := -PI / 2.0 + i * paso
+		var pts := PackedVector2Array([c])
+		for k in 9:
+			pts.append(c + Vector2.from_angle(a0 + paso * k / 8.0) * r)
+		var col: Color = Datos.COLORES[_elem_segmento(i)]
+		_rueda.draw_colored_polygon(pts, col.darkened(0.15 if i % 2 else 0.0))
+		_rueda.draw_line(c, c + Vector2.from_angle(a0) * r, Color(0.06, 0.03, 0.1), 1.0)
+		var medio := a0 + paso / 2.0
+		_rueda.draw_set_transform(c + Vector2.from_angle(medio) * r * 0.62, medio + PI / 2.0)
+		_rueda.draw_string(ThemeDB.fallback_font, Vector2(-20, 3), _elem_segmento(i).capitalize(), HORIZONTAL_ALIGNMENT_CENTER, 40, 7, Color(0.08, 0.04, 0.1))
+		_rueda.draw_set_transform(Vector2.ZERO, 0.0)
+	_rueda.draw_circle(c, 9, Color(0.06, 0.03, 0.1))
+	_rueda.draw_circle(c, 6, UI.AMBAR)
+
+
+## Rotación que deja el centro del segmento i bajo la flecha de arriba.
+func _angulo_para(i: int, vueltas: float) -> float:
+	var paso := TAU / SEGMENTOS
+	return -(i + 0.5) * paso + vueltas * TAU
+
+
+func _girar_ruleta() -> void:
+	if _girando:
+		return
+	_girando = true
+	_girar.disabled = true
+	var seg := randi() % SEGMENTOS
+	var paso := TAU / SEGMENTOS
+	var final := _angulo_para(seg, 6.0) + randf_range(-0.35, 0.35) * paso
+	var tw := create_tween()
+	tw.tween_property(_rueda, "rotation", final, 3.4).from(0.0).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(_fin_giro.bind(_elem_segmento(seg)))
+
+
+func _fin_giro(elem: String) -> void:
+	_girando = false
+	Datos.afinidad = elem
+	Datos.elemento_activo = elem
+	Datos.guardar()
+	Datos.cambio_estado.emit()
+	_resultado.text = "Tu afinidad: %s" % elem.capitalize()
+	_resultado.add_theme_color_override("font_color", Datos.COLORES[elem].lightened(0.3))
+	_girar.visible = false
+	_empezar.visible = true
+	_empezar.grab_focus()
+	var tw := _rueda.create_tween()
+	tw.tween_property(_rueda, "scale", Vector2.ONE * 1.08, 0.08)
+	tw.tween_property(_rueda, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+
+
+func _empezar_juego() -> void:
+	Datos.guardar()
+	empezar.emit()
+	get_tree().paused = false
+	queue_free()

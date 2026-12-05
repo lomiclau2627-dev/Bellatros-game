@@ -19,6 +19,23 @@ var elemento_activo := "fuego"
 var tecnicas := {}  # elemento -> ranura -> receta (Dictionary)
 var api_key := ""
 var modelo := "claude-opus-5-5"
+## Tonos de piel de la personalización: nombre y [luz, media, sombra]. El primero es el diseño original.
+const PIELES := [
+	["Original", [Color8(245, 245, 251), Color8(200, 200, 206), Color8(150, 150, 156)]],
+	["Clara", [Color8(255, 228, 208), Color8(236, 194, 166), Color8(196, 148, 122)]],
+	["Trigueña", [Color8(236, 198, 158), Color8(210, 164, 124), Color8(166, 120, 88)]],
+	["Morena", [Color8(198, 142, 102), Color8(164, 112, 78), Color8(122, 80, 56)]],
+	["Oscura", [Color8(134, 92, 66), Color8(106, 70, 50), Color8(76, 48, 36)]],
+]
+## Piel de los bandidos: el mismo cuerpo del héroe, pero sombrío.
+const PIEL_ENEMIGO := [Color8(156, 118, 140), Color8(122, 86, 110), Color8(88, 58, 82)]
+const BONO_AFINIDAD := 1.5
+
+var piel := 0
+var afinidad := ""  # elemento que tocó en la ruleta ("" = aún no ha girado)
+var sacudida := true
+var numeros := true
+var tactil := true
 var velocidad := 1.0  # ?lento=0.2 en la URL de la web: cámara lenta para revisar efectos
 
 
@@ -50,6 +67,8 @@ func nivel(elemento: String) -> int:
 
 
 func ganar_xp(elemento: String, cantidad: int) -> void:
+	if elemento == afinidad:
+		cantidad = int(round(cantidad * BONO_AFINIDAD))
 	xp[elemento] = xp.get(elemento, 0) + cantidad
 	cambio_estado.emit()
 	guardar()
@@ -82,7 +101,8 @@ func cambiar_elemento() -> void:
 func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo}))
+		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo,
+			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil}))
 
 
 func cargar() -> void:
@@ -104,10 +124,22 @@ func cargar() -> void:
 						tecnicas[e][r] = rec
 	api_key = str(d.get("api_key", ""))
 	modelo = str(d.get("modelo", modelo))
+	piel = clampi(int(d.get("piel", 0)), 0, PIELES.size() - 1)
+	afinidad = str(d.get("afinidad", ""))
+	if afinidad != "" and afinidad not in ELEMENTOS:
+		afinidad = ""
+	if afinidad != "":
+		elemento_activo = afinidad
+	sacudida = bool(d.get("sacudida", true))
+	numeros = bool(d.get("numeros", true))
+	tactil = bool(d.get("tactil", true))
 
 
 func borrar_partida() -> void:
 	xp = {"fuego": 60, "viento": 60}
+	afinidad = ""
+	piel = 0
+	elemento_activo = "fuego"
 	_tecnicas_base()
 	guardar()
 	cambio_estado.emit()
@@ -123,7 +155,7 @@ func _crear_controles() -> void:
 		"atacar": [KEY_J, KEY_Z],
 		"tecnica": [KEY_K, KEY_X],
 		"elemento": [KEY_L, KEY_C],
-		"forja": [KEY_F, KEY_TAB],
+		"menu": [KEY_F, KEY_TAB, KEY_M],
 	}
 	for accion in mapa:
 		if not InputMap.has_action(accion):
@@ -132,7 +164,7 @@ func _crear_controles() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = tecla
 			InputMap.action_add_event(accion, ev)
-	var botones := {"saltar": JOY_BUTTON_A, "atacar": JOY_BUTTON_X, "tecnica": JOY_BUTTON_Y, "elemento": JOY_BUTTON_B, "forja": JOY_BUTTON_START}
+	var botones := {"saltar": JOY_BUTTON_A, "atacar": JOY_BUTTON_X, "tecnica": JOY_BUTTON_Y, "elemento": JOY_BUTTON_B, "menu": JOY_BUTTON_START}
 	for accion in botones:
 		var jb := InputEventJoypadButton.new()
 		jb.button_index = botones[accion]

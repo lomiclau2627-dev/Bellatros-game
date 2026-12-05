@@ -1,5 +1,5 @@
 extends CanvasLayer
-## La Forja: el jugador describe una técnica, la IA (o el intérprete local) la traduce a una receta,
+## La Iluminación (antes "Forja"): se llega desde Meditar. El jugador describe una técnica, la IA (o el intérprete local) la traduce a una receta,
 ## el juego la ajusta a su nivel elemental, le pone coste de Maná y la guarda en una ranura.
 
 const URL_API := "https://api.anthropic.com/v1/messages"
@@ -17,14 +17,14 @@ var _forjar: Button
 var _clave: LineEdit
 var _http: HTTPRequest
 var _receta = null
+signal cerrada(aprendida: bool)
 
 
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	var tema := Theme.new()
-	tema.default_font_size = 8
+	var tema := UI.tema()
 	_fondo = ColorRect.new()
 	_fondo.color = Color(0.03, 0.01, 0.06, 0.72)
 	_fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -48,7 +48,7 @@ func _ready() -> void:
 	_caja.add_child(v)
 
 	var titulo := Label.new()
-	titulo.text = "Forja de técnicas"
+	titulo.text = "Alcanzar la Iluminación"
 	titulo.add_theme_font_size_override("font_size", 11)
 	titulo.add_theme_color_override("font_color", Color(1, 0.8, 0.4))
 	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -72,18 +72,18 @@ func _ready() -> void:
 	v.add_child(_info)
 
 	_texto = TextEdit.new()
-	_texto.placeholder_text = "Describe tu técnica. Ejemplo: uso el fuego para crear dos dagas y pego con ellas"
+	_texto.placeholder_text = "Visualiza tu técnica y descríbela. Ejemplo: uso el fuego para crear dos dagas y pego con ellas"
 	_texto.custom_minimum_size = Vector2(0, 30)
 	_texto.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	v.add_child(_texto)
 
 	var botones := HBoxContainer.new()
 	_forjar = Button.new()
-	_forjar.text = "Forjar"
+	_forjar.text = "Concentrarse"
 	_forjar.pressed.connect(_pulsar_forjar)
 	var cerrar := Button.new()
 	cerrar.text = "Cerrar"
-	cerrar.pressed.connect(cerrar_forja)
+	cerrar.pressed.connect(cerrar_forja.bind(false))
 	_estado = Label.new()
 	_estado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_estado.add_theme_color_override("font_color", Color(0.7, 0.9, 1))
@@ -103,18 +103,11 @@ func _ready() -> void:
 	_resultado.custom_minimum_size = Vector2(0, 30)
 	v.add_child(_resultado)
 
-	var fila_clave := HBoxContainer.new()
-	var lbl := Label.new()
-	lbl.text = "Clave API de Claude:"
-	lbl.add_theme_color_override("font_color", Color(0.6, 0.58, 0.7))
-	_clave = LineEdit.new()
-	_clave.secret = true
-	_clave.placeholder_text = "opcional: sin clave se usa el intérprete básico"
-	_clave.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_clave.text_changed.connect(func(t): Datos.api_key = t.strip_edges(); Datos.guardar())
-	fila_clave.add_child(lbl)
-	fila_clave.add_child(_clave)
-	v.add_child(fila_clave)
+	var nota := Label.new()
+	nota.text = "La clave de Claude se pone en Menú > Ajustes. Sin clave se usa el intérprete básico."
+	nota.add_theme_color_override("font_color", Color(0.6, 0.58, 0.7))
+	nota.add_theme_font_size_override("font_size", 7)
+	v.add_child(nota)
 
 	_http = HTTPRequest.new()
 	_http.timeout = 60.0
@@ -126,7 +119,6 @@ func abrir() -> void:
 	visible = true
 	get_tree().paused = true
 	_elemento.select(Datos.ELEMENTOS.find(Datos.elemento_activo))
-	_clave.text = Datos.api_key
 	_receta = null
 	_texto.text = ""
 	_aprender.disabled = true
@@ -136,14 +128,16 @@ func abrir() -> void:
 	_texto.grab_focus()
 
 
-func cerrar_forja() -> void:
+func cerrar_forja(aprendida: bool = false) -> void:
 	visible = false
 	get_tree().paused = false
+	cerrada.emit(aprendida)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
-		cerrar_forja()
+		get_viewport().set_input_as_handled()
+		cerrar_forja(false)
 
 
 func _elem() -> String:
@@ -171,7 +165,7 @@ func _pulsar_forjar() -> void:
 		_estado.text = "Intérprete básico (sin IA)"
 		_mostrar(Receta.interpretar_local(t, _elem(), _ran()))
 		return
-	_estado.text = "La IA está forjando…"
+	_estado.text = "Buscando la iluminación…"
 	_forjar.disabled = true
 	var cuerpo := {
 		"model": Datos.modelo,
@@ -217,7 +211,7 @@ func _respuesta(resultado: int, codigo: int, _cab: PackedStringArray, datos: Pac
 		_fallo("Respuesta de la IA ilegible")
 		return
 	receta["ranura"] = _ran()
-	_estado.text = "Forjada por la IA ✓"
+	_estado.text = "Iluminación alcanzada (IA)"
 	_mostrar(receta)
 
 
@@ -265,4 +259,4 @@ func _pulsar_aprender() -> void:
 	Datos.elemento_activo = _receta["elemento"]
 	Datos.cambio_estado.emit()
 	get_tree().call_group("hud", "aviso", "Has aprendido %s" % _receta["nombre"])
-	cerrar_forja()
+	cerrar_forja(true)

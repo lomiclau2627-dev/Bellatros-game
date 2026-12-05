@@ -43,9 +43,9 @@ static func golpe_elemental(mundo: Node, punto: Vector2, desde: Vector2, elem: S
 			hojas(mundo, punto, 5)
 
 
-## Hojas que salen volando (el viento de la Llanura del Orio arrastra hojas).
+## El viento levanta nieve y escarcha a su paso.
 static func hojas(mundo: Node, pos: Vector2, n: int) -> void:
-	VFX.estallido(mundo, pos, Color(0.45, 0.7, 0.35), n, 110, 0.8, 1.6, 40, false)
+	VFX.estallido(mundo, pos, Color(0.9, 0.96, 1.0), n, 110, 0.8, 1.4, 40, false)
 
 
 static func lanzar(h: Heroe, r: Dictionary, ranura: String) -> void:
@@ -212,6 +212,10 @@ class Proyectil extends Node2D:
 	var color: Color
 	var tam := 1.0
 	var _forma: Node2D
+	var _t := 0.0
+	var _t_cambio := 0.0
+	var _t_estela := 0.0
+	var _variante := 0
 
 	func configurar(m: Node, receta: Dictionary, pos: Vector2, d: Vector2, espera: float) -> void:
 		mundo = m
@@ -227,7 +231,8 @@ class Proyectil extends Node2D:
 
 	func _ready() -> void:
 		if r["elemento"] == "fuego":
-			var nucleo := VFX.anim(self, "fuego_bola_loop", Vector2.ZERO, 12.0, true, 0, 2, 0.9 * tam, false, 0.2)
+			# el núcleo va cambiando de dibujo (bola, llamarada) y de tamaño mientras vuela
+			var nucleo := VFX.anim(self, "fuego_bola_loop", Vector2.ZERO, 14.0, true, 0, 2, 1.0, false, 0.2)
 			nucleo.z_index = 1
 			VFX.halo(self, Color(1, 0.45, 0.1, 0.35), 0.35 * tam)
 			var e := VFX.emisor(self, "fuego", 0.45 * tam)
@@ -236,17 +241,74 @@ class Proyectil extends Node2D:
 			VFX.luz(self, Color(1, 0.55, 0.2), 0.7, 1.5 * tam)
 			_forma = nucleo
 		else:
-			var cuchilla := VFX.anim(self, "viento_cuchilla", Vector2.ZERO, 16.0, true, 0, 3, 0.7 * tam, false, 0.25)
+			var cuchilla := VFX.anim(self, "viento_cuchilla", Vector2.ZERO, 16.0, true, 0, 3, 1.0, false, 0.25)
 			cuchilla.flip_h = true
 			cuchilla.z_index = 0
+			cuchilla.modulate = Color(0.45, 0.85, 0.8)  # más oscuro para que se vea sobre la nieve
 			var estela := VFX.anim(self, "viento_corte", Vector2(-18 * tam, 0), 14.0, true, 0, -1, 0.6 * tam)
 			estela.modulate.a = 0.6
 			estela.z_index = -1
-			VFX.halo(self, Color(0.4, 1, 0.8, 0.6), 0.45 * tam)
+			VFX.halo(self, Color(0.3, 0.8, 0.7, 0.35), 0.4 * tam)
 			var e := VFX.emisor(self, "viento", 0.5 * tam)
 			e.direction = -dir
 			_forma = cuchilla
 		rotation = dir.angle()
+		_forma.scale = Vector2.ONE * 0.3 * tam
+
+	## Fuego: alterna entre la bola giratoria y la llama que se estira hacia atrás.
+	func _cambiar_fuego() -> void:
+		var a := _forma as AnimatedSprite2D
+		_variante = (_variante + 1 + randi() % 2) % 3
+		match _variante:
+			0:
+				a.sprite_frames = VFX._sprite_frames("fuego_bola_loop", 0, 2, 14.0, true)
+				a.rotation = 0.0
+			1:
+				a.sprite_frames = VFX._sprite_frames("fuego_bola", 1, 3, 12.0, true)
+				a.rotation = -PI / 2.0  # la punta de la llama queda detrás
+			2:
+				a.sprite_frames = VFX._sprite_frames("fuego_bola_loop", 1, 2, 18.0, true)
+				a.rotation = 0.0
+		a.play("default")
+
+	## Forma viva: crece al salir, late y se estira con la velocidad; deja estela.
+	func _animar_forma(delta: float) -> void:
+		_t += delta
+		var entrada := minf(1.0, _t / 0.12)
+		var latido := 1.0 + 0.14 * sin(_t * 17.0) + 0.06 * sin(_t * 31.0)
+		var esc := tam * lerpf(0.3, 1.0, entrada) * latido
+		if r["elemento"] == "fuego":
+			var s := esc * (0.85 if _variante == 1 else 0.9)
+			_forma.scale = Vector2(s * 1.12, s * 0.92)
+			_t_cambio -= delta
+			if _t_cambio <= 0.0:
+				_t_cambio = randf_range(0.12, 0.22)
+				_cambiar_fuego()
+			_t_estela -= delta
+			if _t_estela <= 0.0:
+				_t_estela = 0.035
+				var ll := VFX.anim(mundo, "fuego_llama", global_position - dir * 6.0 * tam + Vector2(randf_range(-2, 2), randf_range(-2, 2)), 18.0, false, randi() % 3, 4, 0.55 * tam, false, 0.25)
+				ll.rotation = rotation - PI / 2.0
+				ll.z_index = 5
+				var tw := ll.create_tween()
+				tw.set_parallel(true)
+				tw.tween_property(ll, "scale", Vector2.ONE * 0.1, 0.28)
+				tw.tween_property(ll, "modulate:a", 0.0, 0.28)
+				tw.tween_property(ll, "position", ll.position + Vector2(0, -8), 0.28)
+		else:
+			_forma.scale = Vector2(esc * 0.75, esc * 0.75 * (1.0 + 0.1 * sin(_t * 40.0)))
+			_forma.rotation = sin(_t * 30.0) * 0.12
+			_t_estela -= delta
+			if _t_estela <= 0.0:
+				_t_estela = 0.05
+				var g := VFX.anim(mundo, "viento_cuchilla", global_position - dir * 5.0, 1.0, false, 0, 0, 0.7 * esc)
+				g.flip_h = true
+				g.rotation = rotation
+				g.z_index = 5
+				g.modulate = Color(0.4, 0.8, 0.75, 0.45)
+				var tw := g.create_tween()
+				tw.tween_property(g, "modulate:a", 0.0, 0.18)
+				tw.tween_callback(g.queue_free)
 
 	func _physics_process(delta: float) -> void:
 		if retraso > 0.0:
@@ -256,8 +318,7 @@ class Proyectil extends Node2D:
 			return
 		vida -= delta
 		global_position += dir * vel * delta
-		if r["elemento"] == "viento":
-			_forma.rotation = sin(vida * 30.0) * 0.12
+		_animar_forma(delta)
 		var rect := Rect2(global_position - Vector2(8, 8) * tam, Vector2(16, 16) * tam)
 		var n := Magia.danar_en(mundo, rect, Magia.dano_de(r), global_position - dir * 20, 110.0, color, r["efecto"], r["elemento"], golpeados)
 		if n > 0:

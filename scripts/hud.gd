@@ -60,8 +60,10 @@ func _refrescar() -> void:
 	var e := Datos.elemento_activo
 	var txt := ""
 	for el in Datos.ELEMENTOS:
-		txt += "%s%s  Nv %d  ·  %d XP\n" % ["> " if el == e else "   ", el.capitalize(), Datos.nivel(el), Datos.xp[el]]
+		txt += "%s%s  Nv %d  ·  %d XP%s\n" % ["> " if el == e else "   ", el.capitalize(), Datos.nivel(el), Datos.xp[el], "  (afín)" if el == Datos.afinidad else ""]
 	_info.text = txt
+	for b in _botones:
+		b.visible = Datos.tactil or b.action == "menu"
 	var nombres := {"neutro": "Neutro", "lado": "Lado", "arriba": "Arriba", "abajo": "Abajo"}
 	for i in 4:
 		var ranura: String = Datos.RANURAS[i]
@@ -173,4 +175,4 @@ func _controles_tactiles() -> void:
 	_boton("atacar", "Combo", Vector2(1, 1), Vector2(-96, -88), 20, Color(0.4, 0.1, 0.1, 0.45))
 	_boton("tecnica", "Técnica", Vector2(1, 1), Vector2(-50, -122), 20, Color(0.1, 0.2, 0.45, 0.45))
 	_boton("elemento", "Elem.", Vector2(1, 0), Vector2(-88, 8), 15)
-	_boton("forja", "Forja", Vector2(1, 0), Vector2(-46, 8), 18, Color(0.45, 0.25, 0.05, 0.55))
+	_boton("menu", "Menú", Vector2(1, 0), Vector2(-46, 8), 18, Color(0.45, 0.25, 0.05, 0.55))

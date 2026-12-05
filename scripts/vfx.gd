@@ -80,6 +80,27 @@ func anim(padre: Node, nombre: String, pos: Vector2, fps: float = 14.0, bucle: b
 		g.scale = Vector2.ONE * 1.12
 		a.add_child(g)
 		a.frame_changed.connect(func(): g.frame = a.frame)
+	# fundido entre fotogramas: el anterior se desvanece encima del nuevo, así los efectos no "saltan"
+	var previo := AnimatedSprite2D.new()
+	previo.sprite_frames = a.sprite_frames
+	previo.offset = a.offset
+	previo.modulate.a = 0.0
+	if resplandor > 0.0:
+		previo.material = _mat_aditivo
+	a.add_child(previo)
+	a.set_meta("ultimo", 0)
+	var dur := 1.0 / maxf(fps, 1.0)
+	a.frame_changed.connect(func():
+		previo.flip_h = a.flip_h
+		previo.frame = a.get_meta("ultimo")
+		previo.modulate.a = 0.6
+		var tw := previo.create_tween()
+		tw.tween_property(previo, "modulate:a", 0.0, dur)
+		a.set_meta("ultimo", a.frame))
+	a.sprite_frames_changed.connect(func():
+		previo.sprite_frames = a.sprite_frames
+		previo.modulate.a = 0.0
+		a.set_meta("ultimo", 0))
 	padre.add_child(a)
 	a.play("default")
 	if not bucle:
@@ -105,6 +126,8 @@ func _process(delta: float) -> void:
 
 
 func sacudir(fuerza: float) -> void:
+	if not Datos.sacudida:
+		return
 	_sacudida = max(_sacudida, fuerza)
 
 
@@ -233,6 +256,8 @@ func emisor(padre: Node, tipo: String, escala: float = 1.0) -> CPUParticles2D:
 
 ## Número de daño que salta y se desvanece.
 func numero(mundo: Node, pos: Vector2, valor: int, color: Color, critico: bool = false) -> void:
+	if not Datos.numeros:
+		return
 	var l := Label.new()
 	l.text = str(valor)
 	l.z_index = 20

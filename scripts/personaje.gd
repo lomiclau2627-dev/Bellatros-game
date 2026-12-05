@@ -38,8 +38,24 @@ const SHADER_DESTELLO := """
 shader_type canvas_item;
 uniform float destello : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 color_destello : source_color = vec4(1.0);
+// tono de piel: los grises claros del cuerpo base se cambian por estos tres tonos
+uniform bool usar_piel = false;
+uniform vec4 piel_luz : source_color = vec4(0.96, 0.96, 0.98, 1.0);
+uniform vec4 piel_media : source_color = vec4(0.78, 0.78, 0.81, 1.0);
+uniform vec4 piel_sombra : source_color = vec4(0.59, 0.59, 0.61, 1.0);
 void fragment() {
-	vec4 c = texture(TEXTURE, UV) * COLOR;
+	vec4 t = texture(TEXTURE, UV);
+	if (usar_piel) {
+		float mx = max(t.r, max(t.g, t.b));
+		float mn = min(t.r, min(t.g, t.b));
+		if (mx - mn < 0.05) {
+			if (mx > 0.88) { t.rgb = piel_luz.rgb; }
+			else if (mx > 0.70) { t.rgb = piel_media.rgb; }
+			else if (mx > 0.50) { t.rgb = piel_sombra.rgb; }
+			else if (mx > 0.30) { t.rgb = piel_sombra.rgb * 0.7; }
+		}
+	}
+	vec4 c = t * COLOR;
 	COLOR = vec4(mix(c.rgb, color_destello.rgb, destello), c.a);
 }
 """
@@ -117,6 +133,14 @@ func orientar(dir: int) -> void:
 		mirando = dir
 		cuerpo.flip_h = dir < 0
 		cuerpo.offset.x = -CELDA / 2.0 if dir > 0 else -CELDA / 2.0
+
+
+## Aplica un tono de piel: [luz, media, sombra].
+func poner_piel(tonos: Array) -> void:
+	_mat_destello.set_shader_parameter("usar_piel", true)
+	_mat_destello.set_shader_parameter("piel_luz", tonos[0])
+	_mat_destello.set_shader_parameter("piel_media", tonos[1])
+	_mat_destello.set_shader_parameter("piel_sombra", tonos[2])
 
 
 func destello(color: Color = Color.WHITE) -> void:

@@ -5,7 +5,7 @@ const ANCHO := 2400
 const SUELO_Y := 232
 const VIGNETA := """
 shader_type canvas_item;
-uniform float fuerza = 0.55;
+uniform float fuerza = 0.35;
 void fragment() {
 	vec2 uv = UV - 0.5;
 	float d = length(uv * vec2(1.0, 0.8));
@@ -18,9 +18,11 @@ var heroe: Heroe
 var camara: Camera2D
 var hud
 var forja
+var menu
 var _mundo: Node2D
 var _rayos: Array = []
 var _t := 0.0
+var _mira := 40.0
 const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 
 
@@ -33,7 +35,7 @@ func _ready() -> void:
 			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
 			Engine.time_scale = Datos.velocidad
 	var tinte := CanvasModulate.new()
-	tinte.color = Color(0.86, 0.8, 0.92)
+	tinte.color = Color(0.96, 0.97, 1.0)
 	add_child(tinte)
 	_fondo()
 	_suelo()
@@ -60,17 +62,32 @@ func _ready() -> void:
 	hud.conectar(heroe)
 	forja = preload("res://scripts/forja.gd").new()
 	add_child(forja)
+	menu = preload("res://scripts/menu.gd").new()
+	menu.juego = self
+	add_child(menu)
+	forja.cerrada.connect(menu.volver_de_iluminacion)
 	heroe.murio.connect(_heroe_murio)
+	_poner_piel()
+	# antes de jugar: personalización y ruleta
+	var inicio = preload("res://scripts/inicio.gd").new()
+	inicio.empezar.connect(_poner_piel)
+	add_child(inicio)
+
+
+func _poner_piel() -> void:
+	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	if heroe:
-		camara.position = heroe.position + Vector2(heroe.mirando * 40, -40)
+		# la cámara se adelanta poco a poco hacia donde mira el héroe
+		_mira = lerpf(_mira, heroe.mirando * 40.0, minf(1.0, delta * 2.5))
+		camara.position = heroe.position + Vector2(_mira, -40)
 	for i in _rayos.size():
-		_rayos[i].modulate.a = 0.10 + 0.06 * sin(_t * 0.7 + i * 1.7)
-	if Input.is_action_just_pressed("forja") and not forja.visible:
-		forja.abrir()
+		_rayos[i].modulate.a = 0.06 + 0.04 * sin(_t * 0.7 + i * 1.7)
+	if (Input.is_action_just_pressed("menu") or Input.is_action_just_pressed("ui_cancel")) and not forja.visible and not menu.visible and not get_tree().paused:
+		menu.abrir()
 
 
 func _capa(textura: String, escala: float, z: int, repetir: float, y: float = 0.0) -> Parallax2D:
@@ -89,29 +106,60 @@ func _capa(textura: String, escala: float, z: int, repetir: float, y: float = 0.
 
 
 func _fondo() -> void:
-	_capa("res://assets/fondo/cielo.png", 0.02, -100, 480)
-	_capa("res://assets/fondo/montanas_lejanas.png", 0.12, -90, 960)
-	_capa("res://assets/fondo/montanas.png", 0.22, -80, 960)
-	# rayos de luz entre capas
+	# cielo de respaldo por si la cámara asoma por encima de la imagen
+	var cielo := ColorRect.new()
+	cielo.color = Color(0.62, 0.74, 0.9)
+	cielo.position = Vector2(-200, -400)
+	cielo.size = Vector2(ANCHO + 400, 800)
+	cielo.z_index = -110
+	add_child(cielo)
+	# la ciudadela nevada (imagen de referencia de Lomi), muy lejos: se mueve poco
+	var p := Parallax2D.new()
+	p.scroll_scale = Vector2(0.08, 0.35)
+	p.z_index = -100
+	var img := Sprite2D.new()
+	img.texture = load("res://assets/fondo/ciudadela.png")
+	img.centered = false
+	img.position = Vector2(0, -20)
+	img.modulate = Color(0.92, 0.94, 1.0)
+	p.add_child(img)
+	add_child(p)
+	# bruma fría delante del fondo para separar los planos
+	var bruma := Parallax2D.new()
+	bruma.scroll_scale = Vector2(0.3, 1.0)
+	bruma.z_index = -70
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0.85, 0.9, 1.0, 0.0), Color(0.85, 0.9, 1.0, 0.35)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 8
+	gt.height = 64
+	var b := Sprite2D.new()
+	b.texture = gt
+	b.centered = false
+	b.scale = Vector2((ANCHO + 400) / 8.0, 1.6)
+	b.position = Vector2(-200, SUELO_Y - 100)
+	bruma.add_child(b)
+	add_child(bruma)
+	# rayos de sol suaves
 	var capa_rayos := Parallax2D.new()
 	capa_rayos.scroll_scale = Vector2(0.3, 1.0)
 	capa_rayos.repeat_size = Vector2(960, 0)
 	capa_rayos.repeat_times = 4
 	capa_rayos.z_index = -75
-	for i in 5:
+	for i in 4:
 		var poly := Polygon2D.new()
-		var x := 120.0 + i * 190.0
-		var w := 18.0 + (i % 3) * 14.0
-		poly.polygon = PackedVector2Array([Vector2(x, -10), Vector2(x + w, -10), Vector2(x + w - 150, 260), Vector2(x - 150 - w * 1.5, 260)])
-		poly.color = Color(1, 0.85, 0.6)
+		var x := 160.0 + i * 230.0
+		var w := 16.0 + (i % 3) * 12.0
+		poly.polygon = PackedVector2Array([Vector2(x, -10), Vector2(x + w, -10), Vector2(x + w - 120, 260), Vector2(x - 120 - w * 1.5, 260)])
+		poly.color = Color(1, 0.97, 0.88)
 		poly.material = VFX.aditivo()
-		poly.modulate.a = 0.12
+		poly.modulate.a = 0.08
 		capa_rayos.add_child(poly)
 		_rayos.append(poly)
 	add_child(capa_rayos)
-	_capa("res://assets/fondo/bosque_lejano.png", 0.38, -70, 960)
-	_capa("res://assets/fondo/ruinas.png", 0.55, -60, 960)
-	_capa("res://assets/fondo/bosque.png", 0.72, -50, 960)
 
 
 func _suelo() -> void:
@@ -132,7 +180,7 @@ func _suelo() -> void:
 		cuerpo.add_child(pared)
 	add_child(cuerpo)
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/fondo/suelo.png")
+	s.texture = load("res://assets/fondo/suelo_nieve.png")
 	s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	s.region_enabled = true
 	s.region_rect = Rect2(0, 0, ANCHO + 128, 96)
@@ -155,7 +203,7 @@ func _plataformas() -> void:
 		forma.one_way_collision = true
 		p.add_child(forma)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/fondo/plataforma.png")
+		s.texture = load("res://assets/fondo/plataforma_nieve.png")
 		s.centered = false
 		p.add_child(s)
 		var sombra := VFX.halo(p, Color(0, 0, 0, 0.35), 1.0)
@@ -168,33 +216,29 @@ func _plataformas() -> void:
 
 
 func _ambiente() -> void:
-	# luciérnagas que siguen a la cámara
-	var luci := CPUParticles2D.new()
-	luci.amount = 40
-	luci.lifetime = 6.0
-	luci.preprocess = 6.0
-	luci.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	luci.emission_rect_extents = Vector2(ANCHO / 2.0, 70)
-	luci.position = Vector2(ANCHO / 2.0, 150)
-	luci.gravity = Vector2(0, -3)
-	luci.direction = Vector2.UP
-	luci.spread = 180
-	luci.initial_velocity_min = 4
-	luci.initial_velocity_max = 12
-	luci.texture = VFX.brillo()
-	luci.scale_amount_min = 0.06
-	luci.scale_amount_max = 0.12
-	luci.amount = 120
-	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(1, 1, 0.5, 0), Color(0.9, 1, 0.5, 1), Color(1, 0.9, 0.4, 0)])
-	g.offsets = PackedFloat32Array([0, 0.5, 1])
-	luci.color_ramp = g
-	luci.material = VFX.aditivo()
-	luci.z_index = 3
-	add_child(luci)
+	# nieve que cae en dos planos (copos grandes y rápidos delante, pequeños y lentos detrás)
+	for capa in 2:
+		var nv := CPUParticles2D.new()
+		nv.amount = 160 if capa == 0 else 70
+		nv.lifetime = 7.0 if capa == 0 else 4.5
+		nv.preprocess = 7.0
+		nv.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		nv.emission_rect_extents = Vector2(ANCHO / 2.0 + 100, 4)
+		nv.position = Vector2(ANCHO / 2.0, -40)
+		nv.direction = Vector2(-0.3, 1)
+		nv.spread = 15
+		nv.gravity = Vector2(-4, 6)
+		nv.initial_velocity_min = 18.0 if capa == 0 else 40.0
+		nv.initial_velocity_max = 30.0 if capa == 0 else 60.0
+		nv.texture = VFX.brillo()
+		nv.scale_amount_min = 0.03 if capa == 0 else 0.06
+		nv.scale_amount_max = 0.05 if capa == 0 else 0.09
+		nv.color = Color(1, 1, 1, 0.75 if capa == 0 else 0.9)
+		nv.z_index = -20 if capa == 0 else 25
+		add_child(nv)
 	# niebla baja
 	for i in 10:
-		var n := VFX.halo(self, Color(0.85, 0.7, 0.95, 0.18), 1.0)
+		var n := VFX.halo(self, Color(0.9, 0.95, 1.0, 0.22), 1.0)
 		n.material = null
 		n.scale = Vector2(6.0, 0.7)
 		n.position = Vector2(i * 260 + 60, SUELO_Y - 6)
@@ -210,15 +254,11 @@ func _primer_plano() -> void:
 	p.repeat_size = Vector2(960, 0)
 	p.repeat_times = 5
 	p.z_index = 30
-	var hojas := Sprite2D.new()
-	hojas.texture = load("res://assets/fondo/marco_hojas.png")
-	hojas.centered = false
-	p.add_child(hojas)
-	var hierba := Sprite2D.new()
-	hierba.texture = load("res://assets/fondo/hierba_frontal.png")
-	hierba.centered = false
-	hierba.position.y = 242
-	p.add_child(hierba)
+	var nieve := Sprite2D.new()
+	nieve.texture = load("res://assets/fondo/nieve_frontal.png")
+	nieve.centered = false
+	nieve.position.y = 238
+	p.add_child(nieve)
 	add_child(p)
 	var capa := CanvasLayer.new()
 	capa.layer = 4

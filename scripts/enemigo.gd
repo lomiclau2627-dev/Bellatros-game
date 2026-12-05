@@ -1,6 +1,6 @@
 class_name Enemigo
 extends Personaje
-## Bandido de la Llanura del Orio: patrulla, persigue al héroe y ataca con aviso previo.
+## Bandido sombrío del primer nivel: patrulla, persigue al héroe y ataca con aviso previo.
 
 var objetivo: Heroe
 var mundo: Node2D
@@ -26,7 +26,10 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	crear_cuerpo(load("res://assets/sprites/bandido.png"))
+	# los enemigos usan el mismo cuerpo y animaciones que el héroe, con piel sombría
+	anims = Heroe.ANIMS_HEROE
+	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
+	poner_piel(Datos.PIEL_ENEMIGO)
 	_origen_x = global_position.x
 	vel = randf_range(48, 66)
 
