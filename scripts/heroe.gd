@@ -15,7 +15,12 @@ var mana := 60.0
 var mana_max := 100.0
 var _coyote := 0.0
 var _buffer := 0.0
-var _combo := 0
+var _combo := 0  # golpe del combo en curso (1-3)
+var _tipo_combo := 1  # 1 = golpear, 2 = abajo + golpear, 3 = arriba + golpear
+var _cola_ataque := 0.0  # golpe pedido durante otro: sale en cuanto se puede encadenar
+var _tipo_pedido := 1
+var _t_impacto := -1.0  # cuenta atrás hasta el fotograma que golpea
+var _dur_golpe := 0.0
 var _t_ataque := 0.0
 var _t_combo := 0.0
 var _t_tecnica := 0.0
@@ -35,8 +40,15 @@ var _t_frenar := 0.0
 var _t_embestida := 0.0
 var _vel_embestida := 0.0
 var _t_vida := 0.0
+var _t_dano := 0.0  # pose de golpe recibido
+var _t_bajar := 0.0  # dejándose caer de una plataforma
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
+## Fotogramas en los que el golpe toca: los barridos (120+) y los que ya llevan trazo dibujado.
+## Empuje al enemigo por golpe: los dos primeros lo dejan a tiro para encadenar, el remate lo lanza.
+const EMPUJE_COMBO := [0.0, 45.0, 60.0, 210.0]
+const IMPACTOS := [120, 121, 122, 123, 124, 125, 126, 70, 74, 101]
+
 ## Orden de la hoja: 0 estático, 1 agachado, 2 inicio de salto, 3 medio salto, 4 cayendo, 5-9 caminar,
 ## 10-14 correr, 15-23 puñetazos, 24-30 patadas, 31-36 guardias, 37-40 golpe recibido y caída, 41-46 técnicas.
 const ANIMS_HEROE := {
@@ -49,10 +61,16 @@ const ANIMS_HEROE := {
 	"caminar": [[48, 49, 50, 51, 52, 53], 10.0, true],
 	"correr": [[54, 55, 56, 57, 58, 59], 15.0, true],
 	"frenar": [[1], 1.0, false],
-	# cada golpe: anticipación (guardia), impacto, y se mantiene el impacto
-	"golpe1": [[31, 15, 16, 16, 16], 26.0, false],
-	"golpe2": [[33, 17, 18, 18, 18], 26.0, false],
-	"golpe3": [[28, 29, 30, 30, 30, 30], 22.0, false],
+	# combos (tools/golpes_fluidos.py): golpeN_M = combo N, golpe M. Anticipación, barrido, impacto y recuperación.
+	"golpe1_1": [[98, 98, 120, 60, 60, 60, 98, 98], 24.0, false],
+	"golpe1_2": [[61, 61, 61, 121, 62, 62, 62, 62, 59, 59], 24.0, false],
+	"golpe1_3": [[59, 59, 59, 59, 122, 63, 63, 63, 63, 63, 63, 98, 98], 24.0, false],
+	"golpe2_1": [[78, 78, 70, 70, 70, 70, 78, 78], 24.0, false],
+	"golpe2_2": [[72, 72, 71, 71, 124, 79, 123, 80, 80, 80, 80, 77, 77], 24.0, false],
+	"golpe2_3": [[78, 78, 78, 74, 74, 73, 73, 73, 73, 77, 77], 24.0, false],
+	"golpe3_1": [[98, 98, 99, 99, 99, 126, 100, 100, 100, 100, 98], 24.0, false],
+	"golpe3_2": [[98, 125, 89, 89, 89, 89, 98, 98], 24.0, false],
+	"golpe3_3": [[98, 98, 101, 101, 101, 101, 102, 102, 102, 103, 103, 103, 103], 24.0, false],
 	"tecnica": [[41, 42, 42], 14.0, false],
 	"tecnica_arriba": [[21, 22, 22], 14.0, false],
 	"tecnica_abajo": [[23, 19, 19], 14.0, false],
@@ -69,7 +87,7 @@ const ANIMS_HEROE := {
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 1
+	collision_mask = 1 | 16  # 16: plataformas
 	var forma := CollisionShape2D.new()
 	var caps := CapsuleShape2D.new()
 	caps.radius = 6
@@ -77,7 +95,8 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	anims = ANIMS_HEROE
+	# las secuencias del Editor de sprites (animaciones/heroe_poses.json) sustituyen a las de la tabla
+	anims = Secuencias.mezclar(ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
@@ -119,6 +138,7 @@ func _physics_process(delta: float) -> void:
 	_t_frenar -= delta
 	_t_embestida -= delta
 	_t_vida += delta
+	_t_dano -= delta
 	if arma_receta != null:
 		arma_tiempo -= delta
 		if arma_tiempo <= 0:
@@ -137,6 +157,16 @@ func _physics_process(delta: float) -> void:
 		_buffer = BUFFER
 	else:
 		_buffer -= delta
+	# abajo + salto encima de una plataforma: se deja caer a través de ella
+	_t_bajar -= delta
+	if _buffer > 0 and is_on_floor() and Input.is_action_pressed("abajo") and _sobre_plataforma():
+		_buffer = 0
+		_coyote = 0
+		_t_bajar = 0.25
+		set_collision_mask_value(5, false)
+		position.y += 2
+	if _t_bajar <= 0.0 and not get_collision_mask_value(5):
+		set_collision_mask_value(5, true)
 	if _buffer > 0 and _coyote > 0:
 		velocity.y = SALTO
 		_buffer = 0
@@ -164,7 +194,17 @@ func _physics_process(delta: float) -> void:
 
 	if not bloqueado:
 		if Input.is_action_just_pressed("atacar"):
-			_atacar()
+			_cola_ataque = 0.3
+			_tipo_pedido = _tipo_pulsado()
+	_cola_ataque -= delta
+	if _cola_ataque > 0.0 and _puede_encadenar():
+		_cola_ataque = 0.0
+		_atacar(_tipo_pedido)
+	if _t_impacto > 0.0:
+		_t_impacto -= delta
+		if _t_impacto <= 0.0:
+			_impacto()
+	if not bloqueado:
 		if Input.is_action_just_pressed("tecnica"):
 			_tecnica()
 		if Input.is_action_just_pressed("elemento"):
@@ -172,8 +212,11 @@ func _physics_process(delta: float) -> void:
 			VFX.estallido(mundo, global_position + Vector2(0, -24), Datos.COLORES[Datos.elemento_activo], 12, 90)
 			if Datos.elemento_activo == "fuego":
 				VFX.anim(mundo, "fuego_vortice", global_position + Vector2(0, -24), 16.0, false, 0, -1, 1.2, false, 0.5)
-			else:
+			elif Datos.elemento_activo == "viento":
 				VFX.anim(mundo, "viento_rafaga", global_position + Vector2(0, -6), 20.0, false, 0, -1, 1.0)
+			else:
+				Estilos.cambio(mundo, global_position + Vector2(0, -24), Datos.elemento_activo)
+			get_tree().call_group("hud", "aviso", Datos.nombre(Datos.elemento_activo))
 
 	if _t_embestida > 0.0:
 		velocity = Vector2(mirando * _vel_embestida, 0.0)
@@ -184,6 +227,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_aterrizaje()
 	_animar(dir, agachado)
+
+
+func _sobre_plataforma() -> bool:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_normal().y < -0.5 and c.get_collider() is Node and c.get_collider().is_in_group("plataformas"):
+			return true
+	return false
 
 
 func _aterrizaje() -> void:
@@ -199,7 +250,7 @@ func _aterrizaje() -> void:
 func _animar(dir: int, agachado: bool) -> void:
 	if _t_ataque > 0.0 or _t_tecnica > 0.0:
 		return
-	if _invulnerable > 0.25:
+	if _t_dano > 0.0:
 		anim("dano")
 	elif not is_on_floor():
 		if _t_salto > 0.0:
@@ -225,20 +276,76 @@ func _animar(dir: int, agachado: bool) -> void:
 			cuerpo.scale.y = 1.0 + 0.018 * sin(_t_vida * 2.6)
 
 
-func _atacar() -> void:
-	if _t_ataque > 0.08:
-		return
-	_combo = (_combo % 3) + 1 if _t_combo > 0 else 1
-	_t_combo = 0.55
-	_t_ataque = 0.26 if _combo < 3 else 0.36
-	anim("golpe%d" % _combo, true)
+## Combo según la dirección: abajo = combo 2 (patadas), arriba = combo 3, si no combo 1 (puñetazos).
+func _tipo_pulsado() -> int:
+	if Input.is_action_pressed("abajo"):
+		return 2
+	if Input.is_action_pressed("arriba"):
+		return 3
+	return 1
+
+
+## Se puede lanzar el siguiente golpe cuando el actual ya ha tocado y entra en su recuperación.
+func _puede_encadenar() -> bool:
+	if _t_tecnica > 0.0 or _t_embestida > 0.0:
+		return false
+	if _t_ataque <= 0.0:
+		return true
+	if _t_impacto > 0.0:
+		return false
+	# el remate (3.er golpe) se deja ver casi entero antes de volver a empezar
+	return _t_ataque <= _dur_golpe * (0.2 if _combo == 3 else 0.45)
+
+
+## Segundos desde que empieza la animación hasta su fotograma de impacto.
+func _tiempo_impacto(nombre: String) -> float:
+	if not anims.has(nombre):
+		return 0.08
+	var fotos: Array = anims[nombre][0]
+	var fps: float = anims[nombre][1]
+	for i in fotos.size():
+		if int(fotos[i]) in IMPACTOS:
+			return i / fps
+	for i in fotos.size():
+		if fotos[i] != fotos[0]:
+			return i / fps
+	return fotos.size() * 0.35 / fps
+
+
+func _atacar(tipo: int) -> void:
+	if tipo != _tipo_combo or _t_combo <= 0.0 or _combo >= 3:
+		_combo = 1
+	else:
+		_combo += 1
+	_tipo_combo = tipo
+	# entre golpe y golpe se puede girar
+	if not bloqueado:
+		orientar(int(Input.is_action_pressed("derecha")) - int(Input.is_action_pressed("izquierda")))
+	var nombre := "golpe%d_%d" % [tipo, _combo]
+	if not cuerpo.sprite_frames.has_animation(nombre):
+		nombre = "golpe1_%d" % _combo
+	# el golpe dura lo que su animación (Editor de sprites) para que se vea entera
+	_dur_golpe = maxf(0.2, duracion_anim(nombre))
+	_t_ataque = _dur_golpe
+	_t_combo = _t_ataque + 0.35
+	_t_impacto = maxf(_tiempo_impacto(nombre), 0.001)
+	anim(nombre, true)
+	# anticipación: se encoge un poco antes de soltar el golpe
+	aplastar(Vector2(0.94, 1.05), maxf(_t_impacto, 0.06))
+
+
+## El fotograma que golpea: daño, trazo del elemento, empuje y peso del golpe.
+func _impacto() -> void:
+	var tipo := _tipo_combo
 	if _combo == 3:
 		estela(Datos.COLORES[Datos.elemento_activo])
-		aplastar(Vector2(1.12, 0.92), 0.12)
+		aplastar(Vector2(1.14, 0.9), 0.14)
+	else:
+		aplastar(Vector2(1.08, 0.95), 0.1)
 	var elem := Datos.elemento_activo
 	var color: Color = Datos.COLORES[elem]
 	var dano := 6 + _combo * 2
-	var alcance := 26.0
+	var alcance := 26.0 + (6.0 if _combo == 3 else 0.0)
 	var efecto := "ninguno"
 	if arma_receta != null:
 		dano += 3 + arma_receta["potencia"] * 2
@@ -247,24 +354,46 @@ func _atacar() -> void:
 		efecto = arma_receta["efecto"]
 		color = Datos.COLORES[arma_receta["elemento"]]
 		Magia.tajo_arma(self, _combo)
-	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -alcance, -38), Vector2(alcance, 34))
-	var golpeados := Magia.danar_en(mundo, rect, dano, global_position, 90.0 + _combo * 40.0, color, efecto, elem)
-	VFX.estallido(mundo, global_position + Vector2(mirando * 22, -24), color, 4 + _combo * 2, 80, 0.25, 1.6)
+	# zona del golpe: las patadas de abajo barren a ras de suelo y las de arriba suben
+	var y := -38.0
+	var alto := 34.0
+	if tipo == 2 and _combo == 1:
+		y = -22.0
+		alto = 22.0
+		alcance += 4.0
+	elif tipo == 3:
+		y = -52.0
+		alto = 48.0
+	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -alcance, y), Vector2(alcance, alto))
+	var golpeados := Magia.danar_en(mundo, rect, dano, global_position, EMPUJE_COMBO[_combo], color, efecto, elem)
+	var punto := global_position + Vector2(mirando * 22, y + alto * 0.45)
+	VFX.estallido(mundo, punto, color, 4 + _combo * 2, 80, 0.25, 1.6)
 	if arma_receta == null:
 		# combo de magia: cada golpe suelta un trazo del elemento activo
-		var p := global_position + Vector2(mirando * 20, -24 + (_combo - 2) * 4)
+		var p := punto + Vector2(-mirando * 2, (_combo - 2) * 4)
 		var t: AnimatedSprite2D
 		if elem == "fuego":
 			t = VFX.anim(mundo, "fuego_chorro", p, 28.0, false, 0, -1, 0.7 + _combo * 0.15, false, 0.35)
-		else:
+		elif elem == "viento":
 			t = VFX.anim(mundo, "viento_corte", p, 26.0, false, 0, -1, 0.5 + _combo * 0.12)
-		t.flip_h = mirando < 0
-		t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
+		else:
+			t = Estilos.trazo_de(mundo, elem, p, mirando, _combo, 0.8 + _combo * 0.12)
+		if t:
+			t.flip_h = mirando < 0
+			var giro: float = [0.0, -0.25, 0.25, 0.0][_combo]
+			if tipo == 3:
+				giro = -0.6
+			elif tipo == 2 and _combo == 1:
+				giro = 0.0
+			t.rotation = giro * mirando
 	if golpeados > 0:
 		VFX.pausa_golpe(0.05 if _combo < 3 else 0.09)
 		VFX.sacudir(1.5 + _combo)
 		mana = min(mana_max, mana + 2.0 * golpeados)
-	velocity.x += mirando * 40.0
+	# el cuerpo acompaña al golpe: pasito en los primeros y embestida en el remate
+	velocity.x += mirando * (140.0 if _combo == 3 and tipo == 1 else 50.0)
+	if tipo == 3 and _combo == 3 and is_on_floor():
+		velocity.y = -150.0  # rodillazo con saltito
 
 
 func _ranura_pulsada() -> String:
@@ -295,6 +424,10 @@ func _tecnica() -> void:
 	elif Input.is_action_pressed("derecha"):
 		orientar(1)
 	mana -= coste
+	# una técnica corta el golpe en curso
+	_t_impacto = -1.0
+	_t_ataque = 0.0
+	_cola_ataque = 0.0
 	_t_tecnica = 0.35
 	match receta["forma"]:
 		"cortina":
@@ -314,6 +447,7 @@ func _tecnica() -> void:
 					anim("tecnica_abajo", true)
 				_:
 					anim("tecnica", true)
+	_t_tecnica = maxf(_t_tecnica, duracion_anim(cuerpo.animation))
 	estela(Datos.COLORES[receta["elemento"]])
 	Magia.lanzar(self, receta, ranura)
 
@@ -324,8 +458,23 @@ func embestir(duracion: float, velocidad: float) -> void:
 	_t_tecnica = maxf(_t_tecnica, duracion + 0.08)
 
 
+## Al volver a levantarse tras caer: un momento intocable para no morir otra vez nada más aparecer.
+func levantarse() -> void:
+	_invulnerable = 1.5
+	quemadura = 0.0
+	congelado = 0.0
+	_t_ataque = 0.0
+	_t_tecnica = 0.0
+	_t_embestida = 0.0
+	anim("quieto", true)
+	var tw := cuerpo.create_tween().set_loops(6)
+	tw.tween_property(cuerpo, "modulate:a", 0.35, 0.12)
+	tw.tween_property(cuerpo, "modulate:a", 1.0, 0.12)
+
+
 func _al_recibir() -> void:
 	_invulnerable = 0.6
+	_t_dano = 0.35
 	VFX.sacudir(4.0)
 
 
