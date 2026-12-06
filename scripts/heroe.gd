@@ -77,7 +77,8 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	anims = ANIMS_HEROE
+	# las secuencias del Editor de sprites (animaciones/heroe_poses.json) sustituyen a las de la tabla
+	anims = Secuencias.mezclar(ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
