@@ -7,7 +7,7 @@
  "animaciones": {
   "caer": {
    "fotogramas": [
-    4
+    92
    ],
    "fps": 1.0,
    "bucle": false
@@ -232,16 +232,23 @@
   },
   "salto_completo": {
    "fotogramas": [
-    2,
-    4,
-    3
+    91,
+    92,
+    93
    ],
    "fps": 2.0,
    "bucle": false
   },
+  "salto_inicio": {
+   "fotogramas": [
+    91
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
   "subir": {
    "fotogramas": [
-    3
+    92
    ],
    "fps": 1.0,
    "bucle": false
