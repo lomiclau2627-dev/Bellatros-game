@@ -9,6 +9,10 @@ extends RefCounted
 ##   "animaciones": {"quieto": {"fotogramas": [0], "fps": 1, "bucle": true}, ...}
 ## }
 ## Los fotogramas se cuentan de izquierda a derecha y de arriba abajo, empezando en 0.
+##
+## Hojas libres ("tipo": "libre", como la de todos los efectos): cada fotograma es una lista de capas
+## [{"x", "y", "w", "h", "dx", "dy"}, ...]: un recorte de la hoja y dónde va su centro respecto al
+## centro del efecto. Las capas se pintan en orden (la primera, debajo), así se mezclan efectos.
 
 
 ## Devuelve el contenido del archivo, o {} si no existe o está mal escrito.
@@ -26,7 +30,7 @@ static func leer(ruta: String) -> Dictionary:
 ## Se descartan las vacías y los fotogramas que se salen de la hoja.
 static func a_tabla(datos: Dictionary) -> Dictionary:
 	var tabla := {}
-	if datos.is_empty():
+	if datos.is_empty() or datos.get("tipo", "") == "libre":
 		return tabla
 	var total := int(datos.get("columnas", 1)) * int(datos.get("filas", 1))
 	var anims: Dictionary = datos["animaciones"]
@@ -36,6 +40,8 @@ static func a_tabla(datos: Dictionary) -> Dictionary:
 			continue
 		var fotos: Array = []
 		for f in a["fotogramas"]:
+			if typeof(f) != TYPE_INT and typeof(f) != TYPE_FLOAT:
+				continue
 			var i := int(f)
 			if i >= 0 and i < total:
 				fotos.append(i)
@@ -62,6 +68,8 @@ static func sprite_frames(ruta: String) -> SpriteFrames:
 	if tex == null:
 		push_warning("Secuencias: no se encuentra la imagen de %s" % ruta)
 		return sf
+	if datos.get("tipo", "") == "libre":
+		return _frames_libres(datos, tex)
 	var cols := maxi(int(datos.get("columnas", 1)), 1)
 	var filas := maxi(int(datos.get("filas", 1)), 1)
 	var w := tex.get_width() / cols
@@ -78,4 +86,70 @@ static func sprite_frames(ruta: String) -> SpriteFrames:
 			at.atlas = tex
 			at.region = Rect2((i % cols) * w, (i / cols) * h, w, h)
 			sf.add_frame(nombre, at)
+	return sf
+
+
+## Capas válidas de un fotograma libre, recortadas a los bordes de la hoja.
+static func _capas(f, tam: Vector2i) -> Array:
+	var capas: Array = []
+	if typeof(f) != TYPE_ARRAY:
+		return capas
+	for c in f:
+		if typeof(c) != TYPE_DICTIONARY:
+			continue
+		var r := Rect2i(int(c.get("x", 0)), int(c.get("y", 0)), int(c.get("w", 0)), int(c.get("h", 0)))
+		r = r.intersection(Rect2i(Vector2i.ZERO, tam))
+		if r.size.x <= 0 or r.size.y <= 0:
+			continue
+		capas.append({"r": r, "d": Vector2i(int(c.get("dx", 0)), int(c.get("dy", 0)))})
+	return capas
+
+
+## Monta cada fotograma pintando sus capas. Todos los fotogramas de una animación tienen el mismo
+## tamaño y el centro del efecto queda en el centro de la imagen, así no baila al animarse.
+static func _frames_libres(datos: Dictionary, tex: Texture2D) -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	var img := tex.get_image()
+	if img == null:
+		return sf
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var tam := img.get_size()
+	var anims: Dictionary = datos["animaciones"]
+	var hay := false
+	for nombre in anims:
+		var a = anims[nombre]
+		if typeof(a) != TYPE_DICTIONARY or typeof(a.get("fotogramas")) != TYPE_ARRAY:
+			continue
+		var fotos: Array = []
+		var mx := 1
+		var my := 1
+		for f in a["fotogramas"]:
+			var capas := _capas(f, tam)
+			if capas.is_empty():
+				continue
+			fotos.append(capas)
+			for c in capas:
+				var r: Rect2i = c["r"]
+				var d: Vector2i = c["d"]
+				var x0 := d.x - r.size.x / 2
+				var y0 := d.y - r.size.y / 2
+				mx = maxi(mx, maxi(-x0, x0 + r.size.x))
+				my = maxi(my, maxi(-y0, y0 + r.size.y))
+		if fotos.is_empty():
+			continue
+		if not hay:
+			sf.remove_animation("default")
+			hay = true
+		sf.add_animation(nombre)
+		sf.set_animation_speed(nombre, clampf(float(a.get("fps", 10.0)), 0.1, 120.0))
+		sf.set_animation_loop(nombre, bool(a.get("bucle", false)))
+		for capas in fotos:
+			var lienzo := Image.create_empty(mx * 2, my * 2, false, Image.FORMAT_RGBA8)
+			for c in capas:
+				var r: Rect2i = c["r"]
+				var d: Vector2i = c["d"]
+				lienzo.blend_rect(img, r, Vector2i(mx + d.x - r.size.x / 2, my + d.y - r.size.y / 2))
+			sf.add_frame(nombre, ImageTexture.create_from_image(lienzo))
 	return sf

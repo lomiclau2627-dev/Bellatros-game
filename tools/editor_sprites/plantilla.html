@@ -13,6 +13,7 @@
    COLOUR and TYPE: noche de la ciudadela (índigo), ascua naranja de acento, hielo para la selección; Pixelify Sans + Nunito Sans
    LAYOUT: móvil en una columna; en pantalla ancha, vista previa a la izquierda y hoja a la derecha */
 :root{color-scheme:dark;--bg:#14122a;--pan:#1e1b3a;--pan2:#27234a;--ink:#ecebf7;--sub:#a9a6c9;--ascua:#ff8a3d;--hielo:#7fd6ff;--borde:#3a3566;--malo:#ff5d6c}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.05}
@@ -64,6 +65,15 @@ label.chk input{width:22px;height:22px;accent-color:var(--ascua)}
 dialog{background:var(--pan);color:var(--ink);border:1px solid var(--borde);border-radius:16px;max-width:min(560px,94vw);width:100%}
 dialog::backdrop{background:#0009}
 textarea{width:100%;height:220px;background:#0d0b1f;color:var(--ink);border:1px solid var(--borde);border-radius:10px;font:13px/1.4 ui-monospace,monospace;padding:8px}
+.capaChip.act{background:var(--ascua);color:#1b1022;border-color:var(--ascua);font-weight:700}
+#modo.capa{background:var(--hielo);color:#0e1830;border-color:var(--hielo);font-weight:700}
+#mano.act{background:var(--ascua);color:#1b1022;border-color:var(--ascua);font-weight:700}
+.seccion{margin-top:14px}.seccion h3{font:500 16px "Pixelify Sans",system-ui,sans-serif;margin:0 0 6px;color:var(--sub)}
+.marco{overflow:auto;border-radius:10px;background:#0d0b1f;max-height:70vh}
+#escena.claro~*{}.marco.claro{background:#d9dbe8}
+.marco canvas{display:block;image-rendering:pixelated}
+.marco.mano canvas{touch-action:none;cursor:crosshair}
+#lienzo.arrastre{touch-action:none;cursor:move}
 #aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #aviso.ver{opacity:1}
 .sep{flex:1}
@@ -107,6 +117,14 @@ textarea{width:100%;height:220px;background:#0d0b1f;color:var(--ink);border:1px 
       <button id="repetir" type="button">Repetir</button>
       <button id="quitar" type="button" class="peligro">Quitar</button>
     </div>
+    <div id="capas" hidden>
+      <div class="fila" style="margin-top:10px"><h2 style="color:var(--ink);font-size:16px">Capas del fotograma</h2><span class="sep"></span><button id="modo" type="button">Tocar la hoja: nuevo fotograma</button></div>
+      <div class="chips" id="listaCapas" style="margin-top:8px"></div>
+      <div class="fila" id="capaAcc" style="margin-top:6px">
+        <button id="cIzq" type="button" aria-label="Mover capa a la izquierda">←</button><button id="cArr" type="button" aria-label="Mover capa arriba">↑</button><button id="cAba" type="button" aria-label="Mover capa abajo">↓</button><button id="cDer" type="button" aria-label="Mover capa a la derecha">→</button>
+        <button id="cFrente" type="button">Al frente</button><button id="cTodos" type="button">Copiar a todos</button><button id="cQuitar" type="button" class="peligro">Quitar capa</button>
+      </div>
+    </div>
     <p class="pista" id="pistaTira"></p>
   </section>
 </div>
@@ -119,7 +137,12 @@ textarea{width:100%;height:220px;background:#0d0b1f;color:var(--ink);border:1px 
     <div class="fila" id="rejCfg" style="margin-top:8px;font-size:14px;color:var(--sub)">
       Columnas <input type="number" id="cols" min="1" max="64" style="width:76px"> Filas <input type="number" id="filas" min="1" max="64" style="width:76px">
     </div>
+    <div id="libreCfg" hidden>
+      <div class="chips" id="secciones" style="margin-top:8px" aria-label="Ir a un elemento"></div>
+      <div class="fila" style="margin-top:4px"><label class="chk" style="font-size:14px"><input type="checkbox" id="verCajas" checked> Ver recuadros</label><span class="sep"></span><button id="mano" type="button">Recortar a mano</button></div>
+    </div>
     <div id="rejilla"></div>
+    <div id="libre"></div>
   </section>
   <section class="pan fila" style="margin-top:14px">
     <button id="deshacer" type="button">Deshacer</button>
@@ -138,8 +161,8 @@ textarea{width:100%;height:220px;background:#0d0b1f;color:var(--ink);border:1px 
 {
 const $=id=>document.getElementById(id);
 const VER=1;
-const est={hoja:null,anim:null,sel:-1,frame:0,play:true,fondo:0,tc:64,ocultar:true};
-const hojas={};        // id -> {id,nombre,imagen,columnas,filas,img,src,vacias:Set,custom}
+const est={hoja:null,anim:null,sel:-1,capa:-1,frame:0,play:true,fondo:0,tc:64,ocultar:true,zoom:0,modoCapa:false,mano:false,cajas:true};
+const hojas={};        // id -> {id,nombre,tipo,imagen,columnas,filas,img,vacias:Set,custom,secciones,cajas}
 const datos={};        // id -> {columnas,filas,animaciones:{}, t}
 const historia={};     // id -> [json]
 let db=null,downloads=null;
@@ -153,11 +176,13 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 
 // ---------- hojas ----------
 function cargarImagen(src){return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})}
+function libre(h){const x=h||H();return !!x&&x.tipo==='libre'}
 function medir(h){
+  h.vacias=new Set();
+  if(libre(h))return;
   const c=document.createElement('canvas');c.width=h.img.width;c.height=h.img.height;
   const x=c.getContext('2d');x.drawImage(h.img,0,0);
   const w=Math.floor(h.img.width/h.columnas),hh=Math.floor(h.img.height/h.filas);
-  h.vacias=new Set();
   if(w<1||hh<1)return;
   const px=x.getImageData(0,0,c.width,c.height).data;
   for(let i=0;i<h.columnas*h.filas;i++){
@@ -167,19 +192,33 @@ function medir(h){
   }
 }
 function celda(h,i){const w=Math.floor(h.img.width/h.columnas),hh=Math.floor(h.img.height/h.filas);return [(i%h.columnas)*w,Math.floor(i/h.columnas)*hh,w,hh]}
+// Medidas de una animación libre: semiancho y semialto alrededor del centro del efecto (igual que en Godot).
+function caja(a){
+  let mx=1,my=1;
+  for(const f of a.fotogramas)for(const p of f){const x0=p.dx-Math.floor(p.w/2),y0=p.dy-Math.floor(p.h/2);mx=Math.max(mx,-x0,x0+p.w);my=Math.max(my,-y0,y0+p.h)}
+  return [mx,my];
+}
+function pintarCapas(x,h,f,ox,oy,esc){for(const p of f)x.drawImage(h.img,p.x,p.y,p.w,p.h,ox+(p.dx-Math.floor(p.w/2))*esc,oy+(p.dy-Math.floor(p.h/2))*esc,p.w*esc,p.h*esc)}
+function miniatura(cv,h,a,k){
+  const x=cv.getContext('2d');
+  if(libre(h)){const [mx,my]=caja(a);cv.width=mx*2;cv.height=my*2;x.imageSmoothingEnabled=false;pintarCapas(x,h,a.fotogramas[k],mx,my,1)}
+  else{const [sx,sy,w,hh]=celda(h,a.fotogramas[k]);cv.width=w;cv.height=hh;x.imageSmoothingEnabled=false;x.drawImage(h.img,sx,sy,w,hh,0,0,w,hh)}
+}
 function dibujarCelda(cv,h,i){
   const [sx,sy,w,hh]=celda(h,i);cv.width=w;cv.height=hh;
   const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(h.img,sx,sy,w,hh,0,0,w,hh);
 }
-function base(id){const h=hojas[id];return {columnas:h.columnas,filas:h.filas,animaciones:copia((typeof ORIGINAL!=='undefined'&&ORIGINAL[id])||{}),t:0}}
+function base(id){const h=hojas[id];return {columnas:h.columnas||1,filas:h.filas||1,animaciones:copia((typeof ORIGINAL!=='undefined'&&ORIGINAL[id])||{}),t:0}}
 function D(){return datos[est.hoja]}
 function H(){return hojas[est.hoja]}
 function A(){const d=D();return d&&est.anim?d.animaciones[est.anim]:null}
+function F(){const a=A();return a&&est.sel>=0?a.fotogramas[est.sel]:null}
 
 // ---------- guardado ----------
 const cola={};
 function docJson(id){
   const h=hojas[id],d=datos[id];
+  if(libre(h))return {version:VER,hoja:id,tipo:'libre',imagen:h.imagen,animaciones:d.animaciones};
   return {version:VER,hoja:id,imagen:h.imagen,columnas:d.columnas,filas:d.filas,animaciones:d.animaciones};
 }
 function cambio(){
@@ -187,8 +226,8 @@ function cambio(){
   lsSet('bt-datos-'+id,d);
   if(!db){estado('', 'Guardado en este dispositivo');return}
   estado('guardando','Guardando…');
-  clearTimeout(cola[id]?.timer);
   cola[id]=cola[id]||{};
+  clearTimeout(cola[id].timer);
   cola[id].timer=setTimeout(()=>escribir(id),900);
 }
 async function escribir(id){
@@ -206,7 +245,7 @@ async function escribir(id){
 }
 function apuntar(){
   const id=est.hoja;(historia[id]=historia[id]||[]).push(JSON.stringify(D()));
-  if(historia[id].length>60)historia[id].shift();
+  if(historia[id].length>80)historia[id].shift();
   $('deshacer').disabled=false;
 }
 
@@ -218,41 +257,60 @@ function pintarHojas(){
 }
 function pintarAnims(){
   const c=$('anims');c.textContent='';
-  const nombres=Object.keys(D().animaciones);
-  for(const n of nombres){const b=document.createElement('button');b.type='button';b.textContent=n;b.className=n===est.anim?'act':'';b.onclick=()=>{elegirAnim(n)};c.append(b)}
+  for(const n of Object.keys(D().animaciones)){const b=document.createElement('button');b.type='button';b.textContent=n;b.className=n===est.anim?'act':'';b.onclick=()=>{elegirAnim(n)};c.append(b)}
   const nb=document.createElement('button');nb.type='button';nb.textContent='+ Nueva';nb.onclick=nueva;c.append(nb);
   const act=c.querySelector('.act');if(act)act.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function pintarControles(){
-  const a=A(),hay=!!a;
+  const a=A(),hay=!!a,h=H(),lib=libre(h);
   for(const id of ['nombre','dup','borrarAnim','fpsMenos','fpsMas','bucle','vaciar'])$(id).disabled=!hay;
   $('nombre').value=hay?est.anim:'';
   $('fps').textContent=hay?(+a.fps.toFixed(1))+' fps':'–';
   $('bucle').checked=hay&&a.bucle;
   $('borrarAnim').textContent='Borrar';$('borrarAnim').dataset.seguro='';
   $('vaciar').textContent='Vaciar';$('vaciar').dataset.seguro='';
-  const h=H();$('cols').value=h.columnas;$('filas').value=h.filas;
-  $('cols').disabled=$('filas').disabled=!h.custom;
-  $('restaurar').hidden=h.custom;
+  $('rejCfg').hidden=lib;$('libreCfg').hidden=!lib;
+  $('ocultarVacias').parentElement.hidden=lib;
+  if(!lib){$('cols').value=h.columnas;$('filas').value=h.filas;$('cols').disabled=$('filas').disabled=!h.custom}
+  $('restaurar').hidden=h.custom||lib;
   $('deshacer').disabled=!(historia[est.hoja]||[]).length;
 }
 function pintarTira(){
-  const t=$('tira');t.textContent='';const a=A(),h=H();
-  if(!a){$('pistaTira').textContent='Crea una secuencia con «+ Nueva».';$('acciones').classList.remove('ver');return}
+  const t=$('tira');t.textContent='';const a=A(),h=H(),lib=libre(h);
+  if(!a){$('pistaTira').textContent='Crea una secuencia con «+ Nueva».';$('acciones').classList.remove('ver');$('capas').hidden=true;return}
   a.fotogramas.forEach((f,k)=>{
     const b=document.createElement('button');b.type='button';b.className='foto'+(k===est.sel?' sel':'');
-    b.setAttribute('aria-label','Fotograma '+(k+1)+', celda '+f);
-    const cv=document.createElement('canvas');dibujarCelda(cv,h,f);
+    b.setAttribute('aria-label','Fotograma '+(k+1));
+    const cv=document.createElement('canvas');miniatura(cv,h,a,k);cv.style.objectFit='contain';
     const n=document.createElement('b');n.textContent=k+1;b.append(cv,n);
-    b.onclick=()=>{est.sel=est.sel===k?-1:k;est.frame=k;if(est.sel>=0)est.play=false;pintarTira();pintarPlay()};
+    b.onclick=()=>{if(est.sel===k){est.sel=-1;est.capa=-1}else{est.sel=k;est.capa=lib?a.fotogramas[k].length-1:-1}est.frame=k;if(est.sel>=0)est.play=false;pintarTira();pintarPlay()};
     t.append(b);
   });
   $('acciones').classList.toggle('ver',est.sel>=0);
-  $('pistaTira').textContent=est.sel>=0?'Lo que toques en la hoja se añade detrás del fotograma '+(est.sel+1)+'.':'Toca un fotograma para moverlo, repetirlo o quitarlo. Toca la hoja para añadir al final.';
+  $('capas').hidden=!(lib&&est.sel>=0);
+  if(lib&&est.sel>=0)pintarListaCapas();
+  let p;
+  if(est.sel<0)p=lib?'Toca un efecto de la hoja para añadirlo como fotograma. Toca un fotograma para mezclarle más efectos en capas.':'Toca un fotograma para moverlo, repetirlo o quitarlo. Toca la hoja para añadir al final.';
+  else if(lib&&est.modoCapa)p='Lo que toques en la hoja se pone como capa nueva encima del fotograma '+(est.sel+1)+'. Arrastra en la vista previa para colocar la capa elegida.';
+  else p='Lo que toques en la hoja se añade detrás del fotograma '+(est.sel+1)+'.'+(lib?' Arrastra en la vista previa para colocar la capa elegida.':'');
+  $('pistaTira').textContent=p;
   const s=t.children[est.sel];if(s)s.scrollIntoView({block:'nearest',inline:'nearest'});
+  $('lienzo').classList.toggle('arrastre',lib&&est.sel>=0&&est.capa>=0);
+}
+function pintarListaCapas(){
+  const f=F(),c=$('listaCapas');c.textContent='';
+  if(!f)return;
+  if(est.capa>=f.length)est.capa=f.length-1;
+  f.forEach((p,k)=>{const b=document.createElement('button');b.type='button';b.className='capaChip'+(k===est.capa?' act':'');b.textContent='Capa '+(k+1)+(k===0?' (fondo)':'');b.onclick=()=>{est.capa=k;pintarListaCapas();$('lienzo').classList.toggle('arrastre',true)};c.append(b)});
+  for(const id of ['cIzq','cArr','cAba','cDer','cFrente','cTodos','cQuitar'])$(id).disabled=est.capa<0;
+  $('cFrente').disabled=est.capa<0||est.capa===f.length-1;
+  $('modo').textContent=est.modoCapa?'Tocar la hoja: añadir capa':'Tocar la hoja: nuevo fotograma';
+  $('modo').classList.toggle('capa',est.modoCapa);
 }
 function pintarRejilla(){
   const r=$('rejilla'),h=H(),a=A();r.textContent='';
+  if(libre(h)){pintarLibre();return}
+  $('libre').textContent='';
   const [, , w,hh]=celda(h,0);
   r.style.setProperty('--tc',Math.max(44,Math.round(est.tc*Math.min(2.2,w/hh)))+'px');
   r.style.setProperty('--ar',w+'/'+hh);
@@ -269,16 +327,111 @@ function pintarRejilla(){
     r.append(b);
   }
 }
+
+// ---------- hoja libre (todos los efectos) ----------
+let marcos=[];
+function escLibre(){const w=$('libre').clientWidth||320;const base=Math.max(2,Math.floor(w/300));return Math.max(1,base+est.zoom)}
+function pintarLibre(){
+  const h=H(),cont=$('libre');cont.textContent='';marcos=[];
+  const ch=$('secciones');ch.textContent='';
+  const e=escLibre();
+  for(const s of h.secciones){
+    const b=document.createElement('button');b.type='button';b.textContent=s.nombre;b.onclick=()=>{const m=marcos.find(m=>m.s===s);if(m)m.div.scrollIntoView({block:'start',behavior:'smooth'})};ch.append(b);
+    const sec=document.createElement('div');sec.className='seccion';
+    const t=document.createElement('h3');t.textContent=s.nombre;
+    const m=document.createElement('div');m.className='marco'+(est.fondo===1?' claro':'')+(est.mano?' mano':'');
+    const cv=document.createElement('canvas');cv.width=s.w*e;cv.height=s.h*e;cv.style.width=(s.w*e)+'px';cv.style.height=(s.h*e)+'px';
+    m.append(cv);sec.append(t,m);cont.append(sec);
+    const mm={s,cv,div:sec,e};marcos.push(mm);dibujarMarco(mm);conectarMarco(mm);
+  }
+}
+function usadas(){const a=A(),u=new Set();if(a&&libre())for(const f of a.fotogramas)for(const p of f)u.add(p.x+','+p.y+','+p.w+','+p.h);return u}
+function dibujarMarco(m,sel){
+  const h=H(),x=m.cv.getContext('2d'),s=m.s,e=m.e;
+  x.clearRect(0,0,m.cv.width,m.cv.height);x.imageSmoothingEnabled=false;
+  x.drawImage(h.img,s.x,s.y,s.w,s.h,0,0,s.w*e,s.h*e);
+  const u=usadas();
+  x.lineWidth=1;
+  for(const c of h.cajas){
+    if(c[0]<s.x||c[0]>=s.x+s.w||c[1]<s.y||c[1]>=s.y+s.h)continue;
+    const usada=u.has(c.join(','));
+    if(!est.cajas&&!usada)continue;
+    x.strokeStyle=usada?'#7fd6ff':'rgba(169,166,201,.35)';x.lineWidth=usada?2:1;
+    x.strokeRect((c[0]-s.x)*e+.5,(c[1]-s.y)*e+.5,c[2]*e-1,c[3]*e-1);
+  }
+  if(sel){x.strokeStyle='#ff8a3d';x.lineWidth=2;x.strokeRect((sel[0]-s.x)*e+1,(sel[1]-s.y)*e+1,sel[2]*e-2,sel[3]*e-2)}
+}
+function cajaEn(px,py){
+  let mejor=null,area=1e9;
+  for(const c of H().cajas){if(px>=c[0]&&px<c[0]+c[2]&&py>=c[1]&&py<c[1]+c[3]&&c[2]*c[3]<area){mejor=c;area=c[2]*c[3]}}
+  if(mejor)return mejor;
+  let d=7;for(const c of H().cajas){const dx=Math.max(c[0]-px,0,px-(c[0]+c[2])),dy=Math.max(c[1]-py,0,py-(c[1]+c[3]));const dd=Math.max(dx,dy);if(dd<d){d=dd;mejor=c}}
+  return mejor;
+}
+function conectarMarco(m){
+  const cv=m.cv;let ini=null;
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [m.s.x+Math.floor((ev.clientX-r.left)/r.width*m.s.w),m.s.y+Math.floor((ev.clientY-r.top)/r.height*m.s.h)]};
+  cv.addEventListener('pointerdown',ev=>{if(!est.mano)return;ev.preventDefault();cv.setPointerCapture(ev.pointerId);ini=pos(ev)});
+  cv.addEventListener('pointermove',ev=>{if(!est.mano||!ini)return;const p=pos(ev);dibujarMarco(m,rect(ini,p,m.s))});
+  cv.addEventListener('pointerup',ev=>{
+    if(!est.mano||!ini)return;const p=pos(ev);const r=rect(ini,p,m.s);ini=null;
+    if(r[2]<2||r[3]<2){dibujarMarco(m);aviso('Arrastra para dibujar el recuadro');return}
+    añadirPieza(r);
+  });
+  cv.addEventListener('pointercancel',()=>{ini=null;dibujarMarco(m)});
+  cv.addEventListener('click',ev=>{
+    if(est.mano)return;
+    const [px,py]=pos(ev);const c=cajaEn(px,py);
+    if(!c){aviso('Ahí no hay ningún efecto');return}
+    añadirPieza(c.slice());dibujarMarco(m,c);setTimeout(()=>dibujarMarco(m),350);
+  });
+}
+function rect(a,b,s){
+  const x0=Math.max(s.x,Math.min(a[0],b[0])),y0=Math.max(s.y,Math.min(a[1],b[1]));
+  const x1=Math.min(s.x+s.w,Math.max(a[0],b[0])+1),y1=Math.min(s.y+s.h,Math.max(a[1],b[1])+1);
+  return [x0,y0,x1-x0,y1-y0];
+}
+function redibujarMarcos(){for(const m of marcos)dibujarMarco(m)}
+function añadirPieza(r){
+  if(!A())nueva();else apuntar();
+  const a=A(),p={x:r[0],y:r[1],w:r[2],h:r[3],dx:0,dy:0};
+  if(est.sel>=0&&est.modoCapa){a.fotogramas[est.sel].push(p);est.capa=a.fotogramas[est.sel].length-1;est.frame=est.sel}
+  else if(est.sel>=0){a.fotogramas.splice(est.sel+1,0,[p]);est.sel++;est.capa=0;est.frame=est.sel}
+  else{a.fotogramas.push([p]);est.frame=a.fotogramas.length-1}
+  cambio();pintarTira();redibujarMarcos();
+}
+function moverCapa(dx,dy){const f=F();if(!f||est.capa<0)return;apuntar();f[est.capa].dx+=dx;f[est.capa].dy+=dy;cambio();pintarTira()}
+$('cIzq').onclick=()=>moverCapa(-1,0);$('cDer').onclick=()=>moverCapa(1,0);$('cArr').onclick=()=>moverCapa(0,-1);$('cAba').onclick=()=>moverCapa(0,1);
+$('cFrente').onclick=()=>{const f=F();if(!f||est.capa<0||est.capa===f.length-1)return;apuntar();f.push(f.splice(est.capa,1)[0]);est.capa=f.length-1;cambio();pintarTira()};
+$('cQuitar').onclick=()=>{const a=A(),f=F();if(!f||est.capa<0)return;apuntar();f.splice(est.capa,1);
+  if(!f.length){a.fotogramas.splice(est.sel,1);est.sel=-1;est.capa=-1;est.frame=0}else est.capa=Math.min(est.capa,f.length-1);
+  cambio();pintarTira();redibujarMarcos()};
+$('cTodos').onclick=()=>{const a=A(),f=F();if(!f||est.capa<0)return;apuntar();const p=f[est.capa];let n=0;
+  a.fotogramas.forEach((g,k)=>{if(k!==est.sel){g.push(copia(p));n++}});cambio();pintarTira();aviso(n?'Capa copiada a '+n+' fotogramas':'No hay más fotogramas')};
+$('modo').onclick=()=>{est.modoCapa=!est.modoCapa;pintarTira()};
+$('mano').onclick=()=>{est.mano=!est.mano;$('mano').classList.toggle('act',est.mano);for(const m of marcos)m.cv.parentElement.classList.toggle('mano',est.mano);aviso(est.mano?'Arrastra sobre la hoja para recortar':'Toca un efecto para elegirlo')};
+$('verCajas').onchange=e=>{est.cajas=e.target.checked;redibujarMarcos()};
+// arrastrar la capa en la vista previa
+{
+  const lz=$('lienzo');let ult=null,movido=false;
+  lz.addEventListener('pointerdown',ev=>{const f=F();if(!libre()||!f||est.capa<0)return;ev.preventDefault();lz.setPointerCapture(ev.pointerId);ult=[ev.clientX,ev.clientY,f[est.capa].dx,f[est.capa].dy];movido=false});
+  lz.addEventListener('pointermove',ev=>{if(!ult)return;const f=F();if(!f||!f[est.capa])return;const e=vista.esc/(window.devicePixelRatio||1);
+    const dx=Math.round((ev.clientX-ult[0])/e),dy=Math.round((ev.clientY-ult[1])/e);
+    if(!movido&&(dx||dy)){apuntar();movido=true}
+    f[est.capa].dx=ult[2]+dx;f[est.capa].dy=ult[3]+dy});
+  const fin=()=>{if(ult&&movido){cambio();pintarTira()}ult=null};
+  lz.addEventListener('pointerup',fin);lz.addEventListener('pointercancel',fin);
+}
+
 function pintarPlay(){$('play').textContent=est.play?'❚❚':'▶︎';$('play').setAttribute('aria-pressed',String(est.play))}
 function todo(){pintarAnims();pintarControles();pintarTira();pintarRejilla();pintarPlay()}
 
 // ---------- acciones ----------
-function elegirHoja(id){est.hoja=id;const n=Object.keys(D().animaciones);est.anim=n[0]||null;est.sel=-1;est.frame=0;lsSet('bt-ultima',id);todo()}
-function elegirAnim(n){est.anim=n;est.sel=-1;est.frame=0;est.play=true;todo()}
+function elegirHoja(id){est.hoja=id;const n=Object.keys(D().animaciones);est.anim=n[0]||null;est.sel=-1;est.capa=-1;est.frame=0;est.mano=false;$('mano').classList.remove('act');lsSet('bt-ultima',id);todo()}
+function elegirAnim(n){est.anim=n;est.sel=-1;est.capa=-1;est.frame=0;est.play=true;todo()}
 function nueva(){
   apuntar();const d=D();let n='nueva',k=1;while(d.animaciones[n])n='nueva_'+(++k);
-  d.animaciones[n]={fotogramas:[],fps:10,bucle:true};est.anim=n;est.sel=-1;est.play=true;cambio();todo();
-  $('nombre').focus();$('nombre').select();
+  d.animaciones[n]={fotogramas:[],fps:libre()?12:10,bucle:true};est.anim=n;est.sel=-1;est.capa=-1;est.play=true;cambio();todo();
 }
 function añadir(i){
   if(!A()){nueva()}else apuntar();
@@ -291,9 +444,9 @@ function confirmar(b,accion){if(b.dataset.seguro){accion()}else{b.dataset.seguro
 
 $('hoja').onchange=e=>elegirHoja(e.target.value);
 $('izq').onclick=()=>mover(-1);$('der').onclick=()=>mover(1);
-$('repetir').onclick=()=>{const a=A();if(!a||est.sel<0)return;apuntar();a.fotogramas.splice(est.sel+1,0,a.fotogramas[est.sel]);est.sel++;est.frame=est.sel;cambio();pintarTira();pintarRejilla()};
-$('quitar').onclick=()=>{const a=A();if(!a||est.sel<0)return;apuntar();a.fotogramas.splice(est.sel,1);est.sel=Math.min(est.sel,a.fotogramas.length-1);est.frame=Math.max(0,est.sel);cambio();pintarTira();pintarRejilla()};
-$('vaciar').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();A().fotogramas=[];est.sel=-1;est.frame=0;cambio();todo()});
+$('repetir').onclick=()=>{const a=A();if(!a||est.sel<0)return;apuntar();a.fotogramas.splice(est.sel+1,0,copia(a.fotogramas[est.sel]));est.sel++;est.frame=est.sel;cambio();pintarTira();pintarRejilla()};
+$('quitar').onclick=()=>{const a=A();if(!a||est.sel<0)return;apuntar();a.fotogramas.splice(est.sel,1);est.sel=Math.min(est.sel,a.fotogramas.length-1);est.capa=est.sel>=0&&libre()?a.fotogramas[est.sel].length-1:-1;est.frame=Math.max(0,est.sel);cambio();pintarTira();pintarRejilla()};
+$('vaciar').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();A().fotogramas=[];est.sel=-1;est.capa=-1;est.frame=0;cambio();todo()});
 $('fpsMenos').onclick=()=>{const a=A();if(!a)return;apuntar();a.fps=Math.max(1,Math.round(a.fps)-1);cambio();pintarControles()};
 $('fpsMas').onclick=()=>{const a=A();if(!a)return;apuntar();a.fps=Math.min(60,Math.round(a.fps)+1);cambio();pintarControles()};
 $('bucle').onchange=e=>{const a=A();if(!a)return;apuntar();a.bucle=e.target.checked;est.frame=0;cambio()};
@@ -306,17 +459,19 @@ $('nombre').onchange=e=>{
   apuntar();const o={};for(const k in d.animaciones)o[k===viejo?nuevo:k]=d.animaciones[k];d.animaciones=o;est.anim=nuevo;cambio();todo();
 };
 $('nombre').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-$('dup').onclick=()=>{const d=D();if(!A())return;apuntar();let n=est.anim+'_copia',k=1;while(d.animaciones[n])n=est.anim+'_copia'+(++k);d.animaciones[n]=copia(A());est.anim=n;cambio();todo()};
-$('borrarAnim').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();delete D().animaciones[est.anim];est.anim=Object.keys(D().animaciones)[0]||null;est.sel=-1;cambio();todo()});
-$('play').onclick=()=>{est.play=!est.play;if(est.play){est.sel=-1;pintarTira()}pintarPlay()};
-function paso(dx){const a=A();if(!a||!a.fotogramas.length)return;est.play=false;est.frame=(est.frame+dx+a.fotogramas.length)%a.fotogramas.length;est.sel=est.frame;pintarTira();pintarPlay()}
+$('dup').onclick=()=>{const d=D();if(!A())return;apuntar();let n=est.anim+'_copia',k=1;while(d.animaciones[n])n=est.anim+'_copia'+(++k);d.animaciones[n]=copia(A());est.anim=n;est.sel=-1;est.capa=-1;cambio();todo()};
+$('borrarAnim').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();delete D().animaciones[est.anim];est.anim=Object.keys(D().animaciones)[0]||null;est.sel=-1;est.capa=-1;cambio();todo()});
+$('play').onclick=()=>{est.play=!est.play;if(est.play){est.sel=-1;est.capa=-1;pintarTira()}pintarPlay()};
+function paso(dx){const a=A();if(!a||!a.fotogramas.length)return;est.play=false;est.frame=(est.frame+dx+a.fotogramas.length)%a.fotogramas.length;est.sel=est.frame;est.capa=libre()?a.fotogramas[est.sel].length-1:-1;pintarTira();pintarPlay()}
 $('atras').onclick=()=>paso(-1);$('adelante').onclick=()=>paso(1);
-$('fondo').onclick=()=>{est.fondo=(est.fondo+1)%3;$('escena').className=['','claro','cuadros'][est.fondo]};
-$('menos').onclick=()=>{est.tc=Math.max(40,est.tc-12);pintarRejilla()};
-$('mas').onclick=()=>{est.tc=Math.min(160,est.tc+12);pintarRejilla()};
+$('fondo').onclick=()=>{est.fondo=(est.fondo+1)%3;$('escena').className=['','claro','cuadros'][est.fondo];for(const m of marcos)m.cv.parentElement.classList.toggle('claro',est.fondo===1)};
+$('menos').onclick=()=>{if(libre()){est.zoom=Math.max(-3,est.zoom-1)}else est.tc=Math.max(40,est.tc-12);pintarRejilla()};
+$('mas').onclick=()=>{if(libre()){est.zoom=Math.min(6,est.zoom+1)}else est.tc=Math.min(160,est.tc+12);pintarRejilla()};
 $('ocultarVacias').onchange=e=>{est.ocultar=e.target.checked;pintarRejilla()};
-$('deshacer').onclick=()=>{const h=historia[est.hoja];if(!h||!h.length)return;datos[est.hoja]=JSON.parse(h.pop());const d=D();if(!d.animaciones[est.anim])est.anim=Object.keys(d.animaciones)[0]||null;est.sel=-1;est.frame=0;cambio();todo()};
-$('restaurar').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();datos[est.hoja]=base(est.hoja);est.anim=Object.keys(D().animaciones)[0]||null;est.sel=-1;cambio();todo();aviso('Restaurado como en el juego')});
+$('deshacer').onclick=()=>{const h=historia[est.hoja];if(!h||!h.length)return;datos[est.hoja]=JSON.parse(h.pop());const d=D();if(!d.animaciones[est.anim])est.anim=Object.keys(d.animaciones)[0]||null;
+  const a=A();if(!a||est.sel>=a.fotogramas.length){est.sel=-1;est.capa=-1}else if(est.sel>=0&&libre())est.capa=Math.min(est.capa,a.fotogramas[est.sel].length-1);
+  est.frame=Math.max(0,est.sel);cambio();todo()};
+$('restaurar').onclick=e=>confirmar(e.currentTarget,()=>{apuntar();datos[est.hoja]=base(est.hoja);est.anim=Object.keys(D().animaciones)[0]||null;est.sel=-1;est.capa=-1;cambio();todo();aviso('Restaurado como en el juego')});
 function rejillaCambio(){
   const h=H();const c=Math.max(1,Math.min(64,+$('cols').value||1)),f=Math.max(1,Math.min(64,+$('filas').value||1));
   if(c===h.columnas&&f===h.filas)return;
@@ -340,9 +495,10 @@ $('archivo').onchange=async e=>{
   const hid=previo?id+'_subida':id;
   const g=adivinar(img);
   const h={id:hid,nombre:'Subida: '+f.name.slice(0,40),imagen:'res://assets/sprites/'+hid+'.png',columnas:g[0],filas:g[1],img,custom:true};
-  hojas[hid]=h;medir(h);
+  hojas[hid]=h;
   if(!datos[hid])datos[hid]={columnas:h.columnas,filas:h.filas,animaciones:{},t:0};
-  else{h.columnas=datos[hid].columnas;h.filas=datos[hid].filas;medir(h)}
+  else{h.columnas=datos[hid].columnas;h.filas=datos[hid].filas}
+  medir(h);
   if(!lsSet('bt-img-'+hid,{src,nombre:h.nombre}))aviso('Imagen grande: no se recordará al recargar');
   const lista=lsGet('bt-propias')||[];if(!lista.includes(hid)){lista.push(hid);lsSet('bt-propias',lista)}
   pintarHojas();elegirHoja(hid);$('hoja').value=hid;cambio();
@@ -353,9 +509,12 @@ function adivinar(img){
   if(img.height<=128)return [Math.max(1,Math.round(img.width/img.height)),1];
   return [1,1];
 }
+let anchoLibre=0;
+new ResizeObserver(()=>{const w=$('libre').clientWidth;if(libre()&&w&&Math.abs(w-anchoLibre)>40){anchoLibre=w;pintarLibre()}}).observe($('libre'));
 
 // ---------- vista previa ----------
-const lz=$('lienzo'),cx=lz.getContext('2d');let ult=0,acum=0;
+const lz=$('lienzo'),cx=lz.getContext('2d');let ult=0,acum=0,finT=0;
+const vista={esc:1};
 function bucle(t){
   const dt=Math.min(0.25,(t-ult)/1000||0);ult=t;
   const a=A(),h=H();
@@ -365,18 +524,28 @@ function bucle(t){
   cx.clearRect(0,0,W,Hh);
   const hay=a&&a.fotogramas.length;
   $('vacio').hidden=!!hay||!a;
-  if(!a){$('info').textContent='Sin secuencias';}
+  $('vacio').textContent=libre(h)?'Toca efectos de la hoja para crear esta secuencia.':'Toca fotogramas de la hoja para crear esta secuencia.';
+  if(!a)$('info').textContent='Sin secuencias';
   if(hay){
     const n=a.fotogramas.length;
-    if(est.play){acum+=dt;const p=1/Math.max(0.1,a.fps);while(acum>=p){acum-=p;if(est.frame+1<n)est.frame++;else if(a.bucle)est.frame=0;else{est.frame=n-1;acum=0;if(!bucle.fin)bucle.fin=t;if(t-bucle.fin>700){est.frame=0;bucle.fin=0}}}}
+    if(est.play){acum+=dt;const p=1/Math.max(0.1,a.fps);while(acum>=p){acum-=p;if(est.frame+1<n)est.frame++;else if(a.bucle)est.frame=0;else{est.frame=n-1;acum=0;if(!finT)finT=t;if(t-finT>700){est.frame=0;finT=0}}}}
     if(est.frame>=n)est.frame=0;
-    const [sx,sy,w,hh]=celda(h,a.fotogramas[est.frame]);
-    const esc=Math.max(1,Math.floor(Math.min((W*0.9)/w,(Hh*0.86)/hh)));
     cx.imageSmoothingEnabled=false;
-    const dx=Math.round((W-w*esc)/2),dy=Math.round(Hh-hh*esc-Hh*0.06);
-    cx.fillStyle=est.fondo===1?'#0002':'#0006';cx.beginPath();cx.ellipse(W/2,dy+hh*esc-2*dpr,w*esc*0.28,6*dpr,0,0,7);cx.fill();
-    cx.drawImage(h.img,sx,sy,w,hh,dx,dy,w*esc,hh*esc);
-    $('info').textContent=(est.frame+1)+' / '+n+' · celda '+a.fotogramas[est.frame]+' · ×'+esc;
+    if(libre(h)){
+      const [mx,my]=caja(a);
+      const esc=Math.max(1,Math.floor(Math.min((W*0.9)/(mx*2),(Hh*0.86)/(my*2))));vista.esc=esc;
+      const ox=Math.round(W/2),oy=Math.round(Hh/2),f=a.fotogramas[est.frame];
+      pintarCapas(cx,h,f,ox,oy,esc);
+      if(!est.play&&est.sel===est.frame&&est.capa>=0&&f[est.capa]){const p=f[est.capa];cx.strokeStyle='#ff8a3d';cx.lineWidth=2*dpr;cx.setLineDash([6*dpr,4*dpr]);cx.strokeRect(ox+(p.dx-Math.floor(p.w/2))*esc,oy+(p.dy-Math.floor(p.h/2))*esc,p.w*esc,p.h*esc);cx.setLineDash([])}
+      $('info').textContent=(est.frame+1)+' / '+n+' · '+f.length+(f.length===1?' capa':' capas')+' · ×'+esc;
+    }else{
+      const [sx,sy,w,hh]=celda(h,a.fotogramas[est.frame]);
+      const esc=Math.max(1,Math.floor(Math.min((W*0.9)/w,(Hh*0.86)/hh)));vista.esc=esc;
+      const dx=Math.round((W-w*esc)/2),dy=Math.round(Hh-hh*esc-Hh*0.06);
+      cx.fillStyle=est.fondo===1?'#0002':'#0006';cx.beginPath();cx.ellipse(W/2,dy+hh*esc-2*dpr,w*esc*0.28,6*dpr,0,0,7);cx.fill();
+      cx.drawImage(h.img,sx,sy,w,hh,dx,dy,w*esc,hh*esc);
+      $('info').textContent=(est.frame+1)+' / '+n+' · celda '+a.fotogramas[est.frame]+' · ×'+esc;
+    }
     const tira=$('tira').children;for(let k=0;k<tira.length;k++)tira[k].classList.toggle('ahora',k===est.frame&&est.play);
   }else if(a)$('info').textContent='';
   requestAnimationFrame(bucle);
@@ -386,12 +555,12 @@ function bucle(t){
 async function iniciar(){
   for(const h of HOJAS){const img=await cargarImagen(h.src);hojas[h.id]={...h,img,custom:false};delete hojas[h.id].src;medir(hojas[h.id])}
   for(const id of (lsGet('bt-propias')||[])){
-    const g=lsGet('bt-img-'+id);if(!g)continue;
+    const g=lsGet('bt-img-'+id);if(!g||hojas[id])continue;
     try{const img=await cargarImagen(g.src);hojas[id]={id,nombre:g.nombre,imagen:'res://assets/sprites/'+id+'.png',columnas:1,filas:1,img,custom:true}}catch(e){}
   }
   for(const id in hojas){
     const l=lsGet('bt-datos-'+id);
-    datos[id]=l&&l.animaciones?l:base(id);
+    datos[id]=l&&l.animaciones?{...l,animaciones:sanear(l.animaciones,hojas[id],(l.columnas||1)*(l.filas||1))}:base(id);
     if(hojas[id].custom){hojas[id].columnas=datos[id].columnas||1;hojas[id].filas=datos[id].filas||1;medir(hojas[id])}
   }
   const u=lsGet('bt-ultima');est.hoja=hojas[u]?u:'heroe_poses';
@@ -412,24 +581,29 @@ async function conectar(){
     db=d;
     const subir=new Set();
     for(const s of snap.docs){
-      const v=s.data();if(!v||!hojas[s.id]||typeof v.animaciones!=='object')continue;
+      const v=s.data(),h=hojas[s.id];if(!v||!h||typeof v.animaciones!=='object'||!v.animaciones)continue;
       const loc=datos[s.id];
       if(!loc.t||(+v.t||0)>loc.t){
-        datos[s.id]={columnas:+v.columnas||hojas[s.id].columnas,filas:+v.filas||hojas[s.id].filas,animaciones:sanear(v.animaciones,(+v.columnas||1)*(+v.filas||1)),t:+v.t||0};
-        if(hojas[s.id].custom){hojas[s.id].columnas=datos[s.id].columnas;hojas[s.id].filas=datos[s.id].filas;medir(hojas[s.id])}
+        const c=+v.columnas||h.columnas||1,f=+v.filas||h.filas||1;
+        datos[s.id]={columnas:c,filas:f,animaciones:sanear(v.animaciones,h,c*f),t:+v.t||0};
+        if(h.custom){h.columnas=c;h.filas=f;medir(h)}
         lsSet('bt-datos-'+s.id,datos[s.id]);
       }else if(loc.t>(+v.t||0))subir.add(s.id);
     }
     for(const id in datos)if(datos[id].t&&!snap.docs.some(s=>s.id===id))subir.add(id);
     for(const id of subir){cola[id]=cola[id]||{};await escribir(id)}
     if(!D().animaciones[est.anim])est.anim=Object.keys(D().animaciones)[0]||null;
+    est.sel=-1;est.capa=-1;
     todo();estado('ok','Guardado en tu cuenta');
   }catch(e){clearTimeout(reloj);estado('error','Sin conexión: guardado en este dispositivo')}
 }
-function sanear(an,total){
-  const o={};
+function sanear(an,h,total){
+  const o={},num=v=>Math.round(+v)||0;
   for(const k in an){const a=an[k],n=limpio(k);if(!n||!a||!Array.isArray(a.fotogramas))continue;
-    o[n]={fotogramas:a.fotogramas.map(x=>Math.floor(+x)).filter(x=>x>=0&&x<total),fps:Math.min(60,Math.max(0.1,+a.fps||10)),bucle:!!a.bucle}}
+    let fotos;
+    if(libre(h))fotos=a.fotogramas.filter(Array.isArray).map(f=>f.filter(p=>p&&typeof p==='object').map(p=>({x:num(p.x),y:num(p.y),w:Math.max(1,num(p.w)),h:Math.max(1,num(p.h)),dx:num(p.dx),dy:num(p.dy)}))).filter(f=>f.length);
+    else fotos=a.fotogramas.map(x=>Math.floor(+x)).filter(x=>x>=0&&x<total);
+    o[n]={fotogramas:fotos,fps:Math.min(60,Math.max(0.1,+a.fps||10)),bucle:!!a.bucle}}
   return o;
 }
 iniciar();
