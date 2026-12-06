@@ -3,7 +3,44 @@ extends Node
 
 signal cambio_estado
 
-const ELEMENTOS := ["fuego", "viento"]
+## Los 15 elementos del lore. Base: fuego, agua, viento, tierra. Alterados: rayo, curación, sonido, metal.
+## Fusiones: vapor (fuego+agua), magma (fuego+tierra), gravedad (tierra+viento), hielo (agua+viento).
+## Especiales: luz, oscuridad, cósmico.
+const ELEMENTOS := ["fuego", "agua", "viento", "tierra", "rayo", "curacion", "sonido", "metal",
+	"vapor", "magma", "gravedad", "hielo", "luz", "oscuridad", "cosmico"]
+const NOMBRES := {"fuego": "Fuego", "agua": "Agua", "viento": "Viento", "tierra": "Tierra", "rayo": "Rayo",
+	"curacion": "Curación", "sonido": "Sonido", "metal": "Metal", "vapor": "Vapor", "magma": "Magma",
+	"gravedad": "Gravedad", "hielo": "Hielo", "luz": "Luz", "oscuridad": "Oscuridad", "cosmico": "Cósmico"}
+## Complemento para los nombres que inventa la Iluminación sin IA ("Cortina de sombras").
+const COMPLEMENTO := {"fuego": "de fuego", "agua": "de agua", "viento": "de viento", "tierra": "de tierra", "rayo": "de rayos",
+	"curacion": "de sanación", "sonido": "de sonido", "metal": "de acero", "vapor": "de vapor", "magma": "de magma",
+	"gravedad": "de gravedad", "hielo": "de hielo", "luz": "de luz", "oscuridad": "de sombras", "cosmico": "de estrellas"}
+const CATEGORIAS := {
+	"Base": ["fuego", "agua", "viento", "tierra"],
+	"Alterado": ["rayo", "curacion", "sonido", "metal"],
+	"Fusión": ["vapor", "magma", "gravedad", "hielo"],
+	"Especial": ["luz", "oscuridad", "cosmico"],
+}
+## Peso de cada categoría en la ruleta de afinidad: los especiales son los más raros.
+const PESO_CATEGORIA := {"Base": 4.0, "Alterado": 2.5, "Fusión": 2.0, "Especial": 1.0}
+## Nombres de las técnicas básicas: neutra, lado, arriba, abajo.
+const TECNICAS_BASE := {
+	"fuego": ["Bola de fuego", "Embestida ígnea", "Cortina de llamas", "Oleada ígnea"],
+	"agua": ["Esfera de agua", "Embestida de marea", "Cortina de géiseres", "Oleada de manantial"],
+	"viento": ["Cuchilla de viento", "Embestida de viento", "Cortina de vendaval", "Oleada de viento"],
+	"tierra": ["Roca lanzada", "Embestida de roca", "Muralla de pilares", "Oleada sísmica"],
+	"rayo": ["Orbe eléctrico", "Embestida relámpago", "Cortina de rayos", "Descarga rasante"],
+	"curacion": ["Orbe vital", "Embestida de savia", "Pilares de sanación", "Oleada sanadora"],
+	"sonido": ["Pulso sónico", "Embestida resonante", "Columna de resonancia", "Ola de eco"],
+	"metal": ["Sierra de acero", "Embestida de acero", "Pilares de hierro", "Oleada de cuchillas"],
+	"vapor": ["Núcleo de vapor", "Embestida de niebla", "Cortina de chorros", "Oleada de nubes"],
+	"magma": ["Orbe de magma", "Embestida volcánica", "Pilares de lava", "Oleada de erupciones"],
+	"gravedad": ["Singularidad", "Embestida gravitatoria", "Columna de escombros", "Oleada aplastante"],
+	"hielo": ["Orbe de hielo", "Embestida de escarcha", "Cortina de cristales", "Oleada glacial"],
+	"luz": ["Motas de luz", "Embestida radiante", "Muralla de escudos", "Oleada de luz"],
+	"oscuridad": ["Esfera del vacío", "Embestida sombría", "Cortina de agujas", "Oleada de sombras"],
+	"cosmico": ["Orbe nebular", "Embestida astral", "Lluvia de meteoros", "Oleada de estrellas"],
+}
 const RANURAS := ["neutro", "lado", "arriba", "abajo"]
 const XP_POR_NIVEL := 50
 const COSTE_FORJA := 30
@@ -11,10 +48,23 @@ const RUTA_GUARDADO := "user://belatross.json"
 
 const COLORES := {
 	"fuego": Color(1.0, 0.55, 0.15),
+	"agua": Color(0.2, 0.62, 1.0),
 	"viento": Color(0.55, 1.0, 0.8),
+	"tierra": Color(0.74, 0.54, 0.32),
+	"rayo": Color(0.45, 0.62, 1.0),
+	"curacion": Color(0.6, 0.95, 0.55),
+	"sonido": Color(0.76, 0.79, 0.86),
+	"metal": Color(0.58, 0.67, 0.8),
+	"vapor": Color(0.86, 0.88, 0.92),
+	"magma": Color(1.0, 0.32, 0.12),
+	"gravedad": Color(0.72, 0.42, 1.0),
+	"hielo": Color(0.7, 0.92, 1.0),
+	"luz": Color(1.0, 0.88, 0.5),
+	"oscuridad": Color(0.52, 0.36, 0.7),
+	"cosmico": Color(0.42, 0.5, 0.95),
 }
 
-var xp := {"fuego": 60, "viento": 60}  # la demo empieza con XP para probar la forja
+var xp := xp_inicial()  # la demo empieza con XP para probar la forja
 var elemento_activo := "fuego"
 var tecnicas := {}  # elemento -> ranura -> receta (Dictionary)
 var api_key := ""
@@ -51,9 +101,50 @@ func _ready() -> void:
 	cargar()
 
 
+static func xp_inicial() -> Dictionary:
+	var d := {}
+	for e in ELEMENTOS:
+		d[e] = 60
+	return d
+
+
+func nombre(elemento: String) -> String:
+	return NOMBRES.get(elemento, elemento.capitalize())
+
+
+func categoria(elemento: String) -> String:
+	for c in CATEGORIAS:
+		if elemento in CATEGORIAS[c]:
+			return c
+	return ""
+
+
+## Efecto propio de cada elemento: quemadura, empuje, perforar, congelar, aturdir, atraer o curar.
+func efecto_de(elemento: String) -> String:
+	match elemento:
+		"fuego":
+			return "quemadura"
+		"viento":
+			return "empuje"
+	return Estilos.de(elemento).get("efecto", "ninguno")
+
+
 func _tecnicas_base() -> void:
-	tecnicas = {
-		"fuego": {
+	tecnicas = {}
+	var formas := {"neutro": "proyectil", "lado": "embestida", "arriba": "cortina", "abajo": "oleada"}
+	for e in ELEMENTOS:
+		if e == "fuego" or e == "viento":
+			continue
+		tecnicas[e] = {}
+		for i in RANURAS.size():
+			var ranura: String = RANURAS[i]
+			tecnicas[e][ranura] = Receta.validar({"nombre": TECNICAS_BASE[e][i], "elemento": e, "forma": formas[ranura], "ranura": ranura,
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": efecto_de(e), "arma": "ninguna"})
+	_tecnicas_fuego_viento()
+
+
+func _tecnicas_fuego_viento() -> void:
+	tecnicas["fuego"] = {
 			"neutro": Receta.validar({"nombre": "Bola de fuego", "elemento": "fuego", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
 			"lado": Receta.validar({"nombre": "Embestida ígnea", "elemento": "fuego", "forma": "embestida", "ranura": "lado",
@@ -62,8 +153,8 @@ func _tecnicas_base() -> void:
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
 			"abajo": Receta.validar({"nombre": "Oleada ígnea", "elemento": "fuego", "forma": "oleada", "ranura": "abajo",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
-		},
-		"viento": {
+		}
+	tecnicas["viento"] = {
 			"neutro": Receta.validar({"nombre": "Cuchilla de viento", "elemento": "viento", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 1, "velocidad": 3, "duracion": 1, "efecto": "perforar", "arma": "ninguna"}),
 			"lado": Receta.validar({"nombre": "Embestida de viento", "elemento": "viento", "forma": "embestida", "ranura": "lado",
@@ -72,8 +163,7 @@ func _tecnicas_base() -> void:
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
 			"abajo": Receta.validar({"nombre": "Oleada de viento", "elemento": "viento", "forma": "oleada", "ranura": "abajo",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
-		},
-	}
+		}
 
 
 func mejora(elemento: String, nodo: String) -> int:
@@ -191,7 +281,7 @@ func cargar() -> void:
 
 
 func borrar_partida() -> void:
-	xp = {"fuego": 60, "viento": 60}
+	xp = xp_inicial()
 	afinidad = ""
 	piel = 0
 	mejoras = {}
