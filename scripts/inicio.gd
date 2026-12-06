@@ -155,13 +155,32 @@ func _personaje() -> void:
 	fc.add_child(_codigo)
 	fc.add_child(UI.boton("Cargar", _cargar_codigo))
 	der.add_child(fc)
+	var fs := HBoxContainer.new()
+	fs.add_theme_constant_override("separation", 4)
+	var mh := UI.boton("Mis hojas", _mis_hojas)
+	mh.add_theme_font_size_override("font_size", 10)
+	fs.add_child(mh)
 	var sig := UI.boton("Siguiente", _ruleta)
 	sig.add_theme_font_size_override("font_size", 10)
-	der.add_child(sig)
+	sig.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fs.add_child(sig)
+	der.add_child(fs)
 	_ver_piel()
 	_ver_pelo()
 	_elegir_ojos(Datos.color_ojos)
 	sig.grab_focus()
+
+
+var mis_hojas: Control
+
+
+func _mis_hojas() -> void:
+	mis_hojas = preload("res://scripts/mis_hojas.gd").new()
+	mis_hojas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mis_hojas.cerrar.connect(func():
+		mis_hojas.queue_free()
+		mis_hojas = null)
+	add_child(mis_hojas)
 
 
 func _muestra(col: Color, al_pulsar: Callable) -> Button:

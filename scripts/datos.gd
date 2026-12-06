@@ -95,6 +95,16 @@ const MEJORA_MAX := 3
 const MEJORA_POR_NIVEL := 0.15
 var mejoras := {}
 
+## Hojas PNG propias que el jugador carga desde su dispositivo ("Mis hojas"), por categoría del Creador.
+## Se guardan en user://hojas/<capa>.png (en la web, en el almacenamiento del navegador) ya pasadas a la
+## rejilla del héroe (celdas de 72 px, 12 columnas). [capa, nombre, orden de pintado].
+const CAPAS_HOJA := [["espalda", "Espalda", -1], ["cuerpo", "Cuerpo", 0], ["pies", "Pies", 2], ["pantalon", "Pantalón", 1],
+	["top", "Top interior", 3], ["pecho", "Pecho", 3], ["cinturon", "Cinturón", 3], ["brazos", "Brazos", 3],
+	["encima", "Sobre encima", 3], ["cara", "Cara", 0], ["pelo", "Pelo", 4], ["casco", "Casco", 5],
+	["cabeza", "Acc. cabeza", 5], ["arma", "Arma", 6]]
+var hojas := {}  # capa -> {"tenir": bool, "color": "rrggbb"}
+signal hojas_cambiadas
+
 var piel := 0
 var piel_libre := ""  # tono de piel elegido a mano en el Creador (RRGGBB); "" = el tono de PIELES[piel]
 var color_ojos: Color = COLORES_OJOS[0]
@@ -513,13 +523,76 @@ func codigo_personaje() -> String:
 	return "BT1.%s.%s.%s.%s" % [p, pelo, color_pelo.to_html(false), color_ojos.to_html(false)]
 
 
+func ruta_hoja(capa: String) -> String:
+	return "user://hojas/%s.png" % capa
+
+
+## Guarda una hoja PNG para una capa. Admite rejillas de 72 o 64 px con cualquier número de columnas:
+## cada celda N pasa a la celda N de la rejilla del héroe (las de 64 px, centradas y apoyadas en el suelo).
+## La imagen no se retoca: se conservan sus colores y su transparencia. Devuelve "" o el motivo del error.
+func guardar_hoja(capa: String, bytes: PackedByteArray) -> String:
+	if not CAPAS_HOJA.any(func(c): return c[0] == capa):
+		return "Categoría desconocida"
+	var img := Image.new()
+	if img.load_png_from_buffer(bytes) != OK:
+		return "No es un PNG válido"
+	img.convert(Image.FORMAT_RGBA8)
+	var w := img.get_width()
+	var h := img.get_height()
+	var cs := 0
+	if w % 72 == 0 and h % 72 == 0:
+		cs = 72
+	elif w % 64 == 0 and h % 64 == 0:
+		cs = 64
+	if cs == 0:
+		return "Medidas %dx%d: la hoja debe ser una rejilla de celdas de 72 o 64 px" % [w, h]
+	var cols := w / cs
+	var n := cols * (h / cs)
+	var filas := maxi(12, ceili(n / 12.0))
+	var out := Image.create(72 * 12, 72 * filas, false, Image.FORMAT_RGBA8)
+	var dx := (72 - cs) / 2
+	var dy := 72 - cs
+	for i in n:
+		out.blit_rect(img, Rect2i((i % cols) * cs, (i / cols) * cs, cs, cs), Vector2i((i % 12) * 72 + dx, (i / 12) * 72 + dy))
+	DirAccess.make_dir_recursive_absolute("user://hojas")
+	if out.save_png(ruta_hoja(capa)) != OK:
+		return "No se pudo guardar la hoja"
+	var antes: Dictionary = hojas.get(capa, {})
+	hojas[capa] = {"tenir": bool(antes.get("tenir", capa == "cuerpo")), "color": str(antes.get("color", "c44628"))}
+	guardar()
+	hojas_cambiadas.emit()
+	return ""
+
+
+func textura_hoja(capa: String) -> Texture2D:
+	if not hojas.has(capa) or not FileAccess.file_exists(ruta_hoja(capa)):
+		return null
+	var img := Image.load_from_file(ruta_hoja(capa))
+	return ImageTexture.create_from_image(img) if img else null
+
+
+func quitar_hoja(capa: String) -> void:
+	hojas.erase(capa)
+	if FileAccess.file_exists(ruta_hoja(capa)):
+		DirAccess.remove_absolute(ruta_hoja(capa))
+	guardar()
+	hojas_cambiadas.emit()
+
+
+func ajustar_hoja(capa: String, clave: String, valor) -> void:
+	if hojas.has(capa):
+		hojas[capa][clave] = valor
+		guardar()
+		hojas_cambiadas.emit()
+
+
 func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
-			"mochila": mochila, "equipo": equipo}))
+			"mochila": mochila, "equipo": equipo, "hojas": hojas}))
 
 
 func cargar() -> void:
@@ -552,6 +625,11 @@ func cargar() -> void:
 	api_key = str(d.get("api_key", ""))
 	modelo = str(d.get("modelo", modelo))
 	piel = clampi(int(d.get("piel", 0)), 0, PIELES.size() - 1)
+	hojas = {}
+	if d.get("hojas") is Dictionary:
+		for c in d["hojas"]:
+			if d["hojas"][c] is Dictionary and FileAccess.file_exists(ruta_hoja(c)):
+				hojas[c] = {"tenir": bool(d["hojas"][c].get("tenir", false)), "color": str(d["hojas"][c].get("color", "c44628"))}
 	piel_libre = str(d.get("piel_libre", ""))
 	if piel_libre != "" and not Color.html_is_valid(piel_libre):
 		piel_libre = ""

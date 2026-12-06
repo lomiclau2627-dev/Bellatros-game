@@ -122,7 +122,7 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 
 ## Pone (o quita, con hoja null) una capa alineada con la hoja del cuerpo, teñida de un color.
 ## Va como hija del cuerpo: hereda su escala al aplastarse y sigue su animación fotograma a fotograma.
-func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0) -> void:
+func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0, tenir: bool = true) -> void:
 	if capas.has(nombre):
 		capas[nombre].queue_free()
 		capas.erase(nombre)
@@ -134,12 +134,13 @@ func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0) -
 	c.offset = cuerpo.offset
 	c.flip_h = cuerpo.flip_h
 	c.z_index = orden
-	var sh := Shader.new()
-	sh.code = SHADER_TINTE
-	var m := ShaderMaterial.new()
-	m.shader = sh
-	m.set_shader_parameter("tinte", color)
-	c.material = m
+	if tenir:
+		var sh := Shader.new()
+		sh.code = SHADER_TINTE
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.set_shader_parameter("tinte", color)
+		c.material = m
 	cuerpo.add_child(c)
 	capas[nombre] = c
 	if not cuerpo.frame_changed.is_connected(_sincronizar_capas):

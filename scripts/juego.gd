@@ -80,6 +80,7 @@ func _ready() -> void:
 	# antes de jugar: personalización y ruleta
 	var inicio = preload("res://scripts/inicio.gd").new()
 	inicio.empezar.connect(_poner_piel)
+	Datos.hojas_cambiadas.connect(_poner_piel)
 	Datos.cambio_estado.connect(_vestir)
 	add_child(inicio)
 
@@ -88,10 +89,36 @@ func _poner_piel() -> void:
 	heroe.poner_piel(Datos.tonos_piel())
 	heroe.poner_capa("ojos", load("res://assets/sprites/ojos.png"), Datos.color_ojos, Datos.ORDEN_CAPA["ojos"])
 	var hoja: Texture2D = null
-	if Datos.pelo != "":
+	if Datos.pelo != "" and not Datos.hojas.has("pelo"):
 		hoja = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
 	heroe.poner_capa("pelo", hoja, Datos.color_pelo, Datos.ORDEN_CAPA["pelo"])
+	_poner_hojas()
 	_vestir()
+
+
+## Hojas propias del jugador (Mis hojas): el cuerpo cambia la hoja del héroe; las demás van por capas.
+func _poner_hojas() -> void:
+	if heroe == null or heroe.cuerpo == null:
+		return
+	var cuerpo_propio: Texture2D = Datos.textura_hoja("cuerpo")
+	var clave_cuerpo := "propio" if cuerpo_propio else "base"
+	if cuerpo_propio or heroe.get_meta("hoja_cuerpo", "base") != "base":
+		var anim := heroe.cuerpo.animation
+		var fot := heroe.cuerpo.frame
+		heroe.cuerpo.sprite_frames = heroe._frames_de(cuerpo_propio if cuerpo_propio else load("res://assets/sprites/heroe_poses.png"))
+		heroe.cuerpo.play(anim)
+		heroe.cuerpo.frame = fot
+		heroe.set_meta("hoja_cuerpo", clave_cuerpo)
+	var usar_piel: bool = cuerpo_propio == null or bool(Datos.hojas.get("cuerpo", {}).get("tenir", true))
+	heroe._mat_destello.set_shader_parameter("usar_piel", usar_piel)
+	for c in Datos.CAPAS_HOJA:
+		if c[0] == "cuerpo":
+			continue
+		var h: Dictionary = Datos.hojas.get(c[0], {})
+		var tex: Texture2D = Datos.textura_hoja(c[0]) if not h.is_empty() else null
+		if tex == null and not heroe.capas.has("hoja_" + c[0]):
+			continue
+		heroe.poner_capa("hoja_" + c[0], tex, Color.html(str(h.get("color", "ffffff"))), c[2], bool(h.get("tenir", false)))
 
 
 ## Pone sobre el héroe la ropa y la armadura equipadas (cabeza, torso, piernas y pies).
