@@ -64,8 +64,19 @@ func _probar() -> void:
 		await _esperar(5)
 		_ok(c.animation == h.cuerpo.animation and c.frame == h.cuerpo.frame, "el pelo sigue al cuerpo en %s:%d" % [h.cuerpo.animation, h.cuerpo.frame])
 	_cap("juego_pelo")
+	# el equipo puesto se ve encima del cuerpo y se quita al desequiparlo
 	Datos.pelo = ""
 	juego._poner_piel()
+	Datos.equipo = {}
+	Datos.mochila = ["yelmo_vigia", "cota_cuero", "grebas_hierro", "botas_runicas"]
+	for k in 4:
+		Datos.equipar(0)
+	await _esperar(5)
+	_ok(h.capas.has("eq_cabeza") and h.capas.has("eq_torso") and h.capas.has("eq_piernas") and h.capas.has("eq_pies"), "se ven yelmo, cota, grebas y botas")
+	_cap("equipo")
+	Datos.quitar("cabeza")
+	await _esperar(2)
+	_ok(not h.capas.has("eq_cabeza"), "al quitar el yelmo desaparece")
 	_ok(not h.capas.has("pelo"), "sin pelo quita la capa")
 	print("FIN fallos=", fallos)
 	get_tree().quit(1 if fallos else 0)

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creador de personajes</title>
+<style>
+/* VOICE  a game's character screen: playful, compact, built for a thumb
+   IDEA   the dressing room before a fight: the hero on a lit plinth, the wardrobe as a rack of layers
+   PICTURE the animated hero, large and pixel-sharp, on a lit stage with a floor shadow
+   COLOUR night violet ground (the demo's), amber for what is selected, one cold stage light
+   TYPE   Pixelify Sans for titles, system sans for controls
+   LAYOUT phone: stage on top, layers below; wide: stage left, layers right */
+:root{color-scheme:dark;--bg:#120d1f;--panel:#1d1630;--line:#33284d;--ink:#f3e9ff;--soft:#b9abd3;--amber:#f4a63a;--stage:#26315a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px);color:var(--amber)}
+h2{font-size:20px}
+.top{padding:18px max(4vw,14px) 6px}
+.top p{margin:4px 0 0;color:var(--soft);font-size:15px}
+main{display:grid;gap:16px;padding:10px max(4vw,14px) 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.escena{position:sticky;top:12px}}
+.escena{background:radial-gradient(120% 90% at 50% 20%,#3a4a86 0%,var(--stage) 45%,#151a33 100%);border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.lienzo{position:relative;aspect-ratio:1/1;max-height:62vh;margin:0 auto;width:100%}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.si{border-color:var(--amber);color:var(--amber)}
+.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.chips button{flex:none;scroll-snap-align:start;font-size:14px;min-height:40px}
+.capas{display:grid;gap:8px}
+.capa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.capa.vacia{opacity:.78}
+.capa b{font-size:15px}
+.capa small{display:block;color:var(--soft);font-size:13px}
+.capa .ojo{width:52px;padding:0;font-size:13px}
+.capa .mas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.capa select{flex:1 1 140px}
+input[type=color]{width:52px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--panel);padding:2px}
+.muestras{display:flex;gap:4px;flex-wrap:wrap}
+.muestras button{width:30px;min-height:30px;height:30px;padding:0;border-radius:50%}
+label.subir{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:2px dashed var(--line);border-radius:10px;font-size:14px;color:var(--soft);cursor:pointer}
+label.subir input{display:none}
+.salida{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.salida code{font-size:18px;color:var(--amber);overflow-wrap:anywhere}
+.nota{color:var(--soft);font-size:14px;margin:0}
+.hoja img{width:100%;image-rendering:pixelated;background:#0c0916;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.lienzo{animation:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+</head><body>
+<header class="top"><h1>Creador de personajes</h1><p>Viste a tu héroe por capas, tiñe cada una y llévalo a la demo con un código.</p></header>
+<main>
+<section class="escena" aria-label="Vista previa">
+  <div class="lienzo"><canvas id="cv" width="72" height="72"></canvas></div>
+  <div class="chips" id="anims" role="group" aria-label="Animación"></div>
+  <div class="fila"><button id="girar">Girar</button><button id="pausa">Pausa</button><span class="nota" id="info"></span></div>
+</section>
+<section style="display:grid;gap:14px">
+  <div><h2>Capas</h2><p class="nota">De abajo arriba, como se pintan. El cuerpo es tu personaje base.</p></div>
+  <div class="capas" id="capas"></div>
+  <div class="salida">
+    <h2>Llevar a la demo</h2>
+    <code id="codigo"></code>
+    <div class="fila"><button id="copiar">Copiar código</button><a href="https://claude.ai/artifact/URgGojVp17ocuPyR3uB9SL" style="color:var(--amber)">Abrir la demo</a></div>
+    <p class="nota">En la demo, en «Crea tu personaje», pega el código y pulsa Cargar. El código lleva la piel, el peinado y su color.</p>
+  </div>
+  <details class="salida hoja"><summary><b>Hoja del personaje (todas las poses)</b></summary>
+    <p class="nota">Todas las capas juntas sobre la rejilla de poses del héroe (72×72, 12 columnas). Mantén pulsada la imagen para guardarla.</p>
+    <img id="hoja" alt="Hoja con todas las poses del personaje">
+    <button id="jsonb">Copiar configuración (JSON)</button>
+  </details>
+</section>
+</main>
+<script>/*DATOS*/</script>
+<script>
+{
+const C=72, COLS=12;
+const PIELES=[["Original",["#f5f5fb","#c8c8ce","#96969c"]],["Clara",["#ffe4d0","#ecc2a6","#c4947a"]],["Trigueña",["#ecc69e","#d2a47c","#a67858"]],["Morena",["#c68e66","#a4704e","#7a5038"]],["Oscura",["#865c42","#6a4632","#4c3024"]]];
+const COLORES=["#28201e","#6e4226","#e2ba60","#c44628","#ececf0","#466ed2","#e26aaa","#50aa64","#8c5ad2","#1e1e28"];
+// piezas propias de cada capa (las del equipo del RPG): capa -> [[id, nombre], ...]
+const PIEZAS={casco:[["","Nada"],["capucha","Capucha"],["yelmo","Yelmo"]],pecho:[["","Nada"],["torso","Túnica"]],pantalon:[["","Nada"],["piernas","Calzas"]],pies:[["","Nada"],["pies","Botas"]]};
+const PELOS=[["","Sin pelo"],["corto","Corto"],["largo","Largo"],["coleta","Coleta"],["punta","De punta"],["mono","Moño"]];
+// orden de pintado (de abajo arriba)
+const CAPAS=[["espalda","Accesorio de espalda"],["cuerpo","Cuerpo"],["pies","Pies"],["pantalon","Pantalón"],["top","Top interior"],["pecho","Pecho"],["cinturon","Cinturón"],["brazos","Brazos"],["encima","Sobre encima"],["cara","Detalle de cara"],["pelo","Pelo"],["casco","Casco"],["cabeza","Accesorio de cabeza"],["arma","Arma"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const est={piel:0,anim:"quieto",giro:false,pausa:false,capas:{}};
+for(const [id] of CAPAS)est.capas[id]={pieza:"",color:id==="pelo"?"#c44628":"#466ed2",visible:true,tenir:true};
+est.capas.pelo.pieza="coleta";est.capas.pecho.pieza="torso";est.capas.pecho.color="#7a4e2c";est.capas.pantalon.pieza="piernas";est.capas.pantalon.color="#60684a";est.capas.pies.pieza="pies";est.capas.pies.color="#3c3446";
+try{const g=JSON.parse(localStorage.getItem("bt-creador")||"null");if(g&&g.capas){est.piel=g.piel|0;for(const id in g.capas)if(est.capas[id]&&!String(g.capas[id].pieza).startsWith("subida"))Object.assign(est.capas[id],g.capas[id])}}catch(e){}
+const subidas={}; // id de capa -> {nombre, img}
+const imgs={};
+function cargar(src){return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})}
+function datosDe(img){const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const x=c.getContext("2d");x.drawImage(img,0,0);return x.getImageData(0,0,img.width,img.height)}
+// teñido: los 4 grises (luz, medio, sombra, contorno) pasan al color elegido, como en el juego
+function tenir(src,col){const d=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height),p=d.data,[r,g,b]=hex(col);
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=Math.max(p[i],p[i+1],p[i+2])/255;let c;
+    if(l>.85)c=[r+(255-r)*.38,g+(255-g)*.38,b+(255-b)*.38];else if(l>.58)c=[r,g,b];else if(l>.3)c=[r*.62,g*.62,b*.62];else c=[r*.16+13,g*.16+10,b*.16+18];
+    p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2]}return d}
+// piel: los grises claros del cuerpo cambian a los tres tonos elegidos (el mismo sombreador del juego)
+function pielDe(src,i){if(i===0)return src;const d=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height),p=d.data,t=PIELES[i][1].map(hex);
+  for(let k=0;k<p.length;k+=4){if(!p[k+3])continue;const mx=Math.max(p[k],p[k+1],p[k+2])/255,mn=Math.min(p[k],p[k+1],p[k+2])/255;if(mx-mn>=.05)continue;
+    let c=null;if(mx>.88)c=t[0];else if(mx>.70)c=t[1];else if(mx>.50)c=t[2];else if(mx>.30)c=t[2].map(v=>v*.7);if(c){p[k]=c[0];p[k+1]=c[1];p[k+2]=c[2]}}return d}
+const cache={};
+function hojaCapa(id){const c=est.capas[id];if(!c.visible)return null;
+  let fuente=null,clave="";
+  if(id==="cuerpo"){fuente=imgs.cuerpo;clave="cuerpo"+est.piel}
+  else if(id==="pelo"&&c.pieza&&!c.pieza.startsWith("subida")){fuente=imgs.pelos[c.pieza];clave="pelo"+c.pieza+c.color}
+  else if(PIEZAS[id]&&c.pieza&&imgs.equipo[c.pieza]){fuente=imgs.equipo[c.pieza];clave="eq"+id+c.pieza+c.color}
+  else if(c.pieza==="subida"&&subidas[id]){fuente=subidas[id].img;clave="sub"+id+subidas[id].nombre+c.color+c.tenir}
+  if(!fuente)return null;
+  if(cache[id]&&cache[id].clave===clave)return cache[id].cv;
+  const base=datosDe(fuente);const d=id==="cuerpo"?pielDe(base,est.piel):(c.tenir?tenir(base,c.color):base);
+  const cv=document.createElement("canvas");cv.width=d.width;cv.height=d.height;cv.getContext("2d").putImageData(d,0,0);
+  cache[id]={clave,cv};return cv}
+const cv=$("cv"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;
+let f=0,t0=0;
+function pintarCelda(ctx,celda,dx,dy){for(const [id] of CAPAS){const h=hojaCapa(id);if(!h)continue;const cols=Math.floor(h.width/C);if(celda>=cols*Math.floor(h.height/C))continue;
+  ctx.drawImage(h,(celda%cols)*C,Math.floor(celda/cols)*C,C,C,dx,dy,C,C)}}
+function bucle(t){const a=DATOS.anims[est.anim]||DATOS.anims.quieto;const fps=Math.min(a.fps||8,30),n=a.fotogramas.length;
+  if(!est.pausa&&t-t0>1000/Math.max(fps,1)){t0=t;f=(f+1)%n}if(f>=n)f=0;
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,C,C);
+  x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(36,67,12,2.5,0,0,7);x.fill();
+  if(est.giro){x.setTransform(-1,0,0,1,C,0)}
+  pintarCelda(x,a.fotogramas[f],0,0);
+  $("info").textContent=est.anim+" · "+(f+1)+"/"+n;
+  requestAnimationFrame(bucle)}
+function guardar(){try{localStorage.setItem("bt-creador",JSON.stringify({piel:est.piel,capas:est.capas}))}catch(e){}}
+function codigo(){const p=est.capas.pelo;const pelo=p.visible&&p.pieza&&!p.pieza.startsWith("subida")?p.pieza:"";return "BT1."+est.piel+"."+pelo+"."+p.color.slice(1)}
+function salida(){$("codigo").textContent=codigo();guardar();
+  const h=document.createElement("canvas");h.width=C*COLS;h.height=C*12;const hx=h.getContext("2d");for(let i=0;i<COLS*12;i++)pintarCelda(hx,i,(i%COLS)*C,Math.floor(i/COLS)*C);
+  try{$("hoja").src=h.toDataURL("image/png")}catch(e){}}
+let tSalida=0;function cambio(){clearTimeout(tSalida);tSalida=setTimeout(salida,250);pintarCapas()}
+function muestras(id){return '<div class="muestras">'+COLORES.map(c=>`<button aria-label="Color ${c}" data-col="${id}" data-v="${c}" style="background:${c}"></button>`).join("")+"</div>"}
+function pintarCapas(){
+  $("capas").innerHTML=CAPAS.map(([id,nombre])=>{const c=est.capas[id];let opciones="",desc="";
+    if(id==="cuerpo"){opciones=PIELES.map((p,i)=>`<option value="${i}" ${i===est.piel?"selected":""}>Piel ${esc(p[0])}</option>`).join("");desc=PIELES[est.piel][0]}
+    else{const ops=id==="pelo"?PELOS:(PIEZAS[id]||[["","Nada"]]);opciones=ops.map(([v,n])=>`<option value="${v}" ${c.pieza===v?"selected":""}>${esc(n)}</option>`).join("");
+      if(subidas[id])opciones+=`<option value="subida" ${c.pieza==="subida"?"selected":""}>Subida: ${esc(subidas[id].nombre)}</option>`;
+      desc=c.pieza==="subida"&&subidas[id]?subidas[id].nombre:(ops.find(o=>o[0]===c.pieza)||["","Nada"])[1]}
+    const vacia=id!=="cuerpo"&&!c.pieza;
+    return `<div class="capa ${vacia?"vacia":""}"><button class="ojo" data-ojo="${id}" aria-label="Mostrar u ocultar ${esc(nombre)}">${c.visible?"Ver":"Off"}</button>
+      <div><b>${esc(nombre)}</b><small>${esc(desc)}</small></div>
+      ${id==="cuerpo"?"":`<input type="color" value="${c.color}" data-color="${id}" aria-label="Color de ${esc(nombre)}">`}
+      <div class="mas"><select data-pieza="${id}" aria-label="Pieza de ${esc(nombre)}">${opciones}</select>
+      ${id==="cuerpo"?"":`<label class="subir">Subir hoja<input type="file" accept="image/png" data-subir="${id}"></label>`}
+      ${id==="cuerpo"?"":muestras(id)}</div></div>`}).join("")}
+$("capas").addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.pieza){const id=t.dataset.pieza;if(id==="cuerpo")est.piel=+t.value;else est.capas[id].pieza=t.value;cambio()}
+  if(t.dataset.color){est.capas[t.dataset.color].color=t.value;cambio()}
+  if(t.dataset.subir&&t.files[0]){const id=t.dataset.subir,fl=t.files[0];const u=URL.createObjectURL(fl);cargar(u).then(img=>{subidas[id]={nombre:fl.name.slice(0,30),img};est.capas[id].pieza="subida";cambio()}).catch(()=>{$("info").textContent="No se pudo leer esa imagen"})}});
+$("capas").addEventListener("input",e=>{const t=e.target;if(t.dataset.color){est.capas[t.dataset.color].color=t.value;clearTimeout(tSalida);tSalida=setTimeout(()=>{salida();pintarCapas()},300)}});
+$("capas").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ojo){est.capas[t.dataset.ojo].visible=!est.capas[t.dataset.ojo].visible;cambio()}
+  if(t.dataset.col){const id=t.dataset.col;est.capas[id].color=t.dataset.v;if(id==="pelo"&&!est.capas.pelo.pieza)est.capas.pelo.pieza="corto";cambio()}});
+const LISTA=["quieto","caminar","correr","golpe1_1","golpe1_2","golpe1_3","golpe2_1","golpe2_2","golpe2_3","golpe3_1","golpe3_2","golpe3_3","tecnica","tec_cortina","tec_oleada","tec_embestida","salto_completo","dano","morir"].filter(n=>DATOS.anims[n]);
+const NOMBRES={quieto:"Quieto",caminar:"Caminar",correr:"Correr",golpe1_1:"Puño 1",golpe1_2:"Puño 2",golpe1_3:"Puño 3",golpe2_1:"Patada 1",golpe2_2:"Patada 2",golpe2_3:"Patada 3",golpe3_1:"Arriba 1",golpe3_2:"Arriba 2",golpe3_3:"Arriba 3",tecnica:"Técnica",tec_cortina:"Cortina",tec_oleada:"Oleada",tec_embestida:"Embestida",salto_completo:"Salto",dano:"Daño",morir:"Caer"};
+function pintarAnims(){$("anims").innerHTML=LISTA.map(n=>`<button data-a="${n}" class="${n===est.anim?"si":""}" aria-pressed="${n===est.anim}">${NOMBRES[n]||n}</button>`).join("")}
+$("anims").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;est.anim=b.dataset.a;f=0;pintarAnims()});
+$("girar").onclick=()=>{est.giro=!est.giro};
+$("pausa").onclick=()=>{est.pausa=!est.pausa;$("pausa").textContent=est.pausa?"Seguir":"Pausa";if(est.pausa){f=(f+1)%(DATOS.anims[est.anim].fotogramas.length)}};
+async function copiar(txt,b){try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(e){b.textContent="Mantén pulsado el texto para copiar"}setTimeout(()=>b.textContent=b.dataset.t,1600)}
+$("copiar").dataset.t="Copiar código";$("copiar").onclick=e=>copiar(codigo(),e.currentTarget);
+$("jsonb").dataset.t="Copiar configuración (JSON)";$("jsonb").onclick=e=>copiar(JSON.stringify({version:1,codigo:codigo(),piel:est.piel,capas:est.capas},null,1),e.currentTarget);
+(async()=>{imgs.cuerpo=await cargar(DATOS.cuerpo);imgs.pelos={};for(const p in DATOS.pelos)imgs.pelos[p]=await cargar(DATOS.pelos[p]);imgs.equipo={};for(const p in DATOS.equipo)imgs.equipo[p]=await cargar(DATOS.equipo[p]);
+  pintarAnims();pintarCapas();salida();requestAnimationFrame(bucle)})();
+}
+</script>
+</body></html>

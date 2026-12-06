@@ -80,6 +80,7 @@ func _ready() -> void:
 	# antes de jugar: personalización y ruleta
 	var inicio = preload("res://scripts/inicio.gd").new()
 	inicio.empezar.connect(_poner_piel)
+	Datos.cambio_estado.connect(_vestir)
 	add_child(inicio)
 
 
@@ -88,7 +89,28 @@ func _poner_piel() -> void:
 	var hoja: Texture2D = null
 	if Datos.pelo != "":
 		hoja = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
-	heroe.poner_capa("pelo", hoja, Datos.color_pelo, 2)
+	heroe.poner_capa("pelo", hoja, Datos.color_pelo, Datos.ORDEN_CAPA["pelo"])
+	_vestir()
+
+
+## Pone sobre el héroe la ropa y la armadura equipadas (cabeza, torso, piernas y pies).
+func _vestir() -> void:
+	if heroe == null or heroe.cuerpo == null:
+		return
+	for hueco in ["cabeza", "torso", "piernas", "pies"]:
+		var id: String = str(Datos.equipo.get(hueco, ""))
+		var aspecto = Datos.ASPECTO.get(id)
+		var hoja: Texture2D = null
+		var color := Color.WHITE
+		if aspecto != null:
+			hoja = load("res://assets/sprites/equipo/%s.png" % aspecto[0])
+			color = aspecto[1]
+		# solo se rehace la capa si ha cambiado lo que lleva puesto
+		var clave := id
+		if heroe.get_meta("eq_" + hueco, "-") == clave:
+			continue
+		heroe.set_meta("eq_" + hueco, clave)
+		heroe.poner_capa("eq_" + hueco, hoja, color, Datos.ORDEN_CAPA[hueco])
 	if _elem_inicial != "":
 		Datos.elemento_activo = _elem_inicial
 		Datos.cambio_estado.emit()

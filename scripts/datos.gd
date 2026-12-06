@@ -274,6 +274,20 @@ const OBJETOS := {
 	"anillo_vigia": {"nombre": "Anillo del vigía", "hueco": "anillo", "rareza": "rara", "bonos": {"fuerza": 2, "agilidad": 1}},
 	"colmillo_fenrak": {"nombre": "Colmillo de Fenrak", "hueco": "amuleto", "rareza": "legendaria", "bonos": {"fuerza": 3, "agilidad": 3, "vigor": 3}},
 }
+## Cómo se ve cada objeto puesto: capa de assets/sprites/equipo/ (tools/equipo_propio.py) y su color.
+## Amuletos y anillos no se ven sobre el cuerpo.
+const ASPECTO := {
+	"capucha_lana": ["capucha", Color8(150, 120, 84)],
+	"yelmo_vigia": ["yelmo", Color8(168, 172, 184)],
+	"tunica_lana": ["torso", Color8(176, 150, 110)],
+	"cota_cuero": ["torso", Color8(122, 78, 44)],
+	"calzas_pastor": ["piernas", Color8(96, 104, 70)],
+	"grebas_hierro": ["piernas", Color8(140, 144, 156)],
+	"botas_nieve": ["pies", Color8(220, 226, 236)],
+	"botas_runicas": ["pies", Color8(98, 72, 160)],
+}
+## Orden de las capas sobre el cuerpo (más alto, más encima).
+const ORDEN_CAPA := {"piernas": 1, "pies": 2, "torso": 3, "pelo": 4, "cabeza": 5}
 var mochila: Array = []  # ids de objetos
 var equipo := {}  # hueco -> id
 
