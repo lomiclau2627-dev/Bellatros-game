@@ -83,7 +83,7 @@ func _probar() -> void:
 	for i in 12:
 		if e.muerto:
 			break
-		h._atacar()
+		h._atacar(1)
 		await _esperar(0.45)
 	await _esperar(0.5)
 	_ok(Datos.xp_pj == Datos.XP_ENEMIGO, "vencer a un bandido da %d XP de nivel (xp=%d)" % [Datos.XP_ENEMIGO, Datos.xp_pj])

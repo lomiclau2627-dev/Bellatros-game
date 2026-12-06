@@ -816,16 +816,18 @@ class Oleada extends Node2D:
 		_t_rastro -= delta
 		if t < dur and _t_rastro <= 0.0:
 			_t_rastro = 0.05 if Estilos.tiene(r["elemento"]) else 0.03
+			# el elemento crece según se aleja: pequeño a los pies, grande en el frente de la onda
+			var esc := lerpf(0.25, 1.6, minf(1.0, t / dur)) * randf_range(0.92, 1.08)
 			for lado in [-1, 1]:
 				var p := global_position + Vector2(lado * frente, 0)
 				if r["elemento"] == "fuego":
-					var f := VFX.anim(get_parent(), "fuego_llama", p + Vector2(0, 1), 16.0, false, randi() % 2, 4, randf_range(0.45, 0.65), true, 0.3)
+					var f := VFX.anim(get_parent(), "fuego_llama", p + Vector2(0, 1), 16.0, false, randi() % 2, 4, 0.55 * esc, true, 0.3)
 					f.flip_h = lado < 0
 				elif Estilos.tiene(r["elemento"]):
-					var f := Estilos.fx(get_parent(), r["elemento"], "suelo", p + Vector2(0, 1), false, randf_range(0.85, 1.1), true)
+					var f := Estilos.fx(get_parent(), r["elemento"], "suelo", p + Vector2(0, 1), false, esc, true)
 					f.flip_h = lado < 0
 				else:
-					var g := VFX.anim(get_parent(), "viento_corte", p + Vector2(0, -5), 24.0, false, 0, -1, 0.45)
+					var g := VFX.anim(get_parent(), "viento_corte", p + Vector2(0, -5 * esc), 24.0, false, 0, -1, 0.45 * esc)
 					g.flip_h = lado < 0
 					g.modulate = Color(0.5, 0.88, 0.82)
 					Magia.hojas(get_parent(), p + Vector2(0, -3), 1)

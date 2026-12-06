@@ -89,6 +89,39 @@ func _probar() -> void:
 		if golpes_dados < 3:
 			_fallo("combo %d solo tocó %d veces" % [tipo, golpes_dados])
 		b.queue_free()
+	# técnicas por dirección: la animación arranca al pulsar y el elemento sale en su fotograma de salida
+	Datos.elemento_activo = "fuego"
+	for dir in ["", "derecha", "arriba", "abajo"]:
+		await _esperar(1.2)
+		h.global_position = Vector2(300, 232)
+		h.velocity = Vector2.ZERO
+		h.mana = h.mana_max
+		if dir != "":
+			Input.action_press(dir)
+		await _pulsar("tecnica")
+		if dir != "":
+			Input.action_release(dir)
+		var nombre := String(h.cuerpo.animation)
+		var hijos: int = juego.get_child_count()
+		if h._tec_receta == null:
+			_fallo("técnica %s: salió al pulsar, sin preparación" % dir)
+		var salio_en := -1.0
+		var t := 0.0
+		while t < 1.0:
+			await get_tree().physics_frame
+			t += 1.0 / 60.0
+			if salio_en < 0.0 and h._tec_receta == null:
+				salio_en = t
+				if capturas != "":
+					await get_tree().physics_frame
+					get_viewport().get_texture().get_image().save_png("%s/%s.png" % [capturas, nombre])
+			if capturas != "" and salio_en > 0.0 and absf(t - salio_en - 0.3) < 0.01:
+				get_viewport().get_texture().get_image().save_png("%s/%s_despues.png" % [capturas, nombre])
+		print("técnica ", dir if dir != "" else "neutra", ": ", nombre, " sale a los ", snappedf(salio_en, 0.01), " s, nodos ", hijos, " -> ", juego.get_child_count())
+		if not nombre.begins_with("tec"):
+			_fallo("técnica %s sin animación de técnica (%s)" % [dir, nombre])
+		if salio_en < 0.0:
+			_fallo("técnica %s no salió" % dir)
 	# el bandido también golpea con su animación sin cortarla
 	await _esperar(0.5)
 	h.global_position = Vector2(300, 232)

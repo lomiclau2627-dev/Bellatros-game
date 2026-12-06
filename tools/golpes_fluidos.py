@@ -4,6 +4,7 @@ los golpes que Lomi montó en el Editor de sprites en 9 golpes sueltos (3 combos
 - Amplía assets/sprites/heroe_poses.png de 10 a 12 filas. Los fotogramas nuevos (120 en adelante) son
   barridos: el puño o el pie que golpea deja un trazo sólido que se estrecha hacia atrás, como en los
   juegos de lucha 2D. El cuerpo es el dibujo de Lomi sin tocar; solo se pinta el trazo detrás.
+- Escribe también las técnicas (neutra, arriba, abajo, lado) con el mismo criterio.
 - Escribe en animaciones/heroe_poses.json los golpes golpe1_1..golpe3_3 (24 fps; los fotogramas repetidos
   son pausas: anticipación, impacto que se mantiene y recuperación) y quita golpe1/2/3, que eran el combo entero.
 
@@ -27,6 +28,7 @@ BARRIDOS = {
     124: (79, (42, 36, 58, 48), (-1, 0.4), 10),    # patada lateral subiendo (combo 2, golpe 2)
     125: (89, (44, 28, 56, 40), (-1, 0.7), 12),    # gancho (combo 3, golpe 2)
     126: (100, (44, 38, 54, 50), (-1, 0), 14),     # puño cargado (combo 3, golpe 1)
+    127: (104, (44, 34, 60, 46), (-1, 0), 12),     # mano que lanza la técnica neutra
 }
 
 # 24 fps. Cada golpe: anticipación -> barrido -> impacto mantenido -> recuperación.
@@ -44,6 +46,17 @@ GOLPES = {
     'golpe3_1': [98, 98, 99, 99, 99, 126, 100, 100, 100, 100, 98],
     'golpe3_2': [98, 125, 89, 89, 89, 89, 98, 98],
     'golpe3_3': [98, 98, 101, 101, 101, 101, 102, 102, 102, 103, 103, 103, 103],
+}
+
+# Técnicas (mismo criterio): preparación, fotograma en que sale el elemento, se mantiene y vuelve a la guardia.
+# El fotograma de salida de cada una está en Heroe.SALIDA_TECNICA: ahí se lanza el efecto.
+TECNICAS = {
+    'tecnica': [81, 81, 81, 82, 82, 82, 85, 85, 127, 104, 104, 104, 104, 104, 104, 98, 98],      # neutra
+    'tecnica_arriba': [81, 81, 81, 114, 114, 110, 110, 108, 108, 107, 107, 107, 107, 107, 98, 98],
+    'tecnica_abajo': [81, 81, 81, 83, 83, 88, 88, 103, 103, 103, 103, 103, 103, 1, 1],
+    'tec_cortina': [0, 1, 1, 1, 92, 92, 92, 90, 90, 90, 90, 90, 90, 90, 98, 98],                   # arriba
+    'tec_oleada': [0, 0, 92, 92, 92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 98, 98],                           # abajo
+    'tec_embestida': [81, 81, 81, 58, 58, 59, 76, 76, 76, 76, 76, 76, 63, 63, 63, 98],             # lado
 }
 
 
@@ -106,7 +119,7 @@ def main():
     anims = datos['animaciones']
     for viejo in ('golpe1', 'golpe2', 'golpe3'):
         anims.pop(viejo, None)
-    for nombre, fotos in GOLPES.items():
+    for nombre, fotos in list(GOLPES.items()) + list(TECNICAS.items()):
         anims[nombre] = {'fotogramas': fotos, 'fps': float(FPS), 'bucle': False}
     datos['animaciones'] = dict(sorted(anims.items()))
     json.dump(datos, open(JSON, 'w'), indent=1, ensure_ascii=False)

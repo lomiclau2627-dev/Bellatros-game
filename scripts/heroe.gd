@@ -21,6 +21,9 @@ var _cola_ataque := 0.0  # golpe pedido durante otro: sale en cuanto se puede en
 var _tipo_pedido := 1
 var _t_impacto := -1.0  # cuenta atrás hasta el fotograma que golpea
 var _dur_golpe := 0.0
+var _t_lanzar := -1.0  # cuenta atrás hasta que sale la técnica
+var _tec_receta = null
+var _tec_ranura := "neutro"
 var _t_ataque := 0.0
 var _t_combo := 0.0
 var _t_tecnica := 0.0
@@ -45,6 +48,9 @@ var _t_bajar := 0.0  # dejándose caer de una plataforma
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
 ## Fotogramas en los que el golpe toca: los barridos (120+) y los que ya llevan trazo dibujado.
+## Fotograma de cada animación de técnica en el que sale el elemento.
+const SALIDA_TECNICA := {"tecnica": 127, "tecnica_arriba": 107, "tecnica_abajo": 103,
+	"tec_cortina": 90, "tec_oleada": 1, "tec_embestida": 76}
 ## Empuje al enemigo por golpe: los dos primeros lo dejan a tiro para encadenar, el remate lo lanza.
 const EMPUJE_COMBO := [0.0, 45.0, 60.0, 210.0]
 const IMPACTOS := [120, 121, 122, 123, 124, 125, 126, 70, 74, 101]
@@ -71,13 +77,13 @@ const ANIMS_HEROE := {
 	"golpe3_1": [[98, 98, 99, 99, 99, 126, 100, 100, 100, 100, 98], 24.0, false],
 	"golpe3_2": [[98, 125, 89, 89, 89, 89, 98, 98], 24.0, false],
 	"golpe3_3": [[98, 98, 101, 101, 101, 101, 102, 102, 102, 103, 103, 103, 103], 24.0, false],
-	"tecnica": [[41, 42, 42], 14.0, false],
-	"tecnica_arriba": [[21, 22, 22], 14.0, false],
-	"tecnica_abajo": [[23, 19, 19], 14.0, false],
+	"tecnica": [[81, 81, 81, 82, 82, 82, 85, 85, 127, 104, 104, 104, 104, 104, 104, 98, 98], 24.0, false],
+	"tecnica_arriba": [[81, 81, 81, 114, 114, 110, 110, 108, 108, 107, 107, 107, 107, 107, 98, 98], 24.0, false],
+	"tecnica_abajo": [[81, 81, 81, 83, 83, 88, 88, 103, 103, 103, 103, 103, 103, 1, 1], 24.0, false],
 	# técnicas por dirección: de la postura neutra a brazos en alto / agachado / lanzado hacia delante
-	"tec_cortina": [[0, 92, 90], 12.0, false],
-	"tec_oleada": [[0, 1], 14.0, false],
-	"tec_embestida": [[57, 10], 16.0, false],
+	"tec_cortina": [[0, 1, 1, 1, 92, 92, 92, 90, 90, 90, 90, 90, 90, 90, 98, 98], 24.0, false],
+	"tec_oleada": [[0, 0, 92, 92, 92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 98, 98], 24.0, false],
+	"tec_embestida": [[81, 81, 81, 58, 58, 59, 76, 76, 76, 76, 76, 76, 63, 63, 63, 98], 24.0, false],
 	"carga": [[31], 1.0, false],
 	"guardia": [[35], 1.0, false],
 	"dano": [[37], 1.0, false],
@@ -227,6 +233,10 @@ func _physics_process(delta: float) -> void:
 	if _cola_ataque > 0.0 and _puede_encadenar():
 		_cola_ataque = 0.0
 		_atacar(_tipo_pedido)
+	if _t_lanzar > 0.0:
+		_t_lanzar -= delta
+		if _t_lanzar <= 0.0:
+			_soltar_tecnica()
 	if _t_impacto > 0.0:
 		_t_impacto -= delta
 		if _t_impacto <= 0.0:
@@ -482,8 +492,34 @@ func _tecnica() -> void:
 				_:
 					anim("tecnica", true)
 	_t_tecnica = maxf(_t_tecnica, duracion_anim(cuerpo.animation))
+	# el elemento sale en el fotograma de salida de la animación, no al pulsar
+	_tec_receta = receta
+	_tec_ranura = ranura
+	_t_lanzar = maxf(_tiempo_salida(String(cuerpo.animation)), 0.001)
+	aplastar(Vector2(0.95, 1.05), _t_lanzar)
+
+
+## Segundos hasta el fotograma en que sale la técnica (Heroe.SALIDA_TECNICA); si no está, a un tercio.
+func _tiempo_salida(nombre: String) -> float:
+	if not anims.has(nombre):
+		return 0.1
+	var fotos: Array = anims[nombre][0]
+	var fps: float = anims[nombre][1]
+	var salida: int = SALIDA_TECNICA.get(nombre, -1)
+	for i in fotos.size():
+		if int(fotos[i]) == salida:
+			return i / fps
+	return fotos.size() / 3.0 / fps
+
+
+func _soltar_tecnica() -> void:
+	if muerto or _tec_receta == null:
+		return
+	var receta = _tec_receta
+	_tec_receta = null
 	estela(Datos.COLORES[receta["elemento"]])
-	Magia.lanzar(self, receta, ranura)
+	aplastar(Vector2(1.1, 0.93), 0.12)
+	Magia.lanzar(self, receta, _tec_ranura)
 
 
 func embestir(duracion: float, velocidad: float) -> void:
@@ -500,6 +536,8 @@ func levantarse() -> void:
 	_t_ataque = 0.0
 	_t_tecnica = 0.0
 	_t_embestida = 0.0
+	_t_lanzar = -1.0
+	_tec_receta = null
 	anim("quieto", true)
 	var tw := cuerpo.create_tween().set_loops(6)
 	tw.tween_property(cuerpo, "modulate:a", 0.35, 0.12)
