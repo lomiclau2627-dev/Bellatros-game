@@ -28,6 +28,16 @@ Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta pri
 - Sin clave de API funciona un **intérprete básico** por palabras clave, así la Forja sirve sin conexión.
 - Con clave de la API de Claude (campo en la Forja), la llamada se hace con el modelo `claude-opus-5-5`. En una versión publicada la clave debe ir en un servidor propio, nunca dentro del juego.
 
+## Editor de sprites (secuencias de animación)
+
+Herramienta web táctil para elegir fotogramas de una hoja y montar secuencias (nombre, fps, bucle) con vista previa: https://claude.ai/artifact/ViiEJ1To5XDV12yyWugu5i
+
+- Cada hoja guarda sus secuencias en `animaciones/<hoja>.json` (fotogramas contados de izquierda a derecha y de arriba abajo, desde 0).
+- `scripts/secuencias.gd` lee esos archivos. El héroe y los bandidos usan `animaciones/heroe_poses.json`: una secuencia con el mismo nombre que una del código la sustituye.
+- `Secuencias.sprite_frames(ruta)` crea un `SpriteFrames` con todas las secuencias de cualquier hoja.
+- **Todos los efectos** (`assets/efectos/todos_efectos.png`): las 13 hojas de efectos de Lomi en una sola (fuego, agua, viento, rayo, curación, sonido, metal, vapor, magma, gravedad, hielo, oscuridad y cósmico). En el editor se toca un efecto para usarlo, o se recorta a mano, y cada fotograma puede llevar varias capas para mezclar efectos. Se guarda en `animaciones/todos_efectos.json` con recortes libres y el juego monta las capas al cargar.
+- El editor se construye con `python3 tools/editor_sprites/construir.py`.
+
 ## Estructura
 
 - `scripts/juego.gd`: monta el nivel (fondo por capas, suelo, plataformas, luces, bandidos).
