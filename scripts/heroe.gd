@@ -77,7 +77,8 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	anims = ANIMS_HEROE
+	# las secuencias del Editor de sprites (animaciones/heroe_poses.json) sustituyen a las de la tabla
+	anims = Secuencias.mezclar(ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
@@ -85,6 +86,33 @@ func _ready() -> void:
 	_luz_personaje()
 	Datos.cambio_estado.connect(_actualizar_aura)
 	_actualizar_aura()
+	Datos.cambio_estado.connect(aplicar_atributos)
+	Datos.subio_nivel.connect(_subir_nivel)
+	aplicar_atributos()
+	vida = vida_max
+	mana = minf(mana, mana_max)
+
+
+## Vida y maná máximos según nivel y atributos (Vigor y Espíritu).
+func aplicar_atributos() -> void:
+	var antes := vida_max
+	vida_max = Datos.vida_max_pj()
+	if vida_max > antes:
+		vida += vida_max - antes
+	vida = mini(vida, vida_max)
+	mana_max = Datos.mana_max_pj()
+	mana = minf(mana, mana_max)
+	cambio_barras.emit()
+
+
+func _subir_nivel(n: int) -> void:
+	aplicar_atributos()
+	vida = vida_max
+	mana = mana_max
+	estela(Color(1, 0.85, 0.4))
+	VFX.estallido(get_parent(), global_position + Vector2(0, -24), Color(1, 0.88, 0.45), 26, 110)
+	get_tree().call_group("hud", "aviso", "¡Nivel %d!  +%d puntos (Menú > Inventario)" % [n, Datos.PUNTOS_POR_NIVEL])
+	cambio_barras.emit()
 
 
 func _luz_personaje() -> void:
@@ -108,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, FRENO * delta)
 		move_and_slide()
 		return
-	mana = min(mana_max, mana + 7.0 * delta)
+	mana = min(mana_max, mana + 7.0 * Datos.regen_mana() * delta)
 	cambio_barras.emit()
 	_invulnerable -= delta
 	_t_ataque -= delta
@@ -172,8 +200,11 @@ func _physics_process(delta: float) -> void:
 			VFX.estallido(mundo, global_position + Vector2(0, -24), Datos.COLORES[Datos.elemento_activo], 12, 90)
 			if Datos.elemento_activo == "fuego":
 				VFX.anim(mundo, "fuego_vortice", global_position + Vector2(0, -24), 16.0, false, 0, -1, 1.2, false, 0.5)
-			else:
+			elif Datos.elemento_activo == "viento":
 				VFX.anim(mundo, "viento_rafaga", global_position + Vector2(0, -6), 20.0, false, 0, -1, 1.0)
+			else:
+				Estilos.cambio(mundo, global_position + Vector2(0, -24), Datos.elemento_activo)
+			get_tree().call_group("hud", "aviso", Datos.nombre(Datos.elemento_activo))
 
 	if _t_embestida > 0.0:
 		velocity = Vector2(mirando * _vel_embestida, 0.0)
@@ -229,8 +260,9 @@ func _atacar() -> void:
 	if _t_ataque > 0.08:
 		return
 	_combo = (_combo % 3) + 1 if _t_combo > 0 else 1
-	_t_combo = 0.55
-	_t_ataque = 0.26 if _combo < 3 else 0.36
+	# el golpe dura lo que su animación (hecha en el Editor de sprites) para que se vea entera
+	_t_ataque = maxf(0.26 if _combo < 3 else 0.36, duracion_anim("golpe%d" % _combo))
+	_t_combo = _t_ataque + 0.3
 	anim("golpe%d" % _combo, true)
 	if _combo == 3:
 		estela(Datos.COLORES[Datos.elemento_activo])
@@ -247,6 +279,13 @@ func _atacar() -> void:
 		efecto = arma_receta["efecto"]
 		color = Datos.COLORES[arma_receta["elemento"]]
 		Magia.tajo_arma(self, _combo)
+	# atributos: con arma cuenta la Fuerza; el combo de magia sin arma, el Poder. La Agilidad da críticos.
+	if arma_receta != null:
+		dano = int(round(dano * Datos.mult_fuerza()))
+	else:
+		dano = int(round(dano * Datos.mult_poder()))
+	if randf() < Datos.prob_critico():
+		dano = int(round(dano * 1.5))
 	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -alcance, -38), Vector2(alcance, 34))
 	var golpeados := Magia.danar_en(mundo, rect, dano, global_position, 90.0 + _combo * 40.0, color, efecto, elem)
 	VFX.estallido(mundo, global_position + Vector2(mirando * 22, -24), color, 4 + _combo * 2, 80, 0.25, 1.6)
@@ -256,10 +295,13 @@ func _atacar() -> void:
 		var t: AnimatedSprite2D
 		if elem == "fuego":
 			t = VFX.anim(mundo, "fuego_chorro", p, 28.0, false, 0, -1, 0.7 + _combo * 0.15, false, 0.35)
-		else:
+		elif elem == "viento":
 			t = VFX.anim(mundo, "viento_corte", p, 26.0, false, 0, -1, 0.5 + _combo * 0.12)
-		t.flip_h = mirando < 0
-		t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
+		else:
+			t = Estilos.trazo_de(mundo, elem, p, mirando, _combo, 0.8 + _combo * 0.12)
+		if t:
+			t.flip_h = mirando < 0
+			t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
 	if golpeados > 0:
 		VFX.pausa_golpe(0.05 if _combo < 3 else 0.09)
 		VFX.sacudir(1.5 + _combo)
@@ -314,6 +356,7 @@ func _tecnica() -> void:
 					anim("tecnica_abajo", true)
 				_:
 					anim("tecnica", true)
+	_t_tecnica = maxf(_t_tecnica, duracion_anim(cuerpo.animation))
 	estela(Datos.COLORES[receta["elemento"]])
 	Magia.lanzar(self, receta, ranura)
 
@@ -332,5 +375,7 @@ func _al_recibir() -> void:
 func herir(dano: int, desde: Vector2) -> void:
 	if _invulnerable > 0 or muerto:
 		return
+	# la Defensa de la ropa reduce el daño
+	dano = maxi(1, int(round(dano * Datos.factor_defensa())))
 	recibir(dano, desde, 150.0, Color(1, 0.3, 0.3))
 	cambio_barras.emit()

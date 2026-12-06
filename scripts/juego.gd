@@ -23,6 +23,7 @@ var _mundo: Node2D
 var _rayos: Array = []
 var _t := 0.0
 var _mira := 40.0
+var _elem_inicial := ""
 const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 
 
@@ -34,6 +35,10 @@ func _ready() -> void:
 		if lento != null and str(lento).is_valid_float():
 			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
 			Engine.time_scale = Datos.velocidad
+		# ?elem=hielo: empieza con ese elemento (para revisar los efectos de uno en concreto)
+		var elem_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('elem')")
+		if elem_url != null and str(elem_url) in Datos.ELEMENTOS:
+			_elem_inicial = str(elem_url)
 	var tinte := CanvasModulate.new()
 	tinte.color = Color(0.96, 0.97, 1.0)
 	add_child(tinte)
@@ -76,6 +81,9 @@ func _ready() -> void:
 
 func _poner_piel() -> void:
 	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
+	if _elem_inicial != "":
+		Datos.elemento_activo = _elem_inicial
+		Datos.cambio_estado.emit()
 
 
 func _process(delta: float) -> void:
@@ -291,6 +299,8 @@ func _crear_bandido(pos: Vector2) -> void:
 func enemigo_derrotado(e: Enemigo) -> void:
 	var elem := e.ultimo_elemento
 	Datos.ganar_xp(elem, 12)
+	Datos.ganar_xp_pj(Datos.XP_ENEMIGO)
+	_soltar_botin(e.global_position)
 	heroe.mana = min(heroe.mana_max, heroe.mana + 12)
 	# orbes de experiencia que vuelan al héroe
 	for i in 5:
@@ -300,12 +310,31 @@ func enemigo_derrotado(e: Enemigo) -> void:
 		tw.tween_property(o, "global_position", o.global_position + Vector2(randf_range(-30, 30), randf_range(-40, -10)), 0.3).set_ease(Tween.EASE_OUT)
 		tw.tween_method(func(t): if is_instance_valid(heroe): o.global_position = o.global_position.lerp(heroe.global_position + Vector2(0, -24), t), 0.0, 1.0, 0.45)
 		tw.tween_callback(o.queue_free)
-	hud.aviso("+12 XP de %s" % elem)
+	hud.aviso("+12 XP de %s" % Datos.nombre(elem))
 	await get_tree().create_timer(6.0).timeout
 	if get_tree().get_nodes_in_group("enemigos").filter(func(x): return not x.muerto).size() < 4:
 		var x: float = POS_BANDIDOS.pick_random()
 		if absf(x - heroe.position.x) > 220:
 			_crear_bandido(Vector2(x, SUELO_Y - 2))
+
+
+## Botín: a veces el bandido suelta una pieza de ropa que vuela al héroe y va a la mochila.
+func _soltar_botin(pos: Vector2) -> void:
+	if randf() >= Datos.PROB_BOTIN:
+		return
+	var id := Datos.botin_aleatorio()
+	var color: Color = Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1]
+	if not Datos.dar_objeto(id):
+		hud.aviso("Mochila llena")
+		return
+	var o := VFX.halo(self, color, 0.3)
+	o.global_position = pos + Vector2(0, -24)
+	var tw := o.create_tween()
+	tw.tween_property(o, "global_position", o.global_position + Vector2(0, -30), 0.35).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(t): if is_instance_valid(heroe): o.global_position = o.global_position.lerp(heroe.global_position + Vector2(0, -24), t), 0.0, 1.0, 0.4)
+	tw.tween_callback(o.queue_free)
+	await get_tree().create_timer(0.8).timeout
+	hud.aviso("Botín: %s (%s)" % [Datos.OBJETOS[id]["nombre"], Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][0]])
 
 
 func _heroe_murio(_h) -> void:

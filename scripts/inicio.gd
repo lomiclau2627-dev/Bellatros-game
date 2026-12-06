@@ -3,7 +3,7 @@ extends CanvasLayer
 
 signal empezar
 
-const SEGMENTOS := 8  # la ruleta alterna los elementos que ya existen en el juego
+## La ruleta tiene los 15 elementos del lore; cada casilla es más ancha cuanto más común es su categoría.
 
 var _raiz: Control
 var _vista: TextureRect
@@ -106,7 +106,7 @@ func _elegir_piel(i: int) -> void:
 func _ruleta() -> void:
 	Datos.guardar()
 	_limpiar()
-	var p := UI.pantalla(self, 330, 0.82)
+	var p := UI.pantalla(self, 350, 0.82)
 	_raiz = p[0]
 	var v: VBoxContainer = p[1]
 	v.add_child(UI.etiqueta("Ruleta de afinidad", 13, UI.AMBAR))
@@ -114,25 +114,25 @@ func _ruleta() -> void:
 	fila.add_theme_constant_override("separation", 10)
 	v.add_child(fila)
 	var zona := Control.new()
-	zona.custom_minimum_size = Vector2(130, 130)
+	zona.custom_minimum_size = Vector2(150, 150)
 	fila.add_child(zona)
 	_rueda = Control.new()
-	_rueda.size = Vector2(124, 124)
+	_rueda.size = Vector2(144, 144)
 	_rueda.position = Vector2(3, 5)
 	_rueda.pivot_offset = _rueda.size / 2.0
 	_rueda.draw.connect(_dibujar_rueda)
 	zona.add_child(_rueda)
 	var flecha := Control.new()
-	flecha.size = Vector2(130, 130)
+	flecha.size = Vector2(150, 150)
 	flecha.draw.connect(func():
-		flecha.draw_colored_polygon(PackedVector2Array([Vector2(58, 0), Vector2(72, 0), Vector2(65, 14)]), UI.AMBAR)
-		flecha.draw_polyline(PackedVector2Array([Vector2(58, 0), Vector2(72, 0), Vector2(65, 14), Vector2(58, 0)]), Color(0.06, 0.03, 0.1), 1.0))
+		flecha.draw_colored_polygon(PackedVector2Array([Vector2(68, 0), Vector2(82, 0), Vector2(75, 14)]), UI.AMBAR)
+		flecha.draw_polyline(PackedVector2Array([Vector2(68, 0), Vector2(82, 0), Vector2(75, 14), Vector2(68, 0)]), Color(0.06, 0.03, 0.1), 1.0))
 	zona.add_child(flecha)
 	var der := VBoxContainer.new()
 	der.add_theme_constant_override("separation", 5)
 	der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(der)
-	var info := UI.etiqueta("La ruleta decide tu elemento afín. Empiezas con él y ganas un 50% más de experiencia de ese elemento.", 8, UI.SUAVE)
+	var info := UI.etiqueta("La ruleta decide tu elemento afín entre los 15 de Belatross. Empiezas con él y ganas un 50% más de experiencia de ese elemento. Los base salen más; los especiales (Luz, Oscuridad, Cósmico) son raros.", 8, UI.SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	info.custom_minimum_size.x = 170
 	der.add_child(info)
@@ -149,7 +149,7 @@ func _ruleta() -> void:
 	if Datos.afinidad != "":
 		# ya giró en esta partida: la ruleta queda donde cayó
 		_rueda.rotation = _angulo_para(Datos.ELEMENTOS.find(Datos.afinidad), 0.0)
-		_resultado.text = "Tu afinidad: %s" % Datos.afinidad.capitalize()
+		_resultado.text = "Tu afinidad: %s (%s)" % [Datos.nombre(Datos.afinidad), Datos.categoria(Datos.afinidad)]
 		_girar.visible = false
 		_empezar.grab_focus()
 	else:
@@ -161,31 +161,55 @@ func _elem_segmento(i: int) -> String:
 	return Datos.ELEMENTOS[i % Datos.ELEMENTOS.size()]
 
 
+func _peso(i: int) -> float:
+	return Datos.PESO_CATEGORIA[Datos.categoria(_elem_segmento(i))]
+
+
+func _peso_total() -> float:
+	var t := 0.0
+	for i in Datos.ELEMENTOS.size():
+		t += _peso(i)
+	return t
+
+
+## Ángulo (desde arriba, en radianes) donde empieza la casilla i y cuánto mide.
+func _casilla(i: int) -> Vector2:
+	var total := _peso_total()
+	var ini := 0.0
+	for k in i:
+		ini += _peso(k)
+	return Vector2(ini / total * TAU, _peso(i) / total * TAU)
+
+
 func _dibujar_rueda() -> void:
 	var c := _rueda.size / 2.0
 	var r := c.x - 2
-	var paso := TAU / SEGMENTOS
-	_rueda.draw_circle(c, r + 2, Color(0.06, 0.03, 0.1))
-	for i in SEGMENTOS:
-		var a0 := -PI / 2.0 + i * paso
+	var oscuro := Color(0.06, 0.03, 0.1)
+	_rueda.draw_circle(c, r + 2, oscuro)
+	for i in Datos.ELEMENTOS.size():
+		var cas := _casilla(i)
+		var a0 := -PI / 2.0 + cas.x
 		var pts := PackedVector2Array([c])
 		for k in 9:
-			pts.append(c + Vector2.from_angle(a0 + paso * k / 8.0) * r)
+			pts.append(c + Vector2.from_angle(a0 + cas.y * k / 8.0) * r)
 		var col: Color = Datos.COLORES[_elem_segmento(i)]
-		_rueda.draw_colored_polygon(pts, col.darkened(0.15 if i % 2 else 0.0))
-		_rueda.draw_line(c, c + Vector2.from_angle(a0) * r, Color(0.06, 0.03, 0.1), 1.0)
-		var medio := a0 + paso / 2.0
-		_rueda.draw_set_transform(c + Vector2.from_angle(medio) * r * 0.62, medio + PI / 2.0)
-		_rueda.draw_string(ThemeDB.fallback_font, Vector2(-20, 3), _elem_segmento(i).capitalize(), HORIZONTAL_ALIGNMENT_CENTER, 40, 7, Color(0.08, 0.04, 0.1))
+		_rueda.draw_colored_polygon(pts, col.darkened(0.12 if i % 2 else 0.0))
+		_rueda.draw_line(c, c + Vector2.from_angle(a0) * r, oscuro, 1.0)
+		# el nombre va a lo largo del radio, así cabe también en las casillas estrechas
+		var medio := a0 + cas.y / 2.0
+		var izquierda := cos(medio) < 0.0
+		# en la mitad izquierda se gira media vuelta para que el texto no quede del revés
+		_rueda.draw_set_transform(c + Vector2.from_angle(medio) * r * (0.94 if izquierda else 0.3), medio + (PI if izquierda else 0.0))
+		_rueda.draw_string(ThemeDB.fallback_font, Vector2(0, 2), Datos.nombre(_elem_segmento(i)), HORIZONTAL_ALIGNMENT_LEFT if not izquierda else HORIZONTAL_ALIGNMENT_RIGHT, r * 0.64, 6, oscuro)
 		_rueda.draw_set_transform(Vector2.ZERO, 0.0)
-	_rueda.draw_circle(c, 9, Color(0.06, 0.03, 0.1))
+	_rueda.draw_circle(c, 9, oscuro)
 	_rueda.draw_circle(c, 6, UI.AMBAR)
 
 
-## Rotación que deja el centro del segmento i bajo la flecha de arriba.
-func _angulo_para(i: int, vueltas: float) -> float:
-	var paso := TAU / SEGMENTOS
-	return -(i + 0.5) * paso + vueltas * TAU
+## Rotación que deja el centro de la casilla i bajo la flecha de arriba (+ un desvío dentro de la casilla).
+func _angulo_para(i: int, vueltas: float, desvio: float = 0.0) -> float:
+	var cas := _casilla(i)
+	return -(cas.x + cas.y * (0.5 + desvio)) + vueltas * TAU
 
 
 func _girar_ruleta() -> void:
@@ -193,11 +217,15 @@ func _girar_ruleta() -> void:
 		return
 	_girando = true
 	_girar.disabled = true
-	var seg := randi() % SEGMENTOS
-	var paso := TAU / SEGMENTOS
-	var final := _angulo_para(seg, 6.0) + randf_range(-0.35, 0.35) * paso
+	# sorteo con peso: las casillas anchas (elementos base) salen más que las estrechas (especiales)
+	var tirada := randf() * _peso_total()
+	var seg := 0
+	while seg < Datos.ELEMENTOS.size() - 1 and tirada >= _peso(seg):
+		tirada -= _peso(seg)
+		seg += 1
+	var final := _angulo_para(seg, 6.0, randf_range(-0.32, 0.32))
 	var tw := create_tween()
-	tw.tween_property(_rueda, "rotation", final, 3.4).from(0.0).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_rueda, "rotation", final, 3.6).from(0.0).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(_fin_giro.bind(_elem_segmento(seg)))
 
 
@@ -207,7 +235,7 @@ func _fin_giro(elem: String) -> void:
 	Datos.elemento_activo = elem
 	Datos.guardar()
 	Datos.cambio_estado.emit()
-	_resultado.text = "Tu afinidad: %s" % elem.capitalize()
+	_resultado.text = "Tu afinidad: %s (%s)" % [Datos.nombre(elem), Datos.categoria(elem)]
 	_resultado.add_theme_color_override("font_color", Datos.COLORES[elem].lightened(0.3))
 	_girar.visible = false
 	_empezar.visible = true

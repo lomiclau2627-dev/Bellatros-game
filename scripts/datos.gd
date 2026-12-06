@@ -2,8 +2,46 @@ extends Node
 ## Estado global de la partida: experiencia elemental, técnicas por ranura y configuración.
 
 signal cambio_estado
+signal subio_nivel(nivel)
 
-const ELEMENTOS := ["fuego", "viento"]
+## Los 15 elementos del lore. Base: fuego, agua, viento, tierra. Alterados: rayo, curación, sonido, metal.
+## Fusiones: vapor (fuego+agua), magma (fuego+tierra), gravedad (tierra+viento), hielo (agua+viento).
+## Especiales: luz, oscuridad, cósmico.
+const ELEMENTOS := ["fuego", "agua", "viento", "tierra", "rayo", "curacion", "sonido", "metal",
+	"vapor", "magma", "gravedad", "hielo", "luz", "oscuridad", "cosmico"]
+const NOMBRES := {"fuego": "Fuego", "agua": "Agua", "viento": "Viento", "tierra": "Tierra", "rayo": "Rayo",
+	"curacion": "Curación", "sonido": "Sonido", "metal": "Metal", "vapor": "Vapor", "magma": "Magma",
+	"gravedad": "Gravedad", "hielo": "Hielo", "luz": "Luz", "oscuridad": "Oscuridad", "cosmico": "Cósmico"}
+## Complemento para los nombres que inventa la Iluminación sin IA ("Cortina de sombras").
+const COMPLEMENTO := {"fuego": "de fuego", "agua": "de agua", "viento": "de viento", "tierra": "de tierra", "rayo": "de rayos",
+	"curacion": "de sanación", "sonido": "de sonido", "metal": "de acero", "vapor": "de vapor", "magma": "de magma",
+	"gravedad": "de gravedad", "hielo": "de hielo", "luz": "de luz", "oscuridad": "de sombras", "cosmico": "de estrellas"}
+const CATEGORIAS := {
+	"Base": ["fuego", "agua", "viento", "tierra"],
+	"Alterado": ["rayo", "curacion", "sonido", "metal"],
+	"Fusión": ["vapor", "magma", "gravedad", "hielo"],
+	"Especial": ["luz", "oscuridad", "cosmico"],
+}
+## Peso de cada categoría en la ruleta de afinidad: los especiales son los más raros.
+const PESO_CATEGORIA := {"Base": 4.0, "Alterado": 2.5, "Fusión": 2.0, "Especial": 1.0}
+## Nombres de las técnicas básicas: neutra, lado, arriba, abajo.
+const TECNICAS_BASE := {
+	"fuego": ["Bola de fuego", "Embestida ígnea", "Cortina de llamas", "Oleada ígnea"],
+	"agua": ["Esfera de agua", "Embestida de marea", "Cortina de géiseres", "Oleada de manantial"],
+	"viento": ["Cuchilla de viento", "Embestida de viento", "Cortina de vendaval", "Oleada de viento"],
+	"tierra": ["Roca lanzada", "Embestida de roca", "Muralla de pilares", "Oleada sísmica"],
+	"rayo": ["Orbe eléctrico", "Embestida relámpago", "Cortina de rayos", "Descarga rasante"],
+	"curacion": ["Orbe vital", "Embestida de savia", "Pilares de sanación", "Oleada sanadora"],
+	"sonido": ["Pulso sónico", "Embestida resonante", "Columna de resonancia", "Ola de eco"],
+	"metal": ["Sierra de acero", "Embestida de acero", "Pilares de hierro", "Oleada de cuchillas"],
+	"vapor": ["Núcleo de vapor", "Embestida de niebla", "Cortina de chorros", "Oleada de nubes"],
+	"magma": ["Orbe de magma", "Embestida volcánica", "Pilares de lava", "Oleada de erupciones"],
+	"gravedad": ["Singularidad", "Embestida gravitatoria", "Columna de escombros", "Oleada aplastante"],
+	"hielo": ["Orbe de hielo", "Embestida de escarcha", "Cortina de cristales", "Oleada glacial"],
+	"luz": ["Motas de luz", "Embestida radiante", "Muralla de escudos", "Oleada de luz"],
+	"oscuridad": ["Esfera del vacío", "Embestida sombría", "Cortina de agujas", "Oleada de sombras"],
+	"cosmico": ["Orbe nebular", "Embestida astral", "Lluvia de meteoros", "Oleada de estrellas"],
+}
 const RANURAS := ["neutro", "lado", "arriba", "abajo"]
 const XP_POR_NIVEL := 50
 const COSTE_FORJA := 30
@@ -11,10 +49,23 @@ const RUTA_GUARDADO := "user://belatross.json"
 
 const COLORES := {
 	"fuego": Color(1.0, 0.55, 0.15),
+	"agua": Color(0.2, 0.62, 1.0),
 	"viento": Color(0.55, 1.0, 0.8),
+	"tierra": Color(0.74, 0.54, 0.32),
+	"rayo": Color(0.45, 0.62, 1.0),
+	"curacion": Color(0.6, 0.95, 0.55),
+	"sonido": Color(0.76, 0.79, 0.86),
+	"metal": Color(0.58, 0.67, 0.8),
+	"vapor": Color(0.86, 0.88, 0.92),
+	"magma": Color(1.0, 0.32, 0.12),
+	"gravedad": Color(0.72, 0.42, 1.0),
+	"hielo": Color(0.7, 0.92, 1.0),
+	"luz": Color(1.0, 0.88, 0.5),
+	"oscuridad": Color(0.52, 0.36, 0.7),
+	"cosmico": Color(0.42, 0.5, 0.95),
 }
 
-var xp := {"fuego": 60, "viento": 60}  # la demo empieza con XP para probar la forja
+var xp := xp_inicial()  # la demo empieza con XP para probar la forja
 var elemento_activo := "fuego"
 var tecnicas := {}  # elemento -> ranura -> receta (Dictionary)
 var api_key := ""
@@ -51,9 +102,50 @@ func _ready() -> void:
 	cargar()
 
 
+static func xp_inicial() -> Dictionary:
+	var d := {}
+	for e in ELEMENTOS:
+		d[e] = 60
+	return d
+
+
+func nombre(elemento: String) -> String:
+	return NOMBRES.get(elemento, elemento.capitalize())
+
+
+func categoria(elemento: String) -> String:
+	for c in CATEGORIAS:
+		if elemento in CATEGORIAS[c]:
+			return c
+	return ""
+
+
+## Efecto propio de cada elemento: quemadura, empuje, perforar, congelar, aturdir, atraer o curar.
+func efecto_de(elemento: String) -> String:
+	match elemento:
+		"fuego":
+			return "quemadura"
+		"viento":
+			return "empuje"
+	return Estilos.de(elemento).get("efecto", "ninguno")
+
+
 func _tecnicas_base() -> void:
-	tecnicas = {
-		"fuego": {
+	tecnicas = {}
+	var formas := {"neutro": "proyectil", "lado": "embestida", "arriba": "cortina", "abajo": "oleada"}
+	for e in ELEMENTOS:
+		if e == "fuego" or e == "viento":
+			continue
+		tecnicas[e] = {}
+		for i in RANURAS.size():
+			var ranura: String = RANURAS[i]
+			tecnicas[e][ranura] = Receta.validar({"nombre": TECNICAS_BASE[e][i], "elemento": e, "forma": formas[ranura], "ranura": ranura,
+				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": efecto_de(e), "arma": "ninguna"})
+	_tecnicas_fuego_viento()
+
+
+func _tecnicas_fuego_viento() -> void:
+	tecnicas["fuego"] = {
 			"neutro": Receta.validar({"nombre": "Bola de fuego", "elemento": "fuego", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
 			"lado": Receta.validar({"nombre": "Embestida ígnea", "elemento": "fuego", "forma": "embestida", "ranura": "lado",
@@ -62,8 +154,8 @@ func _tecnicas_base() -> void:
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
 			"abajo": Receta.validar({"nombre": "Oleada ígnea", "elemento": "fuego", "forma": "oleada", "ranura": "abajo",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "quemadura", "arma": "ninguna"}),
-		},
-		"viento": {
+		}
+	tecnicas["viento"] = {
 			"neutro": Receta.validar({"nombre": "Cuchilla de viento", "elemento": "viento", "forma": "proyectil", "ranura": "neutro",
 				"potencia": 2, "cantidad": 1, "tamano": 1, "velocidad": 3, "duracion": 1, "efecto": "perforar", "arma": "ninguna"}),
 			"lado": Receta.validar({"nombre": "Embestida de viento", "elemento": "viento", "forma": "embestida", "ranura": "lado",
@@ -72,8 +164,211 @@ func _tecnicas_base() -> void:
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
 			"abajo": Receta.validar({"nombre": "Oleada de viento", "elemento": "viento", "forma": "oleada", "ranura": "abajo",
 				"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 1, "efecto": "empuje", "arma": "ninguna"}),
-		},
-	}
+		}
+
+
+# --- Atributos y nivel del personaje (fase 2 del diseño RPG) -------------------------------------
+## La XP de nivel (enemigos y misiones) sube el nivel; cada nivel da puntos libres para los atributos.
+## La XP elemental (arriba) sigue siendo aparte y se gasta en Meditar.
+const ATRIBUTOS := ["vigor", "fuerza", "agilidad", "poder", "espiritu"]
+const INFO_ATRIBUTO := {
+	"vigor": ["Vigor", "+10 de vida"],
+	"fuerza": ["Fuerza", "+3% daño con armas"],
+	"agilidad": ["Agilidad", "+2% crítico"],
+	"poder": ["Poder", "+3% daño de magia y técnicas"],
+	"espiritu": ["Espíritu", "+5 maná y +4% regeneración"],
+}
+const NIVEL_MAX := 10  # tope de la Llanura del Orio
+const PUNTOS_POR_NIVEL := 3
+const XP_ENEMIGO := 10
+var nivel_pj := 1
+var xp_pj := 0
+var puntos := 0
+var atributos := atributos_iniciales()
+
+
+static func atributos_iniciales() -> Dictionary:
+	var d := {}
+	for a in ATRIBUTOS:
+		d[a] = 0
+	return d
+
+
+func xp_siguiente() -> int:
+	return 40 + (nivel_pj - 1) * 30
+
+
+func ganar_xp_pj(cantidad: int) -> void:
+	if nivel_pj >= NIVEL_MAX:
+		return
+	xp_pj += cantidad
+	while nivel_pj < NIVEL_MAX and xp_pj >= xp_siguiente():
+		xp_pj -= xp_siguiente()
+		nivel_pj += 1
+		puntos += PUNTOS_POR_NIVEL
+		subio_nivel.emit(nivel_pj)
+	if nivel_pj >= NIVEL_MAX:
+		xp_pj = 0
+	cambio_estado.emit()
+	guardar()
+
+
+## Gasta un punto libre en un atributo. Devuelve true si se pudo.
+func asignar(atributo: String) -> bool:
+	if puntos <= 0 or atributo not in ATRIBUTOS:
+		return false
+	puntos -= 1
+	atributos[atributo] += 1
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Devuelve todos los puntos repartidos (gratis hasta que haya oro).
+func reiniciar_atributos() -> void:
+	for a in ATRIBUTOS:
+		puntos += atributos[a]
+		atributos[a] = 0
+	cambio_estado.emit()
+	guardar()
+
+
+## Valor total de un atributo: puntos repartidos más lo que da el equipo puesto.
+func atributo(a: String) -> int:
+	return int(atributos.get(a, 0)) + bono_equipo(a)
+
+
+# --- Ropa y equipo (fase 3 del diseño RPG) ---------------------------------------------------------
+## 6 huecos; cada objeto da atributos según su rareza. Los dibujos de la ropa llegarán de Lomi:
+## hasta entonces se muestran como iconos en el Inventario.
+const HUECOS := ["cabeza", "torso", "piernas", "pies", "amuleto", "anillo"]
+const NOMBRE_HUECO := {"cabeza": "Cabeza", "torso": "Torso", "piernas": "Piernas", "pies": "Pies", "amuleto": "Amuleto", "anillo": "Anillo"}
+## rareza -> [nombre, color, peso en el botín de los bandidos]
+const RAREZAS := {
+	"comun": ["Común", Color(0.78, 0.78, 0.82), 70.0],
+	"rara": ["Rara", Color(0.38, 0.62, 1.0), 25.0],
+	"epica": ["Épica", Color(0.74, 0.45, 1.0), 5.0],
+	"legendaria": ["Legendaria", Color(1.0, 0.8, 0.3), 0.0],
+}
+const MOCHILA_MAX := 16
+const PROB_BOTIN := 0.3  # probabilidad de que un bandido suelte algo
+## Objetos de la Llanura del Orio. bonos: atributos y "defensa" (cada punto quita un 2% del daño recibido).
+const OBJETOS := {
+	"capucha_lana": {"nombre": "Capucha de lana", "hueco": "cabeza", "rareza": "comun", "bonos": {"vigor": 2}},
+	"yelmo_vigia": {"nombre": "Yelmo del vigía", "hueco": "cabeza", "rareza": "rara", "bonos": {"vigor": 2, "defensa": 3}},
+	"tunica_lana": {"nombre": "Túnica de lana", "hueco": "torso", "rareza": "comun", "bonos": {"defensa": 3}},
+	"cota_cuero": {"nombre": "Cota de cuero curtido", "hueco": "torso", "rareza": "rara", "bonos": {"defensa": 5, "fuerza": 1}},
+	"calzas_pastor": {"nombre": "Calzas del pastor", "hueco": "piernas", "rareza": "comun", "bonos": {"agilidad": 1}},
+	"grebas_hierro": {"nombre": "Grebas de hierro", "hueco": "piernas", "rareza": "rara", "bonos": {"defensa": 4, "vigor": 1}},
+	"botas_nieve": {"nombre": "Botas de nieve", "hueco": "pies", "rareza": "comun", "bonos": {"agilidad": 2}},
+	"botas_runicas": {"nombre": "Botas rúnicas", "hueco": "pies", "rareza": "rara", "bonos": {"agilidad": 1, "espiritu": 2}},
+	"colgante_hueso": {"nombre": "Colgante de hueso", "hueco": "amuleto", "rareza": "comun", "bonos": {"poder": 1}},
+	"amuleto_escarcha": {"nombre": "Amuleto de escarcha", "hueco": "amuleto", "rareza": "epica", "bonos": {"poder": 2, "espiritu": 2, "defensa": 2}},
+	"anillo_cobre": {"nombre": "Anillo de cobre", "hueco": "anillo", "rareza": "comun", "bonos": {"fuerza": 1}},
+	"anillo_vigia": {"nombre": "Anillo del vigía", "hueco": "anillo", "rareza": "rara", "bonos": {"fuerza": 2, "agilidad": 1}},
+	"colmillo_fenrak": {"nombre": "Colmillo de Fenrak", "hueco": "amuleto", "rareza": "legendaria", "bonos": {"fuerza": 3, "agilidad": 3, "vigor": 3}},
+}
+var mochila: Array = []  # ids de objetos
+var equipo := {}  # hueco -> id
+
+
+func bono_equipo(clave: String) -> int:
+	var t := 0
+	for h in equipo:
+		var o = OBJETOS.get(equipo[h])
+		if o:
+			t += int(o["bonos"].get(clave, 0))
+	return t
+
+
+func defensa() -> int:
+	return bono_equipo("defensa")
+
+
+## Parte del daño que llega tras la Defensa (máximo un 60% de reducción).
+func factor_defensa() -> float:
+	return 1.0 - minf(0.6, defensa() * 0.02)
+
+
+## Mete un objeto en la mochila. Devuelve false si está llena.
+func dar_objeto(id: String) -> bool:
+	if not OBJETOS.has(id) or mochila.size() >= MOCHILA_MAX:
+		return false
+	mochila.append(id)
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Elige un objeto al azar para el botín de un bandido según el peso de cada rareza.
+func botin_aleatorio() -> String:
+	var total := 0.0
+	for id in OBJETOS:
+		total += RAREZAS[OBJETOS[id]["rareza"]][2]
+	var r := randf() * total
+	for id in OBJETOS:
+		r -= RAREZAS[OBJETOS[id]["rareza"]][2]
+		if r < 0.0:
+			return id
+	return "capucha_lana"
+
+
+## Pone el objeto de la posición i de la mochila; lo que hubiera en ese hueco vuelve a la mochila.
+func equipar(i: int) -> bool:
+	if i < 0 or i >= mochila.size():
+		return false
+	var id: String = mochila[i]
+	var hueco: String = OBJETOS[id]["hueco"]
+	mochila.remove_at(i)
+	if equipo.has(hueco):
+		mochila.append(equipo[hueco])
+	equipo[hueco] = id
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+func quitar(hueco: String) -> bool:
+	if not equipo.has(hueco) or mochila.size() >= MOCHILA_MAX:
+		return false
+	mochila.append(equipo[hueco])
+	equipo.erase(hueco)
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Texto corto de los bonos de un objeto: "+2 Vigor, +3 Defensa".
+func texto_bonos(id: String) -> String:
+	var partes := []
+	for k in OBJETOS[id]["bonos"]:
+		var n: String = "Defensa" if k == "defensa" else INFO_ATRIBUTO[k][0]
+		partes.append("+%d %s" % [OBJETOS[id]["bonos"][k], n])
+	return ", ".join(partes)
+
+
+func vida_max_pj() -> int:
+	return 100 + 5 * (nivel_pj - 1) + 10 * atributo("vigor")
+
+
+func mana_max_pj() -> float:
+	return 100.0 + 5.0 * atributo("espiritu")
+
+
+func regen_mana() -> float:
+	return 1.0 + 0.04 * atributo("espiritu")
+
+
+func mult_fuerza() -> float:
+	return 1.0 + 0.03 * atributo("fuerza")
+
+
+func mult_poder() -> float:
+	return 1.0 + 0.03 * atributo("poder")
+
+
+func prob_critico() -> float:
+	return 0.05 + 0.02 * atributo("agilidad")
 
 
 func mejora(elemento: String, nodo: String) -> int:
@@ -100,7 +395,7 @@ func mejorar(elemento: String, nodo: String) -> bool:
 
 ## Multiplicador de daño que dan las mejoras del árbol para un elemento y una ranura.
 func multiplicador(elemento: String, ranura: String = "") -> float:
-	var m := 1.0 + MEJORA_POR_NIVEL * mejora(elemento, "elemento")
+	var m := mult_poder() + MEJORA_POR_NIVEL * mejora(elemento, "elemento")
 	if ranura != "":
 		m += MEJORA_POR_NIVEL * mejora(elemento, ranura)
 	return m
@@ -147,7 +442,9 @@ func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
-			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil}))
+			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
+			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
+			"mochila": mochila, "equipo": equipo}))
 
 
 func cargar() -> void:
@@ -188,10 +485,34 @@ func cargar() -> void:
 	sacudida = bool(d.get("sacudida", true))
 	numeros = bool(d.get("numeros", true))
 	tactil = bool(d.get("tactil", true))
+	nivel_pj = clampi(int(d.get("nivel_pj", 1)), 1, NIVEL_MAX)
+	xp_pj = maxi(0, int(d.get("xp_pj", 0)))
+	puntos = maxi(0, int(d.get("puntos", 0)))
+	atributos = atributos_iniciales()
+	if d.get("atributos") is Dictionary:
+		for a in ATRIBUTOS:
+			atributos[a] = maxi(0, int(d["atributos"].get(a, 0)))
+	mochila = []
+	if d.get("mochila") is Array:
+		for id in d["mochila"]:
+			if OBJETOS.has(str(id)) and mochila.size() < MOCHILA_MAX:
+				mochila.append(str(id))
+	equipo = {}
+	if d.get("equipo") is Dictionary:
+		for h in d["equipo"]:
+			var id := str(d["equipo"][h])
+			if h in HUECOS and OBJETOS.has(id) and OBJETOS[id]["hueco"] == h:
+				equipo[h] = id
 
 
 func borrar_partida() -> void:
-	xp = {"fuego": 60, "viento": 60}
+	nivel_pj = 1
+	xp_pj = 0
+	puntos = 0
+	atributos = atributos_iniciales()
+	mochila = []
+	equipo = {}
+	xp = xp_inicial()
 	afinidad = ""
 	piel = 0
 	mejoras = {}

@@ -18,7 +18,7 @@ func _ready() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.draw.connect(_dibujar)
 	add_child(panel)
-	_info = _etiqueta(Vector2(10, 38), 9)
+	_info = _etiqueta(Vector2(10, 46), 9)
 	panel.add_child(_info)
 	_aviso = _etiqueta(Vector2(0, 70), 11)
 	_aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -58,9 +58,9 @@ func _etiqueta(pos: Vector2, tam: int) -> Label:
 
 func _refrescar() -> void:
 	var e := Datos.elemento_activo
-	var txt := ""
-	for el in Datos.ELEMENTOS:
-		txt += "%s%s  Nv %d  ·  %d XP%s\n" % ["> " if el == e else "   ", el.capitalize(), Datos.nivel(el), Datos.xp[el], "  (afín)" if el == Datos.afinidad else ""]
+	# con 15 elementos solo se muestra el activo; el botón Elem. (L / C) pasa al siguiente
+	var txt := "%s · %s  Dominio %d  ·  %d XP%s\n" % [Datos.nombre(e), Datos.categoria(e), Datos.nivel(e), Datos.xp[e], "  (afín)" if e == Datos.afinidad else ""]
+	txt += "%d/%d elementos" % [Datos.ELEMENTOS.find(e) + 1, Datos.ELEMENTOS.size()]
 	_info.text = txt
 	for b in _botones:
 		b.visible = Datos.tactil or b.action == "menu"
@@ -114,6 +114,10 @@ func _dibujar() -> void:
 	panel.draw_circle(Vector2(18, 16), 6, c.lightened(0.3))
 	_barra(Vector2(34, 8), 110, float(heroe.vida) / heroe.vida_max, Color(0.9, 0.25, 0.35), "%d" % heroe.vida)
 	_barra(Vector2(34, 21), 110, heroe.mana / heroe.mana_max, Color(0.3, 0.55, 1.0), "%d" % int(heroe.mana))
+	# experiencia de nivel: barra fina dorada con el nivel y los puntos sin gastar
+	var lleno := 1.0 if Datos.nivel_pj >= Datos.NIVEL_MAX else float(Datos.xp_pj) / Datos.xp_siguiente()
+	var txt_nv := "Nv %d" % Datos.nivel_pj + ("  +%d pts" % Datos.puntos if Datos.puntos > 0 else "")
+	_barra(Vector2(34, 34), 110, lleno, Color(1.0, 0.8, 0.3), txt_nv)
 	if heroe.arma_receta != null:
 		panel.draw_string(ThemeDB.fallback_font, Vector2(12, 84), "%s  %.0fs" % [heroe.arma_receta["nombre"], heroe.arma_tiempo], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Datos.COLORES[heroe.arma_receta["elemento"]].lightened(0.3))
 	var vs := panel.get_viewport_rect().size
