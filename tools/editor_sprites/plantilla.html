@@ -124,6 +124,15 @@ textarea{width:100%;height:220px;background:#0d0b1f;color:var(--ink);border:1px 
         <button id="cIzq" type="button" aria-label="Mover capa a la izquierda">←</button><button id="cArr" type="button" aria-label="Mover capa arriba">↑</button><button id="cAba" type="button" aria-label="Mover capa abajo">↓</button><button id="cDer" type="button" aria-label="Mover capa a la derecha">→</button>
         <button id="cFrente" type="button">Al frente</button><button id="cTodos" type="button">Copiar a todos</button><button id="cQuitar" type="button" class="peligro">Quitar capa</button>
       </div>
+      <div class="fila" id="giroAcc" style="margin-top:6px">
+        <button id="gIzq" type="button" aria-label="Girar 90 grados a la izquierda">↺ 90°</button><button id="gDer" type="button" aria-label="Girar 90 grados a la derecha">↻ 90°</button>
+        <button id="vH" type="button">Voltear ↔</button><button id="vV" type="button">Voltear ↕</button>
+      </div>
+      <div class="fila" style="margin-top:6px">
+        <label for="angulo" style="font-size:14px;color:var(--sub)">Giro</label>
+        <input type="range" id="angulo" min="-180" max="180" step="1" value="0" style="flex:1;min-height:44px;accent-color:var(--ascua)">
+        <span id="anguloTxt" style="min-width:52px;text-align:right;font-weight:700">0°</span>
+      </div>
     </div>
     <p class="pista" id="pistaTira"></p>
   </section>
@@ -193,12 +202,26 @@ function medir(h){
 }
 function celda(h,i){const w=Math.floor(h.img.width/h.columnas),hh=Math.floor(h.img.height/h.filas);return [(i%h.columnas)*w,Math.floor(i/h.columnas)*hh,w,hh]}
 // Medidas de una animación libre: semiancho y semialto alrededor del centro del efecto (igual que en Godot).
+// Centro y recuadro que ocupa una capa una vez girada (las mismas cuentas que en Godot).
+function geo(p){
+  const cx=p.dx-Math.floor(p.w/2)+p.w/2,cy=p.dy-Math.floor(p.h/2)+p.h/2;
+  const t=(p.rot||0)*Math.PI/180,c=Math.abs(Math.cos(t)),s=Math.abs(Math.sin(t));
+  const r=v=>Math.round(v*1000)/1000;
+  const ex=r((p.w*c+p.h*s)/2),ey=r((p.w*s+p.h*c)/2);
+  return {cx,cy,x0:Math.floor(r(cx-ex)),y0:Math.floor(r(cy-ey)),x1:Math.ceil(r(cx+ex)),y1:Math.ceil(r(cy+ey))};
+}
 function caja(a){
   let mx=1,my=1;
-  for(const f of a.fotogramas)for(const p of f){const x0=p.dx-Math.floor(p.w/2),y0=p.dy-Math.floor(p.h/2);mx=Math.max(mx,-x0,x0+p.w);my=Math.max(my,-y0,y0+p.h)}
+  for(const f of a.fotogramas)for(const p of f){const g=geo(p);mx=Math.max(mx,-g.x0,g.x1);my=Math.max(my,-g.y0,g.y1)}
   return [mx,my];
 }
-function pintarCapas(x,h,f,ox,oy,esc){for(const p of f)x.drawImage(h.img,p.x,p.y,p.w,p.h,ox+(p.dx-Math.floor(p.w/2))*esc,oy+(p.dy-Math.floor(p.h/2))*esc,p.w*esc,p.h*esc)}
+function pintarCapas(x,h,f,ox,oy,esc){
+  for(const p of f){
+    const g=geo(p);
+    x.save();x.translate(ox+g.cx*esc,oy+g.cy*esc);x.rotate((p.rot||0)*Math.PI/180);x.scale(p.fx?-1:1,p.fy?-1:1);
+    x.drawImage(h.img,p.x,p.y,p.w,p.h,-p.w/2*esc,-p.h/2*esc,p.w*esc,p.h*esc);x.restore();
+  }
+}
 function miniatura(cv,h,a,k){
   const x=cv.getContext('2d');
   if(libre(h)){const [mx,my]=caja(a);cv.width=mx*2;cv.height=my*2;x.imageSmoothingEnabled=false;pintarCapas(x,h,a.fotogramas[k],mx,my,1)}
@@ -302,7 +325,8 @@ function pintarListaCapas(){
   if(!f)return;
   if(est.capa>=f.length)est.capa=f.length-1;
   f.forEach((p,k)=>{const b=document.createElement('button');b.type='button';b.className='capaChip'+(k===est.capa?' act':'');b.textContent='Capa '+(k+1)+(k===0?' (fondo)':'');b.onclick=()=>{est.capa=k;pintarListaCapas();$('lienzo').classList.toggle('arrastre',true)};c.append(b)});
-  for(const id of ['cIzq','cArr','cAba','cDer','cFrente','cTodos','cQuitar'])$(id).disabled=est.capa<0;
+  for(const id of ['cIzq','cArr','cAba','cDer','cFrente','cTodos','cQuitar','gIzq','gDer','vH','vV','angulo'])$(id).disabled=est.capa<0;
+  const pc=f[est.capa];$('angulo').value=pc?(pc.rot||0):0;$('anguloTxt').textContent=(pc?(pc.rot||0):0)+'°';
   $('cFrente').disabled=est.capa<0||est.capa===f.length-1;
   $('modo').textContent=est.modoCapa?'Tocar la hoja: añadir capa':'Tocar la hoja: nuevo fotograma';
   $('modo').classList.toggle('capa',est.modoCapa);
@@ -408,6 +432,15 @@ $('cQuitar').onclick=()=>{const a=A(),f=F();if(!f||est.capa<0)return;apuntar();f
   cambio();pintarTira();redibujarMarcos()};
 $('cTodos').onclick=()=>{const a=A(),f=F();if(!f||est.capa<0)return;apuntar();const p=f[est.capa];let n=0;
   a.fotogramas.forEach((g,k)=>{if(k!==est.sel){g.push(copia(p));n++}});cambio();pintarTira();aviso(n?'Capa copiada a '+n+' fotogramas':'No hay más fotogramas')};
+function norm(g){g=((Math.round(g)%360)+360)%360;return g>180?g-360:g}
+function cambiarCapa(fn){const f=F();if(!f||est.capa<0)return;apuntar();fn(f[est.capa]);for(const k of ['rot','fx','fy'])if(!f[est.capa][k])delete f[est.capa][k];cambio();pintarTira()}
+$('gIzq').onclick=()=>cambiarCapa(p=>p.rot=norm((p.rot||0)-90));
+$('gDer').onclick=()=>cambiarCapa(p=>p.rot=norm((p.rot||0)+90));
+$('vH').onclick=()=>cambiarCapa(p=>p.fx=!p.fx);
+$('vV').onclick=()=>cambiarCapa(p=>p.fy=!p.fy);
+{let tocado=false;
+ $('angulo').addEventListener('input',e=>{const f=F();if(!f||est.capa<0)return;if(!tocado){apuntar();tocado=true}f[est.capa].rot=norm(+e.target.value);$('anguloTxt').textContent=f[est.capa].rot+'°'});
+ $('angulo').addEventListener('change',()=>{const f=F();if(f&&f[est.capa]&&!f[est.capa].rot)delete f[est.capa].rot;tocado=false;cambio();pintarTira()});}
 $('modo').onclick=()=>{est.modoCapa=!est.modoCapa;pintarTira()};
 $('mano').onclick=()=>{est.mano=!est.mano;$('mano').classList.toggle('act',est.mano);for(const m of marcos)m.cv.parentElement.classList.toggle('mano',est.mano);aviso(est.mano?'Arrastra sobre la hoja para recortar':'Toca un efecto para elegirlo')};
 $('verCajas').onchange=e=>{est.cajas=e.target.checked;redibujarMarcos()};
@@ -536,7 +569,7 @@ function bucle(t){
       const esc=Math.max(1,Math.floor(Math.min((W*0.9)/(mx*2),(Hh*0.86)/(my*2))));vista.esc=esc;
       const ox=Math.round(W/2),oy=Math.round(Hh/2),f=a.fotogramas[est.frame];
       pintarCapas(cx,h,f,ox,oy,esc);
-      if(!est.play&&est.sel===est.frame&&est.capa>=0&&f[est.capa]){const p=f[est.capa];cx.strokeStyle='#ff8a3d';cx.lineWidth=2*dpr;cx.setLineDash([6*dpr,4*dpr]);cx.strokeRect(ox+(p.dx-Math.floor(p.w/2))*esc,oy+(p.dy-Math.floor(p.h/2))*esc,p.w*esc,p.h*esc);cx.setLineDash([])}
+      if(!est.play&&est.sel===est.frame&&est.capa>=0&&f[est.capa]){const p=f[est.capa],g=geo(p);cx.save();cx.translate(ox+g.cx*esc,oy+g.cy*esc);cx.rotate((p.rot||0)*Math.PI/180);cx.strokeStyle='#ff8a3d';cx.lineWidth=2*dpr;cx.setLineDash([6*dpr,4*dpr]);cx.strokeRect(-p.w/2*esc,-p.h/2*esc,p.w*esc,p.h*esc);cx.restore()}
       $('info').textContent=(est.frame+1)+' / '+n+' · '+f.length+(f.length===1?' capa':' capas')+' · ×'+esc;
     }else{
       const [sx,sy,w,hh]=celda(h,a.fotogramas[est.frame]);
@@ -601,7 +634,7 @@ function sanear(an,h,total){
   const o={},num=v=>Math.round(+v)||0;
   for(const k in an){const a=an[k],n=limpio(k);if(!n||!a||!Array.isArray(a.fotogramas))continue;
     let fotos;
-    if(libre(h))fotos=a.fotogramas.filter(Array.isArray).map(f=>f.filter(p=>p&&typeof p==='object').map(p=>({x:num(p.x),y:num(p.y),w:Math.max(1,num(p.w)),h:Math.max(1,num(p.h)),dx:num(p.dx),dy:num(p.dy)}))).filter(f=>f.length);
+    if(libre(h))fotos=a.fotogramas.filter(Array.isArray).map(f=>f.filter(p=>p&&typeof p==='object').map(p=>{const q={x:num(p.x),y:num(p.y),w:Math.max(1,num(p.w)),h:Math.max(1,num(p.h)),dx:num(p.dx),dy:num(p.dy)};const r=Math.round(+p.rot||0)%360;if(r)q.rot=r>180?r-360:r<-180?r+360:r;if(p.fx)q.fx=true;if(p.fy)q.fy=true;return q})).filter(f=>f.length);
     else fotos=a.fotogramas.map(x=>Math.floor(+x)).filter(x=>x>=0&&x<total);
     o[n]={fotogramas:fotos,fps:Math.min(60,Math.max(0.1,+a.fps||10)),bucle:!!a.bucle}}
   return o;

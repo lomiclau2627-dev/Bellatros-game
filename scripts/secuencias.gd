@@ -11,8 +11,9 @@ extends RefCounted
 ## Los fotogramas se cuentan de izquierda a derecha y de arriba abajo, empezando en 0.
 ##
 ## Hojas libres ("tipo": "libre", como la de todos los efectos): cada fotograma es una lista de capas
-## [{"x", "y", "w", "h", "dx", "dy"}, ...]: un recorte de la hoja y dónde va su centro respecto al
-## centro del efecto. Las capas se pintan en orden (la primera, debajo), así se mezclan efectos.
+## [{"x", "y", "w", "h", "dx", "dy", "rot", "fx", "fy"}, ...]: un recorte de la hoja, dónde va respecto
+## al centro del efecto, su giro en grados y si se voltea en horizontal (fx) o vertical (fy).
+## Las capas se pintan en orden (la primera, debajo), así se mezclan efectos.
 
 
 ## Devuelve el contenido del archivo, o {} si no existe o está mal escrito.
@@ -101,8 +102,66 @@ static func _capas(f, tam: Vector2i) -> Array:
 		r = r.intersection(Rect2i(Vector2i.ZERO, tam))
 		if r.size.x <= 0 or r.size.y <= 0:
 			continue
-		capas.append({"r": r, "d": Vector2i(int(c.get("dx", 0)), int(c.get("dy", 0)))})
+		var capa := {"r": r, "d": Vector2i(int(c.get("dx", 0)), int(c.get("dy", 0))),
+			"rot": fposmod(float(c.get("rot", 0.0)), 360.0), "fx": bool(c.get("fx", false)), "fy": bool(c.get("fy", false))}
+		capa.merge(_geo(capa))
+		capas.append(capa)
 	return capas
+
+
+## Centro de la capa y recuadro que ocupa una vez girada (las mismas cuentas que el editor).
+static func _geo(c: Dictionary) -> Dictionary:
+	var r: Rect2i = c["r"]
+	var d: Vector2i = c["d"]
+	var cx := d.x - r.size.x / 2 + r.size.x / 2.0
+	var cy := d.y - r.size.y / 2 + r.size.y / 2.0
+	var t := deg_to_rad(c["rot"])
+	var co := absf(cos(t))
+	var si := absf(sin(t))
+	var ex := snappedf((r.size.x * co + r.size.y * si) / 2.0, 0.001)
+	var ey := snappedf((r.size.x * si + r.size.y * co) / 2.0, 0.001)
+	return {"cx": cx, "cy": cy, "x0": floori(snappedf(cx - ex, 0.001)), "y0": floori(snappedf(cy - ey, 0.001)),
+		"x1": ceili(snappedf(cx + ex, 0.001)), "y1": ceili(snappedf(cy + ey, 0.001))}
+
+
+## Pinta una capa (girada y volteada si hace falta) sobre el lienzo, con el centro del efecto en (mx, my).
+static func _pintar(lienzo: Image, img: Image, c: Dictionary, mx: int, my: int) -> void:
+	var r: Rect2i = c["r"]
+	if c["rot"] == 0.0:
+		var trozo := img.get_region(r)
+		if c["fx"]:
+			trozo.flip_x()
+		if c["fy"]:
+			trozo.flip_y()
+		lienzo.blend_rect(trozo, Rect2i(Vector2i.ZERO, r.size), Vector2i(mx + c["x0"], my + c["y0"]))
+		return
+	# giro libre: cada píxel del destino toma el píxel de origen más cercano
+	var t := deg_to_rad(c["rot"])
+	var co := cos(t)
+	var si := sin(t)
+	var tam := lienzo.get_size()
+	for py in range(c["y0"], c["y1"]):
+		for px in range(c["x0"], c["x1"]):
+			var lx: int = mx + px
+			var ly: int = my + py
+			if lx < 0 or ly < 0 or lx >= tam.x or ly >= tam.y:
+				continue
+			var vx: float = px + 0.5 - c["cx"]
+			var vy: float = py + 0.5 - c["cy"]
+			var ux := vx * co + vy * si
+			var uy := -vx * si + vy * co
+			if c["fx"]:
+				ux = -ux
+			if c["fy"]:
+				uy = -uy
+			var sx := floori(ux + r.size.x / 2.0)
+			var sy := floori(uy + r.size.y / 2.0)
+			if sx < 0 or sy < 0 or sx >= r.size.x or sy >= r.size.y:
+				continue
+			var src := img.get_pixel(r.position.x + sx, r.position.y + sy)
+			if src.a <= 0.0:
+				continue
+			lienzo.set_pixel(lx, ly, lienzo.get_pixel(lx, ly).blend(src))
 
 
 ## Monta cada fotograma pintando sus capas. Todos los fotogramas de una animación tienen el mismo
@@ -131,12 +190,8 @@ static func _frames_libres(datos: Dictionary, tex: Texture2D) -> SpriteFrames:
 				continue
 			fotos.append(capas)
 			for c in capas:
-				var r: Rect2i = c["r"]
-				var d: Vector2i = c["d"]
-				var x0 := d.x - r.size.x / 2
-				var y0 := d.y - r.size.y / 2
-				mx = maxi(mx, maxi(-x0, x0 + r.size.x))
-				my = maxi(my, maxi(-y0, y0 + r.size.y))
+				mx = maxi(mx, maxi(-c["x0"], c["x1"]))
+				my = maxi(my, maxi(-c["y0"], c["y1"]))
 		if fotos.is_empty():
 			continue
 		if not hay:
@@ -148,8 +203,6 @@ static func _frames_libres(datos: Dictionary, tex: Texture2D) -> SpriteFrames:
 		for capas in fotos:
 			var lienzo := Image.create_empty(mx * 2, my * 2, false, Image.FORMAT_RGBA8)
 			for c in capas:
-				var r: Rect2i = c["r"]
-				var d: Vector2i = c["d"]
-				lienzo.blend_rect(img, r, Vector2i(mx + d.x - r.size.x / 2, my + d.y - r.size.y / 2))
+				_pintar(lienzo, img, c, mx, my)
 			sf.add_frame(nombre, ImageTexture.create_from_image(lienzo))
 	return sf
