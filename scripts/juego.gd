@@ -299,6 +299,7 @@ func _crear_bandido(pos: Vector2) -> void:
 func enemigo_derrotado(e: Enemigo) -> void:
 	var elem := e.ultimo_elemento
 	Datos.ganar_xp(elem, 12)
+	Datos.ganar_xp_pj(Datos.XP_ENEMIGO)
 	heroe.mana = min(heroe.mana_max, heroe.mana + 12)
 	# orbes de experiencia que vuelan al héroe
 	for i in 5:
