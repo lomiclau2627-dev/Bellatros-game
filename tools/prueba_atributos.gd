@@ -97,6 +97,42 @@ func _probar() -> void:
 	juego.menu._mostrar("inventario")
 	await _esperar(0.3)
 	_capturar("inventario_asignado")
+	# fase 3: ropa y equipo
+	Datos.borrar_partida()
+	h.aplicar_atributos()
+	_ok(Datos.dar_objeto("capucha_lana") and Datos.dar_objeto("yelmo_vigia") and Datos.dar_objeto("cota_cuero"), "la mochila recibe objetos")
+	_ok(Datos.equipar(0) and Datos.equipo["cabeza"] == "capucha_lana" and h.vida_max == 120, "Capucha +2 Vigor = +20 de vida")
+	_ok(Datos.equipar(0) and Datos.equipo["cabeza"] == "yelmo_vigia" and Datos.mochila.has("capucha_lana"), "cambiar de casco devuelve el viejo a la mochila")
+	Datos.equipar(Datos.mochila.find("cota_cuero"))
+	_ok(Datos.defensa() == 8 and is_equal_approx(Datos.factor_defensa(), 0.84), "Defensa 8 = 16% menos daño")
+	var antes := h.vida
+	h._invulnerable = 0
+	h.herir(20, h.global_position + Vector2(10, 0))
+	_ok(antes - h.vida == 17, "un golpe de 20 quita 17 con Defensa 8 (quitó %d)" % (antes - h.vida))
+	Datos.guardar()
+	Datos.equipo = {}
+	Datos.mochila = []
+	Datos.cargar()
+	_ok(Datos.equipo.get("torso") == "cota_cuero" and Datos.mochila == ["capucha_lana"], "equipo y mochila se guardan")
+	_ok(Datos.quitar("torso") and not Datos.equipo.has("torso"), "quitar devuelve a la mochila")
+	var cuenta := {}
+	for i in 2000:
+		var r: String = Datos.OBJETOS[Datos.botin_aleatorio()]["rareza"]
+		cuenta[r] = cuenta.get(r, 0) + 1
+	_ok(not cuenta.has("legendaria") and cuenta.get("comun", 0) > cuenta.get("rara", 0), "botín por rarezas: %s" % str(cuenta))
+	for id in ["botas_nieve", "anillo_vigia", "amuleto_escarcha", "tunica_lana"]:
+		Datos.dar_objeto(id)
+	Datos.equipar(Datos.mochila.find("amuleto_escarcha"))
+	juego.menu._pestana = "equipo"
+	juego.menu._sel = 0
+	juego.menu.abrir("inventario")
+	await _esperar(0.3)
+	_capturar("equipo")
+	juego.menu._pestana = "personaje"
+	juego.menu._mostrar("inventario")
+	await _esperar(0.3)
+	_capturar("personaje_con_equipo")
+	juego.menu.cerrar()
 	Datos.borrar_partida()
 	print("FALLOS: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)

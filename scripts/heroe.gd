@@ -553,5 +553,7 @@ func _al_recibir() -> void:
 func herir(dano: int, desde: Vector2) -> void:
 	if _invulnerable > 0 or muerto:
 		return
+	# la Defensa de la ropa reduce el daño
+	dano = maxi(1, int(round(dano * Datos.factor_defensa())))
 	recibir(dano, desde, 150.0, Color(1, 0.3, 0.3))
 	cambio_barras.emit()
