@@ -4,9 +4,34 @@ Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta pri
 
 ## Cómo abrirlo
 
-1. Instala Godot 4.5 (gratis): https://godotengine.org/download
-2. Abre Godot, pulsa *Importar* y elige el archivo `project.godot` de esta carpeta.
-3. Pulsa ▶ (F5) para jugar.
+1. Instala **Godot 4.5** (gratis, versión estándar, no la .NET): https://godotengine.org/download
+2. Descomprime el .zip en una carpeta.
+3. Abre Godot, pulsa **Importar**, elige el archivo `project.godot` de esa carpeta y pulsa **Importar y editar**.
+   La primera vez tarda un poco porque importa las imágenes.
+4. Pulsa ▶ (F5) para jugar. La escena principal es `escenas/juego.tscn`.
+
+Las hojas PNG que cargues con «Mis hojas» se guardan en tu navegador o en la carpeta de usuario de Godot, no van dentro del proyecto.
+
+## Cómo exportarlo
+
+1. En Godot: **Editor → Gestionar plantillas de exportación → Descargar e instalar** (una vez).
+2. **Proyecto → Exportar…**, elige el preajuste **Web** y pulsa **Exportar proyecto**. Sale en `build/web/` (index.html, .wasm, .pck y .js).
+3. Para probarlo, sirve esa carpeta con un servidor web (por ejemplo `python3 -m http.server` dentro de `build/web`) y abre `http://localhost:8000`. Abrir el index.html con doble clic no funciona.
+4. Para otras plataformas (Windows, Android…) añade un preajuste nuevo en la misma ventana de Exportar.
+
+Desde la terminal: `godot --headless --export-release "Web" build/web/index.html`.
+
+## Pruebas automáticas
+
+```
+godot --headless --fixed-fps 60 res://tools/prueba_juego.tscn
+godot --headless --fixed-fps 60 res://tools/prueba_golpes.tscn
+godot --headless --fixed-fps 60 res://tools/prueba_elementos.tscn
+godot --headless --fixed-fps 60 res://tools/prueba_atributos.tscn
+godot --headless --fixed-fps 60 res://tools/prueba_pelo.tscn
+```
+
+Cada una termina con `fallos=0` si todo va bien.
 
 ## Controles
 
@@ -51,10 +76,6 @@ Herramienta web táctil para elegir fotogramas de una hoja y montar secuencias (
 - `scripts/hud.gd`, `scripts/vfx.gd`, `scripts/datos.gd`: interfaz, efectos y guardado.
 - `tools/vestir_personaje.py`: viste el cuerpo base (`assets/sprites/cuerpo_base.png`) para crear héroe y bandido.
 - `tools/generar_fondo.py`: genera las capas de fondo de la Llanura del Orio.
-
-## Exportar a web
-
-`godot --headless --export-release "Web" build/web/index.html` (necesita las plantillas de exportación web de Godot 4.5).
 
 ## Efectos de magia
 
