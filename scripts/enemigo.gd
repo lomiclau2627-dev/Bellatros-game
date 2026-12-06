@@ -34,6 +34,11 @@ func _ready() -> void:
 	vel = randf_range(48, 66)
 
 
+func _aturdir(segundos: float) -> void:
+	_aturdido = maxf(_aturdido, segundos)
+	destello(Color(0.6, 0.8, 1.0))
+
+
 func _al_recibir() -> void:
 	_aturdido = 0.35
 	_preparando = 0.0
@@ -47,7 +52,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, 500 * delta)
 		move_and_slide()
 		return
-	_t_ataque -= delta
+	_t_ataque -= delta * lentitud()
 	_aturdido -= delta
 	if _aturdido > 0:
 		velocity.x = move_toward(velocity.x, 0, 400 * delta)
@@ -63,11 +68,11 @@ func _physics_process(delta: float) -> void:
 	elif objetivo and not objetivo.muerto and absf(dx) < 170 and dy < 60:
 		orientar(int(signf(dx)))
 		if absf(dx) < 28 and _t_ataque <= 0:
-			_preparando = 0.38
+			_preparando = 0.38 / lentitud()
 			anim("guardia")
 			destello(Color(1, 0.2, 0.2))
 		elif absf(dx) >= 24:
-			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3, 500 * delta)
+			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3 * lentitud(), 500 * delta)
 			anim("correr")
 		else:
 			velocity.x = move_toward(velocity.x, 0, 500 * delta)
@@ -76,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		if absf(global_position.x - _origen_x) > 60:
 			_patrulla = int(signf(_origen_x - global_position.x))
 		orientar(_patrulla)
-		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5, 400 * delta)
+		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5 * lentitud(), 400 * delta)
 		anim("correr")
 	move_and_slide()
 	if is_on_wall() and _preparando <= 0:
@@ -103,6 +108,8 @@ func morir() -> void:
 	elif ultimo_elemento == "viento":
 		VFX.anim(mundo, "viento_ciclon", global_position + Vector2(0, -20), 18.0, false, 0, -1, 0.8, false, 0.2)
 		Magia.hojas(mundo, global_position + Vector2(0, -20), 10)
+	else:
+		Estilos.muerte(mundo, global_position, ultimo_elemento)
 	VFX.sacudir(4.0)
 	get_tree().call_group("juego", "enemigo_derrotado", self)
 	var tw := create_tween()

@@ -40,7 +40,7 @@ func _sprite_frames(nombre: String, desde: int, hasta: int, fps: float, bucle: b
 	if _cache_anim.has(clave):
 		return _cache_anim[clave]
 	var tex: Texture2D = load("res://assets/efectos/%s.png" % nombre)
-	var n: int = FX[nombre]
+	var n := frames_de(nombre)
 	var w := tex.get_width() / n
 	var sf := SpriteFrames.new()
 	sf.set_animation_speed("default", fps)
@@ -55,9 +55,14 @@ func _sprite_frames(nombre: String, desde: int, hasta: int, fps: float, bucle: b
 	return sf
 
 
+## Nº de fotogramas: los de fuego y viento están aquí; los de los demás elementos en EfectosInfo.
+func frames_de(nombre: String) -> int:
+	return FX[nombre] if FX.has(nombre) else int(EfectosInfo.FRAMES[nombre])
+
+
 func tam_fx(nombre: String) -> Vector2:
 	var tex: Texture2D = load("res://assets/efectos/%s.png" % nombre)
-	return Vector2(tex.get_width() / FX[nombre], tex.get_height())
+	return Vector2(tex.get_width() / frames_de(nombre), tex.get_height())
 
 
 ## Animación de efecto dibujada a mano. Si no es en bucle se borra sola al terminar.
@@ -248,10 +253,63 @@ func emisor(padre: Node, tipo: String, escala: float = 1.0) -> CPUParticles2D:
 			p.scale_amount_max = 5.0
 			p.material = null
 			g.colors = PackedColorArray([Color(0.3, 0.25, 0.3, 0.5), Color(0.15, 0.12, 0.18, 0)])
+		_:
+			_emisor_elemento(p, g, tipo, escala)
 	p.color_ramp = g
 	padre.add_child(p)
 	p.emitting = true
 	return p
+
+
+## Partículas de los demás elementos: color del elemento y un movimiento propio (sube, cae, gira, chispea, flota).
+func _emisor_elemento(p: CPUParticles2D, g: Gradient, elem: String, escala: float) -> void:
+	var c: Color = Datos.COLORES.get(elem, Color.WHITE)
+	var mov: String = Estilos.de(elem).get("particulas", "flota") if Estilos.tiene(elem) else "flota"
+	p.amount = int(20 * escala) + 1
+	p.lifetime = 0.5
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 5.0 * escala
+	p.scale_amount_min = 1.2 * escala
+	p.scale_amount_max = 2.6 * escala
+	p.spread = 30.0
+	match mov:
+		"sube":
+			p.direction = Vector2.UP
+			p.gravity = Vector2(0, -60)
+			p.initial_velocity_min = 6.0
+			p.initial_velocity_max = 22.0
+		"cae":
+			p.direction = Vector2.UP
+			p.spread = 50.0
+			p.gravity = Vector2(0, 160)
+			p.initial_velocity_min = 20.0
+			p.initial_velocity_max = 45.0
+		"gira":
+			p.direction = Vector2.RIGHT
+			p.spread = 180.0
+			p.initial_velocity_min = 4.0
+			p.initial_velocity_max = 14.0
+			p.orbit_velocity_min = 0.8
+			p.orbit_velocity_max = 1.4
+			p.gravity = Vector2.ZERO
+		"chispa":
+			p.lifetime = 0.25
+			p.direction = Vector2.UP
+			p.spread = 180.0
+			p.gravity = Vector2.ZERO
+			p.initial_velocity_min = 40.0
+			p.initial_velocity_max = 90.0
+			p.scale_amount_max = 1.8 * escala
+		_:
+			p.direction = Vector2.UP
+			p.spread = 180.0
+			p.gravity = Vector2(0, -15)
+			p.initial_velocity_min = 4.0
+			p.initial_velocity_max = 16.0
+	if mov == "oscuro":
+		p.material = null
+	g.colors = PackedColorArray([c.lightened(0.5), c, Color(c.darkened(0.3), 0.0)])
+	g.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
 
 
 ## Número de daño que salta y se desvanece.

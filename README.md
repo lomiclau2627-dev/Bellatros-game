@@ -1,6 +1,6 @@
 # Belatross
 
-Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta primera entrega es un tramo de la **Llanura del Orio** con magia de fuego y viento y la **Forja de técnicas**: el jugador describe una técnica con sus palabras y el juego la crea.
+Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta primera entrega es un tramo de la **Llanura del Orio** con los 15 elementos del lore y la **Forja de técnicas**: el jugador describe una técnica con sus palabras y el juego la crea.
 
 ## Cómo abrirlo
 
@@ -51,3 +51,18 @@ y `tools/construir.py`. En el juego se animan con `VFX.anim()`, cada elemento co
 el fuego brota del suelo, arde y se apaga en brasas; el viento corta rápido, gira y arrastra hojas.
 
 Para revisar efectos a cámara lenta en la web: añade `?lento=0.2` a la dirección.
+
+## Los 15 elementos
+
+- **Base**: Fuego, Agua, Viento, Tierra. **Alterados**: Rayo, Curación, Sonido, Metal.
+  **Fusiones**: Vapor, Magma, Gravedad, Hielo. **Especiales**: Luz, Oscuridad, Cósmico.
+- La ruleta de afinidad tiene los 15; cada casilla es más ancha cuanto más común es su categoría (los especiales son raros).
+- Cada elemento tiene sus 4 técnicas por dirección, su rama en el árbol de Meditar y su efecto propio:
+  quemadura (fuego, magma, vapor, oscuridad), empuje (viento, agua, tierra, sonido), perforar (metal, luz, cósmico),
+  congelar (hielo), aturdir (rayo), atraer (gravedad) y curar (curación: cada golpe te devuelve vida).
+- Los efectos salen de las hojas de Lomi (una por elemento) con `tools/recortar_elementos.py`; `scripts/estilos.gd`
+  dice qué tira usa cada papel (orbe, tajo, impacto, pilar, suelo, estela, chispa). Fuego y viento siguen con su código propio.
+- Tierra y Luz aún no tienen hoja: Tierra usa la roca de la hoja de magma sin la lava y Luz las piezas doradas de la hoja de curación.
+- Para revisar un elemento en la web: `?elem=hielo` (se puede juntar con `?lento=0.2`).
+- Prueba automática de todas las técnicas: `godot --headless --fixed-fps 60 res://tools/prueba_elementos.tscn`
+  (con `xvfb-run` y `-- --capturas=/carpeta` guarda una imagen de cada técnica).
