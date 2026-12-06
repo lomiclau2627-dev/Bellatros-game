@@ -4,7 +4,7 @@ Uso: python3 tools/editor_sprites/construir.py  ->  build/editor_sprites/index.h
 import base64, json, os, re
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def b64(p): return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, p), 'rb').read()).decode()
-hojas = [dict(id='heroe_poses', nombre='Héroe (poses del juego)', imagen='res://assets/sprites/heroe_poses.png', columnas=12, filas=10, src=b64('assets/sprites/heroe_poses.png')),
+hojas = [dict(id='heroe_poses', nombre='Héroe (poses del juego)', imagen='res://assets/sprites/heroe_poses.png', columnas=12, filas=12, src=b64('assets/sprites/heroe_poses.png')),
          dict(id='cuerpo_base', nombre='Cuerpo base', imagen='res://assets/sprites/cuerpo_base.png', columnas=12, filas=6, src=b64('assets/sprites/cuerpo_base.png'))]
 cajas = json.load(open(os.path.join(R, 'tools/editor_sprites/todos_efectos_cajas.json')))
 hojas.append(dict(id='todos_efectos', nombre='Todos los efectos (13 elementos)', tipo='libre', imagen='res://assets/efectos/todos_efectos.png',
