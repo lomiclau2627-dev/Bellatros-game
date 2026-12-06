@@ -27,7 +27,7 @@ func _ready() -> void:
 	forma.position = Vector2(0, -15)
 	add_child(forma)
 	# los enemigos usan el mismo cuerpo y animaciones que el héroe, con piel sombría
-	anims = Heroe.ANIMS_HEROE
+	anims = Secuencias.mezclar(Heroe.ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	poner_piel(Datos.PIEL_ENEMIGO)
 	_origen_x = global_position.x
