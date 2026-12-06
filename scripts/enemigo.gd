@@ -11,6 +11,7 @@ var _origen_x := 0.0
 var _patrulla := 1
 var _aturdido := 0.0
 var vel := 55.0
+var _t_golpe := 0.0  # mientras dura la animación del golpe no se cambia de animación
 
 
 func _ready() -> void:
@@ -40,6 +41,7 @@ func _aturdir(segundos: float) -> void:
 
 
 func _al_recibir() -> void:
+	_t_golpe = 0.0
 	_aturdido = 0.35
 	_preparando = 0.0
 	anim("dano")
@@ -56,6 +58,11 @@ func _physics_process(delta: float) -> void:
 	_aturdido -= delta
 	if _aturdido > 0:
 		velocity.x = move_toward(velocity.x, 0, 400 * delta)
+		move_and_slide()
+		return
+	if _t_golpe > 0.0:
+		_t_golpe -= delta
+		velocity.x = move_toward(velocity.x, 0, 300 * delta)
 		move_and_slide()
 		return
 	var dx := objetivo.global_position.x - global_position.x if objetivo else 9999.0
@@ -90,7 +97,8 @@ func _physics_process(delta: float) -> void:
 
 func _golpear() -> void:
 	_t_ataque = 1.1
-	anim("golpe1")
+	anim("golpe1_1")
+	_t_golpe = duracion_anim("golpe1_1")
 	velocity.x = mirando * 90
 	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -30, -36), Vector2(30, 32))
 	VFX.estallido(mundo, global_position + Vector2(mirando * 20, -24), Color(1, 0.6, 0.5), 6, 60, 0.2, 1.4, 0, false)

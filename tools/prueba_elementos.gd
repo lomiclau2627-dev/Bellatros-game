@@ -77,7 +77,7 @@ func _probar() -> void:
 				_capturar("%s_%s" % [elem, forma])
 			if forma == "arma_conjurada":
 				for k in 3:
-					h._atacar()
+					h._atacar(1)
 					await _esperar(0.1)
 					if k == 1:
 						_capturar("%s_arma" % elem)
@@ -86,7 +86,7 @@ func _probar() -> void:
 			await _esperar(1.0)
 		# combo de magia y muerte de un bandido con el elemento
 		for k in 3:
-			h._atacar()
+			h._atacar(1)
 			await _esperar(0.08)
 			if k == 2:
 				_capturar("%s_combo" % elem)

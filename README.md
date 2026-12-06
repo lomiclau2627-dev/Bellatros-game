@@ -14,7 +14,9 @@ Plataformas 2D de acción con progresión RPG, hecho con **Godot 4.5**. Esta pri
 |---|---|---|
 | Moverse | A / D o flechas | ◀ ▶ |
 | Saltar | Espacio | Salto / A |
-| Combo (3 golpes) | J o Z | Combo / X |
+| Combo 1 (puñetazos) | J o Z | Combo / X |
+| Combo 2 (patadas) | abajo + J | ▼ + Combo |
+| Combo 3 (puño cargado, gancho, rodillazo) | arriba + J | ▲ + Combo |
 | Técnica | K o X (+ dirección: neutro, lado, arriba, abajo) | Técnica / Y |
 | Cambiar elemento | L o C | Elem. / B |
 | Forja | F o Tab | Forja / Start |
@@ -37,6 +39,7 @@ Herramienta web táctil para elegir fotogramas de una hoja y montar secuencias (
 - `Secuencias.sprite_frames(ruta)` crea un `SpriteFrames` con todas las secuencias de cualquier hoja.
 - **Todos los efectos** (`assets/efectos/todos_efectos.png`): las 13 hojas de efectos de Lomi en una sola (fuego, agua, viento, rayo, curación, sonido, metal, vapor, magma, gravedad, hielo, oscuridad y cósmico). En el editor se toca un efecto para usarlo, o se recorta a mano, y cada fotograma puede llevar varias capas para mezclar efectos. Se guarda en `animaciones/todos_efectos.json` con recortes libres y el juego monta las capas al cargar.
 - El editor se construye con `python3 tools/editor_sprites/construir.py`.
+- Golpes del héroe: `golpeN_M` es el golpe M del combo N (1 = golpear, 2 = abajo + golpear, 3 = arriba + golpear). `tools/golpes_fluidos.py` añade a la hoja los fotogramas de barrido (120 en adelante) y escribe los 9 golpes. El daño sale en el fotograma de impacto, y el siguiente golpe se encadena en cuanto el anterior entra en su recuperación. Prueba: `godot --headless --fixed-fps 60 res://tools/prueba_golpes.tscn`.
 
 ## Estructura
 
