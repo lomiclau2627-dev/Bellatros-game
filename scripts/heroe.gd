@@ -77,7 +77,8 @@ func _ready() -> void:
 	forma.shape = caps
 	forma.position = Vector2(0, -15)
 	add_child(forma)
-	anims = ANIMS_HEROE
+	# las secuencias del Editor de sprites (animaciones/heroe_poses.json) sustituyen a las de la tabla
+	anims = Secuencias.mezclar(ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
@@ -232,8 +233,9 @@ func _atacar() -> void:
 	if _t_ataque > 0.08:
 		return
 	_combo = (_combo % 3) + 1 if _t_combo > 0 else 1
-	_t_combo = 0.55
-	_t_ataque = 0.26 if _combo < 3 else 0.36
+	# el golpe dura lo que su animación (hecha en el Editor de sprites) para que se vea entera
+	_t_ataque = maxf(0.26 if _combo < 3 else 0.36, duracion_anim("golpe%d" % _combo))
+	_t_combo = _t_ataque + 0.3
 	anim("golpe%d" % _combo, true)
 	if _combo == 3:
 		estela(Datos.COLORES[Datos.elemento_activo])
@@ -320,6 +322,7 @@ func _tecnica() -> void:
 					anim("tecnica_abajo", true)
 				_:
 					anim("tecnica", true)
+	_t_tecnica = maxf(_t_tecnica, duracion_anim(cuerpo.animation))
 	estela(Datos.COLORES[receta["elemento"]])
 	Magia.lanzar(self, receta, ranura)
 

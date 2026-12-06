@@ -123,6 +123,14 @@ func estela(color: Color, vida: float = 0.22) -> void:
 	tw.tween_callback(s.queue_free)
 
 
+## Lo que dura una animación de principio a fin (segundos).
+func duracion_anim(nombre: String) -> float:
+	var sf := cuerpo.sprite_frames
+	if not sf.has_animation(nombre):
+		return 0.0
+	return sf.get_frame_count(nombre) / maxf(sf.get_animation_speed(nombre), 0.1)
+
+
 func anim(nombre: String, reiniciar: bool = false) -> void:
 	if reiniciar or cuerpo.animation != nombre:
 		cuerpo.play(nombre)
