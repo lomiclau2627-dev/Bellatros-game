@@ -2,6 +2,7 @@ extends Node
 ## Estado global de la partida: experiencia elemental, técnicas por ranura y configuración.
 
 signal cambio_estado
+signal subio_nivel(nivel)
 
 ## Los 15 elementos del lore. Base: fuego, agua, viento, tierra. Alterados: rayo, curación, sonido, metal.
 ## Fusiones: vapor (fuego+agua), magma (fuego+tierra), gravedad (tierra+viento), hielo (agua+viento).
@@ -166,6 +167,100 @@ func _tecnicas_fuego_viento() -> void:
 		}
 
 
+# --- Atributos y nivel del personaje (fase 2 del diseño RPG) -------------------------------------
+## La XP de nivel (enemigos y misiones) sube el nivel; cada nivel da puntos libres para los atributos.
+## La XP elemental (arriba) sigue siendo aparte y se gasta en Meditar.
+const ATRIBUTOS := ["vigor", "fuerza", "agilidad", "poder", "espiritu"]
+const INFO_ATRIBUTO := {
+	"vigor": ["Vigor", "+10 de vida"],
+	"fuerza": ["Fuerza", "+3% daño con armas"],
+	"agilidad": ["Agilidad", "+2% crítico"],
+	"poder": ["Poder", "+3% daño de magia y técnicas"],
+	"espiritu": ["Espíritu", "+5 maná y +4% regeneración"],
+}
+const NIVEL_MAX := 10  # tope de la Llanura del Orio
+const PUNTOS_POR_NIVEL := 3
+const XP_ENEMIGO := 10
+var nivel_pj := 1
+var xp_pj := 0
+var puntos := 0
+var atributos := atributos_iniciales()
+
+
+static func atributos_iniciales() -> Dictionary:
+	var d := {}
+	for a in ATRIBUTOS:
+		d[a] = 0
+	return d
+
+
+func xp_siguiente() -> int:
+	return 40 + (nivel_pj - 1) * 30
+
+
+func ganar_xp_pj(cantidad: int) -> void:
+	if nivel_pj >= NIVEL_MAX:
+		return
+	xp_pj += cantidad
+	while nivel_pj < NIVEL_MAX and xp_pj >= xp_siguiente():
+		xp_pj -= xp_siguiente()
+		nivel_pj += 1
+		puntos += PUNTOS_POR_NIVEL
+		subio_nivel.emit(nivel_pj)
+	if nivel_pj >= NIVEL_MAX:
+		xp_pj = 0
+	cambio_estado.emit()
+	guardar()
+
+
+## Gasta un punto libre en un atributo. Devuelve true si se pudo.
+func asignar(atributo: String) -> bool:
+	if puntos <= 0 or atributo not in ATRIBUTOS:
+		return false
+	puntos -= 1
+	atributos[atributo] += 1
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Devuelve todos los puntos repartidos (gratis hasta que haya oro).
+func reiniciar_atributos() -> void:
+	for a in ATRIBUTOS:
+		puntos += atributos[a]
+		atributos[a] = 0
+	cambio_estado.emit()
+	guardar()
+
+
+func atributo(a: String) -> int:
+	return int(atributos.get(a, 0))
+
+
+func vida_max_pj() -> int:
+	return 100 + 5 * (nivel_pj - 1) + 10 * atributo("vigor")
+
+
+func mana_max_pj() -> float:
+	return 100.0 + 5.0 * atributo("espiritu")
+
+
+func regen_mana() -> float:
+	return 1.0 + 0.04 * atributo("espiritu")
+
+
+func mult_fuerza() -> float:
+	return 1.0 + 0.03 * atributo("fuerza")
+
+
+func mult_poder() -> float:
+	return 1.0 + 0.03 * atributo("poder")
+
+
+func prob_critico() -> float:
+	return 0.05 + 0.02 * atributo("agilidad")
+
+
 func mejora(elemento: String, nodo: String) -> int:
 	return int(mejoras.get(elemento, {}).get(nodo, 0))
 
@@ -190,7 +285,7 @@ func mejorar(elemento: String, nodo: String) -> bool:
 
 ## Multiplicador de daño que dan las mejoras del árbol para un elemento y una ranura.
 func multiplicador(elemento: String, ranura: String = "") -> float:
-	var m := 1.0 + MEJORA_POR_NIVEL * mejora(elemento, "elemento")
+	var m := mult_poder() + MEJORA_POR_NIVEL * mejora(elemento, "elemento")
 	if ranura != "":
 		m += MEJORA_POR_NIVEL * mejora(elemento, ranura)
 	return m
@@ -237,7 +332,8 @@ func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
-			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil}))
+			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
+			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos}))
 
 
 func cargar() -> void:
@@ -278,9 +374,20 @@ func cargar() -> void:
 	sacudida = bool(d.get("sacudida", true))
 	numeros = bool(d.get("numeros", true))
 	tactil = bool(d.get("tactil", true))
+	nivel_pj = clampi(int(d.get("nivel_pj", 1)), 1, NIVEL_MAX)
+	xp_pj = maxi(0, int(d.get("xp_pj", 0)))
+	puntos = maxi(0, int(d.get("puntos", 0)))
+	atributos = atributos_iniciales()
+	if d.get("atributos") is Dictionary:
+		for a in ATRIBUTOS:
+			atributos[a] = maxi(0, int(d["atributos"].get(a, 0)))
 
 
 func borrar_partida() -> void:
+	nivel_pj = 1
+	xp_pj = 0
+	puntos = 0
+	atributos = atributos_iniciales()
 	xp = xp_inicial()
 	afinidad = ""
 	piel = 0

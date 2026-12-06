@@ -86,6 +86,33 @@ func _ready() -> void:
 	_luz_personaje()
 	Datos.cambio_estado.connect(_actualizar_aura)
 	_actualizar_aura()
+	Datos.cambio_estado.connect(aplicar_atributos)
+	Datos.subio_nivel.connect(_subir_nivel)
+	aplicar_atributos()
+	vida = vida_max
+	mana = minf(mana, mana_max)
+
+
+## Vida y maná máximos según nivel y atributos (Vigor y Espíritu).
+func aplicar_atributos() -> void:
+	var antes := vida_max
+	vida_max = Datos.vida_max_pj()
+	if vida_max > antes:
+		vida += vida_max - antes
+	vida = mini(vida, vida_max)
+	mana_max = Datos.mana_max_pj()
+	mana = minf(mana, mana_max)
+	cambio_barras.emit()
+
+
+func _subir_nivel(n: int) -> void:
+	aplicar_atributos()
+	vida = vida_max
+	mana = mana_max
+	estela(Color(1, 0.85, 0.4))
+	VFX.estallido(get_parent(), global_position + Vector2(0, -24), Color(1, 0.88, 0.45), 26, 110)
+	get_tree().call_group("hud", "aviso", "¡Nivel %d!  +%d puntos (Menú > Inventario)" % [n, Datos.PUNTOS_POR_NIVEL])
+	cambio_barras.emit()
 
 
 func _luz_personaje() -> void:
@@ -109,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, FRENO * delta)
 		move_and_slide()
 		return
-	mana = min(mana_max, mana + 7.0 * delta)
+	mana = min(mana_max, mana + 7.0 * Datos.regen_mana() * delta)
 	cambio_barras.emit()
 	_invulnerable -= delta
 	_t_ataque -= delta
@@ -252,6 +279,13 @@ func _atacar() -> void:
 		efecto = arma_receta["efecto"]
 		color = Datos.COLORES[arma_receta["elemento"]]
 		Magia.tajo_arma(self, _combo)
+	# atributos: con arma cuenta la Fuerza; el combo de magia sin arma, el Poder. La Agilidad da críticos.
+	if arma_receta != null:
+		dano = int(round(dano * Datos.mult_fuerza()))
+	else:
+		dano = int(round(dano * Datos.mult_poder()))
+	if randf() < Datos.prob_critico():
+		dano = int(round(dano * 1.5))
 	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -alcance, -38), Vector2(alcance, 34))
 	var golpeados := Magia.danar_en(mundo, rect, dano, global_position, 90.0 + _combo * 40.0, color, efecto, elem)
 	VFX.estallido(mundo, global_position + Vector2(mirando * 22, -24), color, 4 + _combo * 2, 80, 0.25, 1.6)

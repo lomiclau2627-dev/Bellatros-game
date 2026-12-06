@@ -131,17 +131,25 @@ func _dibujar_mapa(c: Control) -> void:
 # --- Inventario ---------------------------------------------------------------
 
 func _inventario() -> void:
-	var p := UI.pantalla(self, 300)
+	var p := UI.pantalla(self, 330)
 	_raiz = p[0]
 	var v: VBoxContainer = p[1]
 	_cabecera(v, "Inventario")
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	v.add_child(fila)
+	fila.add_child(_panel_personaje())
+	var der := VBoxContainer.new()
+	der.add_theme_constant_override("separation", 3)
+	fila.add_child(der)
+	der.add_child(UI.etiqueta("Objetos", 9, UI.AMBAR))
 	var rejilla := GridContainer.new()
-	rejilla.columns = 8
-	rejilla.add_theme_constant_override("h_separation", 4)
-	rejilla.add_theme_constant_override("v_separation", 4)
-	for i in 24:
+	rejilla.columns = 4
+	rejilla.add_theme_constant_override("h_separation", 3)
+	rejilla.add_theme_constant_override("v_separation", 3)
+	for i in 16:
 		var hueco := Panel.new()
-		hueco.custom_minimum_size = Vector2(28, 28)
+		hueco.custom_minimum_size = Vector2(24, 24)
 		var s := StyleBoxFlat.new()
 		s.bg_color = Color(0.12, 0.09, 0.17)
 		s.border_color = Color(0.3, 0.24, 0.4)
@@ -149,8 +157,55 @@ func _inventario() -> void:
 		s.set_corner_radius_all(2)
 		hueco.add_theme_stylebox_override("panel", s)
 		rejilla.add_child(hueco)
-	v.add_child(rejilla)
-	v.add_child(UI.etiqueta("Aún no llevas nada. Lo que encuentres aparecerá aquí.", 8, UI.SUAVE))
+	der.add_child(rejilla)
+	var vacio := UI.etiqueta("Aún no llevas nada.", 7, UI.SUAVE)
+	der.add_child(vacio)
+
+
+## Ficha del personaje: nivel, experiencia y los 5 atributos con su botón para gastar puntos.
+func _panel_personaje() -> VBoxContainer:
+	var c := VBoxContainer.new()
+	c.add_theme_constant_override("separation", 2)
+	c.custom_minimum_size.x = 196
+	var tope := Datos.nivel_pj >= Datos.NIVEL_MAX
+	var xp_txt := "nivel máximo" if tope else "%d / %d XP" % [Datos.xp_pj, Datos.xp_siguiente()]
+	c.add_child(UI.etiqueta("Nivel %d  ·  %s" % [Datos.nivel_pj, xp_txt], 9, UI.AMBAR))
+	c.add_child(UI.etiqueta("Vida %d  ·  Maná %d  ·  Crítico %d%%" % [Datos.vida_max_pj(), int(Datos.mana_max_pj()), int(round(Datos.prob_critico() * 100))], 7, UI.SUAVE))
+	var pts := UI.etiqueta("Puntos libres: %d" % Datos.puntos, 8, UI.TINTA if Datos.puntos > 0 else UI.SUAVE)
+	c.add_child(pts)
+	for a in Datos.ATRIBUTOS:
+		var info: Array = Datos.INFO_ATRIBUTO[a]
+		var f := HBoxContainer.new()
+		f.add_theme_constant_override("separation", 4)
+		var nombre := UI.etiqueta(info[0], 8)
+		nombre.custom_minimum_size.x = 46
+		f.add_child(nombre)
+		var valor := UI.etiqueta(str(Datos.atributo(a)), 8, UI.AMBAR)
+		valor.custom_minimum_size.x = 14
+		f.add_child(valor)
+		var b := UI.boton("+", _asignar.bind(a), 20)
+		b.disabled = Datos.puntos <= 0
+		f.add_child(b)
+		var efecto := UI.etiqueta(info[1], 7, UI.SUAVE)
+		f.add_child(efecto)
+		c.add_child(f)
+	var gastados := 0
+	for a in Datos.ATRIBUTOS:
+		gastados += Datos.atributo(a)
+	var r := UI.boton("Reiniciar puntos", _reiniciar_atributos)
+	r.disabled = gastados == 0
+	c.add_child(r)
+	return c
+
+
+func _asignar(a: String) -> void:
+	if Datos.asignar(a):
+		_mostrar("inventario")
+
+
+func _reiniciar_atributos() -> void:
+	Datos.reiniciar_atributos()
+	_mostrar("inventario")
 
 
 # --- Meditar: árbol de habilidades ----------------------------------------------
