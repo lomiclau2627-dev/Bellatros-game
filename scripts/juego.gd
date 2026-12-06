@@ -23,6 +23,7 @@ var _mundo: Node2D
 var _rayos: Array = []
 var _t := 0.0
 var _mira := 40.0
+var _elem_inicial := ""
 const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 
 
@@ -34,6 +35,10 @@ func _ready() -> void:
 		if lento != null and str(lento).is_valid_float():
 			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
 			Engine.time_scale = Datos.velocidad
+		# ?elem=hielo: empieza con ese elemento (para revisar los efectos de uno en concreto)
+		var elem_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('elem')")
+		if elem_url != null and str(elem_url) in Datos.ELEMENTOS:
+			_elem_inicial = str(elem_url)
 	var tinte := CanvasModulate.new()
 	tinte.color = Color(0.96, 0.97, 1.0)
 	add_child(tinte)
@@ -76,6 +81,9 @@ func _ready() -> void:
 
 func _poner_piel() -> void:
 	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
+	if _elem_inicial != "":
+		Datos.elemento_activo = _elem_inicial
+		Datos.cambio_estado.emit()
 
 
 func _process(delta: float) -> void:
@@ -300,7 +308,7 @@ func enemigo_derrotado(e: Enemigo) -> void:
 		tw.tween_property(o, "global_position", o.global_position + Vector2(randf_range(-30, 30), randf_range(-40, -10)), 0.3).set_ease(Tween.EASE_OUT)
 		tw.tween_method(func(t): if is_instance_valid(heroe): o.global_position = o.global_position.lerp(heroe.global_position + Vector2(0, -24), t), 0.0, 1.0, 0.45)
 		tw.tween_callback(o.queue_free)
-	hud.aviso("+12 XP de %s" % elem)
+	hud.aviso("+12 XP de %s" % Datos.nombre(elem))
 	await get_tree().create_timer(6.0).timeout
 	if get_tree().get_nodes_in_group("enemigos").filter(func(x): return not x.muerto).size() < 4:
 		var x: float = POS_BANDIDOS.pick_random()

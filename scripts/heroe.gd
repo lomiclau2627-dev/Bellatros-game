@@ -172,8 +172,11 @@ func _physics_process(delta: float) -> void:
 			VFX.estallido(mundo, global_position + Vector2(0, -24), Datos.COLORES[Datos.elemento_activo], 12, 90)
 			if Datos.elemento_activo == "fuego":
 				VFX.anim(mundo, "fuego_vortice", global_position + Vector2(0, -24), 16.0, false, 0, -1, 1.2, false, 0.5)
-			else:
+			elif Datos.elemento_activo == "viento":
 				VFX.anim(mundo, "viento_rafaga", global_position + Vector2(0, -6), 20.0, false, 0, -1, 1.0)
+			else:
+				Estilos.cambio(mundo, global_position + Vector2(0, -24), Datos.elemento_activo)
+			get_tree().call_group("hud", "aviso", Datos.nombre(Datos.elemento_activo))
 
 	if _t_embestida > 0.0:
 		velocity = Vector2(mirando * _vel_embestida, 0.0)
@@ -256,10 +259,13 @@ func _atacar() -> void:
 		var t: AnimatedSprite2D
 		if elem == "fuego":
 			t = VFX.anim(mundo, "fuego_chorro", p, 28.0, false, 0, -1, 0.7 + _combo * 0.15, false, 0.35)
-		else:
+		elif elem == "viento":
 			t = VFX.anim(mundo, "viento_corte", p, 26.0, false, 0, -1, 0.5 + _combo * 0.12)
-		t.flip_h = mirando < 0
-		t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
+		else:
+			t = Estilos.trazo_de(mundo, elem, p, mirando, _combo, 0.8 + _combo * 0.12)
+		if t:
+			t.flip_h = mirando < 0
+			t.rotation = [0.0, -0.25, 0.25, 0.0][_combo] * mirando
 	if golpeados > 0:
 		VFX.pausa_golpe(0.05 if _combo < 3 else 0.09)
 		VFX.sacudir(1.5 + _combo)

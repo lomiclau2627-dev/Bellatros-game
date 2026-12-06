@@ -58,9 +58,9 @@ func _etiqueta(pos: Vector2, tam: int) -> Label:
 
 func _refrescar() -> void:
 	var e := Datos.elemento_activo
-	var txt := ""
-	for el in Datos.ELEMENTOS:
-		txt += "%s%s  Nv %d  ·  %d XP%s\n" % ["> " if el == e else "   ", el.capitalize(), Datos.nivel(el), Datos.xp[el], "  (afín)" if el == Datos.afinidad else ""]
+	# con 15 elementos solo se muestra el activo; el botón Elem. (L / C) pasa al siguiente
+	var txt := "%s · %s  Nv %d  ·  %d XP%s\n" % [Datos.nombre(e), Datos.categoria(e), Datos.nivel(e), Datos.xp[e], "  (afín)" if e == Datos.afinidad else ""]
+	txt += "%d/%d elementos" % [Datos.ELEMENTOS.find(e) + 1, Datos.ELEMENTOS.size()]
 	_info.text = txt
 	for b in _botones:
 		b.visible = Datos.tactil or b.action == "menu"

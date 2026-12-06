@@ -56,7 +56,7 @@ func _ready() -> void:
 	fila.add_child(titulo)
 	_elemento = OptionButton.new()
 	for e in Datos.ELEMENTOS:
-		_elemento.add_item(e.capitalize())
+		_elemento.add_item(Datos.nombre(e))
 	_elemento.item_selected.connect(func(_i): _actualizar_info())
 	_ranura = OptionButton.new()
 	for r in ["neutro", "lado", "arriba", "abajo"]:
@@ -152,7 +152,7 @@ func _actualizar_info() -> void:
 	var e := _elem()
 	var n := Datos.nivel(e)
 	var actual = Datos.tecnica(e, _ran())
-	_info.text = "%s Nv %d · %d XP · Poder máximo %d · Ocupa ahora: %s" % [e.capitalize(), n, Datos.xp[e], Receta.max_puntos(n), actual["nombre"] if actual else "nada"]
+	_info.text = "%s Nv %d · %d XP · Poder máximo %d · Ocupa ahora: %s" % [Datos.nombre(e), n, Datos.xp[e], Receta.max_puntos(n), actual["nombre"] if actual else "nada"]
 
 
 func _pulsar_forjar() -> void:

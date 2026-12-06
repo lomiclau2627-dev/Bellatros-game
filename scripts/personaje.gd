@@ -33,6 +33,7 @@ var _mat_destello: ShaderMaterial
 var quemadura := 0.0
 var _tick_quemadura := 0.0
 var _humo: CPUParticles2D
+var congelado := 0.0  # hielo: se mueve y ataca más lento mientras dure
 
 const SHADER_DESTELLO := """
 shader_type canvas_item;
@@ -168,7 +169,26 @@ func recibir(dano: int, desde: Vector2, empuje: float = 120.0, color: Color = Co
 		morir()
 		return true
 	_al_recibir()
+	match efecto:
+		"congelar":
+			if congelado <= 0.0:
+				VFX.estallido(get_parent(), global_position + Vector2(0, -20), Color(0.75, 0.93, 1.0), 10, 60, 0.5, 1.6, 30, false)
+			congelado = 2.5
+		"aturdir":
+			_aturdir(1.0)
+		"atraer":
+			velocity.x = -dir * empuje * 0.7
 	return false
+
+
+## Lo que tarda en reaccionar tras un golpe que aturde (rayo). Cada personaje decide qué hace.
+func _aturdir(_segundos: float) -> void:
+	pass
+
+
+## 1 = normal; menos de 1 = congelado.
+func lentitud() -> float:
+	return 0.4 if congelado > 0.0 else 1.0
 
 
 func _al_recibir() -> void:
@@ -183,6 +203,10 @@ func morir() -> void:
 
 
 func procesar_estados(delta: float) -> void:
+	if congelado > 0.0:
+		congelado -= delta
+		if cuerpo:
+			cuerpo.self_modulate = Color(0.65, 0.88, 1.15) if congelado > 0.0 and not muerto else Color.WHITE
 	if quemadura > 0.0 and not muerto:
 		quemadura -= delta
 		_tick_quemadura -= delta

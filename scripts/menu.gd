@@ -191,7 +191,7 @@ func _desbloqueado(n: Dictionary) -> bool:
 
 func _nombre_nodo(n: Dictionary) -> String:
 	var t: String = n["nombre"]
-	return t % _elem_arbol.capitalize() if "%s" in t else t
+	return t % Datos.nombre(_elem_arbol) if "%s" in t else t
 
 
 func _meditar() -> void:
@@ -242,16 +242,29 @@ func _meditar() -> void:
 	v.add_theme_constant_override("separation", 3)
 	panel.add_child(v)
 	v.add_child(UI.etiqueta("Meditación", 12, Color(0.8, 0.86, 1.0)))
-	var pestanas := HBoxContainer.new()
+	# 15 elementos: una fila por categoría (base, alterados, fusiones y especiales)
+	var pestanas := GridContainer.new()
+	pestanas.columns = 4
+	pestanas.add_theme_constant_override("h_separation", 2)
+	pestanas.add_theme_constant_override("v_separation", 2)
 	for e in Datos.ELEMENTOS:
-		var b := UI.boton(e.capitalize(), func(): _elem_arbol = e; _mostrar("meditar"))
+		var b := UI.boton(Datos.nombre(e), func(): _elem_arbol = e; _mostrar("meditar"))
+		b.add_theme_font_size_override("font_size", 7)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for estado in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var sb: StyleBox = UI.tema().get_stylebox(estado, "Button").duplicate()
+			sb.content_margin_left = 2
+			sb.content_margin_right = 2
+			sb.content_margin_top = 1
+			sb.content_margin_bottom = 1
+			b.add_theme_stylebox_override(estado, sb)
 		b.toggle_mode = true
 		b.button_pressed = e == _elem_arbol
 		b.add_theme_color_override("font_color", Datos.COLORES[e].lightened(0.2))
 		pestanas.add_child(b)
 	v.add_child(pestanas)
 	var afin := "  (afinidad)" if _elem_arbol == Datos.afinidad else ""
-	v.add_child(UI.etiqueta("%s Nv %d · %d XP para gastar%s" % [_elem_arbol.capitalize(), Datos.nivel(_elem_arbol), Datos.xp[_elem_arbol], afin], 8, Datos.COLORES[_elem_arbol].lightened(0.3)))
+	v.add_child(UI.etiqueta("%s Nv %d · %d XP para gastar%s" % [Datos.nombre(_elem_arbol), Datos.nivel(_elem_arbol), Datos.xp[_elem_arbol], afin], 8, Datos.COLORES[_elem_arbol].lightened(0.3)))
 	var sep := HSeparator.new()
 	v.add_child(sep)
 	var n := _nodo(_nodo_sel)
