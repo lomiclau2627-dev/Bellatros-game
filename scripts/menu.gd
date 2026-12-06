@@ -130,36 +130,147 @@ func _dibujar_mapa(c: Control) -> void:
 
 # --- Inventario ---------------------------------------------------------------
 
+var _pestana := "personaje"
+const NADA := -100
+var _sel := NADA  # objeto elegido: índice de la mochila, o -1 - índice del hueco si es uno puesto
+
+
 func _inventario() -> void:
 	var p := UI.pantalla(self, 330)
 	_raiz = p[0]
 	var v: VBoxContainer = p[1]
 	_cabecera(v, "Inventario")
+	var pestanas := HBoxContainer.new()
+	for par in [["Personaje", "personaje"], ["Equipo", "equipo"]]:
+		var b := UI.boton(par[0], _cambiar_pestana.bind(par[1]), 80)
+		b.toggle_mode = true
+		b.button_pressed = _pestana == par[1]
+		pestanas.add_child(b)
+	v.add_child(pestanas)
+	if _pestana == "equipo":
+		v.add_child(_panel_equipo())
+	else:
+		v.add_child(_panel_personaje())
+
+
+func _cambiar_pestana(p: String) -> void:
+	_pestana = p
+	_sel = NADA
+	_mostrar("inventario")
+
+
+func _casilla(texto: String, color: Color, accion: Callable, elegida: bool, ancho: float = 24) -> Button:
+	var b := UI.boton(texto, accion)
+	b.custom_minimum_size = Vector2(ancho, 24)
+	b.add_theme_font_size_override("font_size", 7)
+	b.add_theme_color_override("font_color", color)
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0.12, 0.09, 0.17) if not elegida else Color(0.26, 0.18, 0.1)
+	s.border_color = color.darkened(0.2) if texto != "" else Color(0.3, 0.24, 0.4)
+	s.set_border_width_all(2 if elegida else 1)
+	s.set_corner_radius_all(2)
+	b.add_theme_stylebox_override("normal", s)
+	b.add_theme_stylebox_override("hover", s)
+	b.add_theme_stylebox_override("pressed", s)
+	return b
+
+
+## Dos letras para el icono provisional (hasta que lleguen los dibujos de la ropa).
+func _abrev(id: String) -> String:
+	var n: String = Datos.OBJETOS[id]["nombre"]
+	var palabras := n.split(" ")
+	var ultima: String = palabras[palabras.size() - 1]
+	return (palabras[0].substr(0, 1) + ultima.substr(0, 1)).to_upper()
+
+
+func _panel_equipo() -> HBoxContainer:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	v.add_child(fila)
-	fila.add_child(_panel_personaje())
-	var der := VBoxContainer.new()
-	der.add_theme_constant_override("separation", 3)
-	fila.add_child(der)
-	der.add_child(UI.etiqueta("Objetos", 9, UI.AMBAR))
+	var izq := VBoxContainer.new()
+	izq.add_theme_constant_override("separation", 3)
+	fila.add_child(izq)
+	izq.add_child(UI.etiqueta("Puesto  ·  Defensa %d" % Datos.defensa(), 8, UI.AMBAR))
+	var puesto := GridContainer.new()
+	puesto.columns = 3
+	puesto.add_theme_constant_override("h_separation", 3)
+	puesto.add_theme_constant_override("v_separation", 3)
+	for i in Datos.HUECOS.size():
+		var h: String = Datos.HUECOS[i]
+		if Datos.equipo.has(h):
+			var id: String = Datos.equipo[h]
+			puesto.add_child(_casilla(_abrev(id), Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1], _elegir.bind(-1 - i), _sel == -1 - i, 52))
+		else:
+			puesto.add_child(_casilla(Datos.NOMBRE_HUECO[h], UI.SUAVE * Color(1, 1, 1, 0.6), func(): pass, false, 52))
+	izq.add_child(puesto)
+	izq.add_child(UI.etiqueta("Mochila  %d/%d" % [Datos.mochila.size(), Datos.MOCHILA_MAX], 8, UI.AMBAR))
 	var rejilla := GridContainer.new()
-	rejilla.columns = 4
+	rejilla.columns = 8
 	rejilla.add_theme_constant_override("h_separation", 3)
 	rejilla.add_theme_constant_override("v_separation", 3)
-	for i in 16:
-		var hueco := Panel.new()
-		hueco.custom_minimum_size = Vector2(24, 24)
-		var s := StyleBoxFlat.new()
-		s.bg_color = Color(0.12, 0.09, 0.17)
-		s.border_color = Color(0.3, 0.24, 0.4)
-		s.set_border_width_all(1)
-		s.set_corner_radius_all(2)
-		hueco.add_theme_stylebox_override("panel", s)
-		rejilla.add_child(hueco)
-	der.add_child(rejilla)
-	var vacio := UI.etiqueta("Aún no llevas nada.", 7, UI.SUAVE)
-	der.add_child(vacio)
+	for i in Datos.MOCHILA_MAX:
+		if i < Datos.mochila.size():
+			var id: String = Datos.mochila[i]
+			rejilla.add_child(_casilla(_abrev(id), Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1], _elegir.bind(i), _sel == i))
+		else:
+			rejilla.add_child(_casilla("", UI.SUAVE, func(): pass, false))
+	izq.add_child(rejilla)
+	# ficha del objeto elegido
+	var der := VBoxContainer.new()
+	der.add_theme_constant_override("separation", 3)
+	der.custom_minimum_size.x = 96
+	fila.add_child(der)
+	var id_sel := _id_elegido()
+	if id_sel == "":
+		var t := UI.etiqueta("Toca un objeto para verlo. Los bandidos sueltan ropa al caer.", 7, UI.SUAVE)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD
+		t.custom_minimum_size.x = 96
+		der.add_child(t)
+		return fila
+	var o: Dictionary = Datos.OBJETOS[id_sel]
+	var rar: Array = Datos.RAREZAS[o["rareza"]]
+	var nombre := UI.etiqueta(o["nombre"], 8, rar[1])
+	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD
+	nombre.custom_minimum_size.x = 96
+	der.add_child(nombre)
+	der.add_child(UI.etiqueta("%s · %s" % [rar[0], Datos.NOMBRE_HUECO[o["hueco"]]], 7, UI.SUAVE))
+	var bonos := UI.etiqueta(Datos.texto_bonos(id_sel).replace(", ", "\n"), 7)
+	der.add_child(bonos)
+	if _sel >= 0:
+		der.add_child(UI.boton("Equipar", _equipar_sel))
+	else:
+		var q := UI.boton("Quitar", _quitar_sel)
+		q.disabled = Datos.mochila.size() >= Datos.MOCHILA_MAX
+		der.add_child(q)
+	return fila
+
+
+func _id_elegido() -> String:
+	if _sel >= 0 and _sel < Datos.mochila.size():
+		return Datos.mochila[_sel]
+	if _sel < 0 and _sel > NADA:
+		var h: String = Datos.HUECOS[clampi(-1 - _sel, 0, Datos.HUECOS.size() - 1)]
+		return Datos.equipo.get(h, "")
+	return ""
+
+
+func _elegir(i: int) -> void:
+	_sel = i
+	_mostrar("inventario")
+
+
+func _equipar_sel() -> void:
+	var hueco: String = Datos.OBJETOS[Datos.mochila[_sel]]["hueco"]
+	if Datos.equipar(_sel):
+		_sel = -1 - Datos.HUECOS.find(hueco)
+	_mostrar("inventario")
+
+
+func _quitar_sel() -> void:
+	if Datos.quitar(Datos.HUECOS[-1 - _sel]):
+		_sel = Datos.mochila.size() - 1
+	else:
+		_sel = NADA
+	_mostrar("inventario")
 
 
 ## Ficha del personaje: nivel, experiencia y los 5 atributos con su botón para gastar puntos.
@@ -180,7 +291,8 @@ func _panel_personaje() -> VBoxContainer:
 		var nombre := UI.etiqueta(info[0], 8)
 		nombre.custom_minimum_size.x = 46
 		f.add_child(nombre)
-		var valor := UI.etiqueta(str(Datos.atributo(a)), 8, UI.AMBAR)
+		var extra := Datos.bono_equipo(a)
+		var valor := UI.etiqueta(str(Datos.atributo(a)) + ("*" if extra > 0 else ""), 8, UI.AMBAR)
 		valor.custom_minimum_size.x = 14
 		f.add_child(valor)
 		var b := UI.boton("+", _asignar.bind(a), 20)
@@ -191,7 +303,8 @@ func _panel_personaje() -> VBoxContainer:
 		c.add_child(f)
 	var gastados := 0
 	for a in Datos.ATRIBUTOS:
-		gastados += Datos.atributo(a)
+		gastados += int(Datos.atributos[a])
+	c.add_child(UI.etiqueta("* incluye lo que da el equipo", 7, UI.SUAVE))
 	var r := UI.boton("Reiniciar puntos", _reiniciar_atributos)
 	r.disabled = gastados == 0
 	c.add_child(r)

@@ -233,8 +233,118 @@ func reiniciar_atributos() -> void:
 	guardar()
 
 
+## Valor total de un atributo: puntos repartidos más lo que da el equipo puesto.
 func atributo(a: String) -> int:
-	return int(atributos.get(a, 0))
+	return int(atributos.get(a, 0)) + bono_equipo(a)
+
+
+# --- Ropa y equipo (fase 3 del diseño RPG) ---------------------------------------------------------
+## 6 huecos; cada objeto da atributos según su rareza. Los dibujos de la ropa llegarán de Lomi:
+## hasta entonces se muestran como iconos en el Inventario.
+const HUECOS := ["cabeza", "torso", "piernas", "pies", "amuleto", "anillo"]
+const NOMBRE_HUECO := {"cabeza": "Cabeza", "torso": "Torso", "piernas": "Piernas", "pies": "Pies", "amuleto": "Amuleto", "anillo": "Anillo"}
+## rareza -> [nombre, color, peso en el botín de los bandidos]
+const RAREZAS := {
+	"comun": ["Común", Color(0.78, 0.78, 0.82), 70.0],
+	"rara": ["Rara", Color(0.38, 0.62, 1.0), 25.0],
+	"epica": ["Épica", Color(0.74, 0.45, 1.0), 5.0],
+	"legendaria": ["Legendaria", Color(1.0, 0.8, 0.3), 0.0],
+}
+const MOCHILA_MAX := 16
+const PROB_BOTIN := 0.3  # probabilidad de que un bandido suelte algo
+## Objetos de la Llanura del Orio. bonos: atributos y "defensa" (cada punto quita un 2% del daño recibido).
+const OBJETOS := {
+	"capucha_lana": {"nombre": "Capucha de lana", "hueco": "cabeza", "rareza": "comun", "bonos": {"vigor": 2}},
+	"yelmo_vigia": {"nombre": "Yelmo del vigía", "hueco": "cabeza", "rareza": "rara", "bonos": {"vigor": 2, "defensa": 3}},
+	"tunica_lana": {"nombre": "Túnica de lana", "hueco": "torso", "rareza": "comun", "bonos": {"defensa": 3}},
+	"cota_cuero": {"nombre": "Cota de cuero curtido", "hueco": "torso", "rareza": "rara", "bonos": {"defensa": 5, "fuerza": 1}},
+	"calzas_pastor": {"nombre": "Calzas del pastor", "hueco": "piernas", "rareza": "comun", "bonos": {"agilidad": 1}},
+	"grebas_hierro": {"nombre": "Grebas de hierro", "hueco": "piernas", "rareza": "rara", "bonos": {"defensa": 4, "vigor": 1}},
+	"botas_nieve": {"nombre": "Botas de nieve", "hueco": "pies", "rareza": "comun", "bonos": {"agilidad": 2}},
+	"botas_runicas": {"nombre": "Botas rúnicas", "hueco": "pies", "rareza": "rara", "bonos": {"agilidad": 1, "espiritu": 2}},
+	"colgante_hueso": {"nombre": "Colgante de hueso", "hueco": "amuleto", "rareza": "comun", "bonos": {"poder": 1}},
+	"amuleto_escarcha": {"nombre": "Amuleto de escarcha", "hueco": "amuleto", "rareza": "epica", "bonos": {"poder": 2, "espiritu": 2, "defensa": 2}},
+	"anillo_cobre": {"nombre": "Anillo de cobre", "hueco": "anillo", "rareza": "comun", "bonos": {"fuerza": 1}},
+	"anillo_vigia": {"nombre": "Anillo del vigía", "hueco": "anillo", "rareza": "rara", "bonos": {"fuerza": 2, "agilidad": 1}},
+	"colmillo_fenrak": {"nombre": "Colmillo de Fenrak", "hueco": "amuleto", "rareza": "legendaria", "bonos": {"fuerza": 3, "agilidad": 3, "vigor": 3}},
+}
+var mochila: Array = []  # ids de objetos
+var equipo := {}  # hueco -> id
+
+
+func bono_equipo(clave: String) -> int:
+	var t := 0
+	for h in equipo:
+		var o = OBJETOS.get(equipo[h])
+		if o:
+			t += int(o["bonos"].get(clave, 0))
+	return t
+
+
+func defensa() -> int:
+	return bono_equipo("defensa")
+
+
+## Parte del daño que llega tras la Defensa (máximo un 60% de reducción).
+func factor_defensa() -> float:
+	return 1.0 - minf(0.6, defensa() * 0.02)
+
+
+## Mete un objeto en la mochila. Devuelve false si está llena.
+func dar_objeto(id: String) -> bool:
+	if not OBJETOS.has(id) or mochila.size() >= MOCHILA_MAX:
+		return false
+	mochila.append(id)
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Elige un objeto al azar para el botín de un bandido según el peso de cada rareza.
+func botin_aleatorio() -> String:
+	var total := 0.0
+	for id in OBJETOS:
+		total += RAREZAS[OBJETOS[id]["rareza"]][2]
+	var r := randf() * total
+	for id in OBJETOS:
+		r -= RAREZAS[OBJETOS[id]["rareza"]][2]
+		if r < 0.0:
+			return id
+	return "capucha_lana"
+
+
+## Pone el objeto de la posición i de la mochila; lo que hubiera en ese hueco vuelve a la mochila.
+func equipar(i: int) -> bool:
+	if i < 0 or i >= mochila.size():
+		return false
+	var id: String = mochila[i]
+	var hueco: String = OBJETOS[id]["hueco"]
+	mochila.remove_at(i)
+	if equipo.has(hueco):
+		mochila.append(equipo[hueco])
+	equipo[hueco] = id
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+func quitar(hueco: String) -> bool:
+	if not equipo.has(hueco) or mochila.size() >= MOCHILA_MAX:
+		return false
+	mochila.append(equipo[hueco])
+	equipo.erase(hueco)
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Texto corto de los bonos de un objeto: "+2 Vigor, +3 Defensa".
+func texto_bonos(id: String) -> String:
+	var partes := []
+	for k in OBJETOS[id]["bonos"]:
+		var n: String = "Defensa" if k == "defensa" else INFO_ATRIBUTO[k][0]
+		partes.append("+%d %s" % [OBJETOS[id]["bonos"][k], n])
+	return ", ".join(partes)
 
 
 func vida_max_pj() -> int:
@@ -333,7 +443,8 @@ func guardar() -> void:
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
-			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos}))
+			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
+			"mochila": mochila, "equipo": equipo}))
 
 
 func cargar() -> void:
@@ -381,6 +492,17 @@ func cargar() -> void:
 	if d.get("atributos") is Dictionary:
 		for a in ATRIBUTOS:
 			atributos[a] = maxi(0, int(d["atributos"].get(a, 0)))
+	mochila = []
+	if d.get("mochila") is Array:
+		for id in d["mochila"]:
+			if OBJETOS.has(str(id)) and mochila.size() < MOCHILA_MAX:
+				mochila.append(str(id))
+	equipo = {}
+	if d.get("equipo") is Dictionary:
+		for h in d["equipo"]:
+			var id := str(d["equipo"][h])
+			if h in HUECOS and OBJETOS.has(id) and OBJETOS[id]["hueco"] == h:
+				equipo[h] = id
 
 
 func borrar_partida() -> void:
@@ -388,6 +510,8 @@ func borrar_partida() -> void:
 	xp_pj = 0
 	puntos = 0
 	atributos = atributos_iniciales()
+	mochila = []
+	equipo = {}
 	xp = xp_inicial()
 	afinidad = ""
 	piel = 0
