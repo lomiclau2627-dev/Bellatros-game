@@ -78,6 +78,10 @@ const PIELES := [
 	["Morena", [Color8(198, 142, 102), Color8(164, 112, 78), Color8(122, 80, 56)]],
 	["Oscura", [Color8(134, 92, 66), Color8(106, 70, 50), Color8(76, 48, 36)]],
 ]
+## Peinados (capas en assets/sprites/pelos/, tools/pelos_propios.py): id y nombre. "" = sin pelo.
+const PELOS := [["", "Sin pelo"], ["corto", "Corto"], ["largo", "Largo"], ["coleta", "Coleta"], ["punta", "De punta"], ["mono", "Moño"]]
+const COLORES_PELO := [Color8(40, 32, 30), Color8(110, 66, 38), Color8(226, 186, 96), Color8(196, 70, 40),
+	Color8(236, 236, 240), Color8(70, 110, 210), Color8(226, 106, 170), Color8(80, 170, 100)]
 ## Piel de los bandidos: el mismo cuerpo del héroe, pero sombrío.
 const PIEL_ENEMIGO := [Color8(156, 118, 140), Color8(122, 86, 110), Color8(88, 58, 82)]
 const BONO_AFINIDAD := 1.5
@@ -89,6 +93,8 @@ const MEJORA_POR_NIVEL := 0.15
 var mejoras := {}
 
 var piel := 0
+var pelo := ""
+var color_pelo := Color8(40, 32, 30)
 var afinidad := ""  # elemento que tocó en la ruleta ("" = aún no ha girado)
 var sacudida := true
 var numeros := true
@@ -328,11 +334,32 @@ func cambiar_elemento() -> void:
 	cambio_estado.emit()
 
 
+## Código de personaje del Creador de personajes (web): "BT1.<piel>.<peinado>.<RRGGBB>", por ejemplo
+## "BT1.2.coleta.c44628". Devuelve true si era válido y lo aplica (piel, peinado y color de pelo).
+func aplicar_codigo(codigo: String) -> bool:
+	var t := codigo.strip_edges().split(".")
+	if t.size() != 4 or t[0] != "BT1" or not t[1].is_valid_int():
+		return false
+	var p := int(t[1])
+	if p < 0 or p >= PIELES.size() or not PELOS.any(func(x): return x[0] == t[2]):
+		return false
+	if not Color.html_is_valid(t[3]):
+		return false
+	piel = p
+	pelo = t[2]
+	color_pelo = Color.html(t[3])
+	return true
+
+
+func codigo_personaje() -> String:
+	return "BT1.%d.%s.%s" % [piel, pelo, color_pelo.to_html(false)]
+
+
 func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
-			"piel": piel, "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
+			"piel": piel, "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos}))
 
 
@@ -366,6 +393,10 @@ func cargar() -> void:
 	api_key = str(d.get("api_key", ""))
 	modelo = str(d.get("modelo", modelo))
 	piel = clampi(int(d.get("piel", 0)), 0, PIELES.size() - 1)
+	pelo = str(d.get("pelo", ""))
+	if not PELOS.any(func(x): return x[0] == pelo):
+		pelo = ""
+	color_pelo = Color.from_string(str(d.get("color_pelo", "")), color_pelo)
 	afinidad = str(d.get("afinidad", ""))
 	if afinidad != "" and afinidad not in ELEMENTOS:
 		afinidad = ""
@@ -391,6 +422,7 @@ func borrar_partida() -> void:
 	xp = xp_inicial()
 	afinidad = ""
 	piel = 0
+	pelo = ""
 	mejoras = {}
 	elemento_activo = "fuego"
 	_tecnicas_base()

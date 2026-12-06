@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Antes de jugar: personalización (de momento solo el tono de piel) y ruleta de afinidad elemental.
+## Antes de jugar: personalización (tono de piel, peinado y color de pelo) y ruleta de afinidad elemental.
 
 signal empezar
 
@@ -9,6 +9,10 @@ var _raiz: Control
 var _vista: TextureRect
 var _mat: ShaderMaterial
 var _nombre_piel: Label
+var _vista_pelo: TextureRect
+var _mat_pelo: ShaderMaterial
+var _nombre_pelo: Label
+var _codigo: LineEdit
 var _rueda: Control
 var _resultado: Label
 var _girar: Button
@@ -58,6 +62,17 @@ func _personaje() -> void:
 	_mat.shader = sh
 	_vista.material = _mat
 	marco.add_child(_vista)
+	# el pelo, encima, con la misma región de la hoja y teñido del color elegido
+	_vista_pelo = TextureRect.new()
+	_vista_pelo.custom_minimum_size = _vista.custom_minimum_size
+	_vista_pelo.expand_mode = _vista.expand_mode
+	_vista_pelo.stretch_mode = _vista.stretch_mode
+	var shp := Shader.new()
+	shp.code = Personaje.SHADER_TINTE
+	_mat_pelo = ShaderMaterial.new()
+	_mat_pelo.shader = shp
+	_vista_pelo.material = _mat_pelo
+	marco.add_child(_vista_pelo)
 	fila.add_child(marco)
 	var der := VBoxContainer.new()
 	der.add_theme_constant_override("separation", 5)
@@ -83,11 +98,47 @@ func _personaje() -> void:
 	der.add_child(tonos)
 	_nombre_piel = UI.etiqueta("", 9, UI.SUAVE)
 	der.add_child(_nombre_piel)
-	der.add_child(UI.etiqueta("Pronto podrás cambiar el pelo y más.", 7, UI.SUAVE))
+	# peinado: flechas para pasar de uno a otro (cómodo en el móvil)
+	var fp := HBoxContainer.new()
+	fp.add_theme_constant_override("separation", 4)
+	fp.add_child(UI.boton("<", _pasar_pelo.bind(-1)))
+	_nombre_pelo = UI.etiqueta("", 9)
+	_nombre_pelo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_nombre_pelo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fp.add_child(_nombre_pelo)
+	fp.add_child(UI.boton(">", _pasar_pelo.bind(1)))
+	der.add_child(fp)
+	var colores := HBoxContainer.new()
+	colores.add_theme_constant_override("separation", 3)
+	for col in Datos.COLORES_PELO:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(18, 18)
+		for estado in ["normal", "hover", "pressed", "focus"]:
+			var st := StyleBoxFlat.new()
+			st.bg_color = col
+			st.border_color = UI.AMBAR if estado != "normal" else Color(0.06, 0.03, 0.1)
+			st.set_border_width_all(2)
+			st.set_corner_radius_all(9)
+			b.add_theme_stylebox_override(estado, st)
+		b.pressed.connect(_elegir_color_pelo.bind(col))
+		colores.add_child(b)
+	der.add_child(colores)
+	# código del Creador de personajes (web)
+	var fc := HBoxContainer.new()
+	fc.add_theme_constant_override("separation", 4)
+	_codigo = LineEdit.new()
+	_codigo.placeholder_text = "Código del Creador"
+	_codigo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_codigo.add_theme_font_size_override("font_size", 8)
+	_codigo.text_submitted.connect(func(_t): _cargar_codigo())
+	fc.add_child(_codigo)
+	fc.add_child(UI.boton("Cargar", _cargar_codigo))
+	der.add_child(fc)
 	var sig := UI.boton("Siguiente", _ruleta)
 	sig.add_theme_font_size_override("font_size", 10)
 	der.add_child(sig)
 	_elegir_piel(Datos.piel)
+	_ver_pelo()
 	sig.grab_focus()
 
 
@@ -99,6 +150,49 @@ func _elegir_piel(i: int) -> void:
 	_mat.set_shader_parameter("piel_media", tonos[1])
 	_mat.set_shader_parameter("piel_sombra", tonos[2])
 	_nombre_piel.text = "Piel: " + Datos.PIELES[i][0]
+
+
+func _cargar_codigo() -> void:
+	if Datos.aplicar_codigo(_codigo.text):
+		_elegir_piel(Datos.piel)
+		_ver_pelo()
+		_codigo.text = ""
+		_codigo.placeholder_text = "Personaje cargado"
+	else:
+		_codigo.text = ""
+		_codigo.placeholder_text = "Código no válido"
+
+
+func _pasar_pelo(paso: int) -> void:
+	var i := 0
+	for k in Datos.PELOS.size():
+		if Datos.PELOS[k][0] == Datos.pelo:
+			i = k
+	Datos.pelo = Datos.PELOS[posmod(i + paso, Datos.PELOS.size())][0]
+	_ver_pelo()
+
+
+func _elegir_color_pelo(col: Color) -> void:
+	Datos.color_pelo = col
+	if Datos.pelo == "":
+		Datos.pelo = Datos.PELOS[1][0]  # elegir un color sin pelo pone el primer peinado
+	_ver_pelo()
+
+
+func _ver_pelo() -> void:
+	var nombre := "Sin pelo"
+	for x in Datos.PELOS:
+		if x[0] == Datos.pelo:
+			nombre = x[1]
+	_nombre_pelo.text = "Pelo: " + nombre
+	_mat_pelo.set_shader_parameter("tinte", Datos.color_pelo)
+	if Datos.pelo == "":
+		_vista_pelo.texture = null
+		return
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
+	at.region = (_vista.texture as AtlasTexture).region
+	_vista_pelo.texture = at
 
 
 # --- Ruleta de afinidad ---------------------------------------------------------

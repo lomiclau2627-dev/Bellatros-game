@@ -1,0 +1,71 @@
+extends Node
+## Prueba del pelo: la pantalla Crea tu personaje (peinado y color), y en el juego la capa sigue al cuerpo
+## (misma animación, fotograma y orientación). Uso: godot --headless --fixed-fps 60 res://tools/prueba_pelo.tscn [-- --capturas=dir]
+var juego
+var fallos := 0
+var capturas := ""
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--capturas="):
+			capturas = a.split("=")[1]
+	add_child(load("res://escenas/juego.tscn").instantiate())
+	_probar.call_deferred()
+
+func _cap(n: String) -> void:
+	if capturas != "":
+		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [capturas, n])
+
+func _ok(c: bool, t: String) -> void:
+	print(("OK   " if c else "FALLO ") + t)
+	if not c:
+		fallos += 1
+
+func _esperar(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func _probar() -> void:
+	await _esperar(20)
+	juego = get_child(0)
+	var inicio = null
+	for c in juego.get_children():
+		if c.get_script() == preload("res://scripts/inicio.gd"):
+			inicio = c
+	Datos.pelo = ""
+	inicio._pasar_pelo(3)
+	inicio._elegir_color_pelo(Datos.COLORES_PELO[3])
+	await _esperar(5)
+	_ok(Datos.pelo == "coleta", "las flechas cambian el peinado (%s)" % Datos.pelo)
+	_ok(inicio._vista_pelo.texture != null, "la vista previa enseña el pelo")
+	_cap("crear_personaje")
+	inicio._codigo.text = "BT1.2.punta.4466d2"
+	inicio._cargar_codigo()
+	_ok(Datos.piel == 2 and Datos.pelo == "punta" and Datos.color_pelo.to_html(false) == "4466d2", "carga el código del Creador")
+	inicio._codigo.text = "nada"
+	inicio._cargar_codigo()
+	_ok(Datos.pelo == "punta", "un código malo no cambia nada")
+	_cap("codigo")
+	inicio._empezar_juego()
+	get_tree().paused = false
+	await _esperar(30)
+	var h: Heroe = juego.heroe
+	_ok(h.capas.has("pelo"), "el héroe lleva la capa de pelo")
+	var c: AnimatedSprite2D = h.capas.get("pelo")
+	Input.action_press("izquierda")
+	await _esperar(20)
+	_ok(c.flip_h == h.cuerpo.flip_h and c.flip_h, "el pelo se gira con el cuerpo")
+	Input.action_release("izquierda")
+	for k in 6:
+		Input.action_press("atacar")
+		await _esperar(2)
+		Input.action_release("atacar")
+		await _esperar(5)
+		_ok(c.animation == h.cuerpo.animation and c.frame == h.cuerpo.frame, "el pelo sigue al cuerpo en %s:%d" % [h.cuerpo.animation, h.cuerpo.frame])
+	_cap("juego_pelo")
+	Datos.pelo = ""
+	juego._poner_piel()
+	_ok(not h.capas.has("pelo"), "sin pelo quita la capa")
+	print("FIN fallos=", fallos)
+	get_tree().quit(1 if fallos else 0)

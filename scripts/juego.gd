@@ -35,6 +35,10 @@ func _ready() -> void:
 		if lento != null and str(lento).is_valid_float():
 			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
 			Engine.time_scale = Datos.velocidad
+		# ?pj=BT1.2.coleta.c44628: personaje hecho en el Creador de personajes
+		var pj = JavaScriptBridge.eval("new URLSearchParams(location.search).get('pj')")
+		if pj != null and Datos.aplicar_codigo(str(pj)):
+			Datos.guardar()
 		# ?elem=hielo: empieza con ese elemento (para revisar los efectos de uno en concreto)
 		var elem_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('elem')")
 		if elem_url != null and str(elem_url) in Datos.ELEMENTOS:
@@ -81,6 +85,10 @@ func _ready() -> void:
 
 func _poner_piel() -> void:
 	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
+	var hoja: Texture2D = null
+	if Datos.pelo != "":
+		hoja = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
+	heroe.poner_capa("pelo", hoja, Datos.color_pelo, 2)
 	if _elem_inicial != "":
 		Datos.elemento_activo = _elem_inicial
 		Datos.cambio_estado.emit()

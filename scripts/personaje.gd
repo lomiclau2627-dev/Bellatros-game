@@ -62,8 +62,27 @@ void fragment() {
 """
 
 
-func crear_cuerpo(hoja: Texture2D) -> void:
-	cuerpo = AnimatedSprite2D.new()
+## Tinte de capas (pelo, ropa): los 4 grises de la capa (luz, medio, sombra, contorno) pasan al color
+## elegido conservando el sombreado y el contorno.
+const SHADER_TINTE := """
+shader_type canvas_item;
+uniform vec4 tinte : source_color = vec4(1.0);
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	float l = max(t.r, max(t.g, t.b));
+	vec3 c;
+	if (l > 0.85) { c = mix(tinte.rgb, vec3(1.0), 0.38); }
+	else if (l > 0.58) { c = tinte.rgb; }
+	else if (l > 0.3) { c = tinte.rgb * 0.62; }
+	else { c = tinte.rgb * 0.16 + vec3(0.05, 0.04, 0.07); }
+	COLOR = vec4(c, t.a * COLOR.a);
+}
+"""
+
+var capas := {}  # nombre -> AnimatedSprite2D pegado encima del cuerpo
+
+
+func _frames_de(hoja: Texture2D) -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for nombre in anims:
@@ -76,7 +95,12 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 			at.atlas = hoja
 			at.region = Rect2((i % COLUMNAS) * CELDA, (i / COLUMNAS) * CELDA, CELDA, CELDA)
 			frames.add_frame(nombre, at)
-	cuerpo.sprite_frames = frames
+	return frames
+
+
+func crear_cuerpo(hoja: Texture2D) -> void:
+	cuerpo = AnimatedSprite2D.new()
+	cuerpo.sprite_frames = _frames_de(hoja)
 	cuerpo.centered = false
 	cuerpo.offset = Vector2(-CELDA / 2.0, -69)
 	var sh := Shader.new()
@@ -94,6 +118,43 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 	sombra.z_index = -1
 	add_child(sombra)
 	cuerpo.play("quieto")
+
+
+## Pone (o quita, con hoja null) una capa alineada con la hoja del cuerpo, teñida de un color.
+## Va como hija del cuerpo: hereda su escala al aplastarse y sigue su animación fotograma a fotograma.
+func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0) -> void:
+	if capas.has(nombre):
+		capas[nombre].queue_free()
+		capas.erase(nombre)
+	if hoja == null:
+		return
+	var c := AnimatedSprite2D.new()
+	c.sprite_frames = _frames_de(hoja)
+	c.centered = false
+	c.offset = cuerpo.offset
+	c.flip_h = cuerpo.flip_h
+	c.z_index = orden
+	var sh := Shader.new()
+	sh.code = SHADER_TINTE
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("tinte", color)
+	c.material = m
+	cuerpo.add_child(c)
+	capas[nombre] = c
+	if not cuerpo.frame_changed.is_connected(_sincronizar_capas):
+		cuerpo.frame_changed.connect(_sincronizar_capas)
+		cuerpo.animation_changed.connect(_sincronizar_capas)
+	_sincronizar_capas()
+
+
+func _sincronizar_capas() -> void:
+	for c in capas.values():
+		if c.animation != cuerpo.animation:
+			c.animation = cuerpo.animation
+		c.frame = cuerpo.frame
+		c.flip_h = cuerpo.flip_h
+		c.offset = cuerpo.offset
 
 
 ## Estira o aplasta el cuerpo y vuelve a su forma (da peso al saltar y aterrizar).
@@ -142,6 +203,8 @@ func orientar(dir: int) -> void:
 		mirando = dir
 		cuerpo.flip_h = dir < 0
 		cuerpo.offset.x = -CELDA / 2.0 if dir > 0 else -CELDA / 2.0
+		if not capas.is_empty():
+			_sincronizar_capas()
 
 
 ## Aplica un tono de piel: [luz, media, sombra].
