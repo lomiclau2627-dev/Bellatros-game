@@ -82,6 +82,9 @@ const PIELES := [
 const PELOS := [["", "Sin pelo"], ["corto", "Corto"], ["largo", "Largo"], ["coleta", "Coleta"], ["punta", "De punta"], ["mono", "Moño"]]
 const COLORES_PELO := [Color8(40, 32, 30), Color8(110, 66, 38), Color8(226, 186, 96), Color8(196, 70, 40),
 	Color8(236, 236, 240), Color8(70, 110, 210), Color8(226, 106, 170), Color8(80, 170, 100)]
+## Color de ojos (capa assets/sprites/ojos.png, tools/ojos_propios.py).
+const COLORES_OJOS := [Color8(60, 110, 200), Color8(70, 150, 90), Color8(120, 74, 44), Color8(40, 30, 34),
+	Color8(200, 60, 50), Color8(230, 170, 40), Color8(150, 80, 200), Color8(150, 160, 180)]
 ## Piel de los bandidos: el mismo cuerpo del héroe, pero sombrío.
 const PIEL_ENEMIGO := [Color8(156, 118, 140), Color8(122, 86, 110), Color8(88, 58, 82)]
 const BONO_AFINIDAD := 1.5
@@ -93,6 +96,8 @@ const MEJORA_POR_NIVEL := 0.15
 var mejoras := {}
 
 var piel := 0
+var piel_libre := ""  # tono de piel elegido a mano en el Creador (RRGGBB); "" = el tono de PIELES[piel]
+var color_ojos: Color = COLORES_OJOS[0]
 var pelo := ""
 var color_pelo := Color8(40, 32, 30)
 var afinidad := ""  # elemento que tocó en la ruleta ("" = aún no ha girado)
@@ -287,7 +292,7 @@ const ASPECTO := {
 	"botas_runicas": ["pies", Color8(98, 72, 160)],
 }
 ## Orden de las capas sobre el cuerpo (más alto, más encima).
-const ORDEN_CAPA := {"piernas": 1, "pies": 2, "torso": 3, "pelo": 4, "cabeza": 5}
+const ORDEN_CAPA := {"ojos": 0, "piernas": 1, "pies": 2, "torso": 3, "pelo": 4, "cabeza": 5}
 var mochila: Array = []  # ids de objetos
 var equipo := {}  # hueco -> id
 
@@ -458,32 +463,61 @@ func cambiar_elemento() -> void:
 	cambio_estado.emit()
 
 
-## Código de personaje del Creador de personajes (web): "BT1.<piel>.<peinado>.<RRGGBB>", por ejemplo
-## "BT1.2.coleta.c44628". Devuelve true si era válido y lo aplica (piel, peinado y color de pelo).
+## Tres tonos [luz, media, sombra] de la piel actual. Con un tono libre, la media y la sombra salen del
+## color elegido: más oscuras, algo más saturadas y un poco hacia el rojo, como los tonos de PIELES.
+func tonos_piel() -> Array:
+	if piel_libre == "" or not Color.html_is_valid(piel_libre):
+		return PIELES[piel][1]
+	return tonos_de(Color.html(piel_libre))
+
+
+static func tonos_de(c: Color) -> Array:
+	var media := Color.from_hsv(fposmod(c.h - 0.012, 1.0), minf(1.0, c.s + 0.07), c.v * 0.84)
+	var sombra := Color.from_hsv(fposmod(c.h - 0.025, 1.0), minf(1.0, c.s + 0.13), c.v * 0.66)
+	return [c, media, sombra]
+
+
+## Código de personaje del Creador de personajes (web): "BT1.<piel>.<peinado>.<pelo>[.<ojos>]".
+## <piel> es el número de un tono de PIELES o un color RRGGBB; <pelo> y <ojos> son colores RRGGBB.
+## Ejemplos: "BT1.2.coleta.c44628" (código antiguo) o "BT1.d9a07a.corto.282024.46963c".
+## Devuelve true si era válido y lo aplica.
 func aplicar_codigo(codigo: String) -> bool:
 	var t := codigo.strip_edges().split(".")
-	if t.size() != 4 or t[0] != "BT1" or not t[1].is_valid_int():
+	if t.size() < 4 or t.size() > 5 or t[0] != "BT1":
 		return false
-	var p := int(t[1])
-	if p < 0 or p >= PIELES.size() or not PELOS.any(func(x): return x[0] == t[2]):
+	var p := -1
+	var libre := ""
+	if t[1].is_valid_int() and t[1].length() < 3:
+		p = int(t[1])
+		if p < 0 or p >= PIELES.size():
+			return false
+	elif t[1].length() == 6 and Color.html_is_valid(t[1]):
+		libre = t[1].to_lower()
+	else:
 		return false
-	if not Color.html_is_valid(t[3]):
+	if not PELOS.any(func(x): return x[0] == t[2]):
 		return false
-	piel = p
+	if not Color.html_is_valid(t[3]) or (t.size() == 5 and not Color.html_is_valid(t[4])):
+		return false
+	piel = maxi(p, 0)
+	piel_libre = libre
 	pelo = t[2]
 	color_pelo = Color.html(t[3])
+	if t.size() == 5:
+		color_ojos = Color.html(t[4])
 	return true
 
 
 func codigo_personaje() -> String:
-	return "BT1.%d.%s.%s" % [piel, pelo, color_pelo.to_html(false)]
+	var p := piel_libre if piel_libre != "" else str(piel)
+	return "BT1.%s.%s.%s.%s" % [p, pelo, color_pelo.to_html(false), color_ojos.to_html(false)]
 
 
 func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
-			"piel": piel, "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
+			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
 			"mochila": mochila, "equipo": equipo}))
 
@@ -518,6 +552,10 @@ func cargar() -> void:
 	api_key = str(d.get("api_key", ""))
 	modelo = str(d.get("modelo", modelo))
 	piel = clampi(int(d.get("piel", 0)), 0, PIELES.size() - 1)
+	piel_libre = str(d.get("piel_libre", ""))
+	if piel_libre != "" and not Color.html_is_valid(piel_libre):
+		piel_libre = ""
+	color_ojos = Color.from_string(str(d.get("color_ojos", "")), color_ojos)
 	pelo = str(d.get("pelo", ""))
 	if not PELOS.any(func(x): return x[0] == pelo):
 		pelo = ""
@@ -560,6 +598,8 @@ func borrar_partida() -> void:
 	xp = xp_inicial()
 	afinidad = ""
 	piel = 0
+	piel_libre = ""
+	color_ojos = COLORES_OJOS[0]
 	pelo = ""
 	mejoras = {}
 	elemento_activo = "fuego"

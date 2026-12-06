@@ -12,6 +12,7 @@ var _nombre_piel: Label
 var _vista_pelo: TextureRect
 var _mat_pelo: ShaderMaterial
 var _nombre_pelo: Label
+var _mat_ojos: ShaderMaterial
 var _codigo: LineEdit
 var _rueda: Control
 var _resultado: Label
@@ -72,6 +73,20 @@ func _personaje() -> void:
 	_mat_pelo = ShaderMaterial.new()
 	_mat_pelo.shader = shp
 	_vista_pelo.material = _mat_pelo
+	# los ojos, debajo del pelo, teñidos del color elegido
+	var vo := TextureRect.new()
+	vo.custom_minimum_size = _vista.custom_minimum_size
+	vo.expand_mode = _vista.expand_mode
+	vo.stretch_mode = _vista.stretch_mode
+	var ato := AtlasTexture.new()
+	ato.atlas = load("res://assets/sprites/ojos.png")
+	ato.region = at.region
+	vo.texture = ato
+	_mat_ojos = ShaderMaterial.new()
+	_mat_ojos.shader = shp
+	vo.material = _mat_ojos
+	marco.add_child(vo)
+	marco.move_child(vo, 1)
 	marco.add_child(_vista_pelo)
 	fila.add_child(marco)
 	var der := VBoxContainer.new()
@@ -123,6 +138,12 @@ func _personaje() -> void:
 		b.pressed.connect(_elegir_color_pelo.bind(col))
 		colores.add_child(b)
 	der.add_child(colores)
+	der.add_child(UI.etiqueta("Ojos", 9))
+	var ojos := HBoxContainer.new()
+	ojos.add_theme_constant_override("separation", 3)
+	for col in Datos.COLORES_OJOS:
+		ojos.add_child(_muestra(col, _elegir_ojos.bind(col)))
+	der.add_child(ojos)
 	# código del Creador de personajes (web)
 	var fc := HBoxContainer.new()
 	fc.add_theme_constant_override("separation", 4)
@@ -137,25 +158,51 @@ func _personaje() -> void:
 	var sig := UI.boton("Siguiente", _ruleta)
 	sig.add_theme_font_size_override("font_size", 10)
 	der.add_child(sig)
-	_elegir_piel(Datos.piel)
+	_ver_piel()
 	_ver_pelo()
+	_elegir_ojos(Datos.color_ojos)
 	sig.grab_focus()
+
+
+func _muestra(col: Color, al_pulsar: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(18, 18)
+	for estado in ["normal", "hover", "pressed", "focus"]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = col
+		st.border_color = UI.AMBAR if estado != "normal" else Color(0.06, 0.03, 0.1)
+		st.set_border_width_all(2)
+		st.set_corner_radius_all(9)
+		b.add_theme_stylebox_override(estado, st)
+	b.pressed.connect(al_pulsar)
+	return b
+
+
+func _elegir_ojos(col: Color) -> void:
+	Datos.color_ojos = col
+	_mat_ojos.set_shader_parameter("tinte", col)
 
 
 func _elegir_piel(i: int) -> void:
 	Datos.piel = i
-	var tonos: Array = Datos.PIELES[i][1]
+	Datos.piel_libre = ""
+	_ver_piel()
+
+
+func _ver_piel() -> void:
+	var tonos: Array = Datos.tonos_piel()
 	_mat.set_shader_parameter("usar_piel", true)
 	_mat.set_shader_parameter("piel_luz", tonos[0])
 	_mat.set_shader_parameter("piel_media", tonos[1])
 	_mat.set_shader_parameter("piel_sombra", tonos[2])
-	_nombre_piel.text = "Piel: " + Datos.PIELES[i][0]
+	_nombre_piel.text = "Piel: " + ("a tu gusto" if Datos.piel_libre != "" else Datos.PIELES[Datos.piel][0])
 
 
 func _cargar_codigo() -> void:
 	if Datos.aplicar_codigo(_codigo.text):
-		_elegir_piel(Datos.piel)
+		_ver_piel()
 		_ver_pelo()
+		_elegir_ojos(Datos.color_ojos)
 		_codigo.text = ""
 		_codigo.placeholder_text = "Personaje cargado"
 	else:

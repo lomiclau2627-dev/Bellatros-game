@@ -43,15 +43,24 @@ func _probar() -> void:
 	inicio._codigo.text = "BT1.2.punta.4466d2"
 	inicio._cargar_codigo()
 	_ok(Datos.piel == 2 and Datos.pelo == "punta" and Datos.color_pelo.to_html(false) == "4466d2", "carga el código del Creador")
+	inicio._codigo.text = "BT1.d9a07a.corto.282024.46963c"
+	inicio._cargar_codigo()
+	_ok(Datos.piel_libre == "d9a07a" and Datos.pelo == "corto" and Datos.color_ojos.to_html(false) == "46963c", "carga piel libre y color de ojos")
+	_ok(Datos.codigo_personaje() == "BT1.d9a07a.corto.282024.46963c", "el código vuelve igual (%s)" % Datos.codigo_personaje())
+	var tn: Array = Datos.tonos_piel()
+	_ok(tn[0].v > tn[1].v and tn[1].v > tn[2].v, "la piel libre tiene luz, media y sombra")
+	await _esperar(3)
+	_cap("codigo_libre")
 	inicio._codigo.text = "nada"
 	inicio._cargar_codigo()
-	_ok(Datos.pelo == "punta", "un código malo no cambia nada")
+	_ok(Datos.pelo == "corto", "un código malo no cambia nada")
 	_cap("codigo")
 	inicio._empezar_juego()
 	get_tree().paused = false
 	await _esperar(30)
 	var h: Heroe = juego.heroe
 	_ok(h.capas.has("pelo"), "el héroe lleva la capa de pelo")
+	_ok(h.capas.has("ojos") and (h.capas["ojos"].material as ShaderMaterial).get_shader_parameter("tinte").to_html(false) == "46963c", "el héroe lleva los ojos del color elegido")
 	var c: AnimatedSprite2D = h.capas.get("pelo")
 	Input.action_press("izquierda")
 	await _esperar(20)

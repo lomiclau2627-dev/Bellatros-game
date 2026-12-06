@@ -85,7 +85,8 @@ func _ready() -> void:
 
 
 func _poner_piel() -> void:
-	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
+	heroe.poner_piel(Datos.tonos_piel())
+	heroe.poner_capa("ojos", load("res://assets/sprites/ojos.png"), Datos.color_ojos, Datos.ORDEN_CAPA["ojos"])
 	var hoja: Texture2D = null
 	if Datos.pelo != "":
 		hoja = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
