@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "hoja": "fuego_destello",
+ "imagen": "res://assets/efectos/fuego_destello.png",
+ "columnas": 2,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    0,
+    1
+   ],
+   "fps": 9.0,
+   "bucle": true
+  }
+ }
+}
