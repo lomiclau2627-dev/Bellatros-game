@@ -16,7 +16,7 @@ var vel := 55.0
 func _ready() -> void:
 	add_to_group("enemigos")
 	collision_layer = 4
-	collision_mask = 1 | 8
+	collision_mask = 1 | 8 | 16  # 16: plataformas de un solo sentido
 	vida_max = 42
 	vida = vida_max
 	var forma := CollisionShape2D.new()

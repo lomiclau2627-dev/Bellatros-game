@@ -8,6 +8,8 @@ var _info: Label
 var _ranuras: Array = []
 var _botones: Array = []
 var _tw_aviso: Tween
+var _zona_ranuras := Rect2()
+var _compacto := false  # pantallas estrechas: ranuras en 2x2 entre los mandos para no taparlos
 
 
 func _ready() -> void:
@@ -36,7 +38,7 @@ func _ready() -> void:
 		_ranuras.append(l)
 	_controles_tactiles()
 	Datos.cambio_estado.connect(_refrescar)
-	get_viewport().size_changed.connect(_colocar)
+	get_viewport().size_changed.connect(func(): _colocar(); _refrescar())
 	_colocar()
 	_refrescar()
 
@@ -64,19 +66,49 @@ func _refrescar() -> void:
 	_info.text = txt
 	for b in _botones:
 		b.visible = Datos.tactil or b.action == "menu"
+	_colocar_ranuras_si_cambia()
 	var nombres := {"neutro": "Neutro", "lado": "Lado", "arriba": "Arriba", "abajo": "Abajo"}
+	var signos := {"neutro": "N", "lado": ">", "arriba": "^", "abajo": "v"}
 	for i in 4:
 		var ranura: String = Datos.RANURAS[i]
 		var r = Datos.tecnica(e, ranura)
-		_ranuras[i].text = "%s\n%s" % [nombres[ranura], r["nombre"] if r else "— vacía —"]
+		if _compacto:
+			_ranuras[i].text = "%s  %s" % [signos[ranura], r["nombre"] if r else "— vacía —"]
+		else:
+			_ranuras[i].text = "%s\n%s" % [nombres[ranura], r["nombre"] if r else "— vacía —"]
 		_ranuras[i].modulate = Datos.COLORES[e].lightened(0.4) if r else Color(1, 1, 1, 0.5)
 	panel.queue_redraw()
 
 
 func _colocar() -> void:
 	var vs := panel.get_viewport_rect().size
-	for i in 4:
-		_ranuras[i].position = Vector2(vs.x / 2.0 - 186 + i * 93, vs.y - 30)
+	# las ranuras van entre la cruceta (izquierda) y los botones de acción (derecha) si los táctiles están a la vista
+	var izq := 118.0 if Datos.tactil else 0.0
+	var der := 102.0 if Datos.tactil else 0.0
+	var libre := vs.x - izq - der
+	_compacto = libre < 372.0
+	if _compacto:
+		var w := floorf(libre / 2.0)
+		_zona_ranuras = Rect2(izq, vs.y - 31, w * 2.0, 29)
+		for i in 4:
+			var l: Label = _ranuras[i]
+			l.add_theme_font_size_override("font_size", 7)
+			l.autowrap_mode = TextServer.AUTOWRAP_OFF
+			l.clip_text = true
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l.size = Vector2(w - 4, 13)
+			l.position = Vector2(izq + 3 + (i % 2) * w, vs.y - 30 + (i / 2) * 14)
+	else:
+		var x0 := izq + (libre - 372.0) / 2.0
+		_zona_ranuras = Rect2(x0 - 4, vs.y - 33, 380, 30)
+		for i in 4:
+			var l: Label = _ranuras[i]
+			l.add_theme_font_size_override("font_size", 8)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD
+			l.clip_text = false
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.size = Vector2(92, 24)
+			l.position = Vector2(x0 + i * 93, vs.y - 30)
 	for b in _botones:
 		var anclaje: Vector2 = b.get_meta("ancla")
 		var desp: Vector2 = b.get_meta("desp")
@@ -116,8 +148,7 @@ func _dibujar() -> void:
 	_barra(Vector2(34, 21), 110, heroe.mana / heroe.mana_max, Color(0.3, 0.55, 1.0), "%d" % int(heroe.mana))
 	if heroe.arma_receta != null:
 		panel.draw_string(ThemeDB.fallback_font, Vector2(12, 84), "%s  %.0fs" % [heroe.arma_receta["nombre"], heroe.arma_tiempo], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Datos.COLORES[heroe.arma_receta["elemento"]].lightened(0.3))
-	var vs := panel.get_viewport_rect().size
-	panel.draw_rect(Rect2(vs.x / 2.0 - 190, vs.y - 33, 380, 30), Color(0.05, 0.03, 0.09, 0.55))
+	panel.draw_rect(_zona_ranuras, Color(0.05, 0.03, 0.09, 0.55))
 
 
 # --- Controles táctiles (también funcionan con el ratón) ----------------------
@@ -176,3 +207,12 @@ func _controles_tactiles() -> void:
 	_boton("tecnica", "Técnica", Vector2(1, 1), Vector2(-50, -122), 20, Color(0.1, 0.2, 0.45, 0.45))
 	_boton("elemento", "Elem.", Vector2(1, 0), Vector2(-88, 8), 15)
 	_boton("menu", "Menú", Vector2(1, 0), Vector2(-46, 8), 18, Color(0.45, 0.25, 0.05, 0.55))
+
+
+var _tactil_antes = null
+
+
+func _colocar_ranuras_si_cambia() -> void:
+	if _tactil_antes != Datos.tactil and _ranuras.size() == 4:
+		_tactil_antes = Datos.tactil
+		_colocar()

@@ -94,8 +94,6 @@ func _process(delta: float) -> void:
 		camara.position = heroe.position + Vector2(_mira, -40)
 	for i in _rayos.size():
 		_rayos[i].modulate.a = 0.06 + 0.04 * sin(_t * 0.7 + i * 1.7)
-	if (Input.is_action_just_pressed("menu") or Input.is_action_just_pressed("ui_cancel")) and not forja.visible and not menu.visible and not get_tree().paused:
-		menu.abrir()
 
 
 func _capa(textura: String, escala: float, z: int, repetir: float, y: float = 0.0) -> Parallax2D:
@@ -202,6 +200,8 @@ func _plataformas() -> void:
 	var datos := [[520, 180], [760, 150], [1040, 175], [1320, 140], [1560, 178], [1800, 150], [2050, 175]]
 	for d in datos:
 		var p := StaticBody2D.new()
+		p.collision_layer = 16  # capa propia: el héroe puede dejarse caer (abajo + salto)
+		p.add_to_group("plataformas")
 		p.position = Vector2(d[0], d[1])
 		var forma := CollisionShape2D.new()
 		var r := RectangleShape2D.new()
@@ -324,4 +324,5 @@ func _heroe_murio(_h) -> void:
 	heroe.mana = heroe.mana_max * 0.5
 	heroe.velocity = Vector2.ZERO
 	heroe.position.y = SUELO_Y - 40
+	heroe.levantarse()
 	VFX.estallido(self, heroe.global_position + Vector2(0, -20), Color(1, 0.95, 0.7), 30, 120)

@@ -5,6 +5,7 @@ extends CanvasLayer
 var juego: Node
 var _raiz: Control
 var _confirmar_borrado := false
+var _pagina := "principal"
 
 
 func _ready() -> void:
@@ -25,11 +26,23 @@ func cerrar() -> void:
 	get_tree().paused = false
 
 
+## Menú / Tab / M abre y cierra el menú; Esc vuelve atrás (de una página al menú principal y de ahí al juego).
+## Todo se gestiona aquí para que la misma pulsación no cierre y vuelva a abrir el menú.
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	var menu_pulsado := event.is_action_pressed("menu")
+	var atras := event.is_action_pressed("ui_cancel")
+	if not (menu_pulsado or atras):
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
+	if not visible:
+		if get_tree().paused or (juego and juego.forja.visible):
+			return
 		get_viewport().set_input_as_handled()
+		abrir()
+		return
+	get_viewport().set_input_as_handled()
+	if atras and _pagina != "principal":
+		_mostrar("principal")
+	else:
 		cerrar()
 
 
@@ -42,6 +55,7 @@ func _limpiar() -> void:
 func _mostrar(pagina: String) -> void:
 	_limpiar()
 	_confirmar_borrado = false
+	_pagina = pagina
 	match pagina:
 		"mapa":
 			_mapa()

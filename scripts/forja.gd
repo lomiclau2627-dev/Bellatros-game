@@ -236,13 +236,14 @@ func _mostrar(bruta: Dictionary) -> void:
 	var antes := Receta.puntos(r)
 	r = Receta.ajustar_a_nivel(r, Datos.nivel(e))
 	_receta = r
-	var formas := {"proyectil": "Proyectil", "arma_conjurada": "Arma conjurada (%s)" % r["arma"], "zona": "Zona", "muro": "Muro"}
+	var formas := {"proyectil": "Proyectil", "arma_conjurada": "Arma conjurada (%s)" % r["arma"], "zona": "Zona", "muro": "Muro",
+		"cortina": "Cortina", "oleada": "Oleada", "embestida": "Embestida"}
 	var aviso := ""
 	if Receta.puntos(r) < antes:
 		aviso = "\n[color=#ffb070]Demasiado poder para tu nivel: se ha rebajado de %d a %d puntos.[/color]" % [antes, Receta.puntos(r)]
 	var col: String = Datos.COLORES[e].to_html(false)
 	_resultado.text = "[b][color=#%s]%s[/color][/b]  ·  %s de %s · ranura %s\nPotencia %d · Cantidad %d · Tamaño %d · Velocidad %d · Duración %d · Efecto: %s\nCoste: [b]%d Maná[/b] por uso · Poder %d/%d%s" % [
-		col, r["nombre"], formas[r["forma"]], e, r["ranura"], r["potencia"], r["cantidad"], r["tamano"], r["velocidad"], r["duracion"], r["efecto"],
+		col, r["nombre"], formas.get(r["forma"], r["forma"]), Datos.nombre(e), r["ranura"], r["potencia"], r["cantidad"], r["tamano"], r["velocidad"], r["duracion"], r["efecto"],
 		Receta.coste_mana(r), Receta.puntos(r), Receta.max_puntos(Datos.nivel(e)), aviso]
 	if not Datos.puede_forjar(e):
 		_aprender.disabled = true

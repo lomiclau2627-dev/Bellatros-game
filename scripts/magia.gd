@@ -413,7 +413,7 @@ class Proyectil extends Node2D:
 		var espacio := get_world_2d().direct_space_state
 		var q := PhysicsPointQueryParameters2D.new()
 		q.position = global_position
-		q.collision_mask = 1
+		q.collision_mask = 1 | 16
 		if vida <= 0.0 or not espacio.intersect_point(q, 1).is_empty():
 			_explotar()
 
@@ -439,7 +439,7 @@ class Proyectil extends Node2D:
 	func _toca_suelo() -> bool:
 		var q := PhysicsPointQueryParameters2D.new()
 		q.position = global_position + Vector2(0, 6)
-		q.collision_mask = 1
+		q.collision_mask = 1 | 16
 		return not get_world_2d().direct_space_state.intersect_point(q, 1).is_empty()
 
 

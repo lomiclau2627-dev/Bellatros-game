@@ -35,6 +35,8 @@ var _t_frenar := 0.0
 var _t_embestida := 0.0
 var _vel_embestida := 0.0
 var _t_vida := 0.0
+var _t_dano := 0.0  # pose de golpe recibido
+var _t_bajar := 0.0  # dejándose caer de una plataforma
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
 ## Orden de la hoja: 0 estático, 1 agachado, 2 inicio de salto, 3 medio salto, 4 cayendo, 5-9 caminar,
@@ -69,7 +71,7 @@ const ANIMS_HEROE := {
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 1
+	collision_mask = 1 | 16  # 16: plataformas
 	var forma := CollisionShape2D.new()
 	var caps := CapsuleShape2D.new()
 	caps.radius = 6
@@ -120,6 +122,7 @@ func _physics_process(delta: float) -> void:
 	_t_frenar -= delta
 	_t_embestida -= delta
 	_t_vida += delta
+	_t_dano -= delta
 	if arma_receta != null:
 		arma_tiempo -= delta
 		if arma_tiempo <= 0:
@@ -138,6 +141,16 @@ func _physics_process(delta: float) -> void:
 		_buffer = BUFFER
 	else:
 		_buffer -= delta
+	# abajo + salto encima de una plataforma: se deja caer a través de ella
+	_t_bajar -= delta
+	if _buffer > 0 and is_on_floor() and Input.is_action_pressed("abajo") and _sobre_plataforma():
+		_buffer = 0
+		_coyote = 0
+		_t_bajar = 0.25
+		set_collision_mask_value(5, false)
+		position.y += 2
+	if _t_bajar <= 0.0 and not get_collision_mask_value(5):
+		set_collision_mask_value(5, true)
 	if _buffer > 0 and _coyote > 0:
 		velocity.y = SALTO
 		_buffer = 0
@@ -190,6 +203,14 @@ func _physics_process(delta: float) -> void:
 	_animar(dir, agachado)
 
 
+func _sobre_plataforma() -> bool:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_normal().y < -0.5 and c.get_collider() is Node and c.get_collider().is_in_group("plataformas"):
+			return true
+	return false
+
+
 func _aterrizaje() -> void:
 	if is_on_floor() and _en_aire:
 		if _vy_antes > 160.0:
@@ -203,7 +224,7 @@ func _aterrizaje() -> void:
 func _animar(dir: int, agachado: bool) -> void:
 	if _t_ataque > 0.0 or _t_tecnica > 0.0:
 		return
-	if _invulnerable > 0.25:
+	if _t_dano > 0.0:
 		anim("dano")
 	elif not is_on_floor():
 		if _t_salto > 0.0:
@@ -333,8 +354,23 @@ func embestir(duracion: float, velocidad: float) -> void:
 	_t_tecnica = maxf(_t_tecnica, duracion + 0.08)
 
 
+## Al volver a levantarse tras caer: un momento intocable para no morir otra vez nada más aparecer.
+func levantarse() -> void:
+	_invulnerable = 1.5
+	quemadura = 0.0
+	congelado = 0.0
+	_t_ataque = 0.0
+	_t_tecnica = 0.0
+	_t_embestida = 0.0
+	anim("quieto", true)
+	var tw := cuerpo.create_tween().set_loops(6)
+	tw.tween_property(cuerpo, "modulate:a", 0.35, 0.12)
+	tw.tween_property(cuerpo, "modulate:a", 1.0, 0.12)
+
+
 func _al_recibir() -> void:
 	_invulnerable = 0.6
+	_t_dano = 0.35
 	VFX.sacudir(4.0)
 
 
