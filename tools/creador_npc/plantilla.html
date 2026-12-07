@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creador de NPC · Belatross</title>
+<style>
+/* VOICE  a game's casting room: playful, compact, built for a thumb
+   IDEA   the village notice board: each NPC is a card pinned up, the one you edit stands on a lit stage and talks
+   PICTURE the animated NPC, large and pixel-sharp, with its name and a speech bubble like in the game
+   COLOUR night violet ground (the demo's), amber for what is selected, one cold stage light
+   TYPE   Pixelify Sans for titles and the NPC's name, system sans for controls
+   LAYOUT phone: board strip, stage, then the form; wide: stage left, form right */
+:root{color-scheme:dark;--bg:#120d1f;--panel:#1d1630;--line:#33284d;--ink:#f3e9ff;--soft:#b9abd3;--amber:#f4a63a;--stage:#26315a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px);color:var(--amber)}
+h2{font-size:20px}
+.top{padding:18px max(4vw,14px) 6px}
+.top p{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:60ch}
+.tablon{display:flex;gap:8px;overflow-x:auto;padding:8px max(4vw,14px) 6px;scroll-snap-type:x mandatory}
+.ficha{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;width:92px;padding:6px 4px;background:var(--panel);border:2px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px;min-height:44px;cursor:pointer}
+.ficha canvas{width:64px;height:64px;image-rendering:pixelated}
+.ficha span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ficha.si{border-color:var(--amber)}
+.ficha.nuevo{place-content:center;font-size:15px;color:var(--amber);border-style:dashed}
+main{display:grid;gap:16px;padding:10px max(4vw,14px) 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.escena{position:sticky;top:12px}}
+.escena{background:radial-gradient(120% 90% at 50% 20%,#3a4a86 0%,var(--stage) 45%,#151a33 100%);border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.lienzo{position:relative;aspect-ratio:1/1;max-height:56vh;margin:0 auto;width:100%}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.nombre{position:absolute;left:0;right:0;top:8%;text-align:center;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:clamp(18px,4.5vw,26px);color:#ffdc8c;text-shadow:0 2px 0 #0c0916,0 0 6px #0c0916}
+.globo{position:absolute;left:50%;top:0;transform:translate(-50%,-4%);width:min(86%,360px);background:#120d1fee;border:2px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:15px;text-align:center}
+.globo[hidden]{display:none}
+.globo b{display:block;font-family:"Pixelify Sans",system-ui,sans-serif;color:#ffdc8c;font-size:15px}
+.lienzo.habla .nombre{visibility:hidden}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:6px 12px}
+textarea{width:100%;min-height:140px;resize:vertical;line-height:1.4}
+input[type=text]{width:100%}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.si{border-color:var(--amber);color:var(--amber)}
+button.peligro{color:#ff9a8a}
+.bloque{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.bloque label.t{font-weight:600;font-size:15px}
+.dos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+input[type=color]{width:52px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--panel);padding:2px}
+input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}
+.muestras{display:flex;gap:6px;flex-wrap:wrap}
+.muestras button{width:32px;min-height:32px;height:32px;padding:0;border-radius:50%}
+.muestras button.si{outline:3px solid var(--amber);outline-offset:1px}
+.ropa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.salida code{display:block;font-size:13px;color:var(--amber);overflow-wrap:anywhere;max-height:5.6em;overflow:auto}
+.nota{color:var(--soft);font-size:14px;margin:0}
+.cuenta{color:var(--soft);font-size:13px}
+a{color:var(--amber)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+</head><body>
+<header class="top"><h1>Creador de NPC</h1><p>Crea los habitantes de Belatross: aspecto, nombre y lo que dicen. Cada NPC sale con un código para meterlo en el juego.</p></header>
+<nav class="tablon" id="tablon" aria-label="Mis NPC"></nav>
+<main>
+<section class="escena" aria-label="Vista previa">
+  <div class="lienzo"><canvas id="cv" width="72" height="72"></canvas><div class="nombre" id="vnombre"></div><div class="globo" id="globo" hidden></div></div>
+  <div class="fila">
+    <button id="hablar">Hablar ▲</button>
+    <button id="andar">Caminar</button>
+    <button id="girar">Girar</button>
+    <button id="azar">Aleatorio</button>
+  </div>
+  <p class="nota" id="info">En el juego se habla con ▲ cerca del NPC; cada pulsación pasa a la siguiente línea.</p>
+</section>
+<section style="display:grid;gap:12px">
+  <div class="bloque">
+    <div class="dos">
+      <div><label class="t" for="nombre">Nombre</label><input type="text" id="nombre" maxlength="24" autocomplete="off"></div>
+      <div><label class="t" for="rol">Papel</label><select id="rol" style="width:100%"></select></div>
+    </div>
+  </div>
+  <div class="bloque">
+    <label class="t">Piel</label>
+    <div class="fila"><div class="muestras" id="pieles"></div><input type="color" id="pielLibre" aria-label="Tono de piel a tu gusto"></div>
+  </div>
+  <div class="bloque">
+    <div class="dos">
+      <div><label class="t" for="pelo">Pelo</label><select id="pelo" style="width:100%"></select></div>
+      <div><label class="t">Color del pelo</label><div class="fila"><div class="muestras" id="coloresPelo"></div><input type="color" id="colorPelo" aria-label="Color del pelo a tu gusto"></div></div>
+    </div>
+    <label class="t">Ojos</label>
+    <div class="fila"><div class="muestras" id="coloresOjos"></div><input type="color" id="colorOjos" aria-label="Color de ojos a tu gusto"></div>
+  </div>
+  <div class="bloque">
+    <label class="t">Ropa</label>
+    <div id="ropa" style="display:grid;gap:8px"></div>
+  </div>
+  <div class="bloque">
+    <label class="t" for="dialogo">Diálogo</label>
+    <textarea id="dialogo" placeholder="Una línea por frase. Ejemplo:&#10;Bienvenido a la Llanura del Orio.&#10;Cuidado con los bandidos sombríos."></textarea>
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="bloque">
+    <label class="t">Comportamiento</label>
+    <div class="fila" id="comp"><button data-p="0">Se queda quieto</button><button data-p="1">Pasea</button></div>
+    <label class="t" for="lugar">Lugar en el nivel: <span id="vlugar"></span></label>
+    <input type="range" id="lugar" min="30" max="2370" step="10">
+    <p class="nota">El héroe empieza en 120 y los bandidos aparecen desde 420.</p>
+  </div>
+  <div class="bloque salida">
+    <h2>Llevar al juego</h2>
+    <code id="codigo"></code>
+    <div class="fila"><button id="copiar">Copiar código</button><button id="copiarTodos">Copiar todos</button></div>
+    <p class="nota">En la demo: Menú › Ajustes › NPC, pega el código (o todos, separados por comas) y pulsa Añadir. Aparecen en el nivel al momento. <a id="demo" href="https://claude.ai/artifact/URgGojVp17ocuPyR3uB9SL">Abrir la demo</a></p>
+    <div class="fila"><button id="descargar">Descargar npcs.json</button></div>
+    <p class="nota">npcs.json lleva todos tus NPC. Puesto en la carpeta <b>npcs/</b> del proyecto, quedan fijos en el juego para todos.</p>
+  </div>
+  <div class="bloque">
+    <label class="t" for="importar">Cargar un código</label>
+    <div class="fila"><input type="text" id="importar" placeholder="BTN1…" style="flex:1 1 200px"><button id="cargar">Cargar</button></div>
+    <div class="fila"><button id="duplicar">Duplicar este NPC</button><button id="borrar" class="peligro">Borrar este NPC</button></div>
+  </div>
+</section>
+</main>
+<script>/*DATOS*/</script>
+<script>
+{
+const C=72,COLS=12;
+const PIELES=[["Original",["#f5f5fb","#c8c8ce","#96969c"]],["Clara",["#ffe4d0","#ecc2a6","#c4947a"]],["Trigueña",["#ecc69e","#d2a47c","#a67858"]],["Morena",["#c68e66","#a4704e","#7a5038"]],["Oscura",["#865c42","#6a4632","#4c3024"]]];
+const PELOS=[["","Sin pelo"],["corto","Corto"],["largo","Largo"],["coleta","Coleta"],["punta","De punta"],["mono","Moño"]];
+const COLORES_PELO=["#28201e","#6e4226","#e2ba60","#c44628","#ececf0","#466ed2","#e26aaa","#50aa64","#8c5ad2","#1e1e28"];
+const COLORES_OJOS=["#3c6ec8","#46963c","#784a2c","#281e22","#c83c32","#e6aa28","#9650c8","#96a0b4"];
+const COLORES_ROPA=["#8c7a5a","#7a4e2c","#60684a","#3c3446","#a8acb8","#b04a3a","#3a5a9a","#d8d2c0","#5a3a7a","#2e2a2a"];
+const ROLES=[["aldeano","Aldeano"],["mercader","Mercader"],["guardia","Guardia"],["sabio","Sabio"],["viajero","Viajero"],["herrero","Herrero"],["niño","Niño"]];
+// huecos de ropa en el orden en que se pintan (como Datos.ORDEN_CAPA del juego)
+const HUECOS=[["piernas","Piernas",[["piernas","Calzas"]]],["pies","Pies",[["pies","Botas"]]],["torso","Torso",[["torso","Túnica"]]],["cabeza","Cabeza",[["capucha","Capucha"],["yelmo","Yelmo"]]]];
+const MAX_LINEAS=8,MAX_CAR=140;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+
+// --- datos de los NPC -------------------------------------------------------
+function nuevoNpc(){return{nombre:"Nuevo NPC",rol:"aldeano",piel:1,pelo:"corto",color_pelo:"6e4226",ojos:"3c6ec8",ropa:{torso:["torso","8c7a5a"],piernas:["piernas","60684a"],pies:["pies","3c3446"]},pasear:false,x:240,dialogo:["¡Hola, viajero!"]}}
+function limpiar(n){const o=nuevoNpc();if(!n||typeof n!=="object")return o;
+  o.nombre=String(n.nombre||"").trim().slice(0,24)||"Sin nombre";
+  o.rol=ROLES.some(r=>r[0]===n.rol)?n.rol:"aldeano";
+  o.piel=(typeof n.piel==="string"&&/^[0-9a-f]{6}$/i.test(n.piel))?n.piel.toLowerCase():Math.max(0,Math.min(4,n.piel|0));
+  o.pelo=PELOS.some(p=>p[0]===n.pelo)?n.pelo:"";
+  const h6=(v,d)=>{v=String(v||"").replace("#","").toLowerCase();return /^[0-9a-f]{6}$/.test(v)?v:d};
+  o.color_pelo=h6(n.color_pelo,"282020");o.ojos=h6(n.ojos,"3c6ec8");
+  o.ropa={};for(const [h,,ps] of HUECOS){const r=n.ropa&&n.ropa[h];if(Array.isArray(r)&&ps.some(p=>p[0]===r[0]))o.ropa[h]=[r[0],h6(r[1],"8c7a5a")]}
+  o.pasear=!!n.pasear;o.x=Math.max(30,Math.min(2370,Math.round(+n.x||240)));
+  o.dialogo=(Array.isArray(n.dialogo)?n.dialogo:[]).map(l=>String(l).trim().slice(0,MAX_CAR)).filter(Boolean).slice(0,MAX_LINEAS);
+  return o}
+function codigoDe(n){const b=new TextEncoder().encode(JSON.stringify(limpiar(n)));let s="";for(const c of b)s+=String.fromCharCode(c);
+  return "BTN1."+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function leerCodigo(c){c=String(c).trim();if(!c.startsWith("BTN1."))return null;
+  try{let b=c.slice(5).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+    return limpiar(JSON.parse(new TextDecoder().decode(u)))}catch(e){return null}}
+
+let lista=[],sel=0;
+try{const g=JSON.parse(localStorage.getItem("bt-npcs")||"null");if(Array.isArray(g)&&g.length)lista=g.map(limpiar)}catch(e){}
+if(!lista.length)lista=(DATOS.fijos&&DATOS.fijos.length?DATOS.fijos:[nuevoNpc()]).map(limpiar);
+function guardar(){try{localStorage.setItem("bt-npcs",JSON.stringify(lista))}catch(e){}}
+const npc=()=>lista[sel];
+
+// --- pintado (los mismos tintes y tonos de piel del juego) ---------------------
+const imgs={};
+function cargar(src){return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})}
+function datosDe(img){const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const x=c.getContext("2d");x.drawImage(img,0,0);return x.getImageData(0,0,img.width,img.height)}
+function tenir(src,col){const d=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height),p=d.data,[r,g,b]=hex(col);
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=Math.max(p[i],p[i+1],p[i+2])/255;let c;
+    if(l>.85)c=[r+(255-r)*.38,g+(255-g)*.38,b+(255-b)*.38];else if(l>.58)c=[r,g,b];else if(l>.3)c=[r*.62,g*.62,b*.62];else c=[r*.16+13,g*.16+10,b*.16+18];
+    p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2]}return d}
+function hsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h/=6;if(h<0)h+=1}return [h,mx?d/mx:0,mx]}
+function rgb(h,s,v){const i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);const m=[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][((i%6)+6)%6];return m.map(c=>Math.round(c*255))}
+function tonosDe(col){const c=hex(col),[h,s,v]=hsv(...c);const md=x=>((x%1)+1)%1;return [c,rgb(md(h-.012),Math.min(1,s+.07),v*.84),rgb(md(h-.025),Math.min(1,s+.13),v*.66)]}
+function tonosPiel(n){return typeof n.piel==="string"?tonosDe("#"+n.piel):PIELES[n.piel][1].map(hex)}
+function pielDe(src,n){if(n.piel===0)return src;const d=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height),p=d.data,t=tonosPiel(n);
+  for(let k=0;k<p.length;k+=4){if(!p[k+3])continue;const mx=Math.max(p[k],p[k+1],p[k+2])/255,mn=Math.min(p[k],p[k+1],p[k+2])/255;if(mx-mn>=.05)continue;
+    let c=null;if(mx>.88)c=t[0];else if(mx>.70)c=t[1];else if(mx>.50)c=t[2];else if(mx>.30)c=t[2].map(v=>v*.7);if(c){p[k]=c[0];p[k+1]=c[1];p[k+2]=c[2]}}return d}
+const cache=new Map();
+function capa(clave,img,fn){if(cache.has(clave))return cache.get(clave);const d=fn(datosDe(img));const cv=document.createElement("canvas");cv.width=d.width;cv.height=d.height;cv.getContext("2d").putImageData(d,0,0);
+  if(cache.size>80)cache.clear();cache.set(clave,cv);return cv}
+function capasDe(n){const r=[capa("cuerpo"+n.piel,imgs.cuerpo,s=>pielDe(s,n)),capa("ojos"+n.ojos,imgs.ojos,s=>tenir(s,"#"+n.ojos))];
+  const orden=[["piernas",1],["pies",2],["torso",3],["pelo",4],["cabeza",5]];
+  for(const [h] of orden){if(h==="pelo"){if(n.pelo)r.push(capa("pelo"+n.pelo+n.color_pelo,imgs.pelos[n.pelo],s=>tenir(s,"#"+n.color_pelo)));continue}
+    const p=n.ropa[h];if(p&&imgs.equipo[p[0]])r.push(capa("eq"+p[0]+p[1],imgs.equipo[p[0]],s=>tenir(s,"#"+p[1])))}
+  return r}
+function pintar(ctx,n,celda,dx,dy,giro){ctx.save();if(giro){ctx.translate(dx*2+C,0);ctx.scale(-1,1)}
+  for(const h of capasDe(n))ctx.drawImage(h,(celda%COLS)*C,Math.floor(celda/COLS)*C,C,C,dx,dy,C,C);ctx.restore()}
+
+// --- vista previa ---------------------------------------------------------------
+const cv=$("cv"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;
+let anim="quieto",giro=false,f=0,t0=0,linea=-1;
+function bucle(t){const a=DATOS.anims[anim]||DATOS.anims.quieto,n=a.fotogramas.length,fps=Math.min(a.fps||8,30);
+  if(t-t0>1000/Math.max(fps,1)){t0=t;f=(f+1)%n}if(f>=n)f=0;
+  x.clearRect(0,0,C,C);x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(36,67,12,2.5,0,0,7);x.fill();
+  pintar(x,npc(),a.fotogramas[f],0,0,giro);requestAnimationFrame(bucle)}
+function hablar(){const d=npc().dialogo;if(!d.length){$("globo").hidden=false;$("globo").textContent="(Este NPC aún no dice nada: escribe su diálogo)";linea=-1;return}
+  linea++;if(linea>=d.length){callar();return}
+  $("globo").hidden=false;$("globo").innerHTML=`<b>${esc(npc().nombre)}</b>${esc(d[linea])}`;$("cv").parentElement.classList.add("habla");$("hablar").textContent=`Siguiente (${linea+1}/${d.length})`}
+function callar(){linea=-1;$("globo").hidden=true;$("cv").parentElement.classList.remove("habla");$("hablar").textContent="Hablar ▲"}
+
+// --- formulario ----------------------------------------------------------------
+function muestras(cont,lista,actual,fn){cont.innerHTML=lista.map(c=>`<button aria-label="Color ${c}" data-v="${c}" class="${c.slice(1)===actual?"si":""}" style="background:${c}"></button>`).join("");cont.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.v)}}
+function pintarForm(){const n=npc();
+  $("nombre").value=n.nombre;$("rol").innerHTML=ROLES.map(([v,t])=>`<option value="${v}" ${v===n.rol?"selected":""}>${t}</option>`).join("");
+  $("pieles").innerHTML=PIELES.map((p,i)=>`<button aria-label="Piel ${p[0]}" data-i="${i}" class="${n.piel===i?"si":""}" style="background:${p[1][0]}"></button>`).join("");
+  $("pielLibre").value=typeof n.piel==="string"?"#"+n.piel:PIELES[n.piel][1][0];
+  $("pelo").innerHTML=PELOS.map(([v,t])=>`<option value="${v}" ${v===n.pelo?"selected":""}>${t}</option>`).join("");
+  muestras($("coloresPelo"),COLORES_PELO,n.color_pelo,v=>{n.color_pelo=v.slice(1);if(!n.pelo)n.pelo="corto";cambio(true)});$("colorPelo").value="#"+n.color_pelo;
+  muestras($("coloresOjos"),COLORES_OJOS,n.ojos,v=>{n.ojos=v.slice(1);cambio(true)});$("colorOjos").value="#"+n.ojos;
+  $("ropa").innerHTML=HUECOS.map(([h,t,ps])=>{const r=n.ropa[h];return `<div class="ropa"><select data-h="${h}" aria-label="${t}"><option value="">${t}: nada</option>${ps.map(([v,nm])=>`<option value="${v}" ${r&&r[0]===v?"selected":""}>${t}: ${nm}</option>`).join("")}</select><input type="color" data-hc="${h}" value="#${r?r[1]:"8c7a5a"}" aria-label="Color de ${t}"></div><div class="muestras" data-hm="${h}">${COLORES_ROPA.map(c=>`<button aria-label="Color ${c}" data-v="${c}" class="${r&&c.slice(1)===r[1]?"si":""}" style="background:${c}"></button>`).join("")}</div>`}).join("");
+  $("dialogo").value=n.dialogo.join("\n");
+  [...$("comp").children].forEach(b=>{const si=(b.dataset.p==="1")===n.pasear;b.classList.toggle("si",si);b.setAttribute("aria-pressed",si)});
+  $("lugar").value=n.x;$("vlugar").textContent=n.x;
+  pintarTexto()}
+function pintarTexto(){const n=npc();$("vnombre").textContent=n.nombre;$("codigo").textContent=codigoDe(n);
+  const lineas=$("dialogo").value.split("\n").filter(l=>l.trim()).length,largas=$("dialogo").value.split("\n").some(l=>l.trim().length>MAX_CAR);
+  $("cuenta").textContent=`${Math.min(lineas,MAX_LINEAS)}/${MAX_LINEAS} líneas · hasta ${MAX_CAR} letras cada una`+(lineas>MAX_LINEAS?" · las de más no se guardan":"")+(largas?" · alguna se cortará":"");
+  $("demo").href="https://claude.ai/artifact/URgGojVp17ocuPyR3uB9SL?npc="+lista.map(codigoDe).join(",")}
+function pintarTablon(){$("tablon").innerHTML=lista.map((n,i)=>`<button class="ficha ${i===sel?"si":""}" data-i="${i}" aria-pressed="${i===sel}"><canvas width="72" height="72"></canvas><span>${esc(n.nombre)}</span></button>`).join("")+`<button class="ficha nuevo" id="nuevo">+ Nuevo</button>`;
+  [...$("tablon").querySelectorAll(".ficha canvas")].forEach((c,i)=>{const cx=c.getContext("2d");cx.imageSmoothingEnabled=false;pintar(cx,lista[i],DATOS.anims.quieto.fotogramas[0],0,0,false)})}
+let tTablon=0;
+function cambio(form){guardar();if(form)pintarForm();else pintarTexto();clearTimeout(tTablon);tTablon=setTimeout(pintarTablon,200)}
+function elegir(i){sel=Math.max(0,Math.min(lista.length-1,i));callar();pintarForm();pintarTablon()}
+
+$("nombre").addEventListener("input",e=>{npc().nombre=e.target.value.slice(0,24);cambio(false)});
+$("nombre").addEventListener("blur",e=>{if(!e.target.value.trim()){npc().nombre="Sin nombre";cambio(true)}});
+$("rol").addEventListener("change",e=>{npc().rol=e.target.value;cambio(false)});
+$("pieles").addEventListener("click",e=>{const b=e.target.closest("button");if(b){npc().piel=+b.dataset.i;cambio(true)}});
+$("pielLibre").addEventListener("input",e=>{const v=e.target.value.slice(1).toLowerCase();const i=PIELES.findIndex(p=>p[1][0]==="#"+v);npc().piel=i>=0?i:v;cambio(false)});
+$("pielLibre").addEventListener("change",()=>cambio(true));
+$("pelo").addEventListener("change",e=>{npc().pelo=e.target.value;cambio(false)});
+$("colorPelo").addEventListener("input",e=>{npc().color_pelo=e.target.value.slice(1);if(!npc().pelo)npc().pelo="corto";cambio(false)});
+$("colorPelo").addEventListener("change",()=>cambio(true));
+$("colorOjos").addEventListener("input",e=>{npc().ojos=e.target.value.slice(1);cambio(false)});
+$("colorOjos").addEventListener("change",()=>cambio(true));
+$("ropa").addEventListener("change",e=>{const t=e.target,n=npc();
+  if(t.dataset.h){if(t.value)n.ropa[t.dataset.h]=[t.value,(n.ropa[t.dataset.h]||[0,"8c7a5a"])[1]];else delete n.ropa[t.dataset.h];cambio(true)}
+  if(t.dataset.hc){const h=t.dataset.hc;if(!n.ropa[h])n.ropa[h]=[HUECOS.find(x=>x[0]===h)[2][0][0],"8c7a5a"];n.ropa[h][1]=t.value.slice(1);cambio(true)}});
+$("ropa").addEventListener("input",e=>{const t=e.target,n=npc();if(t.dataset.hc&&n.ropa[t.dataset.hc]){n.ropa[t.dataset.hc][1]=t.value.slice(1);cambio(false)}});
+$("ropa").addEventListener("click",e=>{const b=e.target.closest("button"),m=e.target.closest("[data-hm]");if(!b||!m)return;const h=m.dataset.hm,n=npc();
+  if(!n.ropa[h])n.ropa[h]=[HUECOS.find(x=>x[0]===h)[2][0][0],"8c7a5a"];n.ropa[h][1]=b.dataset.v.slice(1);cambio(true)});
+$("dialogo").addEventListener("input",e=>{npc().dialogo=e.target.value.split("\n").map(l=>l.trim().slice(0,MAX_CAR)).filter(Boolean).slice(0,MAX_LINEAS);callar();cambio(false)});
+$("comp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;npc().pasear=b.dataset.p==="1";anim=npc().pasear?"caminar":"quieto";$("andar").textContent=anim==="caminar"?"Quieto":"Caminar";cambio(true)});
+$("lugar").addEventListener("input",e=>{npc().x=+e.target.value;$("vlugar").textContent=npc().x;cambio(false)});
+$("hablar").onclick=hablar;
+$("andar").onclick=()=>{anim=anim==="caminar"?"quieto":"caminar";f=0;$("andar").textContent=anim==="caminar"?"Quieto":"Caminar"};
+$("girar").onclick=()=>{giro=!giro};
+$("azar").onclick=()=>{const n=npc();n.piel=Math.random()<.8?Math.floor(Math.random()*5):azar(["d9a07a","5e3e2c","f3d0b4","a06a48"]);n.pelo=azar(PELOS)[0];n.color_pelo=azar(COLORES_PELO).slice(1);n.ojos=azar(COLORES_OJOS).slice(1);
+  n.ropa={};for(const [h,,ps] of HUECOS)if(Math.random()<(h==="cabeza"?.35:.85))n.ropa[h]=[azar(ps)[0],azar(COLORES_ROPA).slice(1)];cambio(true)};
+$("tablon").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="nuevo"){const n=nuevoNpc();n.nombre="NPC "+(lista.length+1);n.x=Math.min(2370,240+lista.length*60);lista.push(n);guardar();elegir(lista.length-1);$("nombre").focus();$("nombre").select();return}
+  elegir(+b.dataset.i)});
+$("duplicar").onclick=()=>{const n=limpiar(JSON.parse(JSON.stringify(npc())));n.nombre=(n.nombre+" 2").slice(0,24);n.x=Math.min(2370,n.x+40);lista.splice(sel+1,0,n);guardar();elegir(sel+1)};
+let confirmar=false;
+$("borrar").onclick=e=>{if(!confirmar){confirmar=true;e.currentTarget.textContent="Pulsa otra vez para borrar";setTimeout(()=>{confirmar=false;$("borrar").textContent="Borrar este NPC"},2500);return}
+  confirmar=false;$("borrar").textContent="Borrar este NPC";lista.splice(sel,1);if(!lista.length)lista.push(nuevoNpc());guardar();elegir(Math.min(sel,lista.length-1))};
+$("cargar").onclick=()=>{const t=$("importar").value.split(",").map(leerCodigo).filter(Boolean);
+  if(!t.length){$("info").textContent="Ese código no es válido: empieza por BTN1.";return}
+  for(const n of t){const i=lista.findIndex(o=>o.nombre===n.nombre);if(i>=0)lista[i]=n;else lista.push(n)}
+  $("importar").value="";guardar();elegir(lista.findIndex(o=>o.nombre===t[t.length-1].nombre));$("info").textContent=t.length===1?"NPC cargado":t.length+" NPC cargados"};
+async function copiar(txt,b){const t=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(e){b.textContent="Mantén pulsado el código para copiarlo"}setTimeout(()=>b.textContent=t,1600)}
+$("copiar").onclick=e=>copiar(codigoDe(npc()),e.currentTarget);
+$("copiarTodos").onclick=e=>copiar(lista.map(codigoDe).join(","),e.currentTarget);
+$("descargar").onclick=()=>{const txt=JSON.stringify({_nota:"NPC fijos del juego (Creador de NPC). Va en la carpeta npcs/ del proyecto.",npcs:lista.map(limpiar)},null,1);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="npcs.json";document.body.appendChild(a);a.click();a.remove()};
+
+(async()=>{imgs.cuerpo=await cargar(DATOS.cuerpo);imgs.ojos=await cargar(DATOS.ojos);imgs.pelos={};for(const p in DATOS.pelos)imgs.pelos[p]=await cargar(DATOS.pelos[p]);
+  imgs.equipo={};for(const p in DATOS.equipo)imgs.equipo[p]=await cargar(DATOS.equipo[p]);
+  pintarTablon();pintarForm();requestAnimationFrame(bucle)})();
+// para las pruebas automáticas
+window.__npc={codigoDe,leerCodigo,lista:()=>lista};
+}
+</script>
+</body></html>

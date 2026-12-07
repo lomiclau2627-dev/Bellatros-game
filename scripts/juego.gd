@@ -46,6 +46,12 @@ func _ready() -> void:
 		var elem_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('elem')")
 		if elem_url != null and str(elem_url) in Datos.ELEMENTOS:
 			_elem_inicial = str(elem_url)
+		# ?npc=BTN1.xxx,BTN1.yyy: NPC hechos en el Creador de NPC (se guardan en la partida)
+		var npc_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('npc')")
+		if npc_url != null and str(npc_url) != "":
+			for c in str(npc_url).split(","):
+				Datos.agregar_npc(c)
+			Datos.guardar()
 	var tinte := CanvasModulate.new()
 	tinte.color = Color(0.96, 0.97, 1.0)
 	add_child(tinte)
@@ -72,6 +78,8 @@ func _ready() -> void:
 	VFX.camara = camara
 	_primer_plano()
 	_bandidos()
+	_poner_npcs()
+	Datos.npcs_cambiados.connect(_poner_npcs)
 	hud = preload("res://scripts/hud.gd").new()
 	add_child(hud)
 	hud.conectar(heroe)
@@ -354,6 +362,19 @@ func _primer_plano() -> void:
 func _bandidos() -> void:
 	for x in POS_BANDIDOS:
 		_crear_bandido(Vector2(x + randf_range(-30, 30), SUELO_Y - 2))
+
+
+## NPC del nivel: los fijos del juego (res://npcs/npcs.json) y los que el jugador añade con su código.
+func _poner_npcs() -> void:
+	for n in get_tree().get_nodes_in_group("npcs"):
+		n.remove_from_group("npcs")
+		n.queue_free()
+	for datos in Datos.npcs_fijos() + Datos.npcs:
+		var n := Npc.new()
+		n.configurar(datos, heroe)
+		n.position = Vector2(datos["x"], SUELO_Y - 2)
+		n.z_index = 1
+		add_child(n)
 
 
 func _crear_bandido(pos: Vector2) -> void:

@@ -1,0 +1,17 @@
+{
+ "_nota": "NPC fijos del juego. Cada entrada es un código BTN1 del Creador de NPC o el objeto JSON que descarga. Se colocan en la Llanura del Orio en su posición x (en píxeles, de 30 a 2370; el héroe empieza en 120).",
+ "npcs": [
+  {
+   "nombre": "Orla",
+   "rol": "guardia",
+   "piel": 2,
+   "pelo": "coleta",
+   "color_pelo": "6e4226",
+   "ojos": "46963c",
+   "ropa": {"cabeza": ["yelmo", "a8acb8"], "torso": ["torso", "7a4e2c"], "piernas": ["piernas", "60684a"], "pies": ["pies", "3c3446"]},
+   "pasear": true,
+   "x": 260,
+   "dialogo": ["Alto, viajero. Más allá de la muralla rondan los bandidos sombríos.", "Golpea con J y suelta técnicas con K. Arriba, abajo o a un lado cambian la técnica.", "Si caes, te levantarás aquí. ¡Suerte!"]
+  }
+ ]
+}
