@@ -106,6 +106,7 @@ func _ready() -> void:
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
+	armas.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF  # giran en _process
 	add_child(armas)
 	_luz_personaje()
 	Datos.cambio_estado.connect(_actualizar_aura)
@@ -300,10 +301,11 @@ func _animar(dir: int, agachado: bool) -> void:
 		anim("agachado")
 	elif _t_frenar > 0.0:
 		anim("frenar")
-	elif dir != 0:
-		anim("caminar" if absf(velocity.x) < VEL * 0.6 else "correr")
-		# polvo en cada pisada
-		if cuerpo.animation == "correr" and cuerpo.frame != _paso and cuerpo.frame in [0, 3]:
+	elif dir != 0 and absf(velocity.x) > 4.0:  # empujando una pared se queda quieto, no camina en el sitio
+		anim_paso(velocity.x, VEL)
+		# polvo en cada pisada (inicio y mitad del ciclo)
+		var mitad := cuerpo.sprite_frames.get_frame_count("correr") / 2
+		if cuerpo.animation == "correr" and cuerpo.frame != _paso and cuerpo.frame in [0, mitad]:
 			VFX.estallido(mundo, global_position + Vector2(-mirando * 4, 0), Color(0.92, 0.95, 1.0), 3, 30, 0.25, 1.2, 0, false)
 		_paso = cuerpo.frame
 	else:

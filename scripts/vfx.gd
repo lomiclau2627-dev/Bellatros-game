@@ -136,10 +136,19 @@ func sacudir(fuerza: float) -> void:
 	_sacudida = max(_sacudida, fuerza)
 
 
+var _pausas := 0
+
+
+## Congela un instante el juego al golpear. Varias a la vez se solapan: solo la última devuelve la velocidad,
+## así una pausa corta no corta otra más larga ni deja el juego a tirones.
 func pausa_golpe(segundos: float = 0.06) -> void:
-	Engine.time_scale = 0.05
+	_pausas += 1
+	Engine.time_scale = 0.05 * Datos.velocidad
 	await get_tree().create_timer(segundos, true, false, true).timeout
-	Engine.time_scale = Datos.velocidad
+	_pausas -= 1
+	if _pausas <= 0:
+		_pausas = 0
+		Engine.time_scale = Datos.velocidad
 
 
 ## Halo de luz aditivo que se puede pegar a cualquier nodo.

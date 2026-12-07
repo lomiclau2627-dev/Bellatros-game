@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 			destello(Color(1, 0.2, 0.2))
 		elif absf(dx) >= 24:
 			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3 * lentitud(), 500 * delta)
-			anim("correr")
+			anim_paso(velocity.x, vel * 1.3)
 		else:
 			velocity.x = move_toward(velocity.x, 0, 500 * delta)
 			anim("quieto")
@@ -89,7 +89,7 @@ func _physics_process(delta: float) -> void:
 			_patrulla = int(signf(_origen_x - global_position.x))
 		orientar(_patrulla)
 		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5 * lentitud(), 400 * delta)
-		anim("correr")
+		anim_paso(velocity.x, vel * 1.3)
 	move_and_slide()
 	if is_on_wall() and _preparando <= 0:
 		_patrulla *= -1

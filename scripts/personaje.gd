@@ -108,6 +108,10 @@ func crear_cuerpo(hoja: Texture2D) -> void:
 	_mat_destello = ShaderMaterial.new()
 	_mat_destello.shader = sh
 	cuerpo.material = _mat_destello
+	# fluidez: el personaje se mueve en los pasos de física y se interpola entre ellos al dibujar (pantallas de
+	# 90/120 Hz o fotogramas irregulares en móvil). El cuerpo se estira con tweens fuera de la física: no se interpola.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	cuerpo.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(cuerpo)
 	# sombra en el suelo
 	var sombra := Sprite2D.new()
@@ -195,8 +199,33 @@ func duracion_anim(nombre: String) -> float:
 
 func anim(nombre: String, reiniciar: bool = false) -> void:
 	if reiniciar or cuerpo.animation != nombre:
+		cuerpo.speed_scale = 1.0
 		cuerpo.play(nombre)
 		cuerpo.frame = 0
+
+
+## Caminar o correr según la velocidad real. El ciclo va al ritmo del desplazamiento (los pies no patinan al
+## arrancar ni al frenar) y al pasar de caminar a correr se conserva la fase del paso, sin saltos de pose.
+## vel_ref: velocidad a la que «correr» se ve a sus fps de la hoja.
+func anim_paso(vx: float, vel_ref: float) -> void:
+	var v := absf(vx)
+	var actual := String(cuerpo.animation)
+	# histéresis: no parpadea entre las dos cerca del umbral
+	var umbral := 0.5 if actual == "correr" else 0.65
+	var nombre := "correr" if v >= vel_ref * umbral else "caminar"
+	var sf := cuerpo.sprite_frames
+	if not sf.has_animation(nombre):
+		nombre = "correr"
+	if actual != nombre:
+		var fase := 0.0
+		if actual in ["caminar", "correr"]:
+			fase = (cuerpo.frame + cuerpo.frame_progress) / float(maxi(sf.get_frame_count(actual), 1))
+		cuerpo.play(nombre)
+		var n := maxi(sf.get_frame_count(nombre), 1)
+		var pos := fase * n
+		cuerpo.set_frame_and_progress(int(pos) % n, pos - floorf(pos))
+	var ref := vel_ref * (1.0 if nombre == "correr" else 0.45)
+	cuerpo.speed_scale = clampf(v / ref, 0.6, 1.35)
 
 
 func orientar(dir: int) -> void:

@@ -104,6 +104,7 @@ const CAPAS_HOJA := [["espalda", "Espalda", -1], ["cuerpo", "Cuerpo", 0], ["pies
 	["cabeza", "Acc. cabeza", 5], ["arma", "Arma", 6]]
 var hojas := {}  # capa -> {"tenir": bool, "color": "rrggbb"}
 signal hojas_cambiadas
+signal npcs_cambiados
 
 var piel := 0
 var piel_libre := ""  # tono de piel elegido a mano en el Creador (RRGGBB); "" = el tono de PIELES[piel]
@@ -523,6 +524,133 @@ func codigo_personaje() -> String:
 	return "BT1.%s.%s.%s.%s" % [p, pelo, color_pelo.to_html(false), color_ojos.to_html(false)]
 
 
+# --- NPC (Creador de NPC web) -------------------------------------------------
+
+## Piezas de ropa que puede llevar un NPC por hueco (las hojas de assets/sprites/equipo/).
+const PIEZAS_NPC := {"cabeza": ["capucha", "yelmo"], "torso": ["torso"], "piernas": ["piernas"], "pies": ["pies"]}
+const ROLES_NPC := ["aldeano", "mercader", "guardia", "sabio", "viajero", "herrero", "niño"]
+const ARMAS_NPC := ["daga", "espada", "lanza", "hacha"]
+const MAX_NPCS := 24
+const MAX_LINEAS_NPC := 8
+var npcs: Array = []  # NPC añadidos por el jugador (diccionarios ya validados)
+
+
+## Código de NPC del Creador de NPC: "BTN1." + JSON en base64 (url, sin relleno). Devuelve el NPC validado o {}.
+static func decodificar_npc(codigo: String) -> Dictionary:
+	var c := codigo.strip_edges()
+	if not c.begins_with("BTN1."):
+		return {}
+	var b := c.substr(5).replace("-", "+").replace("_", "/")
+	while b.length() % 4 != 0:
+		b += "="
+	var bytes := Marshalls.base64_to_raw(b)
+	if bytes.is_empty():
+		return {}
+	var d = JSON.parse_string(bytes.get_string_from_utf8())
+	if typeof(d) != TYPE_DICTIONARY:
+		return {}
+	return validar_npc(d)
+
+
+## Recorta y comprueba un NPC (venga de un código o de res://npcs/npcs.json). {} si no sirve.
+static func validar_npc(d: Dictionary) -> Dictionary:
+	var nombre := str(d.get("nombre", "")).strip_edges().left(24)
+	if nombre == "":
+		return {}
+	var n := {"nombre": nombre}
+	var rol := str(d.get("rol", "aldeano"))
+	n["rol"] = rol if rol in ROLES_NPC else "aldeano"
+	var piel = d.get("piel", 1)
+	if typeof(piel) == TYPE_STRING and str(piel).length() == 6 and Color.html_is_valid(str(piel)):
+		n["piel"] = str(piel).to_lower()
+	else:
+		n["piel"] = clampi(int(piel) if typeof(piel) in [TYPE_INT, TYPE_FLOAT] else 1, 0, PIELES.size() - 1)
+	var pelo_n := str(d.get("pelo", ""))
+	n["pelo"] = pelo_n if PELOS.any(func(x): return x[0] == pelo_n) else ""
+	n["color_pelo"] = _hex(d.get("color_pelo", ""), "282020")
+	n["ojos"] = _hex(d.get("ojos", ""), "3c6ec8")
+	var ropa := {}
+	if d.get("ropa") is Dictionary:
+		for hueco in PIEZAS_NPC:
+			var r = d["ropa"].get(hueco)
+			if r is Array and r.size() == 2 and str(r[0]) in PIEZAS_NPC[hueco]:
+				ropa[hueco] = [str(r[0]), _hex(r[1], "8c7a5a")]
+	n["ropa"] = ropa
+	# arma (las de la Forja: daga, espada, lanza, hacha), a la espalda
+	var arma = d.get("arma")
+	if arma is Array and arma.size() == 2 and str(arma[0]) in ARMAS_NPC:
+		n["arma"] = [str(arma[0]), _hex(arma[1], "c8ccd8")]
+	# capas de «Mis hojas» del jugador (las hojas PNG que cargó en su dispositivo): capa -> [color, teñir]
+	var hj := {}
+	if d.get("hojas") is Dictionary:
+		for c in CAPAS_HOJA:
+			var v = d["hojas"].get(c[0])
+			if v is Array and v.size() == 2:
+				hj[c[0]] = [_hex(v[0], "c44628"), bool(v[1])]
+	n["hojas"] = hj
+	n["ojos_on"] = bool(d.get("ojos_on", true))
+	n["pasear"] = bool(d.get("pasear", false))
+	n["x"] = clampf(float(d.get("x", 240)) if typeof(d.get("x", 240)) in [TYPE_INT, TYPE_FLOAT] else 240.0, 30.0, 2370.0)
+	var lineas: Array = []
+	if d.get("dialogo") is Array:
+		for l in d["dialogo"]:
+			var t := str(l).strip_edges().left(140)
+			if t != "" and lineas.size() < MAX_LINEAS_NPC:
+				lineas.append(t)
+	n["dialogo"] = lineas
+	return n
+
+
+static func _hex(v, defecto: String) -> String:
+	var t := str(v).trim_prefix("#").to_lower()
+	return t if t.length() == 6 and Color.html_is_valid(t) else defecto
+
+
+## Tres tonos de piel de un NPC.
+static func tonos_npc(n: Dictionary) -> Array:
+	if typeof(n["piel"]) == TYPE_STRING:
+		return tonos_de(Color.html(n["piel"]))
+	return PIELES[int(n["piel"])][1]
+
+
+## Añade (o sustituye si ya hay uno con ese nombre) un NPC desde su código. true si era válido.
+func agregar_npc(codigo: String) -> bool:
+	var n := decodificar_npc(codigo)
+	if n.is_empty():
+		return false
+	for i in npcs.size():
+		if npcs[i]["nombre"] == n["nombre"]:
+			npcs[i] = n
+			npcs_cambiados.emit()
+			return true
+	if npcs.size() >= MAX_NPCS:
+		return false
+	npcs.append(n)
+	npcs_cambiados.emit()
+	return true
+
+
+func quitar_npc(i: int) -> void:
+	if i >= 0 and i < npcs.size():
+		npcs.remove_at(i)
+		npcs_cambiados.emit()
+
+
+## Los NPC fijos del juego (res://npcs/npcs.json: {"npcs": [código o diccionario, ...]}).
+static func npcs_fijos() -> Array:
+	var lista: Array = []
+	if not FileAccess.file_exists("res://npcs/npcs.json"):
+		return lista
+	var d = JSON.parse_string(FileAccess.get_file_as_string("res://npcs/npcs.json"))
+	if typeof(d) != TYPE_DICTIONARY or not (d.get("npcs") is Array):
+		return lista
+	for e in d["npcs"]:
+		var n: Dictionary = decodificar_npc(e) if typeof(e) == TYPE_STRING else (validar_npc(e) if e is Dictionary else {})
+		if not n.is_empty():
+			lista.append(n)
+	return lista
+
+
 func ruta_hoja(capa: String) -> String:
 	return "user://hojas/%s.png" % capa
 
@@ -592,7 +720,7 @@ func guardar() -> void:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
-			"mochila": mochila, "equipo": equipo, "hojas": hojas}))
+			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs}))
 
 
 func cargar() -> void:
@@ -658,6 +786,13 @@ func cargar() -> void:
 		for id in d["mochila"]:
 			if OBJETOS.has(str(id)) and mochila.size() < MOCHILA_MAX:
 				mochila.append(str(id))
+	npcs = []
+	if d.get("npcs") is Array:
+		for e in d["npcs"]:
+			if e is Dictionary and npcs.size() < MAX_NPCS:
+				var n := validar_npc(e)
+				if not n.is_empty():
+					npcs.append(n)
 	equipo = {}
 	if d.get("equipo") is Dictionary:
 		for h in d["equipo"]:
