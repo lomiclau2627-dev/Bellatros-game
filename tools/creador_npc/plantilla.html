@@ -111,8 +111,8 @@ a{color:var(--amber)}
     <code id="codigo"></code>
     <div class="fila"><button id="copiar">Copiar código</button><button id="copiarTodos">Copiar todos</button></div>
     <p class="nota">En la demo: Menú › Ajustes › NPC, pega el código (o todos, separados por comas) y pulsa Añadir. Aparecen en el nivel al momento. <a id="demo" href="https://claude.ai/artifact/URgGojVp17ocuPyR3uB9SL">Abrir la demo</a></p>
-    <div class="fila"><button id="descargar">Descargar npcs.json</button></div>
-    <p class="nota">npcs.json lleva todos tus NPC. Puesto en la carpeta <b>npcs/</b> del proyecto, quedan fijos en el juego para todos.</p>
+    <div class="fila"><button id="descargar">Copiar npcs.json</button></div>
+    <p class="nota">npcs.json lleva todos tus NPC. Pásamelo (o pégalo en el archivo <b>npcs/npcs.json</b> del proyecto) y quedan fijos en el juego para todos.</p>
   </div>
   <div class="bloque">
     <label class="t" for="importar">Cargar un código</label>
@@ -220,7 +220,7 @@ function pintarForm(){const n=npc();
 function pintarTexto(){const n=npc();$("vnombre").textContent=n.nombre;$("codigo").textContent=codigoDe(n);
   const lineas=$("dialogo").value.split("\n").filter(l=>l.trim()).length,largas=$("dialogo").value.split("\n").some(l=>l.trim().length>MAX_CAR);
   $("cuenta").textContent=`${Math.min(lineas,MAX_LINEAS)}/${MAX_LINEAS} líneas · hasta ${MAX_CAR} letras cada una`+(lineas>MAX_LINEAS?" · las de más no se guardan":"")+(largas?" · alguna se cortará":"");
-  $("demo").href="https://claude.ai/artifact/URgGojVp17ocuPyR3uB9SL?npc="+lista.map(codigoDe).join(",")}
+}
 function pintarTablon(){$("tablon").innerHTML=lista.map((n,i)=>`<button class="ficha ${i===sel?"si":""}" data-i="${i}" aria-pressed="${i===sel}"><canvas width="72" height="72"></canvas><span>${esc(n.nombre)}</span></button>`).join("")+`<button class="ficha nuevo" id="nuevo">+ Nuevo</button>`;
   [...$("tablon").querySelectorAll(".ficha canvas")].forEach((c,i)=>{const cx=c.getContext("2d");cx.imageSmoothingEnabled=false;pintar(cx,lista[i],DATOS.anims.quieto.fotogramas[0],0,0,false)})}
 let tTablon=0;
@@ -266,8 +266,7 @@ $("cargar").onclick=()=>{const t=$("importar").value.split(",").map(leerCodigo).
 async function copiar(txt,b){const t=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(e){b.textContent="Mantén pulsado el código para copiarlo"}setTimeout(()=>b.textContent=t,1600)}
 $("copiar").onclick=e=>copiar(codigoDe(npc()),e.currentTarget);
 $("copiarTodos").onclick=e=>copiar(lista.map(codigoDe).join(","),e.currentTarget);
-$("descargar").onclick=()=>{const txt=JSON.stringify({_nota:"NPC fijos del juego (Creador de NPC). Va en la carpeta npcs/ del proyecto.",npcs:lista.map(limpiar)},null,1);
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="npcs.json";document.body.appendChild(a);a.click();a.remove()};
+$("descargar").onclick=e=>copiar(JSON.stringify({_nota:"NPC fijos del juego (Creador de NPC). Va en la carpeta npcs/ del proyecto.",npcs:lista.map(limpiar)},null,1),e.currentTarget);
 
 (async()=>{imgs.cuerpo=await cargar(DATOS.cuerpo);imgs.ojos=await cargar(DATOS.ojos);imgs.pelos={};for(const p in DATOS.pelos)imgs.pelos[p]=await cargar(DATOS.pelos[p]);
   imgs.equipo={};for(const p in DATOS.equipo)imgs.equipo[p]=await cargar(DATOS.equipo[p]);
