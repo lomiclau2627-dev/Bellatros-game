@@ -30,6 +30,9 @@ const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 func _ready() -> void:
 	add_to_group("juego")
 	_mundo = self
+	# interpolación de física solo en lo que se mueve en la física (personajes, proyectiles y cámara);
+	# lo que se anima con tweens o en _process se dibuja tal cual
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	if OS.has_feature("web"):
 		var lento = JavaScriptBridge.eval("new URLSearchParams(location.search).get('lento')")
 		if lento != null and str(lento).is_valid_float():
@@ -62,7 +65,10 @@ func _ready() -> void:
 	camara.limit_bottom = 270
 	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = 7.0
+	camara.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	camara.position = heroe.position + Vector2(40, -40)
 	add_child(camara)
+	camara.reset_smoothing()
 	VFX.camara = camara
 	_primer_plano()
 	_bandidos()
@@ -144,12 +150,17 @@ func _vestir() -> void:
 		Datos.cambio_estado.emit()
 
 
-func _process(delta: float) -> void:
-	_t += delta
+## La cámara sigue al héroe en el mismo paso de física en que él se mueve (y se interpola igual que él),
+## así el personaje no tiembla respecto al fondo.
+func _physics_process(delta: float) -> void:
 	if heroe:
 		# la cámara se adelanta poco a poco hacia donde mira el héroe
 		_mira = lerpf(_mira, heroe.mirando * 40.0, minf(1.0, delta * 2.5))
 		camara.position = heroe.position + Vector2(_mira, -40)
+
+
+func _process(delta: float) -> void:
+	_t += delta
 	for i in _rayos.size():
 		_rayos[i].modulate.a = 0.06 + 0.04 * sin(_t * 0.7 + i * 1.7)
 
@@ -403,5 +414,6 @@ func _heroe_murio(_h) -> void:
 	heroe.mana = heroe.mana_max * 0.5
 	heroe.velocity = Vector2.ZERO
 	heroe.position.y = SUELO_Y - 40
+	heroe.reset_physics_interpolation()  # reaparece sin barrido desde donde cayó
 	heroe.levantarse()
 	VFX.estallido(self, heroe.global_position + Vector2(0, -20), Color(1, 0.95, 0.7), 30, 120)

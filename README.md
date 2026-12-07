@@ -29,6 +29,7 @@ godot --headless --fixed-fps 60 res://tools/prueba_golpes.tscn
 godot --headless --fixed-fps 60 res://tools/prueba_elementos.tscn
 godot --headless --fixed-fps 60 res://tools/prueba_atributos.tscn
 godot --headless --fixed-fps 60 res://tools/prueba_pelo.tscn
+godot --headless --fixed-fps 60 res://tools/prueba_fluidez.tscn
 ```
 
 Cada una termina con `fallos=0` si todo va bien.
