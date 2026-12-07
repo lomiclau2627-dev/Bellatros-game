@@ -529,6 +529,7 @@ func codigo_personaje() -> String:
 ## Piezas de ropa que puede llevar un NPC por hueco (las hojas de assets/sprites/equipo/).
 const PIEZAS_NPC := {"cabeza": ["capucha", "yelmo"], "torso": ["torso"], "piernas": ["piernas"], "pies": ["pies"]}
 const ROLES_NPC := ["aldeano", "mercader", "guardia", "sabio", "viajero", "herrero", "niño"]
+const ARMAS_NPC := ["daga", "espada", "lanza", "hacha"]
 const MAX_NPCS := 24
 const MAX_LINEAS_NPC := 8
 var npcs: Array = []  # NPC añadidos por el jugador (diccionarios ya validados)
@@ -575,6 +576,19 @@ static func validar_npc(d: Dictionary) -> Dictionary:
 			if r is Array and r.size() == 2 and str(r[0]) in PIEZAS_NPC[hueco]:
 				ropa[hueco] = [str(r[0]), _hex(r[1], "8c7a5a")]
 	n["ropa"] = ropa
+	# arma (las de la Forja: daga, espada, lanza, hacha), a la espalda
+	var arma = d.get("arma")
+	if arma is Array and arma.size() == 2 and str(arma[0]) in ARMAS_NPC:
+		n["arma"] = [str(arma[0]), _hex(arma[1], "c8ccd8")]
+	# capas de «Mis hojas» del jugador (las hojas PNG que cargó en su dispositivo): capa -> [color, teñir]
+	var hj := {}
+	if d.get("hojas") is Dictionary:
+		for c in CAPAS_HOJA:
+			var v = d["hojas"].get(c[0])
+			if v is Array and v.size() == 2:
+				hj[c[0]] = [_hex(v[0], "c44628"), bool(v[1])]
+	n["hojas"] = hj
+	n["ojos_on"] = bool(d.get("ojos_on", true))
 	n["pasear"] = bool(d.get("pasear", false))
 	n["x"] = clampf(float(d.get("x", 240)) if typeof(d.get("x", 240)) in [TYPE_INT, TYPE_FLOAT] else 240.0, 30.0, 2370.0)
 	var lineas: Array = []

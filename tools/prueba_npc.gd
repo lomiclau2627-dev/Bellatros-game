@@ -6,6 +6,9 @@ extends Node
 ## Código generado por el Creador de NPC web (con ñ, tildes, ¿? y puntos suspensivos).
 const CODIGO_WEB := "BTN1.eyJub21icmUiOiLDkWFuZMO6IGVsIFZpZWpvIiwicm9sIjoiYWxkZWFubyIsInBpZWwiOjEsInBlbG8iOiIiLCJjb2xvcl9wZWxvIjoiZTI2YWFhIiwib2pvcyI6IjNjNmVjOCIsInJvcGEiOnsicGllcyI6WyJwaWVzIiwiYThhY2I4Il19LCJwYXNlYXIiOnRydWUsIngiOjMwMCwiZGlhbG9nbyI6WyLCv0hhcyB2aXN0byBlbCBodW1vIGRlbCBub3J0ZT8iLCJMb3MgYmFuZGlkb3MgbGxlZ2FuIGFsIGFub2NoZWNlcuKApiDCoWNvcnJlISJdfQ"
 
+## Código con prendas del juego, arma y una capa de «Mis hojas» (cinturón).
+const CODIGO_CAPAS := "BTN1.eyJub21icmUiOiJCcmFtIGVsIGhlcnJlcm8iLCJyb2wiOiJhbGRlYW5vIiwicGllbCI6MSwicGVsbyI6InB1bnRhIiwiY29sb3JfcGVsbyI6ImUyYmE2MCIsIm9qb3MiOiIzYzZlYzgiLCJvam9zX29uIjp0cnVlLCJyb3BhIjp7ImNhYmV6YSI6WyJjYXB1Y2hhIiwiOTY3ODU0Il0sInRvcnNvIjpbInRvcnNvIiwiN2E0ZTJjIl0sInBpZXJuYXMiOlsicGllcm5hcyIsIjYwNjg0YSJdLCJwaWVzIjpbInBpZXMiLCJkY2UyZWMiXX0sImhvamFzIjp7ImNpbnR1cm9uIjpbImM0NDYyOCIsZmFsc2VdfSwicGFzZWFyIjpmYWxzZSwieCI6MzAwLCJkaWFsb2dvIjpbIsKhSG9sYSwgdmlhamVybyEiXSwiYXJtYSI6WyJoYWNoYSIsImM4Y2NkOCJdfQ"
+
 var juego
 var fallos := 0
 var capturas := ""
@@ -116,11 +119,30 @@ func _probar() -> void:
 	# paseo
 	var x0 := nd.global_position.x
 	var mov := 0.0
-	for i in 300:
+	for i in 420:
 		await get_tree().physics_frame
 		mov = maxf(mov, absf(nd.global_position.x - x0))
 	_comprobar(mov > 5.0 and mov < 60.0, "el que pasea se mueve cerca de su sitio (%.0f px)" % mov)
 
+	# prendas del juego, arma y Mis hojas
+	_comprobar(Datos.agregar_npc(CODIGO_CAPAS), "añade un NPC con prendas, arma y Mis hojas")
+	await _esperar(0.2)
+	var br := _npc("Bram el herrero")
+	_comprobar(br != null and br.capas.has("eq_cabeza") and br.capas.has("eq_torso") and br.capas.has("pelo"), "lleva capucha, cota y pelo del juego")
+	_comprobar(br._arma != null and br._arma.get_child(0).polygon == Magia.forma_arma("hacha"), "lleva el hacha de la Forja a la espalda")
+	_comprobar(not br.capas.has("hoja_cinturon"), "sin hoja de cinturón en Mis hojas no pinta nada")
+	var bytes := FileAccess.get_file_as_bytes("res://assets/sprites/equipo/torso.png")
+	if bytes.is_empty():
+		var img: Image = load("res://assets/sprites/equipo/torso.png").get_image()
+		bytes = img.save_png_to_buffer()
+	Datos.guardar_hoja("cinturon", bytes)
+	await _esperar(0.3)
+	br = _npc("Bram el herrero")
+	_comprobar(br != null and br.capas.has("hoja_cinturon"), "con la hoja de cinturón cargada en Mis hojas, el NPC la lleva")
+	Datos.quitar_hoja("cinturon")
+	await _esperar(0.2)
+	Datos.quitar_npc(Datos.npcs.size() - 1)
+	await _esperar(0.2)
 	Datos.quitar_npc(0)
 	await _esperar(0.2)
 	_comprobar(_npc("Ñandú el Viejo") == null and _npc("Orla") != null, "quitar lo saca del nivel")

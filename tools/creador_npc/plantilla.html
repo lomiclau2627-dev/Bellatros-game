@@ -49,7 +49,16 @@ input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}
 .muestras{display:flex;gap:6px;flex-wrap:wrap}
 .muestras button{width:32px;min-height:32px;height:32px;padding:0;border-radius:50%}
 .muestras button.si{outline:3px solid var(--amber);outline-offset:1px}
-.ropa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.capas{display:grid;gap:8px}
+.capa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#171126;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.capa.vacia{opacity:.78}
+.capa b{font-size:15px}
+.capa small{display:block;color:var(--soft);font-size:13px}
+.capa .ojo{width:52px;padding:0;font-size:13px}
+.capa .mas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.capa select{flex:1 1 160px}
+label.subir{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:2px dashed var(--line);border-radius:10px;font-size:14px;color:var(--soft);cursor:pointer}
+label.subir input{display:none}
 .salida code{display:block;font-size:13px;color:var(--amber);overflow-wrap:anywhere;max-height:5.6em;overflow:auto}
 .nota{color:var(--soft);font-size:14px;margin:0}
 .cuenta{color:var(--soft);font-size:13px}
@@ -79,20 +88,9 @@ a{color:var(--amber)}
     </div>
   </div>
   <div class="bloque">
-    <label class="t">Piel</label>
-    <div class="fila"><div class="muestras" id="pieles"></div><input type="color" id="pielLibre" aria-label="Tono de piel a tu gusto"></div>
-  </div>
-  <div class="bloque">
-    <div class="dos">
-      <div><label class="t" for="pelo">Pelo</label><select id="pelo" style="width:100%"></select></div>
-      <div><label class="t">Color del pelo</label><div class="fila"><div class="muestras" id="coloresPelo"></div><input type="color" id="colorPelo" aria-label="Color del pelo a tu gusto"></div></div>
-    </div>
-    <label class="t">Ojos</label>
-    <div class="fila"><div class="muestras" id="coloresOjos"></div><input type="color" id="colorOjos" aria-label="Color de ojos a tu gusto"></div>
-  </div>
-  <div class="bloque">
-    <label class="t">Ropa</label>
-    <div id="ropa" style="display:grid;gap:8px"></div>
+    <label class="t">Capas</label>
+    <p class="nota">Las mismas capas y piezas del juego y del Creador de personajes, de abajo arriba. «Tu hoja» usa la hoja que cargaste en «Mis hojas» del juego para esa capa; súbela aquí también para verla en la vista previa.</p>
+    <div class="capas" id="capas"></div>
   </div>
   <div class="bloque">
     <label class="t" for="dialogo">Diálogo</label>
@@ -127,28 +125,41 @@ a{color:var(--amber)}
 const C=72,COLS=12;
 const PIELES=[["Original",["#f5f5fb","#c8c8ce","#96969c"]],["Clara",["#ffe4d0","#ecc2a6","#c4947a"]],["Trigueña",["#ecc69e","#d2a47c","#a67858"]],["Morena",["#c68e66","#a4704e","#7a5038"]],["Oscura",["#865c42","#6a4632","#4c3024"]]];
 const PELOS=[["","Sin pelo"],["corto","Corto"],["largo","Largo"],["coleta","Coleta"],["punta","De punta"],["mono","Moño"]];
-const COLORES_PELO=["#28201e","#6e4226","#e2ba60","#c44628","#ececf0","#466ed2","#e26aaa","#50aa64","#8c5ad2","#1e1e28"];
+const COLORES=["#28201e","#6e4226","#e2ba60","#c44628","#ececf0","#466ed2","#e26aaa","#50aa64","#8c5ad2","#1e1e28"];
 const COLORES_OJOS=["#3c6ec8","#46963c","#784a2c","#281e22","#c83c32","#e6aa28","#9650c8","#96a0b4"];
-const COLORES_ROPA=["#8c7a5a","#7a4e2c","#60684a","#3c3446","#a8acb8","#b04a3a","#3a5a9a","#d8d2c0","#5a3a7a","#2e2a2a"];
+const COLORES_PIEL=["#f5f5fb","#ffe4d0","#f3d0b4","#ecc69e","#d9a07a","#c68e66","#a06a48","#865c42","#5e3e2c","#45302a","#2e201c","#b8c8e8","#9ed0a0","#d8a8d8"];
+const COLORES_ROPA=["#967854","#b0966e","#7a4e2c","#60684a","#8c909c","#a8acb8","#dce2ec","#6248a0","#b04a3a","#3a5a9a","#3c3446","#2e2a2a"];
 const ROLES=[["aldeano","Aldeano"],["mercader","Mercader"],["guardia","Guardia"],["sabio","Sabio"],["viajero","Viajero"],["herrero","Herrero"],["niño","Niño"]];
-// huecos de ropa en el orden en que se pintan (como Datos.ORDEN_CAPA del juego)
-const HUECOS=[["piernas","Piernas",[["piernas","Calzas"]]],["pies","Pies",[["pies","Botas"]]],["torso","Torso",[["torso","Túnica"]]],["cabeza","Cabeza",[["capucha","Capucha"],["yelmo","Yelmo"]]]];
+// las prendas del juego (Datos.OBJETOS y Datos.ASPECTO): capa del creador -> hueco del juego, [objeto, nombre, pieza, color]
+const PRENDAS={casco:["cabeza",[["capucha_lana","Capucha de lana","capucha","#967854"],["yelmo_vigia","Yelmo del vigía","yelmo","#a8acb8"]]],
+  pecho:["torso",[["tunica_lana","Túnica de lana","torso","#b0966e"],["cota_cuero","Cota de cuero curtido","torso","#7a4e2c"]]],
+  pantalon:["piernas",[["calzas_pastor","Calzas del pastor","piernas","#60684a"],["grebas_hierro","Grebas de hierro","piernas","#8c909c"]]],
+  pies:["pies",[["botas_nieve","Botas de nieve","pies","#dce2ec"],["botas_runicas","Botas rúnicas","pies","#6248a0"]]]};
+// las armas de la Forja (Magia.forma_arma): el NPC la lleva a la espalda
+const ARMAS=[["daga","Daga"],["espada","Espada"],["lanza","Lanza"],["hacha","Hacha"]];
+const FORMA_ARMA={espada:[[0,-14],[2,-11],[2,5],[5,5],[5,7],[1,7],[1,11],[-1,11],[-1,7],[-5,7],[-5,5],[-2,5],[-2,-11]],
+  lanza:[[0,-18],[3,-12],[1,-11],[1,14],[-1,14],[-1,-11],[-3,-12]],hacha:[[1,-12],[8,-14],[9,-6],[1,-5],[1,10],[-1,10],[-1,-12]],
+  daga:[[0,-9],[2,-5],[2,2],[4,2],[4,4],[1,4],[1,7],[-1,7],[-1,4],[-4,4],[-4,2],[-2,2],[-2,-5]]};
+// las 15 capas del Creador de personajes, de abajo arriba (las de «Mis hojas» del juego, más los ojos)
+const CAPAS=[["espalda","Accesorio de espalda"],["cuerpo","Cuerpo y piel"],["ojos","Ojos"],["pies","Pies"],["pantalon","Pantalón"],["top","Top interior"],["pecho","Pecho"],["cinturon","Cinturón"],["brazos","Brazos"],["encima","Sobre encima"],["cara","Detalle de cara"],["pelo","Pelo"],["casco","Casco"],["cabeza","Accesorio de cabeza"],["arma","Arma"]];
 const MAX_LINEAS=8,MAX_CAR=140;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const azar=a=>a[Math.floor(Math.random()*a.length)];
+const h6=(v,d)=>{v=String(v||"").replace("#","").toLowerCase();return /^[0-9a-f]{6}$/.test(v)?v:d};
 
-// --- datos de los NPC -------------------------------------------------------
-function nuevoNpc(){return{nombre:"Nuevo NPC",rol:"aldeano",piel:1,pelo:"corto",color_pelo:"6e4226",ojos:"3c6ec8",ropa:{torso:["torso","8c7a5a"],piernas:["piernas","60684a"],pies:["pies","3c3446"]},pasear:false,x:240,dialogo:["¡Hola, viajero!"]}}
+// --- datos de los NPC (el mismo formato que lee Datos.validar_npc en el juego) ---------------
+function nuevoNpc(){return{nombre:"Nuevo NPC",rol:"aldeano",piel:1,pelo:"corto",color_pelo:"6e4226",ojos:"3c6ec8",ojos_on:true,ropa:{torso:["torso","b0966e"],piernas:["piernas","60684a"],pies:["pies","dce2ec"]},hojas:{},pasear:false,x:240,dialogo:["¡Hola, viajero!"]}}
 function limpiar(n){const o=nuevoNpc();if(!n||typeof n!=="object")return o;
   o.nombre=String(n.nombre||"").trim().slice(0,24)||"Sin nombre";
   o.rol=ROLES.some(r=>r[0]===n.rol)?n.rol:"aldeano";
   o.piel=(typeof n.piel==="string"&&/^[0-9a-f]{6}$/i.test(n.piel))?n.piel.toLowerCase():Math.max(0,Math.min(4,n.piel|0));
   o.pelo=PELOS.some(p=>p[0]===n.pelo)?n.pelo:"";
-  const h6=(v,d)=>{v=String(v||"").replace("#","").toLowerCase();return /^[0-9a-f]{6}$/.test(v)?v:d};
-  o.color_pelo=h6(n.color_pelo,"282020");o.ojos=h6(n.ojos,"3c6ec8");
-  o.ropa={};for(const [h,,ps] of HUECOS){const r=n.ropa&&n.ropa[h];if(Array.isArray(r)&&ps.some(p=>p[0]===r[0]))o.ropa[h]=[r[0],h6(r[1],"8c7a5a")]}
+  o.color_pelo=h6(n.color_pelo,"282020");o.ojos=h6(n.ojos,"3c6ec8");o.ojos_on=n.ojos_on!==false;
+  o.ropa={};for(const k in PRENDAS){const [h,ops]=PRENDAS[k],r=n.ropa&&n.ropa[h];if(Array.isArray(r)&&ops.some(p=>p[2]===r[0]))o.ropa[h]=[r[0],h6(r[1],"8c7a5a")]}
+  if(Array.isArray(n.arma)&&ARMAS.some(a=>a[0]===n.arma[0]))o.arma=[n.arma[0],h6(n.arma[1],"c8ccd8")];
+  o.hojas={};if(n.hojas&&typeof n.hojas==="object")for(const [c] of CAPAS){const v=n.hojas[c];if(c!=="ojos"&&Array.isArray(v))o.hojas[c]=[h6(v[0],"c44628"),!!v[1]]}
   o.pasear=!!n.pasear;o.x=Math.max(30,Math.min(2370,Math.round(+n.x||240)));
   o.dialogo=(Array.isArray(n.dialogo)?n.dialogo:[]).map(l=>String(l).trim().slice(0,MAX_CAR)).filter(Boolean).slice(0,MAX_LINEAS);
   return o}
@@ -163,6 +174,31 @@ try{const g=JSON.parse(localStorage.getItem("bt-npcs")||"null");if(Array.isArray
 if(!lista.length)lista=(DATOS.fijos&&DATOS.fijos.length?DATOS.fijos:[nuevoNpc()]).map(limpiar);
 function guardar(){try{localStorage.setItem("bt-npcs",JSON.stringify(lista))}catch(e){}}
 const npc=()=>lista[sel];
+// capas ocultas con «Ver/Off» (solo en la vista previa)
+const ocultas=new Set();
+// hojas subidas para la vista previa (se quedan en esta página; en el juego se usan las de «Mis hojas»)
+const subidas={};
+
+// pieza que tiene puesta cada capa: "" nada, "mia" tu hoja, o la pieza / objeto / arma del juego
+function piezaDe(n,id){if(n.hojas[id])return "mia";
+  if(id==="cuerpo")return "";if(id==="ojos")return n.ojos_on?"iris":"";if(id==="pelo")return n.pelo;
+  if(id==="arma")return n.arma?n.arma[0]:"";
+  if(PRENDAS[id]){const [h,ops]=PRENDAS[id],r=n.ropa[h];if(!r)return "";const o=ops.find(p=>p[2]===r[0]&&p[3].slice(1)===r[1])||ops.find(p=>p[2]===r[0]);return o?o[0]:""}
+  return ""}
+function colorDe(n,id){if(n.hojas[id])return "#"+n.hojas[id][0];
+  if(id==="cuerpo")return typeof n.piel==="string"?"#"+n.piel:PIELES[n.piel][1][0];if(id==="ojos")return "#"+n.ojos;if(id==="pelo")return "#"+n.color_pelo;
+  if(id==="arma")return "#"+(n.arma?n.arma[1]:"c8ccd8");if(PRENDAS[id]){const r=n.ropa[PRENDAS[id][0]];return "#"+(r?r[1]:"8c7a5a")}return "#c44628"}
+function ponerPieza(n,id,v){if(v==="mia"){n.hojas[id]=[colorDe(n,id).slice(1),id==="cuerpo"];if(id==="arma")delete n.arma;if(PRENDAS[id])delete n.ropa[PRENDAS[id][0]];return}
+  delete n.hojas[id];
+  if(id==="ojos")n.ojos_on=v==="iris";else if(id==="pelo")n.pelo=v;
+  else if(id==="arma"){if(v)n.arma=[v,n.arma?n.arma[1]:"c8ccd8"];else delete n.arma}
+  else if(PRENDAS[id]){const [h,ops]=PRENDAS[id],o=ops.find(p=>p[0]===v);if(o)n.ropa[h]=[o[2],o[3].slice(1)];else delete n.ropa[h]}}
+function ponerColor(n,id,v){v=v.toLowerCase();if(n.hojas[id]&&id!=="cuerpo"){n.hojas[id][0]=v.slice(1);return}
+  if(id==="cuerpo"){const i=PIELES.findIndex(p=>p[1][0]===v);n.piel=i>=0?i:v.slice(1)}
+  else if(id==="ojos"){n.ojos=v.slice(1);n.ojos_on=true}else if(id==="pelo"){n.color_pelo=v.slice(1);if(!n.pelo)n.pelo="corto"}
+  else if(id==="arma"){n.arma=[n.arma?n.arma[0]:"espada",v.slice(1)]}
+  else if(PRENDAS[id]){const [h,ops]=PRENDAS[id];n.ropa[h]=[n.ropa[h]?n.ropa[h][0]:ops[0][2],v.slice(1)]}
+  else if(n.hojas[id])n.hojas[id][0]=v.slice(1)}
 
 // --- pintado (los mismos tintes y tonos de piel del juego) ---------------------
 const imgs={};
@@ -181,21 +217,31 @@ function pielDe(src,n){if(n.piel===0)return src;const d=new ImageData(new Uint8C
   for(let k=0;k<p.length;k+=4){if(!p[k+3])continue;const mx=Math.max(p[k],p[k+1],p[k+2])/255,mn=Math.min(p[k],p[k+1],p[k+2])/255;if(mx-mn>=.05)continue;
     let c=null;if(mx>.88)c=t[0];else if(mx>.70)c=t[1];else if(mx>.50)c=t[2];else if(mx>.30)c=t[2].map(v=>v*.7);if(c){p[k]=c[0];p[k+1]=c[1];p[k+2]=c[2]}}return d}
 const cache=new Map();
-function capa(clave,img,fn){if(cache.has(clave))return cache.get(clave);const d=fn(datosDe(img));const cv=document.createElement("canvas");cv.width=d.width;cv.height=d.height;cv.getContext("2d").putImageData(d,0,0);
-  if(cache.size>80)cache.clear();cache.set(clave,cv);return cv}
-function capasDe(n){const r=[capa("cuerpo"+n.piel,imgs.cuerpo,s=>pielDe(s,n)),capa("ojos"+n.ojos,imgs.ojos,s=>tenir(s,"#"+n.ojos))];
-  const orden=[["piernas",1],["pies",2],["torso",3],["pelo",4],["cabeza",5]];
-  for(const [h] of orden){if(h==="pelo"){if(n.pelo)r.push(capa("pelo"+n.pelo+n.color_pelo,imgs.pelos[n.pelo],s=>tenir(s,"#"+n.color_pelo)));continue}
-    const p=n.ropa[h];if(p&&imgs.equipo[p[0]])r.push(capa("eq"+p[0]+p[1],imgs.equipo[p[0]],s=>tenir(s,"#"+p[1])))}
-  return r}
-function pintar(ctx,n,celda,dx,dy,giro){ctx.save();if(giro){ctx.translate(dx*2+C,0);ctx.scale(-1,1)}
-  for(const h of capasDe(n))ctx.drawImage(h,(celda%COLS)*C,Math.floor(celda/COLS)*C,C,C,dx,dy,C,C);ctx.restore()}
+function capa(clave,img,fn,celda){if(cache.has(clave))return cache.get(clave);const d=fn(datosDe(img));const cv=document.createElement("canvas");cv.width=d.width;cv.height=d.height;cv.getContext("2d").putImageData(d,0,0);cv.celda=celda||C;
+  if(cache.size>120)cache.clear();cache.set(clave,cv);return cv}
+// hoja de una capa ya teñida, o null si no lleva nada (o es «tu hoja» sin subir aquí)
+function hojaCapa(n,id){if(ocultas.has(id))return null;const pz=piezaDe(n,id);
+  if(pz==="mia"){const s=subidas[id];if(!s)return id==="cuerpo"?capa("cuerpo"+n.piel,imgs.cuerpo,d=>pielDe(d,n)):null;const [col,t]=n.hojas[id];
+    return capa("sub"+id+s.nombre+col+t+n.piel,s.img,d=>id==="cuerpo"?(t?pielDe(d,n):d):(t?tenir(d,"#"+col):d),s.celda)}
+  if(id==="cuerpo")return capa("cuerpo"+n.piel,imgs.cuerpo,d=>pielDe(d,n));
+  if(id==="ojos")return pz?capa("ojos"+n.ojos,imgs.ojos,d=>tenir(d,"#"+n.ojos)):null;
+  if(id==="pelo")return pz?capa("pelo"+pz+n.color_pelo,imgs.pelos[pz],d=>tenir(d,"#"+n.color_pelo)):null;
+  if(PRENDAS[id]){const r=n.ropa[PRENDAS[id][0]];return r?capa("eq"+r[0]+r[1],imgs.equipo[r[0]],d=>tenir(d,"#"+r[1])):null}
+  return null}
+function pintarArma(ctx,n){if(!n.arma||ocultas.has("arma")||n.hojas.arma)return;
+  const pts=FORMA_ARMA[n.arma[0]],col="#"+n.arma[1];ctx.save();ctx.translate(29,43);ctx.rotate(-.5);ctx.scale(1.15,1.15);ctx.beginPath();pts.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
+  ctx.fillStyle=col;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(0,0,0,.55)";ctx.stroke();ctx.restore()}
+function pintar(ctx,n,celda,dx,dy,giro){ctx.save();ctx.translate(dx,dy);if(giro){ctx.translate(C,0);ctx.scale(-1,1)}
+  pintarArma(ctx,n);
+  for(const [id] of CAPAS){const h=hojaCapa(n,id);if(!h)continue;const cs=h.celda||C,cols=Math.floor(h.width/cs);if(!cols||celda>=cols*Math.floor(h.height/cs))continue;
+    ctx.drawImage(h,(celda%cols)*cs,Math.floor(celda/cols)*cs,cs,cs,Math.floor((C-cs)/2),C-cs,cs,cs)}
+  ctx.restore()}
 
 // --- vista previa ---------------------------------------------------------------
 const cv=$("cv"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;
 let anim="quieto",giro=false,f=0,t0=0,linea=-1;
-function bucle(t){const a=DATOS.anims[anim]||DATOS.anims.quieto,n=a.fotogramas.length,fps=Math.min(a.fps||8,30);
-  if(t-t0>1000/Math.max(fps,1)){t0=t;f=(f+1)%n}if(f>=n)f=0;
+function bucle(t){const a=DATOS.anims[anim]||DATOS.anims.quieto,nf=a.fotogramas.length,fps=Math.min(a.fps||8,30);
+  if(t-t0>1000/Math.max(fps,1)){t0=t;f=(f+1)%nf}if(f>=nf)f=0;
   x.clearRect(0,0,C,C);x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(36,67,12,2.5,0,0,7);x.fill();
   pintar(x,npc(),a.fotogramas[f],0,0,giro);requestAnimationFrame(bucle)}
 function hablar(){const d=npc().dialogo;if(!d.length){$("globo").hidden=false;$("globo").textContent="(Este NPC aún no dice nada: escribe su diálogo)";linea=-1;return}
@@ -204,23 +250,31 @@ function hablar(){const d=npc().dialogo;if(!d.length){$("globo").hidden=false;$(
 function callar(){linea=-1;$("globo").hidden=true;$("cv").parentElement.classList.remove("habla");$("hablar").textContent="Hablar ▲"}
 
 // --- formulario ----------------------------------------------------------------
-function muestras(cont,lista,actual,fn){cont.innerHTML=lista.map(c=>`<button aria-label="Color ${c}" data-v="${c}" class="${c.slice(1)===actual?"si":""}" style="background:${c}"></button>`).join("");cont.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.v)}}
+function opciones(id){if(id==="ojos")return [["iris","Iris"],["","Nada"]];if(id==="pelo")return PELOS;if(id==="arma")return [["","Nada"],...ARMAS];
+  if(PRENDAS[id])return [["","Nada"],...PRENDAS[id][1].map(o=>[o[0],o[1]])];if(id==="cuerpo")return [["","Cuerpo base"]];return [["","Nada"]]}
+function muestrasDe(id){const l=id==="ojos"?COLORES_OJOS:id==="cuerpo"?COLORES_PIEL:id==="pelo"?COLORES:COLORES_ROPA;return l}
+function pintarCapas(){const n=npc();
+  $("capas").innerHTML=CAPAS.map(([id,nombre])=>{const pz=piezaDe(n,id),col=colorDe(n,id),ops=opciones(id);
+    let desc=pz==="mia"?(subidas[id]?"Tu hoja: "+subidas[id].nombre:"Tu hoja de «Mis hojas»"):((ops.find(o=>o[0]===pz)||["","Nada"])[1]);
+    if(id==="cuerpo"&&pz!=="mia")desc=typeof n.piel==="string"?"Piel a tu gusto #"+n.piel:"Piel "+PIELES[n.piel][0];
+    const vacia=id!=="cuerpo"&&!pz;
+    return `<div class="capa ${vacia?"vacia":""}"><button class="ojo" data-ojo="${id}" aria-label="Mostrar u ocultar ${esc(nombre)}">${ocultas.has(id)?"Off":"Ver"}</button>
+      <div><b>${esc(nombre)}</b><small>${esc(desc)}</small></div>
+      <input type="color" value="${col}" data-color="${id}" aria-label="Color de ${esc(nombre)}">
+      <div class="mas"><select data-pieza="${id}" aria-label="Pieza de ${esc(nombre)}">${ops.map(([v,t])=>`<option value="${v}" ${pz===v?"selected":""}>${esc(t)}</option>`).join("")}${id!=="ojos"?`<option value="mia" ${pz==="mia"?"selected":""}>Tu hoja (Mis hojas)</option>`:""}</select>
+      ${id!=="ojos"?`<label class="subir">Subir hoja<input type="file" accept="image/png" data-subir="${id}"></label>`:""}
+      ${pz==="mia"?`<button data-tenir="${id}" class="${n.hojas[id][1]?"si":""}" aria-pressed="${n.hojas[id][1]}">${id==="cuerpo"?"Aplicar piel":"Teñir"}: ${n.hojas[id][1]?"sí":"no"}</button>`:""}
+      <div class="muestras">${muestrasDe(id).map(c=>`<button aria-label="Color ${c}" data-col="${id}" data-v="${c}" class="${c===col?"si":""}" style="background:${c}"></button>`).join("")}</div></div></div>`}).join("")}
 function pintarForm(){const n=npc();
   $("nombre").value=n.nombre;$("rol").innerHTML=ROLES.map(([v,t])=>`<option value="${v}" ${v===n.rol?"selected":""}>${t}</option>`).join("");
-  $("pieles").innerHTML=PIELES.map((p,i)=>`<button aria-label="Piel ${p[0]}" data-i="${i}" class="${n.piel===i?"si":""}" style="background:${p[1][0]}"></button>`).join("");
-  $("pielLibre").value=typeof n.piel==="string"?"#"+n.piel:PIELES[n.piel][1][0];
-  $("pelo").innerHTML=PELOS.map(([v,t])=>`<option value="${v}" ${v===n.pelo?"selected":""}>${t}</option>`).join("");
-  muestras($("coloresPelo"),COLORES_PELO,n.color_pelo,v=>{n.color_pelo=v.slice(1);if(!n.pelo)n.pelo="corto";cambio(true)});$("colorPelo").value="#"+n.color_pelo;
-  muestras($("coloresOjos"),COLORES_OJOS,n.ojos,v=>{n.ojos=v.slice(1);cambio(true)});$("colorOjos").value="#"+n.ojos;
-  $("ropa").innerHTML=HUECOS.map(([h,t,ps])=>{const r=n.ropa[h];return `<div class="ropa"><select data-h="${h}" aria-label="${t}"><option value="">${t}: nada</option>${ps.map(([v,nm])=>`<option value="${v}" ${r&&r[0]===v?"selected":""}>${t}: ${nm}</option>`).join("")}</select><input type="color" data-hc="${h}" value="#${r?r[1]:"8c7a5a"}" aria-label="Color de ${t}"></div><div class="muestras" data-hm="${h}">${COLORES_ROPA.map(c=>`<button aria-label="Color ${c}" data-v="${c}" class="${r&&c.slice(1)===r[1]?"si":""}" style="background:${c}"></button>`).join("")}</div>`}).join("");
+  pintarCapas();
   $("dialogo").value=n.dialogo.join("\n");
   [...$("comp").children].forEach(b=>{const si=(b.dataset.p==="1")===n.pasear;b.classList.toggle("si",si);b.setAttribute("aria-pressed",si)});
   $("lugar").value=n.x;$("vlugar").textContent=n.x;
   pintarTexto()}
 function pintarTexto(){const n=npc();$("vnombre").textContent=n.nombre;$("codigo").textContent=codigoDe(n);
-  const lineas=$("dialogo").value.split("\n").filter(l=>l.trim()).length,largas=$("dialogo").value.split("\n").some(l=>l.trim().length>MAX_CAR);
-  $("cuenta").textContent=`${Math.min(lineas,MAX_LINEAS)}/${MAX_LINEAS} líneas · hasta ${MAX_CAR} letras cada una`+(lineas>MAX_LINEAS?" · las de más no se guardan":"")+(largas?" · alguna se cortará":"");
-}
+  const ls=$("dialogo").value.split("\n"),lineas=ls.filter(l=>l.trim()).length,largas=ls.some(l=>l.trim().length>MAX_CAR);
+  $("cuenta").textContent=`${Math.min(lineas,MAX_LINEAS)}/${MAX_LINEAS} líneas · hasta ${MAX_CAR} letras cada una`+(lineas>MAX_LINEAS?" · las de más no se guardan":"")+(largas?" · alguna se cortará":"")}
 function pintarTablon(){$("tablon").innerHTML=lista.map((n,i)=>`<button class="ficha ${i===sel?"si":""}" data-i="${i}" aria-pressed="${i===sel}"><canvas width="72" height="72"></canvas><span>${esc(n.nombre)}</span></button>`).join("")+`<button class="ficha nuevo" id="nuevo">+ Nuevo</button>`;
   [...$("tablon").querySelectorAll(".ficha canvas")].forEach((c,i)=>{const cx=c.getContext("2d");cx.imageSmoothingEnabled=false;pintar(cx,lista[i],DATOS.anims.quieto.fotogramas[0],0,0,false)})}
 let tTablon=0;
@@ -230,28 +284,26 @@ function elegir(i){sel=Math.max(0,Math.min(lista.length-1,i));callar();pintarFor
 $("nombre").addEventListener("input",e=>{npc().nombre=e.target.value.slice(0,24);cambio(false)});
 $("nombre").addEventListener("blur",e=>{if(!e.target.value.trim()){npc().nombre="Sin nombre";cambio(true)}});
 $("rol").addEventListener("change",e=>{npc().rol=e.target.value;cambio(false)});
-$("pieles").addEventListener("click",e=>{const b=e.target.closest("button");if(b){npc().piel=+b.dataset.i;cambio(true)}});
-$("pielLibre").addEventListener("input",e=>{const v=e.target.value.slice(1).toLowerCase();const i=PIELES.findIndex(p=>p[1][0]==="#"+v);npc().piel=i>=0?i:v;cambio(false)});
-$("pielLibre").addEventListener("change",()=>cambio(true));
-$("pelo").addEventListener("change",e=>{npc().pelo=e.target.value;cambio(false)});
-$("colorPelo").addEventListener("input",e=>{npc().color_pelo=e.target.value.slice(1);if(!npc().pelo)npc().pelo="corto";cambio(false)});
-$("colorPelo").addEventListener("change",()=>cambio(true));
-$("colorOjos").addEventListener("input",e=>{npc().ojos=e.target.value.slice(1);cambio(false)});
-$("colorOjos").addEventListener("change",()=>cambio(true));
-$("ropa").addEventListener("change",e=>{const t=e.target,n=npc();
-  if(t.dataset.h){if(t.value)n.ropa[t.dataset.h]=[t.value,(n.ropa[t.dataset.h]||[0,"8c7a5a"])[1]];else delete n.ropa[t.dataset.h];cambio(true)}
-  if(t.dataset.hc){const h=t.dataset.hc;if(!n.ropa[h])n.ropa[h]=[HUECOS.find(x=>x[0]===h)[2][0][0],"8c7a5a"];n.ropa[h][1]=t.value.slice(1);cambio(true)}});
-$("ropa").addEventListener("input",e=>{const t=e.target,n=npc();if(t.dataset.hc&&n.ropa[t.dataset.hc]){n.ropa[t.dataset.hc][1]=t.value.slice(1);cambio(false)}});
-$("ropa").addEventListener("click",e=>{const b=e.target.closest("button"),m=e.target.closest("[data-hm]");if(!b||!m)return;const h=m.dataset.hm,n=npc();
-  if(!n.ropa[h])n.ropa[h]=[HUECOS.find(x=>x[0]===h)[2][0][0],"8c7a5a"];n.ropa[h][1]=b.dataset.v.slice(1);cambio(true)});
+$("capas").addEventListener("change",e=>{const t=e.target,n=npc();
+  if(t.dataset.pieza){ponerPieza(n,t.dataset.pieza,t.value);cambio(true)}
+  if(t.dataset.color){ponerColor(n,t.dataset.color,t.value);cambio(true)}
+  if(t.dataset.subir&&t.files[0]){const id=t.dataset.subir,fl=t.files[0];cargar(URL.createObjectURL(fl)).then(img=>{const w=img.naturalWidth,h=img.naturalHeight;
+    subidas[id]={nombre:fl.name.slice(0,30),img,celda:w%C===0&&h%C===0?C:(w%64===0&&h%64===0?64:C)};if(!n.hojas[id])ponerPieza(n,id,"mia");cache.clear();cambio(true)})
+    .catch(()=>{$("info").textContent="No se pudo leer esa imagen"})}});
+$("capas").addEventListener("input",e=>{const t=e.target;if(t.dataset.color){ponerColor(npc(),t.dataset.color,t.value);pintarTexto()}});
+$("capas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=npc();
+  if(b.dataset.ojo){const id=b.dataset.ojo;ocultas.has(id)?ocultas.delete(id):ocultas.add(id);pintarCapas()}
+  if(b.dataset.tenir){n.hojas[b.dataset.tenir][1]=!n.hojas[b.dataset.tenir][1];cambio(true)}
+  if(b.dataset.col){const id=b.dataset.col;ponerColor(n,id,b.dataset.v);if(PRENDAS[id]&&!piezaDe(n,id))ponerPieza(n,id,PRENDAS[id][1][0][0]),ponerColor(n,id,b.dataset.v);cambio(true)}});
 $("dialogo").addEventListener("input",e=>{npc().dialogo=e.target.value.split("\n").map(l=>l.trim().slice(0,MAX_CAR)).filter(Boolean).slice(0,MAX_LINEAS);callar();cambio(false)});
 $("comp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;npc().pasear=b.dataset.p==="1";anim=npc().pasear?"caminar":"quieto";$("andar").textContent=anim==="caminar"?"Quieto":"Caminar";cambio(true)});
 $("lugar").addEventListener("input",e=>{npc().x=+e.target.value;$("vlugar").textContent=npc().x;cambio(false)});
 $("hablar").onclick=hablar;
 $("andar").onclick=()=>{anim=anim==="caminar"?"quieto":"caminar";f=0;$("andar").textContent=anim==="caminar"?"Quieto":"Caminar"};
 $("girar").onclick=()=>{giro=!giro};
-$("azar").onclick=()=>{const n=npc();n.piel=Math.random()<.8?Math.floor(Math.random()*5):azar(["d9a07a","5e3e2c","f3d0b4","a06a48"]);n.pelo=azar(PELOS)[0];n.color_pelo=azar(COLORES_PELO).slice(1);n.ojos=azar(COLORES_OJOS).slice(1);
-  n.ropa={};for(const [h,,ps] of HUECOS)if(Math.random()<(h==="cabeza"?.35:.85))n.ropa[h]=[azar(ps)[0],azar(COLORES_ROPA).slice(1)];cambio(true)};
+$("azar").onclick=()=>{const n=npc();n.piel=Math.random()<.8?Math.floor(Math.random()*5):azar(["d9a07a","5e3e2c","f3d0b4","a06a48"]);n.pelo=azar(PELOS)[0];n.color_pelo=azar(COLORES).slice(1);n.ojos=azar(COLORES_OJOS).slice(1);n.ojos_on=true;
+  for(const id in PRENDAS){delete n.hojas[id];ponerPieza(n,id,Math.random()<(id==="casco"?.4:.85)?azar(PRENDAS[id][1])[0]:"")}
+  if(Math.random()<.4){n.arma=[azar(ARMAS)[0],"c8ccd8"]}else delete n.arma;cambio(true)};
 $("tablon").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="nuevo"){const n=nuevoNpc();n.nombre="NPC "+(lista.length+1);n.x=Math.min(2370,240+lista.length*60);lista.push(n);guardar();elegir(lista.length-1);$("nombre").focus();$("nombre").select();return}
   elegir(+b.dataset.i)});

@@ -80,6 +80,7 @@ func _ready() -> void:
 	_bandidos()
 	_poner_npcs()
 	Datos.npcs_cambiados.connect(_poner_npcs)
+	Datos.hojas_cambiadas.connect(_poner_npcs)  # los NPC que usan Mis hojas se rehacen al cambiarlas
 	hud = preload("res://scripts/hud.gd").new()
 	add_child(hud)
 	hud.conectar(heroe)
