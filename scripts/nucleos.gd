@@ -67,6 +67,34 @@ func ganar_exp(cantidad: int, motivo: String = "") -> void:
 	cambiado.emit()
 
 
+## EXP total para llegar a la etapa `meta` desde cero, comprando siempre la mejora más barata disponible.
+## Sirve para comparar el esfuerzo de los dos núcleos (equilibrio), no cambia la partida.
+func exp_hasta(n: String, meta: int) -> int:
+	var copia = get_script().new()
+	var total := 0
+	while copia.etapa[n] < meta:
+		var falta: int = copia.mejoras_necesarias(n) - copia.mejoras_ciclo[n]
+		var pts := 0
+		if falta > 0:
+			var baratas: Array = copia.mejoras_de(n).filter(func(m): return copia.etapa[n] >= int(m["etapa"]) and copia.nivel_mejora(m["id"]) < int(m["max"]))
+			if baratas.is_empty():
+				return -1  # el catálogo no alcanza para completar el ciclo
+			baratas.sort_custom(func(a, b): return copia.coste_mejora(a["id"]) < copia.coste_mejora(b["id"]))
+			var id: String = baratas[0]["id"]
+			pts = copia.coste_mejora(id)
+			total += pts * copia.exp_por_punto(n)
+			copia.puntos[n] += pts
+			if not copia.comprar_mejora(id):
+				return -2
+		else:
+			pts = copia.coste_evolucion(n)
+			total += pts * copia.exp_por_punto(n)
+			copia.puntos[n] += pts
+			if not copia.evolucionar(n):
+				return -3
+	return total
+
+
 ## EXP necesaria para 1 punto de ese núcleo. Sube con la etapa; la mejora de experiencia mágica la abarata.
 func exp_por_punto(n: String) -> int:
 	var c: Dictionary = D.CONVERSION[n]
@@ -141,7 +169,7 @@ func coste_mejora(id: String) -> int:
 
 
 func mejoras_necesarias(n: String) -> int:
-	var t: Array = D.MEJORAS_POR_CICLO
+	var t: Array = D.MEJORAS_POR_CICLO[n]
 	return int(t[mini(ciclo[n], t.size() - 1)])
 
 

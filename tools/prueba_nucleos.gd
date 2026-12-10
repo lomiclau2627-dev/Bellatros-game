@@ -111,6 +111,16 @@ func _probar() -> void:
 	nu.mejoras_ciclo["fisico"] = 0
 	nu.puntos["fisico"] = 4
 
+	# equilibrio: 7ª estrella tan difícil como el núcleo blanco (etapa 18 = blanco oscuro)
+	var ex_m := nu.exp_hasta("magico", 18)
+	var ex_f := nu.exp_hasta("fisico", nu.etapa_max("fisico"))
+	print("EXP hasta núcleo blanco: %d · hasta 7ª estrella: %d" % [ex_m, ex_f])
+	_ok(ex_m > 0 and ex_f > 0 and absf(float(ex_f) / ex_m - 1.0) < 0.1, "7ª estrella y núcleo blanco cuestan lo mismo (±10%)")
+	var ok_catalogo := true
+	for e in nu.etapa_max("magico"):
+		ok_catalogo = ok_catalogo and nu.exp_hasta("magico", e + 1) > 0
+	_ok(ok_catalogo and nu.exp_hasta("magico", nu.etapa_max("magico")) > 0, "el catálogo de mejoras alcanza para todos los ciclos")
+
 	# 11-13. ruleta controlada
 	var p0 := nu.probabilidades(0)
 	var pb := nu.probabilidades(nu.etapa_max("magico"))

@@ -27,16 +27,23 @@ const LORE := {
 
 ## --- Economía -----------------------------------------------------------------
 ## EXP necesaria para 1 punto = base + por_etapa * etapa (etapa empieza en 0). Independiente por núcleo.
+## Lomi (10/12): llegar a la 7ª estrella debe costar lo mismo que llegar al núcleo blanco. El físico tiene
+## 6 evoluciones y el mágico 18 hasta el blanco, así que cada ciclo físico pesa unas tres veces más.
+## tools/prueba_nucleos.gd comprueba que la EXP total de los dos caminos sea equivalente.
 const CONVERSION := {
 	"magico": {"base": 50, "por_etapa": 15},
 	"fisico": {"base": 50, "por_etapa": 30},
 }
-## Mejoras necesarias por ciclo. Nunca baja; pasado el final se repite el último valor.
-const MEJORAS_POR_CICLO := [3, 3, 4, 4, 5, 5, 6]
+## Mejoras necesarias por ciclo, por núcleo. Nunca baja; pasado el final se repite el último valor.
+## El primer ciclo pide 3 en los dos.
+const MEJORAS_POR_CICLO := {
+	"magico": [3, 3, 4, 4, 5, 5, 6],
+	"fisico": [3, 10, 13, 16, 18, 20],
+}
 ## Coste de evolucionar (en PM o PF) = base + por_etapa * etapa.
 const COSTE_EVOLUCION := {
 	"magico": {"base": 5, "por_etapa": 2},
-	"fisico": {"base": 5, "por_etapa": 3},
+	"fisico": {"base": 36, "por_etapa": 12},
 }
 ## Bonificación porcentual de cada evolución a los atributos principales del núcleo.
 const BONO_EVOLUCION := {
@@ -63,17 +70,17 @@ const ATRIBUTOS := {
 ## --- Catálogo de mejoras (ampliable) -------------------------------------------
 ## valor = bono por nivel; max = niveles; coste = puntos por nivel (+ sube con el nivel); etapa = etapa mínima.
 const MEJORAS := [
-	{"id": "caudal", "nucleo": "magico", "nombre": "Caudal de maná", "atributo": "mana_max", "valor": 0.08, "max": 5, "coste": 2, "etapa": 0},
-	{"id": "respiracion", "nucleo": "magico", "nombre": "Respiración del maná", "atributo": "regen_mana", "valor": 0.10, "max": 5, "coste": 2, "etapa": 0},
-	{"id": "canalizar", "nucleo": "magico", "nombre": "Canalización", "atributo": "dano_magico", "valor": 0.06, "max": 5, "coste": 3, "etapa": 0},
-	{"id": "economia", "nucleo": "magico", "nombre": "Economía del maná", "atributo": "coste_magico", "valor": 0.05, "max": 4, "coste": 3, "etapa": 1},
-	{"id": "comprension", "nucleo": "magico", "nombre": "Comprensión", "atributo": "exp_magica", "valor": 0.08, "max": 4, "coste": 2, "etapa": 1},
-	{"id": "vitalidad", "nucleo": "fisico", "nombre": "Vitalidad", "atributo": "vida_max", "valor": 0.08, "max": 5, "coste": 2, "etapa": 0},
-	{"id": "golpe", "nucleo": "fisico", "nombre": "Golpe firme", "atributo": "dano_fisico", "valor": 0.06, "max": 5, "coste": 3, "etapa": 0},
-	{"id": "musculo", "nucleo": "fisico", "nombre": "Fuerza bruta", "atributo": "fuerza", "valor": 0.05, "max": 5, "coste": 2, "etapa": 0},
-	{"id": "zancada", "nucleo": "fisico", "nombre": "Zancada", "atributo": "velocidad", "valor": 0.04, "max": 4, "coste": 2, "etapa": 1},
-	{"id": "reflejos", "nucleo": "fisico", "nombre": "Reflejos", "atributo": "agilidad", "valor": 0.05, "max": 4, "coste": 2, "etapa": 1},
-	{"id": "aguante", "nucleo": "fisico", "nombre": "Aguante", "atributo": "estamina", "valor": 0.08, "max": 4, "coste": 2, "etapa": 1},
+	{"id": "caudal", "nucleo": "magico", "nombre": "Caudal de maná", "atributo": "mana_max", "valor": 0.08, "max": 30, "coste": 2, "etapa": 0},
+	{"id": "respiracion", "nucleo": "magico", "nombre": "Respiración del maná", "atributo": "regen_mana", "valor": 0.10, "max": 30, "coste": 2, "etapa": 0},
+	{"id": "canalizar", "nucleo": "magico", "nombre": "Canalización", "atributo": "dano_magico", "valor": 0.06, "max": 30, "coste": 3, "etapa": 0},
+	{"id": "economia", "nucleo": "magico", "nombre": "Economía del maná", "atributo": "coste_magico", "valor": 0.05, "max": 30, "coste": 3, "etapa": 1},
+	{"id": "comprension", "nucleo": "magico", "nombre": "Comprensión", "atributo": "exp_magica", "valor": 0.08, "max": 30, "coste": 2, "etapa": 1},
+	{"id": "vitalidad", "nucleo": "fisico", "nombre": "Vitalidad", "atributo": "vida_max", "valor": 0.08, "max": 30, "coste": 2, "etapa": 0},
+	{"id": "golpe", "nucleo": "fisico", "nombre": "Golpe firme", "atributo": "dano_fisico", "valor": 0.06, "max": 30, "coste": 3, "etapa": 0},
+	{"id": "musculo", "nucleo": "fisico", "nombre": "Fuerza bruta", "atributo": "fuerza", "valor": 0.05, "max": 30, "coste": 2, "etapa": 0},
+	{"id": "zancada", "nucleo": "fisico", "nombre": "Zancada", "atributo": "velocidad", "valor": 0.04, "max": 30, "coste": 2, "etapa": 1},
+	{"id": "reflejos", "nucleo": "fisico", "nombre": "Reflejos", "atributo": "agilidad", "valor": 0.05, "max": 30, "coste": 2, "etapa": 1},
+	{"id": "aguante", "nucleo": "fisico", "nombre": "Aguante", "atributo": "estamina", "valor": 0.08, "max": 30, "coste": 2, "etapa": 1},
 ]
 
 ## --- Recompensas especiales (misiones, objetos, NPC, rituales) -----------------
@@ -87,7 +94,7 @@ const RECOMPENSAS := {
 
 ## --- Árbol elemental ------------------------------------------------------------
 ## Repetir una afinidad que ya tienes la evoluciona. Confirmado por Lomi: Fuego -> Rayo.
-## Las otras tres siguen el orden de los alterados del juego: PENDIENTE de confirmar con el diagrama.
+## Lomi confirmó (10/12): Agua -> Curación, Viento -> Sonido, Tierra -> Metal.
 const EVOLUCION_ELEMENTO := {"fuego": "rayo", "agua": "curacion", "viento": "sonido", "tierra": "metal"}
 ## Tener las dos afinidades desbloquea la fusión. Confirmado: Agua + Fuego -> Vapor.
 const FUSIONES := [
@@ -102,7 +109,7 @@ const FUSIONES := [
 ## Negro y Blanco vienen del documento; los intermedios están en null y se interpolan en línea recta
 ## hasta que Lomi dé los suyos (basta con cambiar null por [a, b, c, d]).
 const RULETA := {
-	"negro": [75.0, 17.0, 7.0, 1.0],  # 75% nada y ~1% especial (documento); el reparto 17/7 es PROVISIONAL
+	"negro": [75.0, 17.0, 7.0, 1.0],  # confirmado por Lomi (10/12)
 	"azul": null, "verde": null, "amarillo": null, "rojo": null, "dorado": null,
 	"blanco": [1.0, 75.0, 18.0, 6.0],
 }
