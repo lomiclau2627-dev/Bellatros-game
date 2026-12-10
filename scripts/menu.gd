@@ -388,7 +388,11 @@ func _meditar() -> void:
 	img.set_anchors_preset(Control.PRESET_FULL_RECT)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var sh := ShaderMaterial.new()
+	sh.shader = load("res://assets/ui/meditacion.gdshader")
+	img.material = sh
 	_raiz.add_child(img)
+	_aura_meditacion()
 	var estrellas := CPUParticles2D.new()
 	estrellas.amount = 24
 	estrellas.lifetime = 3.0
@@ -407,6 +411,10 @@ func _meditar() -> void:
 	estrellas.color_ramp = g
 	estrellas.material = VFX.aditivo()
 	_raiz.add_child(estrellas)
+	_pestanas_meditar()
+	if _tab_med != "elementos":
+		_panel_nucleo(_tab_med)
+		return
 
 	# panel izquierdo: elemento, experiencia y detalle del nodo elegido
 	var panel := PanelContainer.new()
@@ -638,3 +646,252 @@ func _nueva_partida(b: Button) -> void:
 	Datos.borrar_partida()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+# --- Meditar: núcleos mágico y físico ----------------------------------------------
+
+var _tab_med := "magico"
+var _animar_evo := ""
+const SILUETA := Vector2(236, 132)  # centro de la figura que medita en assets/ui/meditacion.png
+
+
+## Aura de la silueta (halo que respira y chispas que la rodean) y luciérnagas que dan profundidad.
+func _aura_meditacion() -> void:
+	var col := Datos.nucleos.tono_magico() if _tab_med != "fisico" else Color(0.75, 0.85, 1.0)
+	var halo := VFX.halo(_raiz, Color(col, 0.55), 0.55)
+	halo.position = SILUETA
+	var tw := halo.create_tween().set_loops()
+	tw.tween_property(halo, "modulate:a", 0.35, 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(halo, "modulate:a", 1.0, 1.6).set_trans(Tween.TRANS_SINE)
+	var orbita := CPUParticles2D.new()
+	orbita.position = SILUETA
+	orbita.amount = 14
+	orbita.lifetime = 2.4
+	orbita.preprocess = 2.4
+	orbita.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
+	orbita.emission_sphere_radius = 22.0
+	orbita.gravity = Vector2(0, -6)
+	orbita.orbit_velocity_min = 0.12
+	orbita.orbit_velocity_max = 0.2
+	orbita.initial_velocity_max = 0.0
+	orbita.texture = VFX.brillo()
+	orbita.scale_amount_min = 0.03
+	orbita.scale_amount_max = 0.06
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(col, 0), Color(col.lightened(0.4), 1), Color(col, 0)])
+	g.offsets = PackedFloat32Array([0, 0.5, 1])
+	orbita.color_ramp = g
+	orbita.material = VFX.aditivo()
+	_raiz.add_child(orbita)
+	var luciernagas := CPUParticles2D.new()
+	luciernagas.position = Vector2(210, 200)
+	luciernagas.amount = 10
+	luciernagas.lifetime = 5.0
+	luciernagas.preprocess = 5.0
+	luciernagas.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	luciernagas.emission_rect_extents = Vector2(210, 25)
+	luciernagas.gravity = Vector2(0, -3)
+	luciernagas.initial_velocity_min = 2.0
+	luciernagas.initial_velocity_max = 6.0
+	luciernagas.spread = 180.0
+	luciernagas.texture = VFX.brillo()
+	luciernagas.scale_amount_min = 0.02
+	luciernagas.scale_amount_max = 0.04
+	var g2 := Gradient.new()
+	g2.colors = PackedColorArray([Color(0.8, 1, 0.6, 0), Color(0.8, 1, 0.6, 0.9), Color(0.8, 1, 0.6, 0)])
+	g2.offsets = PackedFloat32Array([0, 0.5, 1])
+	luciernagas.color_ramp = g2
+	luciernagas.material = VFX.aditivo()
+	_raiz.add_child(luciernagas)
+
+
+func _pestanas_meditar() -> void:
+	var fila := HBoxContainer.new()
+	fila.position = Vector2(196, 4)
+	fila.add_theme_constant_override("separation", 2)
+	_raiz.add_child(fila)
+	for op in [["Núcleo mágico", "magico"], ["Núcleo físico", "fisico"], ["Elementos", "elementos"]]:
+		var b := UI.boton(op[0], func(): _tab_med = op[1]; _mostrar("meditar"))
+		b.add_theme_font_size_override("font_size", 8)
+		b.toggle_mode = true
+		b.button_pressed = _tab_med == op[1]
+		b.name = "tab_" + op[1]
+		fila.add_child(b)
+
+
+func _panel_nucleo(n: String) -> void:
+	var nu: Nucleos = Datos.nucleos
+	var magico := n == "magico"
+	var pt := Nucleos.nombre_punto(n)
+	var col := nu.tono_magico() if magico else Color(0.72, 0.84, 1.0)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(6, 6)
+	panel.custom_minimum_size = Vector2(186, 222)
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color(0.03, 0.03, 0.08, 0.82)
+	estilo.border_color = Color(col, 0.7)
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(3)
+	estilo.set_content_margin_all(5)
+	panel.add_theme_stylebox_override("panel", estilo)
+	_raiz.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	panel.add_child(v)
+	v.add_child(UI.etiqueta(nu.nombre_etapa(n), 11, col.lightened(0.3)))
+	v.add_child(UI.etiqueta("EXP: %d   ·   %s: %d" % [nu.experiencia, pt, nu.puntos[n]], 8))
+	var conv := HBoxContainer.new()
+	conv.add_theme_constant_override("separation", 2)
+	conv.add_child(UI.etiqueta("1 %s = %d EXP" % [pt, nu.exp_por_punto(n)], 7, UI.SUAVE))
+	var c1 := UI.boton("Convertir 1", _convertir.bind(n, 1))
+	c1.disabled = not nu.puede_convertir(n)
+	c1.name = "convertir_1"
+	var ct := UI.boton("Todo", _convertir.bind(n, 9999))
+	ct.disabled = c1.disabled
+	for b in [c1, ct]:
+		b.add_theme_font_size_override("font_size", 7)
+		conv.add_child(b)
+	v.add_child(conv)
+	v.add_child(UI.etiqueta("Ciclo %d · mejoras %d/%d" % [nu.ciclo[n] + 1, nu.mejoras_ciclo[n], nu.mejoras_necesarias(n)], 8, UI.AMBAR))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(176, 72 if magico and nu.tiradas > 0 else 88)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var lista := VBoxContainer.new()
+	lista.add_theme_constant_override("separation", 1)
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(lista)
+	for m in nu.mejoras_de(n):
+		var fila := HBoxContainer.new()
+		var nv := nu.nivel_mejora(m["id"])
+		var et := UI.etiqueta("%s %d/%d  +%d%% %s" % [m["nombre"], nv, m["max"], int(round(m["valor"] * 100)), NucleosDatos.ATRIBUTOS[m["atributo"]]["nombre"].to_lower()], 7)
+		et.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		et.clip_text = true
+		fila.add_child(et)
+		var motivo := nu.motivo_no_mejora(m["id"])
+		var b := UI.boton("+%d" % nu.coste_mejora(m["id"]) if nv < int(m["max"]) else "Máx", _comprar_mejora.bind(m["id"]))
+		b.add_theme_font_size_override("font_size", 7)
+		b.disabled = motivo != ""
+		b.tooltip_text = motivo
+		b.name = "mejora_" + m["id"]
+		fila.add_child(b)
+		lista.add_child(fila)
+	var motivo_evo := nu.motivo_no_evolucion(n)
+	var evo: Button
+	if nu.etapa[n] < nu.etapa_max(n):
+		evo = UI.boton("Evolucionar a %s (-%d %s)" % [nu.nombre_etapa(n, nu.etapa[n] + 1), nu.coste_evolucion(n), pt], _evolucionar.bind(n))
+	else:
+		evo = UI.boton(motivo_evo, func(): pass)
+	evo.add_theme_font_size_override("font_size", 7)
+	evo.disabled = motivo_evo != ""
+	evo.name = "evolucionar"
+	v.add_child(evo)
+	if motivo_evo != "" and nu.etapa[n] < nu.etapa_max(n):
+		v.add_child(UI.etiqueta(motivo_evo, 7, UI.SUAVE))
+	if magico and nu.tiradas > 0:
+		var rb := UI.boton("Girar la ruleta de afinidad (%d)" % nu.tiradas, _ruleta_nucleo)
+		rb.add_theme_font_size_override("font_size", 7)
+		rb.add_theme_color_override("font_color", Color(1, 0.92, 0.7))
+		rb.name = "ruleta"
+		v.add_child(rb)
+	v.add_child(UI.boton("Volver", _mostrar.bind("principal")))
+
+	# núcleo animado a la derecha y resumen de bonos
+	var vis := preload("res://scripts/nucleo_visual.gd").new()
+	vis.tipo = n
+	vis.color = col
+	vis.etapa = nu.etapa[n]
+	vis.position = Vector2(250, 22)
+	vis.size = Vector2(150, 120)
+	vis.name = "nucleo_visual"
+	_raiz.add_child(vis)
+	if _animar_evo == n:
+		_animar_evo = ""
+		vis.evolucionar(col, nu.etapa[n])
+	var bonos := []
+	for a in NucleosDatos.ATRIBUTOS:
+		if NucleosDatos.ATRIBUTOS[a]["nucleo"] == n and not is_equal_approx(nu.bono(a), 1.0):
+			bonos.append("%s %+d%%" % [NucleosDatos.ATRIBUTOS[a]["nombre"], int(round((nu.bono(a) - 1.0) * 100))])
+	var txt := ", ".join(bonos) if bonos else "Sin bonos todavía"
+	if magico:
+		txt += "\nAfinidades: " + (", ".join(nu.afinidades.map(func(e): return Datos.nombre(e))) if nu.afinidades else "ninguna")
+	var res := UI.etiqueta(txt, 7, UI.TINTA)
+	res.autowrap_mode = TextServer.AUTOWRAP_WORD
+	res.position = Vector2(200, 168)
+	res.size = Vector2(214, 60)
+	_raiz.add_child(res)
+
+
+func _convertir(n: String, cuantos: int) -> void:
+	if Datos.nucleos.convertir(n, cuantos) > 0:
+		_mostrar("meditar")
+
+
+func _comprar_mejora(id: String) -> void:
+	if Datos.nucleos.comprar_mejora(id):
+		_mostrar("meditar")
+
+
+func _evolucionar(n: String) -> void:
+	if Datos.nucleos.evolucionar(n):
+		_animar_evo = n
+		_mostrar("meditar")
+		var hud = get_tree().get_first_node_in_group("hud")
+		if hud:
+			hud.aviso("¡%s!" % Datos.nucleos.nombre_etapa(n))
+
+
+## Ruleta de afinidad del núcleo mágico: cuatro sectores (nada, básica, evolucionada/fusión, especial)
+## del tamaño de su probabilidad; gira, se para en el resultado y explica lo conseguido.
+func _ruleta_nucleo() -> void:
+	var probs: Array = Datos.nucleos.probabilidades()
+	var res: Dictionary = Datos.nucleos.tirar_ruleta()
+	if res.is_empty():
+		return
+	var capa := ColorRect.new()
+	capa.color = Color(0.01, 0.01, 0.04, 0.9)
+	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	capa.name = "capa_ruleta"
+	_raiz.add_child(capa)
+	var colores := [Color(0.3, 0.3, 0.38), Color(0.35, 0.65, 1.0), Color(0.75, 0.45, 1.0), Color(1.0, 0.85, 0.3)]
+	var rueda := Control.new()
+	rueda.position = Vector2(150, 40)
+	rueda.size = Vector2(120, 120)
+	rueda.pivot_offset = rueda.size / 2.0
+	rueda.draw.connect(func():
+		var a := 0.0
+		for k in 4:
+			var b := a + TAU * float(probs[k]) / 100.0
+			var pts := PackedVector2Array([Vector2(60, 60)])
+			for i in 17:
+				pts.append(Vector2(60, 60) + Vector2.from_angle(lerpf(a, b, i / 16.0)) * 56.0)
+			if b - a > 0.01:
+				rueda.draw_colored_polygon(pts, colores[k])
+			a = b
+		rueda.draw_arc(Vector2(60, 60), 56, 0, TAU, 48, Color(1, 1, 1, 0.8), 1.5))
+	capa.add_child(rueda)
+	var flecha := UI.etiqueta("▼", 12, UI.AMBAR)
+	flecha.position = Vector2(205, 26)
+	capa.add_child(flecha)
+	var texto := UI.etiqueta("", 9, UI.TINTA)
+	texto.position = Vector2(60, 166)
+	texto.size = Vector2(300, 40)
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD
+	capa.add_child(texto)
+	# ángulo del centro del sector ganador; la flecha está arriba (-90°)
+	var ini := 0.0
+	for k in res["categoria"]:
+		ini += TAU * float(probs[k]) / 100.0
+	var mitad := ini + TAU * float(probs[res["categoria"]]) / 200.0
+	var final := -PI / 2.0 - mitad + TAU * 5.0
+	var tw := rueda.create_tween()
+	tw.tween_property(rueda, "rotation", final, 2.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func():
+		texto.text = "%s\n%s" % [NucleosDatos.CATEGORIAS_RULETA[res["categoria"]], " ".join(res["mensajes"])]
+		if res["elemento"] != "":
+			VFX.estallido(capa, rueda.position + rueda.size / 2.0, Datos.COLORES[res["elemento"]], 30, 90.0)
+		var ok := UI.boton("Aceptar", _mostrar.bind("meditar"))
+		ok.position = Vector2(185, 206)
+		ok.name = "aceptar_ruleta"
+		capa.add_child(ok))
