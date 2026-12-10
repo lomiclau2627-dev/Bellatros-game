@@ -221,7 +221,7 @@ func _physics_process(delta: float) -> void:
 		if _t_frenar <= -0.15:
 			VFX.estallido(mundo, global_position + Vector2(-dir * 6, 0), Color(0.92, 0.95, 1.0), 6, 50, 0.3, 1.4, 0, false)
 		_t_frenar = 0.1
-	var objetivo := dir * VEL * (0.35 if atacando and is_on_floor() else 1.0)
+	var objetivo := dir * VEL * Datos.nucleos.bono("velocidad") * (0.35 if atacando and is_on_floor() else 1.0)
 	velocity.x = move_toward(velocity.x, objetivo, (ACEL if dir != 0 else FRENO) * delta)
 	if not atacando:
 		orientar(dir)
@@ -461,7 +461,7 @@ func _tecnica() -> void:
 	if receta == null:
 		get_tree().call_group("hud", "aviso", "Ranura %s vacía: crea una técnica en Menú > Meditar" % ranura)
 		return
-	var coste := Receta.coste_mana(receta)
+	var coste := int(ceil(Receta.coste_mana(receta) * Datos.nucleos.bono("coste_magico")))
 	if mana < coste:
 		get_tree().call_group("hud", "aviso", "Te falta Maná (%d)" % coste)
 		return

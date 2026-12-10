@@ -94,6 +94,8 @@ const BONO_AFINIDAD := 1.5
 const MEJORA_MAX := 3
 const MEJORA_POR_NIVEL := 0.15
 var mejoras := {}
+## Núcleos mágico y físico de Meditar (EXP general, PM/PF, mejoras, evoluciones, afinidades).
+var nucleos := Nucleos.new()
 
 ## Hojas PNG propias que el jugador carga desde su dispositivo ("Mis hojas"), por categoría del Creador.
 ## Se guardan en user://hojas/<capa>.png (en la web, en el almacenamiento del navegador) ya pasadas a la
@@ -122,6 +124,12 @@ func _ready() -> void:
 	_crear_controles()
 	_tecnicas_base()
 	cargar()
+	nucleos.cambiado.connect(_nucleos_cambiados)
+
+
+func _nucleos_cambiados() -> void:
+	cambio_estado.emit()
+	guardar()
 
 
 static func xp_inicial() -> Dictionary:
@@ -221,6 +229,7 @@ func xp_siguiente() -> int:
 
 
 func ganar_xp_pj(cantidad: int) -> void:
+	nucleos.ganar_exp(cantidad)  # toda la experiencia de las actividades también llega a Meditar
 	if nivel_pj >= NIVEL_MAX:
 		return
 	xp_pj += cantidad
@@ -384,27 +393,27 @@ func texto_bonos(id: String) -> String:
 
 
 func vida_max_pj() -> int:
-	return 100 + 5 * (nivel_pj - 1) + 10 * atributo("vigor")
+	return int(round((100 + 5 * (nivel_pj - 1) + 10 * atributo("vigor")) * nucleos.bono("vida_max")))
 
 
 func mana_max_pj() -> float:
-	return 100.0 + 5.0 * atributo("espiritu")
+	return (100.0 + 5.0 * atributo("espiritu")) * nucleos.bono("mana_max")
 
 
 func regen_mana() -> float:
-	return 1.0 + 0.04 * atributo("espiritu")
+	return (1.0 + 0.04 * atributo("espiritu")) * nucleos.bono("regen_mana")
 
 
 func mult_fuerza() -> float:
-	return 1.0 + 0.03 * atributo("fuerza")
+	return (1.0 + 0.03 * atributo("fuerza")) * nucleos.bono("dano_fisico") * nucleos.bono("fuerza")
 
 
 func mult_poder() -> float:
-	return 1.0 + 0.03 * atributo("poder")
+	return (1.0 + 0.03 * atributo("poder")) * nucleos.bono("dano_magico")
 
 
 func prob_critico() -> float:
-	return 0.05 + 0.02 * atributo("agilidad")
+	return (0.05 + 0.02 * atributo("agilidad")) * nucleos.bono("agilidad")
 
 
 func mejora(elemento: String, nodo: String) -> int:
@@ -715,12 +724,14 @@ func ajustar_hoja(capa: String, clave: String, valor) -> void:
 
 
 func guardar() -> void:
+	if afinidad != "" and afinidad not in nucleos.afinidades:
+		nucleos.afinidades.insert(0, afinidad)  # la afinidad de nacimiento es la primera
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
-			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs}))
+			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs, "nucleos": nucleos.a_dict()}))
 
 
 func cargar() -> void:
@@ -793,6 +804,7 @@ func cargar() -> void:
 				var n := validar_npc(e)
 				if not n.is_empty():
 					npcs.append(n)
+	nucleos.desde_dict(d.get("nucleos") if d.get("nucleos") is Dictionary else {})
 	equipo = {}
 	if d.get("equipo") is Dictionary:
 		for h in d["equipo"]:
@@ -815,6 +827,7 @@ func borrar_partida() -> void:
 	color_ojos = COLORES_OJOS[0]
 	pelo = ""
 	mejoras = {}
+	nucleos.desde_dict({})
 	elemento_activo = "fuego"
 	_tecnicas_base()
 	guardar()
