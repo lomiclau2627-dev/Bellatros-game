@@ -138,9 +138,9 @@ func _probar() -> void:
 		_comprobar(not h.bloqueado, "tras técnica %s el héroe responde" % dir)
 	# cambiar de elemento 15 veces vuelve al mismo
 	var e0 := Datos.elemento_activo
-	for i in Datos.ELEMENTOS.size():
+	for i in Datos.ELEMENTOS.size() + 1:  # + postura física
 		await _pulsar("elemento")
-	_comprobar(Datos.elemento_activo == e0, "15 cambios de elemento vuelven al primero")
+	_comprobar(Datos.elemento_activo == e0, "16 cambios (15 elementos + postura física) vuelven al primero")
 	# muerte y vuelta
 	h.global_position = Vector2(600, 200)
 	await _esperar(0.5)

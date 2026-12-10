@@ -61,8 +61,12 @@ func _etiqueta(pos: Vector2, tam: int) -> Label:
 func _refrescar() -> void:
 	var e := Datos.elemento_activo
 	# con 15 elementos solo se muestra el activo; el botón Elem. (L / C) pasa al siguiente
-	var txt := "%s · %s  Dominio %d  ·  %d XP%s\n" % [Datos.nombre(e), Datos.categoria(e), Datos.nivel(e), Datos.xp[e], "  (afín)" if e == Datos.afinidad else ""]
-	txt += "%d/%d elementos" % [Datos.ELEMENTOS.find(e) + 1, Datos.ELEMENTOS.size()]
+	var txt := ""
+	if e == Habilidades.D.POSTURA_FISICA:
+		txt = "Postura física · habilidades de cuerpo y armas\nGastan Estamina (barra verde)"
+	else:
+		txt = "%s · %s  Dominio %d  ·  %d XP%s\n" % [Datos.nombre(e), Datos.categoria(e), Datos.nivel(e), Datos.xp[e], "  (afín)" if e == Datos.afinidad else ""]
+		txt += "%d/%d elementos" % [Datos.ELEMENTOS.find(e) + 1, Datos.ELEMENTOS.size()]
 	_info.text = txt
 	for b in _botones:
 		b.visible = Datos.tactil or b.action == "menu"
@@ -146,6 +150,9 @@ func _dibujar() -> void:
 	panel.draw_circle(Vector2(18, 16), 6, c.lightened(0.3))
 	_barra(Vector2(34, 8), 110, float(heroe.vida) / heroe.vida_max, Color(0.9, 0.25, 0.35), "%d" % heroe.vida)
 	_barra(Vector2(34, 21), 110, heroe.mana / heroe.mana_max, Color(0.3, 0.55, 1.0), "%d" % int(heroe.mana))
+	# estamina (habilidades físicas): línea fina bajo el maná
+	panel.draw_rect(Rect2(Vector2(34, 30), Vector2(110, 2)), Color(0.05, 0.03, 0.08))
+	panel.draw_rect(Rect2(Vector2(34, 30), Vector2(110 * heroe.estamina / heroe.estamina_max, 2)), Color(0.4, 0.95, 0.45))
 	# experiencia de nivel: barra fina dorada con el nivel y los puntos sin gastar
 	var lleno := 1.0 if Datos.nivel_pj >= Datos.NIVEL_MAX else float(Datos.xp_pj) / Datos.xp_siguiente()
 	var txt_nv := "Nv %d" % Datos.nivel_pj + ("  +%d pts" % Datos.puntos if Datos.puntos > 0 else "")

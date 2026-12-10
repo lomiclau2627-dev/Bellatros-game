@@ -11,7 +11,8 @@ const ELEMENTOS := ["fuego", "agua", "viento", "tierra", "rayo", "curacion", "so
 	"vapor", "magma", "gravedad", "hielo", "luz", "oscuridad", "cosmico"]
 const NOMBRES := {"fuego": "Fuego", "agua": "Agua", "viento": "Viento", "tierra": "Tierra", "rayo": "Rayo",
 	"curacion": "Curación", "sonido": "Sonido", "metal": "Metal", "vapor": "Vapor", "magma": "Magma",
-	"gravedad": "Gravedad", "hielo": "Hielo", "luz": "Luz", "oscuridad": "Oscuridad", "cosmico": "Cósmico"}
+	"gravedad": "Gravedad", "hielo": "Hielo", "luz": "Luz", "oscuridad": "Oscuridad", "cosmico": "Cósmico",
+	"fisico": "Físico"}  # "fisico" no es un elemento: es la postura de las habilidades físicas
 ## Complemento para los nombres que inventa la Iluminación sin IA ("Cortina de sombras").
 const COMPLEMENTO := {"fuego": "de fuego", "agua": "de agua", "viento": "de viento", "tierra": "de tierra", "rayo": "de rayos",
 	"curacion": "de sanación", "sonido": "de sonido", "metal": "de acero", "vapor": "de vapor", "magma": "de magma",
@@ -63,11 +64,14 @@ const COLORES := {
 	"luz": Color(1.0, 0.88, 0.5),
 	"oscuridad": Color(0.52, 0.36, 0.7),
 	"cosmico": Color(0.42, 0.5, 0.95),
+	"fisico": Color(0.92, 0.88, 0.8),  # habilidades físicas (acero y cuerpo)
 }
 
 var xp := xp_inicial()  # la demo empieza con XP para probar la forja
 var elemento_activo := "fuego"
-var tecnicas := {}  # elemento -> ranura -> receta (Dictionary)
+var tecnicas := {}  # elemento -> ranura -> receta (Dictionary); "fisico" guarda las habilidades físicas
+var respaldo_prueba := {}  # lo que había en la ranura mientras se prueba una habilidad (zona de entrenamiento)
+var creadas: Array = []  # historial de habilidades creadas, modificadas y exclusivas (Habilidades.aceptar)
 var api_key := ""
 var modelo := "claude-opus-5-5"
 ## Tonos de piel de la personalización: nombre y [luz, media, sombra]. El primero es el diseño original.
@@ -478,8 +482,10 @@ func aprender(receta: Dictionary) -> void:
 
 
 func cambiar_elemento() -> void:
-	var i := ELEMENTOS.find(elemento_activo)
-	elemento_activo = ELEMENTOS[(i + 1) % ELEMENTOS.size()]
+	# la postura física va detrás de los elementos
+	var ciclo: Array = ELEMENTOS + [Habilidades.D.POSTURA_FISICA]
+	var i := ciclo.find(elemento_activo)
+	elemento_activo = ciclo[(i + 1) % ciclo.size()]
 	cambio_estado.emit()
 
 
@@ -726,12 +732,20 @@ func ajustar_hoja(capa: String, clave: String, valor) -> void:
 func guardar() -> void:
 	if afinidad != "" and afinidad not in nucleos.afinidades:
 		nucleos.afinidades.insert(0, afinidad)  # la afinidad de nacimiento es la primera
+	var t := tecnicas
+	if not respaldo_prueba.is_empty():  # en la zona de entrenamiento la habilidad de prueba no se guarda
+		t = tecnicas.duplicate(true)
+		var e: String = respaldo_prueba["elemento"]
+		if respaldo_prueba["receta"] == null:
+			t.get(e, {}).erase(respaldo_prueba["ranura"])
+		else:
+			t[e][respaldo_prueba["ranura"]] = respaldo_prueba["receta"]
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"xp": xp, "tecnicas": tecnicas, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
+		f.store_string(JSON.stringify({"xp": xp, "tecnicas": t, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
 			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
-			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs, "nucleos": nucleos.a_dict()}))
+			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs, "nucleos": nucleos.a_dict(), "creadas": creadas}))
 
 
 func cargar() -> void:
@@ -746,15 +760,19 @@ func cargar() -> void:
 			xp[e] = int(d["xp"].get(e, xp[e]))
 	if d.get("tecnicas") is Dictionary:
 		for e in d["tecnicas"]:
-			if e in ELEMENTOS and d["tecnicas"][e] is Dictionary:
+			if (e in ELEMENTOS or e == Habilidades.D.POSTURA_FISICA) and d["tecnicas"][e] is Dictionary:
 				for r in d["tecnicas"][e]:
-					var bruta = d["tecnicas"][e][r]
-					if not (bruta is Dictionary and bruta.get("aprendida", false)):
-						continue
-					var rec = Receta.validar(bruta)
-					if rec:
-						rec["aprendida"] = true
+					var rec = Habilidades.desde_guardado(d["tecnicas"][e][r])
+					if rec and rec["elemento"] == e and r in RANURAS:
+						rec["ranura"] = r
+						if not tecnicas.has(e):
+							tecnicas[e] = {}
 						tecnicas[e][r] = rec
+	creadas = []
+	if d.get("creadas") is Array:
+		for c in d["creadas"]:
+			if c is Dictionary:
+				creadas.append(c)
 	if d.get("mejoras") is Dictionary:
 		for e in d["mejoras"]:
 			if e in ELEMENTOS and d["mejoras"][e] is Dictionary:
@@ -827,6 +845,7 @@ func borrar_partida() -> void:
 	color_ojos = COLORES_OJOS[0]
 	pelo = ""
 	mejoras = {}
+	creadas = []
 	nucleos.desde_dict({})
 	elemento_activo = "fuego"
 	_tecnicas_base()

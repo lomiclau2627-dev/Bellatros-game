@@ -13,6 +13,8 @@ const BUFFER := 0.12
 
 var mana := 60.0
 var mana_max := 100.0
+var estamina := 100.0  # la gastan las habilidades físicas
+var estamina_max := 100.0
 var _coyote := 0.0
 var _buffer := 0.0
 var _combo := 0  # golpe del combo en curso (1-3)
@@ -127,6 +129,8 @@ func aplicar_atributos() -> void:
 	vida = mini(vida, vida_max)
 	mana_max = Datos.mana_max_pj()
 	mana = minf(mana, mana_max)
+	estamina_max = 100.0 * Datos.nucleos.bono("estamina")
+	estamina = minf(estamina, estamina_max)
 	cambio_barras.emit()
 
 
@@ -162,6 +166,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	mana = min(mana_max, mana + 7.0 * Datos.regen_mana() * delta)
+	estamina = min(estamina_max, estamina + 14.0 * delta)
 	cambio_barras.emit()
 	_invulnerable -= delta
 	_t_ataque -= delta
@@ -461,15 +466,19 @@ func _tecnica() -> void:
 	if receta == null:
 		get_tree().call_group("hud", "aviso", "Ranura %s vacía: crea una técnica en Menú > Meditar" % ranura)
 		return
-	var coste := int(ceil(Receta.coste_mana(receta) * Datos.nucleos.bono("coste_magico")))
-	if mana < coste:
-		get_tree().call_group("hud", "aviso", "Te falta Maná (%d)" % coste)
+	var coste := Habilidades.coste_uso(receta)
+	var fisica := Habilidades.naturaleza(receta) == "fisica"
+	if (estamina if fisica else mana) < coste:
+		get_tree().call_group("hud", "aviso", "Te falta %s (%d)" % ["Estamina" if fisica else "Maná", coste])
 		return
 	if Input.is_action_pressed("izquierda"):
 		orientar(-1)
 	elif Input.is_action_pressed("derecha"):
 		orientar(1)
-	mana -= coste
+	if fisica:
+		estamina -= coste
+	else:
+		mana -= coste
 	# una técnica corta el golpe en curso
 	_t_impacto = -1.0
 	_t_ataque = 0.0
