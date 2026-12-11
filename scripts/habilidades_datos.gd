@@ -82,3 +82,57 @@ const RECOMPENSAS_TECNICA := {
 	"codice_rojo": {"nombre": "Códice rojo", "tecnica": "llama_del_libro"},
 	"ritual_orio": {"nombre": "Ritual de las siete estrellas", "tecnica": "ritual_estrellas"},
 }
+
+## --- Técnicas de afinidad (Fase 1, apartado 10) -------------------------------------------
+## Cada afinidad abre su propio juego de técnicas extra: dos personajes con el mismo núcleo pueden tener
+## técnicas distintas según sus afinidades. Se aprenden en la Iluminación (lista «De tu afinidad») pagando PM
+## como una creada, pasan por la misma validación, vista previa y zona de entrenamiento, y luego se pueden
+## modificar. Para añadir más basta con meter entradas aquí (varias por elemento si se quiere).
+## Diseños y cifras PROVISIONALES, pendientes de Lomi.
+const DE_AFINIDAD := {
+	"fuego": [{"id": "garras_fuego", "nombre": "Garras ígneas", "ranura": "lado", "forma": "arma_conjurada", "arma": "daga",
+		"potencia": 3, "cantidad": 1, "tamano": 1, "velocidad": 2, "duracion": 6, "efecto": "quemadura",
+		"descripcion": "Garras de fuego en las manos para los combos."}],
+	"agua": [{"id": "ave_agua", "nombre": "Garza de agua", "ranura": "neutro", "forma": "proyectil", "arma": "ninguna",
+		"potencia": 2, "cantidad": 2, "tamano": 2, "velocidad": 2, "duracion": 4, "efecto": "empuje",
+		"descripcion": "Dos aves de agua que vuelan contra el enemigo."}],
+	"viento": [{"id": "espiral_viento", "nombre": "Espiral del vendaval", "ranura": "lado", "forma": "embestida", "arma": "ninguna",
+		"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 3, "duracion": 2, "efecto": "empuje",
+		"descripcion": "Te envuelves en una espiral de viento y atraviesas la línea enemiga."}],
+	"tierra": [{"id": "muralla_tierra", "nombre": "Muralla de roca", "ranura": "arriba", "forma": "muro", "arma": "ninguna",
+		"potencia": 2, "cantidad": 1, "tamano": 3, "velocidad": 1, "duracion": 6, "efecto": "empuje",
+		"descripcion": "Un muro de roca que frena y golpea a quien lo toca."}],
+	"rayo": [{"id": "lanza_rayo", "nombre": "Lanza del trueno", "ranura": "neutro", "forma": "proyectil", "arma": "ninguna",
+		"potencia": 3, "cantidad": 1, "tamano": 1, "velocidad": 3, "duracion": 2, "efecto": "aturdir",
+		"descripcion": "Un rayo recto y rapidísimo que aturde."}],
+	"curacion": [{"id": "circulo_vital", "nombre": "Círculo vital", "ranura": "abajo", "forma": "zona", "arma": "ninguna",
+		"potencia": 1, "cantidad": 1, "tamano": 3, "velocidad": 1, "duracion": 6, "efecto": "curar",
+		"descripcion": "Un círculo de luz verde bajo tus pies que cura mientras dura."}],
+	"sonido": [{"id": "grito_eco", "nombre": "Eco atronador", "ranura": "abajo", "forma": "oleada", "arma": "ninguna",
+		"potencia": 2, "cantidad": 2, "tamano": 2, "velocidad": 2, "duracion": 2, "efecto": "aturdir",
+		"descripcion": "Un grito que sale en ondas a los dos lados."}],
+	"metal": [{"id": "hojas_metal", "nombre": "Lluvia de hojas", "ranura": "neutro", "forma": "proyectil", "arma": "ninguna",
+		"potencia": 2, "cantidad": 3, "tamano": 1, "velocidad": 2, "duracion": 2, "efecto": "perforar",
+		"descripcion": "Tres cuchillas de metal que atraviesan."}],
+	"vapor": [{"id": "niebla_vapor", "nombre": "Niebla hirviente", "ranura": "abajo", "forma": "zona", "arma": "ninguna",
+		"potencia": 2, "cantidad": 1, "tamano": 3, "velocidad": 1, "duracion": 4, "efecto": "quemadura",
+		"descripcion": "Una nube de vapor que escalda a quien entra."}],
+	"magma": [{"id": "puno_magma", "nombre": "Puño de magma", "ranura": "lado", "forma": "embestida", "arma": "ninguna",
+		"potencia": 3, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 2, "efecto": "quemadura",
+		"descripcion": "Una embestida envuelta en roca fundida."}],
+	"gravedad": [{"id": "pozo_gravedad", "nombre": "Pozo gravitatorio", "ranura": "arriba", "forma": "zona", "arma": "ninguna",
+		"potencia": 2, "cantidad": 1, "tamano": 2, "velocidad": 1, "duracion": 6, "efecto": "atraer",
+		"descripcion": "Un punto que atrae a los enemigos y los aplasta."}],
+	"hielo": [{"id": "lanzas_hielo", "nombre": "Carámbanos", "ranura": "arriba", "forma": "cortina", "arma": "ninguna",
+		"potencia": 2, "cantidad": 2, "tamano": 2, "velocidad": 1, "duracion": 4, "efecto": "congelar",
+		"descripcion": "Una cortina de carámbanos que congela."}],
+	"luz": [{"id": "saeta_luz", "nombre": "Saeta del alba", "ranura": "neutro", "forma": "proyectil", "arma": "ninguna",
+		"potencia": 3, "cantidad": 1, "tamano": 1, "velocidad": 3, "duracion": 2, "efecto": "perforar",
+		"descripcion": "Una saeta de luz que atraviesa a todos."}],
+	"oscuridad": [{"id": "hoja_sombra", "nombre": "Hoja de sombra", "ranura": "lado", "forma": "arma_conjurada", "arma": "espada",
+		"potencia": 3, "cantidad": 1, "tamano": 2, "velocidad": 2, "duracion": 4, "efecto": "atraer",
+		"descripcion": "Una espada de sombra que arrastra al enemigo hacia ti."}],
+	"cosmico": [{"id": "lluvia_estelar", "nombre": "Lluvia estelar", "ranura": "arriba", "forma": "zona", "arma": "ninguna",
+		"potencia": 2, "cantidad": 2, "tamano": 2, "velocidad": 1, "duracion": 4, "efecto": "perforar",
+		"descripcion": "Pequeñas estrellas caen sobre la zona."}],
+}
