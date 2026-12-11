@@ -9,6 +9,8 @@ var _caja: PanelContainer
 var _naturaleza: OptionButton
 var _elemento: OptionButton
 var _ranura: OptionButton
+var _afin: OptionButton
+var _lista_afin: Array = []
 var _texto: TextEdit
 var _estado: Label
 var _info: Label
@@ -78,6 +80,11 @@ func _ready() -> void:
 	_info.add_theme_color_override("font_color", Color(0.8, 0.78, 0.9))
 	v.add_child(_info)
 
+	# Técnicas extra que abren tus afinidades (HabilidadesDatos.DE_AFINIDAD): se prueban y se pagan igual
+	_afin = OptionButton.new()
+	_afin.item_selected.connect(_elegir_afinidad)
+	v.add_child(_afin)
+
 	_texto = TextEdit.new()
 	_texto.placeholder_text = "Visualiza tu técnica y descríbela. Ejemplo: uso el fuego para crear dos dagas y pego con ellas"
 	_texto.custom_minimum_size = Vector2(0, 30)
@@ -139,6 +146,7 @@ func abrir() -> void:
 	_limpiar_resultado()
 	_estado.text = ""
 	_actualizar_info()
+	_llenar_afinidad()
 	_texto.grab_focus()
 
 
@@ -181,6 +189,42 @@ func _actualizar_info() -> void:
 	var tope := Habilidades.tope({"elemento": e, "naturaleza": nat})
 	_info.text = "%s · %d %s · Poder máximo %d · Ranura: %s%s\nIA: %s" % [Datos.nombre(e), pts, Habilidades.punto_de(nat), tope,
 		actual["nombre"] if actual else "vacía", " (se modificaría)" if actual and actual.get("aprendida", false) else "", ProveedorIA.nombre_proveedor()]
+
+
+func _llenar_afinidad() -> void:
+	_lista_afin = Habilidades.de_afinidad()
+	_afin.clear()
+	_afin.add_item("De tu afinidad: %d técnicas (elige una para verla)" % _lista_afin.size() if _lista_afin else "Sin técnicas de afinidad todavía")
+	for t in _lista_afin:
+		var hecha := Habilidades.afinidad_aprendida(t["afinidad_id"])
+		_afin.add_item("%s · %s · %s%s" % [Datos.nombre(t["elemento"]), t["nombre"], t["ranura"], " ✓" if hecha else ""])
+	_afin.select(0)
+	_afin.disabled = _lista_afin.is_empty()
+
+
+## Carga una técnica de afinidad en la vista previa (misma validación, coste en PM y zona de entrenamiento).
+func elegir_afinidad(id: String) -> bool:
+	for i in _lista_afin.size():
+		if _lista_afin[i]["afinidad_id"] == id:
+			_afin.select(i + 1)
+			_elegir_afinidad(i + 1)
+			return true
+	return false
+
+
+func _elegir_afinidad(i: int) -> void:
+	if i <= 0 or i > _lista_afin.size():
+		return
+	var t: Dictionary = _lista_afin[i - 1].duplicate()
+	_naturaleza.select(0)
+	_elemento.visible = true
+	_elemento.select(Datos.ELEMENTOS.find(t["elemento"]))
+	_ranura.select(["neutro", "lado", "arriba", "abajo"].find(t["ranura"]))
+	_actualizar_info()
+	_limpiar_resultado()
+	_texto.text = t["descripcion"]
+	_estado.text = "Técnica de afinidad: %s" % Datos.nombre(t["elemento"])
+	_mostrar(t)
 
 
 func _pulsar_forjar() -> void:

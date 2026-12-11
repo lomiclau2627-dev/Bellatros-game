@@ -55,6 +55,8 @@ static func validar(d, nat: String, con_tope := true) -> Variant:
 	r["naturaleza"] = nat
 	r["recargo"] = 0
 	r["modificaciones"] = int(d.get("modificaciones", 0))
+	if str(d.get("afinidad_id", "")) != "":
+		r["afinidad_id"] = str(d["afinidad_id"])
 	if con_tope:
 		r = ajustar(r)
 		r["recargo"] = recargo(r)
@@ -293,3 +295,29 @@ static func desde_guardado(bruta) -> Variant:
 	r["recargo"] = maxi(r["recargo"], guardado_recargo)  # nunca abarata al cargar
 	r["aprendida"] = true
 	return r
+
+
+# --- Técnicas de afinidad ------------------------------------------------------------
+
+## Técnicas extra que abren las afinidades que tiene el personaje (en el orden de sus afinidades).
+## Cada una es una propuesta {elemento, ranura, ...} lista para la vista previa; aún no está aprendida.
+static func de_afinidad() -> Array:
+	var res := []
+	for e in Datos.nucleos.afinidades:
+		for t in D.DE_AFINIDAD.get(e, []):
+			var r: Dictionary = t.duplicate()
+			r["elemento"] = e
+			r["naturaleza"] = "magica"
+			r["afinidad_id"] = t["id"]
+			res.append(r)
+	return res
+
+
+## ¿Ya está aprendida esa técnica de afinidad en alguna ranura?
+static func afinidad_aprendida(id: String) -> bool:
+	for e in Datos.tecnicas:
+		for ran in Datos.tecnicas[e]:
+			var t = Datos.tecnicas[e][ran]
+			if t is Dictionary and str(t.get("afinidad_id", "")) == id:
+				return true
+	return false

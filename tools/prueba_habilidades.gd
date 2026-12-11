@@ -210,6 +210,39 @@ func _probar() -> void:
 	_ok(h.estamina < h.estamina_max, "20. tras cargar, la física se usa en combate")
 	await _esperar(0.8)
 	_capturar("6_juego_postura_fisica")
+	# 10. técnicas de afinidad: cada afinidad abre las suyas
+	var ids := Habilidades.de_afinidad().map(func(t): return t["afinidad_id"])
+	_ok("garras_fuego" in ids and not ("puno_magma" in ids), "10. la afinidad de fuego abre sus técnicas y no las de magma")
+	var guard_af: Array = nu.afinidades.duplicate()
+	nu.afinidades = ["agua"]
+	var ids_agua := Habilidades.de_afinidad().map(func(t): return t["afinidad_id"])
+	nu.afinidades = guard_af
+	_ok(ids_agua != ids and "ave_agua" in ids_agua, "mismo núcleo, otra afinidad: técnicas distintas")
+	var completas := true
+	for e in Datos.ELEMENTOS:
+		completas = completas and HabilidadesDatos.DE_AFINIDAD.get(e, []).size() > 0
+	_ok(completas, "las 15 afinidades tienen técnicas propias")
+	nu.obtener_afinidad("agua")
+	ids = Habilidades.de_afinidad().map(func(t): return t["afinidad_id"])
+	_ok("ave_agua" in ids and "niebla_vapor" in ids, "conseguir Agua abre las suyas y las de la fusión Vapor")
+	_ok(Habilidades.catalogo("magica")["elementos"]["vapor"]["afin"], "la IA ve las afinidades en el catálogo")
+	nu.conceder({"pm": 10}, "Prueba")
+	var pm_af: int = nu.puntos["magico"]
+	f.abrir()
+	_ok(f._afin.item_count == Habilidades.de_afinidad().size() + 1 and not f._afin.disabled, "la Iluminación lista las técnicas de afinidad")
+	_ok(f.elegir_afinidad("garras_fuego") and f._receta != null and f._receta.get("afinidad_id") == "garras_fuego", "elegir una carga su vista previa")
+	_ok(f._receta["ranura"] == "lado" and f._receta["forma"] == "arma_conjurada" and not f._probar.disabled, "se puede probar en la zona de entrenamiento")
+	_ok(nu.puntos["magico"] == pm_af, "ver la técnica de afinidad no cobra")
+	await _esperar(0.1)
+	_capturar("8_tecnica_afinidad")
+	var c_af := Habilidades.coste_aceptar(f._receta)
+	f._pulsar_aprender()
+	_ok(nu.puntos["magico"] == pm_af - c_af and c_af > 0 and Habilidades.afinidad_aprendida("garras_fuego"), "aprenderla cobra %d PM" % c_af)
+	Datos.guardar()
+	Datos._tecnicas_base()
+	Datos.cargar()
+	_ok(Habilidades.afinidad_aprendida("garras_fuego"), "la técnica de afinidad se guarda y se carga")
+
 	Datos.elemento_activo = "fuego"
 	f.abrir()
 	await _esperar(0.2)
