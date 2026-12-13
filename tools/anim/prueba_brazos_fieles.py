@@ -12,13 +12,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from producir import rgba, celda, PROD, LIENZO, DESP, CELDA
 import armas as A
 
-# nombre, celda original, agarre (en la celda), orientación del arma, caja de las manos (van delante del mango), fotograma «antes»
+# nombre, celda original, agarre, ángulo del arma, caja de las manos, fotograma «antes»,
+# y la variación: polígono de los brazos, hombro (pivote), giro en grados (+ sube), inclinación del tronco
 POSES = [
-    ('Guardia', 116, (48, 45), {'angulo': 38}, (43, 41, 53, 48), ('ESP-01-2M', 0)),
-    ('Ataque (corte abajo)', 113, (48, 47), {'angulo': -30}, (43, 43, 53, 51), ('ESP-04-2M', None)),
-    ('Estocada', 107, (48, 40), {'angulo': 0}, (42, 37, 53, 44), ('ESP-05-2M', None)),
+    ('Guardia', 116, (48, 45), 38, (43, 41, 53, 48), ('ESP-01-2M', 0),
+     dict(poli=[(25, 43), (31, 43), (33, 44), (41, 44), (42, 40), (47, 39), (54, 43), (54, 50), (44, 51), (25, 50)],
+          pivote=(29, 46), grados=8, inclinar=-1)),
+    ('Ataque (corte abajo)', 113, (48, 47), -30, (43, 43, 53, 51), ('ESP-04-2M', None),
+     dict(poli=[(30, 44), (35, 44), (37, 45), (42, 43), (45, 41), (51, 41), (52, 52), (44, 52), (36, 52), (30, 51)],
+          pivote=(33, 47), grados=-12, inclinar=2)),
+    ('Estocada', 107, (48, 40), 0, (42, 37, 53, 44), ('ESP-05-2M', None),
+     dict(poli=[(24, 39), (29, 39), (32, 40), (37, 40), (40, 37), (54, 37), (54, 46), (40, 46), (30, 46), (24, 46)],
+          pivote=(28, 42), grados=-6, inclinar=3)),
 ]
 SALIDA = os.path.join(PROD, 'pruebas', 'brazos_fieles')
+
+
+def mover_punto(p, v):
+    """Dónde acaba un punto de los brazos tras girarlos e inclinar el tronco (igual que trasplante.pose)."""
+    import math
+    th = math.radians(v['grados'])
+    dx, dy = p[0] - v['pivote'][0], p[1] - v['pivote'][1]
+    x = v['pivote'][0] + math.cos(th) * dx + math.sin(th) * dy
+    y = v['pivote'][1] - math.sin(th) * dx + math.cos(th) * dy
+    if y <= 50:
+        x += v['inclinar']
+    return (int(round(x)), int(round(y)))
 
 
 def componer(c, ag, orient, arma, manos):
@@ -65,23 +84,28 @@ def main():
         fuente = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
     except OSError:
         fuente = None
-    cols = ['Tu personaje (celda 98)', 'Antes (brazos dibujados)', 'Ahora (tus brazos)']
+    cols = ['Tu celda original', 'Antes (brazos dibujados)', 'Ahora (tus brazos, pose variada)']
     img = Image.new('RGBA', (3 * 88 * e, len(POSES) * (66 * e + 26) + 26), (40, 46, 62, 255))
     d = ImageDraw.Draw(img)
     for k, t in enumerate(cols):
         d.text((k * 88 * e + 8, 5), t, fill=(255, 220, 120), font=fuente)
     ref = np.zeros((H, W, 4), np.uint8)
     ref[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = celda(hoja, 98)
-    for n, (nombre, cel, ag, orient, manos, (rid, fa)) in enumerate(POSES):
+    for n, (nombre, cel, ag, ang, manos, (rid, fa), v) in enumerate(POSES):
         y = 26 + n * (66 * e + 26)
-        c = celda(hoja, cel)
-        ahora = componer(c, ag, orient, arma, manos)
+        import trasplante as T
+        c = T.pose(celda(hoja, cel), v['poli'], v['pivote'], v['grados'], inclinar=v['inclinar'])
+        esq = [mover_punto((x, y), v) for x in (manos[0], manos[2]) for y in (manos[1], manos[3])]
+        manos2 = (min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq))
+        ahora = componer(c, mover_punto(ag, v), {'angulo': ang + v['grados']}, arma, manos2)
+        orig = np.zeros((H, W, 4), np.uint8)
+        orig[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = celda(hoja, cel)
         Image.fromarray(ahora).save(os.path.join(SALIDA, f'{n + 1}_{nombre.split()[0].lower()}.png'))
         antes = fotograma_antes(rid, fa)
-        for k, im in enumerate([ref, antes, ahora]):
+        for k, im in enumerate([orig, antes, ahora]):
             if im is not None:
                 img.paste(caja(im, e), (k * 88 * e, y + 22))
-        d.text((8, y + 3), f'{nombre}: celda {cel} de tu hoja, sin tocar + mandoble', fill=(225, 230, 240), font=fuente)
+        d.text((8, y + 3), f"{nombre}: tu celda {cel}, brazos girados {v['grados']:+d}°, tronco {v['inclinar']:+d} px", fill=(225, 230, 240), font=fuente)
     out = os.path.join(SALIDA, 'comparacion.png')
     img.save(out)
     print(out)
