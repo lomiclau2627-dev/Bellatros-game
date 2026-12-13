@@ -1,6 +1,6 @@
 # Informe de validación — ESP-03-2M (mandoble)
 
-Fecha: 2026-12-13T19:03:38Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T19:17:10Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -25,7 +25,7 @@ Fecha: 2026-12-13T19:03:38Z · Estado: **validada** · Intentos: 1
 | arma en la mano y sin estirarse | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.507, media 0.784 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.509, media 0.786 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

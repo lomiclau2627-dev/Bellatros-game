@@ -66,11 +66,12 @@ def pose_nueva(hoja, spec, orient=None):
         (ex, ey), esc = A.direccion(orient)
         c, puno, info = P.pose_dos_manos(hoja, b, tuple(spec['agarre']), (ex * esc, ey * esc),
                                          sep=spec.get('sep', 4.5), inclinar=dx,
-                                         codo_delante_abajo=spec.get('codo_abajo', True))
+                                         codo_delante_abajo=spec.get('codo_abajo', True),
+                                         hombro_tras=spec.get('hombro_tras'))
         if not info['alcanza']:
             registrar('pose_no_alcanza', spec=spec, info=info)
         segs = [[list(P.BASES[b]['hombro']), info['codo'], info['mano']],
-                [list(P.BASES[b]['hombro_tras']), info['codo_tras'], info['mano_tras']]]
+                [list(spec.get('hombro_tras', P.BASES[b]['hombro_tras'])), info['codo_tras'], info['mano_tras']]]
         manos = [info['mano'], info['mano_tras']]
         clave_extra = {'eje': [round(ex * esc, 2), round(ey * esc, 2)]}
     else:
@@ -164,7 +165,8 @@ def producir(rid, arma_id=None, salida_extra=None):
         capa = A.dibujar(arma, g, p['arma'], (H, W))
         if p.get('estela_recta'):
             est = A.estela_recta(arma, g, p['arma'], p['estela_recta'], (H, W))
-            m = (est[..., 3] > 0) & (capa[..., 3] == 0)
+            # la estela de la estocada sale de detrás del cuerpo: no lo tapa
+            m = (est[..., 3] > 0) & (capa[..., 3] == 0) & (cuerpo[..., 3] == 0)
             capa[m] = est[m]
         if p.get('barrido_desde'):
             est = A.barrido(arma, g, p['barrido_desde'], p['arma'], (H, W), grosor=r.get('estela_ancho', 0.55),

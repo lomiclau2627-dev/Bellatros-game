@@ -18,7 +18,7 @@ BASES = {
     # guardia de combate (la de los combos). Brazo trasero: el hombro real queda tapado por el torso; se usa
     # uno algo más adelantado para que el brazo alcance la empuñadura por detrás del cuerpo.
     98: {'hombro': (43, 43), 'borrar': [45, 36, 27, 14],
-         'hombro_tras': (32, 44), 'borrar_tras': [14, 43, 12, 9]},
+         'hombro_tras': (36, 44), 'borrar_tras': [14, 43, 12, 9]},
 }
 LARGO_BRAZO = (7.0, 7.0)  # hombro-codo y codo-puño, medidos en los brazos extendidos de la hoja
 
@@ -172,7 +172,7 @@ def inclinar_f(c, dx, desde=28, hasta=50):
     return out
 
 
-def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_abajo=True, codo_tras_abajo=True):
+def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_abajo=True, codo_tras_abajo=True, hombro_tras=None):
     """Pose a dos manos: las dos manos en el mango, a sep px una de otra a lo largo del eje del arma y
     centradas en «agarre». Cada brazo coge la mano que le queda más cerca (si la hoja apunta atrás, el brazo
     lejano coge junto a la guarda). Brazo lejano: sale de detrás del torso, antebrazo y mano por delante y un
@@ -182,14 +182,15 @@ def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_ab
     gx, gy = agarre
     m1 = (gx + eje[0] * sep / 2, gy + eje[1] * sep / 2)
     m2 = (gx - eje[0] * sep / 2, gy - eje[1] * sep / 2)
-    st = d['hombro_tras']
+    st = tuple(hombro_tras) if hombro_tras else d['hombro_tras']
     lejos_t = lambda m: math.hypot(m[0] - st[0], m[1] - st[1])
     tras, dela = (m1, m2) if lejos_t(m1) < lejos_t(m2) else (m2, m1)
     tras = (int(round(tras[0])), int(round(tras[1])))
     dela = (int(round(dela[0])), int(round(dela[1])))
     codo_t, tras_ok = codo_ik(st, tras, codo_tras_abajo)
-    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, detras=True)[0]
-    c = dibujar_brazo(c, codo_t, tras_ok, hombro=codo_t, oscuro=True)[0]
+    # brazo lejano entero por delante del torso (cruza el pecho para coger el mango), un tono más oscuro y
+    # con su contorno, para que se lea bien (corrección de Lomi, 13/12)
+    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, oscuro=True, r_brazo=1.6, r_antebrazo=1.35)[0]
     codo_d, dela_ok = codo_ik(d['hombro'], dela, codo_delante_abajo)
     c, _ = dibujar_brazo(c, codo_d, dela_ok, hombro=d['hombro'])
     info = {'codo': list(codo_d), 'mano': list(dela_ok), 'codo_tras': list(codo_t), 'mano_tras': list(tras_ok),

@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 1,
+ "_version": 2,
  "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
  "id": "ESP-04-2M",
  "base_id": "ESP-04",
@@ -102,17 +102,17 @@
     "dos_manos": true,
     "agarre": [
      47,
-     44
+     48
     ],
-    "inclinar": 1
+    "inclinar": 2
    },
    "arma": {
-    "angulo": -20
+    "angulo": -10
    },
    "barrido_desde": {
     "angulo": 40
    },
-   "nota": "impacto"
+   "nota": "impacto: las manos bajan"
   },
   {
    "f": 7,
@@ -120,18 +120,19 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     47,
-     47
+     46,
+     55
     ],
+    "sep": 4,
     "inclinar": 2
    },
    "arma": {
-    "angulo": -40
+    "angulo": -15
    },
    "barrido_desde": {
-    "angulo": -20
+    "angulo": -10
    },
-   "nota": "al suelo"
+   "nota": "al suelo: manos a la altura de las rodillas"
   },
   {
    "f": 9,
@@ -139,13 +140,14 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     47,
-     47
+     46,
+     55
     ],
+    "sep": 4,
     "inclinar": 2
    },
    "arma": {
-    "angulo": -42
+    "angulo": -17
    }
   },
   {

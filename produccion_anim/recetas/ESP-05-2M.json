@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 1,
+ "_version": 2,
  "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
  "id": "ESP-05-2M",
  "base_id": "ESP-05",
@@ -33,15 +33,16 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     40,
+     36,
      46
     ],
-    "inclinar": -1
+    "inclinar": -2
    },
    "arma": {
-    "angulo": 5
+    "angulo": 0
    },
-   "nota": "recoge la espada atrás"
+   "capa": "detras",
+   "nota": "recoge la espada dentro del cuerpo, a la cadera"
   },
   {
    "f": 4,
@@ -49,14 +50,15 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     40,
+     35,
      46
     ],
-    "inclinar": -1
+    "inclinar": -2
    },
    "arma": {
-    "angulo": 3
+    "angulo": 0
    },
+   "capa": "detras",
    "nota": "carga"
   },
   {
@@ -65,16 +67,15 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     48,
-     44
-    ],
-    "inclinar": 2
+     44,
+     45
+    ]
    },
    "arma": {
     "angulo": 0
    },
-   "estela_recta": 10,
-   "nota": "estocada"
+   "estela_recta": 14,
+   "nota": "sale del cuerpo"
   },
   {
    "f": 6,
@@ -82,26 +83,43 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     48,
+     50,
      44
     ],
-    "inclinar": 2
+    "inclinar": 3
    },
    "arma": {
     "angulo": 0
    },
-   "estela_recta": 6
+   "estela_recta": 20,
+   "nota": "estocada: brazos estirados"
   },
   {
-   "f": 8,
+   "f": 7,
    "cuerpo": {
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     48,
+     50,
      44
     ],
-    "inclinar": 2
+    "inclinar": 3
+   },
+   "arma": {
+    "angulo": 0
+   },
+   "estela_recta": 8
+  },
+  {
+   "f": 9,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     50,
+     44
+    ],
+    "inclinar": 3
    },
    "arma": {
     "angulo": 0
@@ -138,14 +156,15 @@
   }
  ],
  "impacto": [
-  5,
   6,
-  7
+  7,
+  8
  ],
  "cancelable_desde": 10,
  "desplazamiento_real_px": {
-  "5": 6,
-  "6": 3
+  "5": 5,
+  "6": 8,
+  "7": 3
  },
  "efectos": [
   {
@@ -153,7 +172,7 @@
    "tipo": "sonido_corte"
   },
   {
-   "f": 6,
+   "f": 7,
    "tipo": "chispas_acero"
   }
  ],
