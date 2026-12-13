@@ -1,6 +1,51 @@
 {
- "generado": "2026-12-13T18:15:32Z",
+ "generado": "2026-12-13T18:41:15Z",
  "recursos": [
+  {
+   "archivo": "repo:assets/sprites/armas/esp_corte_h__espada_corta.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/armas/esp_corte_h__espada_corta.png",
+   "rol": "capa_personaje",
+   "ancho": 1024,
+   "alto": 192,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 9,
+   "paleta_principal": [
+    [
+     "#16141e",
+     836
+    ],
+    [
+     "#eef2f8",
+     297
+    ],
+    [
+     "#b4bccc",
+     282
+    ],
+    [
+     "#7c8598",
+     178
+    ],
+    [
+     "#ecf4ff",
+     132
+    ],
+    [
+     "#e0b450",
+     125
+    ],
+    [
+     "#9a6a28",
+     122
+    ],
+    [
+     "#b0c4e2",
+     59
+    ]
+   ],
+   "sha256": "64414299a5c6ed411109297d94ac67628cd801ccfffe35a8a79c3d3b14fed6b9"
+  },
   {
    "archivo": "repo:assets/sprites/cuerpo_base.png",
    "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/cuerpo_base.png",

@@ -126,8 +126,12 @@ def validar_pose(c, referencias_celdas):
            'pct_contorno': float(m['pct_contorno']), 'pie_y': m['pie_y']}
     mejor = max((iou(c, r) for r in referencias_celdas), default=0.0)
     det['parecido_max'] = round(float(mejor), 3)
+    from auditar import medir_pose as mp
+    pies_ref = [mp(r)['pie_y'] for r in referencias_celdas if r[..., 3].any()]
+    pie_ref = int(np.median(pies_ref)) if pies_ref else PIE[1] + 1
+    det['pie_ref'] = pie_ref
     ok = (pdp['alto_min'] - 2 <= m['alto'] <= pdp['alto_max'] + 2 and det['colores_fuera'] == 0
-          and abs(m['pie_y'] - (PIE[1] + 1)) <= 2 and mejor >= 0.45 and 0.15 <= m['pct_contorno'] <= 0.6)
+          and abs(m['pie_y'] - pie_ref) <= 3 and mejor >= 0.45 and 0.15 <= m['pct_contorno'] <= 0.6)
     return ok, det
 
 

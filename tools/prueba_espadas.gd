@@ -47,6 +47,10 @@ func _ready() -> void:
 	pj.anims.merge(ArmasAnim.tabla_cuerpo())
 	add_child(pj)
 	pj.crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
+	pj.poner_piel([Color("f2c9a0"), Color("d9a77c"), Color("b07a55")])
+	# capas como en la partida: pelo y ojos tienen que seguir también a las poses nuevas
+	pj.poner_capa("ojos", load("res://assets/sprites/ojos.png"), Color("3c6ec8"), 1)
+	pj.poner_capa("pelo", load("res://assets/sprites/pelos/corto.png"), Color("6a3a1e"), 2)
 	var capa := CanvasLayer.new()
 	add_child(capa)
 	info = Label.new()
@@ -154,6 +158,10 @@ func _pruebas() -> void:
 				if c.flip_h != (lado < 0):
 					_fallo("%s: el arma no se voltea con el cuerpo" % nombre)
 					break
+				for capa_n in pj.capas:
+					var cp: AnimatedSprite2D = pj.capas[capa_n]
+					if cp.sprite_frames.get_frame_texture(nombre, f) == null or cp.frame != f:
+						_fallo("%s: la capa %s no tiene el fotograma %d" % [nombre, capa_n, f])
 				var z := ArmasAnim.Z_DETRAS if a["capas"][f] == "detras" else ArmasAnim.Z_DELANTE
 				if c.z_index != z:
 					_fallo("%s: capa %s mal ordenada en %d" % [nombre, a["capas"][f], f])

@@ -85,6 +85,33 @@ def validar_dir(gen):
     capa_h = np.array(imgs['capa_arma.png'].convert('RGBA'))
     col_arma = A.colores_arma(arma) | ESTELA | {CONTORNO}
     pal_pj = set(PALETA_PJ.values())
+    # poses nuevas (índices >= 1000): su celda está en poses_nuevas.png, en el orden de meta['poses_nuevas']
+    import poses as P
+    nuevas = {}
+    errores_pose = []
+    if meta.get('poses_nuevas'):
+        tira = np.array(Image.open(os.path.join(gen, 'poses_nuevas.png')).convert('RGBA'))
+        from ia_visual import validar_pose
+        for k, (idx, d) in enumerate(sorted(meta['poses_nuevas'].items(), key=lambda kv: int(kv[0]))):
+            c = tira[:, k * CELDA:(k + 1) * CELDA]
+            nuevas[int(idx)] = c
+            # fuera del brazo redibujado, la pose es la de Lomi píxel a píxel
+            base = P.inclinar(celda(hoja_o, d['base']), d.get('inclinar', 0))
+            x, y, w, h = d['borrar']
+            m = np.ones((CELDA, CELDA), bool)
+            m[y - 2:y + h + 2, x - 3:x + w] = False
+            cx, cy = d['codo']
+            px_, py_ = d['puno']
+            yy, xx = np.mgrid[0:CELDA, 0:CELDA]
+            for (ax, ay), (bx, by) in ((P.BASES[d['base']]['hombro'], (cx, cy)), ((cx, cy), (px_, py_))):
+                for t in np.linspace(0, 1, 24):
+                    qx, qy = ax + (bx - ax) * t + d.get('inclinar', 0), ay + (by - ay) * t
+                    m &= (xx - qx) ** 2 + (yy - qy) ** 2 > 4.2 ** 2
+            dif = int((c[m] != base[m]).any(-1).sum())
+            ok, det = validar_pose(c, [celda(hoja_o, i) for i in range(P.PRIMERA_CELDA, 117)])
+            if dif or not ok:
+                errores_pose.append({'pose': int(idx), 'px_cambiados_fuera_del_brazo': dif, 'anatomia': det})
+    inf.ok('poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango', not errores_pose, datos=errores_pose)
     pies, puntas, agarres = [], [], []
     errores_color, errores_silueta, errores_agarre, vacios = [], [], [], []
     largo_max = A.largo_total(arma)
@@ -93,7 +120,9 @@ def validar_dir(gen):
         comp = comp_h[y:y + H, x:x + W]
         capa = capa_h[y:y + H, x:x + W]
         orig = np.zeros((H, W, 4), np.uint8)
-        orig[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = celda(hoja_o, f['cuerpo'])
+        orig[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = nuevas[f['cuerpo']] if f['cuerpo'] >= 1000 else celda(hoja_o, f['cuerpo'])
+        if f['cuerpo'] < 1000 and f['cuerpo'] < P.PRIMERA_CELDA:
+            inf.ok(f"fotograma {i}: no usa las 4 primeras filas", False, f"celda {f['cuerpo']}")
         # vacíos o rotos
         if (comp[..., 3] > 0).sum() < MIN_OPACOS or (capa[..., 3] > 0).sum() == 0:
             vacios.append(i)

@@ -69,6 +69,14 @@ def salto(d):
 
 
 caso('ventana de impacto mal escrita', salto, 'impacto')
+def fila_prohibida(d):
+    m = leer_json(os.path.join(d, 'meta.json'))
+    m['fotogramas'][0]['cuerpo'] = 31
+    escribir_json(os.path.join(d, 'meta.json'), m)
+
+
+caso('pose de las 4 primeras filas', fila_prohibida, 'primeras filas')
+caso('pose nueva con la cabeza retocada', lambda d: editar(d, 'poses_nuevas.png', lambda a: a.__setitem__((slice(30, 34), slice(30, 34)), (150, 150, 156, 255))), 'poses nuevas')
 print('IA (sin API): corrección de bocetos')
 if not ia_visual.probar():
     fallos += 1

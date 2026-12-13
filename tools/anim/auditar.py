@@ -302,10 +302,11 @@ def main():
             if v >= 0.97:
                 casi.append([i, j, round(float(v), 3)])
     # anatomía de referencia: estático (0) y guardias de la 1.ª hoja
-    ref = {i: medir_pose(celda(hoja, i)) for i in (0, 31, 32, 33, 35, 48, 98)}
-    estatico = ref[0]
+    # Lomi (13/12): las 4 primeras filas (celdas 0-47) no se usan para nada; la anatomía sale de la fila 5 en adelante
+    ref = {i: medir_pose(celda(hoja, i)) for i in (48, 87, 98, 107, 110)}
+    estatico = ref[48]  # de pie con los brazos abajo: la cabeza se mide sin brazos al lado
     # aceptables por altura para validar: poses de pie de la hoja
-    de_pie = [m for m in celdas if m['grupo'] in ('estático', 'guardias', 'técnicas', 'caminar', 'golpes de puño (2ª hoja)',
+    de_pie = [m for m in celdas if m['indice'] >= 48 and m['grupo'] in ('golpes de puño (2ª hoja)',
                                                   'golpes y técnicas (2ª hoja)', 'caminar/correr (2ª hoja)')]
     alturas = [m['alto'] for m in de_pie]
     cabezas = [m['cabeza_ancho'] for m in de_pie]
@@ -321,16 +322,17 @@ def main():
 
     # reutilizables por acción (para la familia de espadas y las demás)
     reutilizables = {
-        'guardia': [31, 32, 33, 34, 35, 45, 98],
-        'anticipacion_atras': [41, 61, 63, 81],
-        'brazo_al_frente_medio': [42, 116, 107],
-        'brazo_extendido': [43, 46, 60, 104, 107],
-        'brazo_cruzado': [44, 85],
+        'guardia': [98, 87, 84, 86],
+        'anticipacion_atras': [61, 63, 81, 89, 105],
+        'brazo_al_frente_medio': [116, 107, 113],
+        'brazo_extendido': [60, 104, 107],
+        'brazo_cruzado': [85, 65],
         'brazos_en_alto': [90, 92, 114],
-        'agachado': [1, 103],
+        'agachado': [103, 83],
         'caminar': [48, 49, 50, 51, 52, 53],
         'correr': [54, 55, 56, 57, 58, 59],
-        'golpe_recibido': [37, 95],
+        'golpe_recibido': [95, 97],
+        '_nota': 'solo desde la fila 5 (celda 48): las 4 primeras filas no se usan (Lomi, 13/12)',
     }
 
     # ------------------------------------------------ catálogo de animaciones
@@ -402,9 +404,9 @@ def main():
 
 
 def referencia_anatomica(hoja, anat):
-    poses = [(0, 'estático'), (31, 'guardia'), (35, 'guardia lateral'), (41, 'anticipación'), (42, 'brazo medio'),
-             (43, 'brazo extendido'), (44, 'brazo cruzado'), (45, 'guardia alta'), (48, 'caminar 1'),
-             (54, 'correr 1'), (60, 'directo'), (98, 'guardia 2ª hoja')]
+    poses = [(98, 'guardia de combate'), (87, 'guardia (puño delante)'), (89, 'brazo arriba'), (61, 'anticipación'),
+             (107, 'brazo extendido'), (60, 'directo'), (104, 'lanzar'), (116, 'brazos al frente'), (85, 'brazo cruzado'),
+             (113, 'embestida'), (48, 'caminar 1'), (54, 'correr 1')]
     S = 5
     cw, ch = 72 * S, 72 * S + 40
     cols = 6
@@ -450,11 +452,13 @@ Imagen: `referencia_anatomica.png`. Datos medidos: `anatomia.json`.
 
 ## Formato
 - Celda **72 × 72 px** (comprobado: ninguna figura cruza las líneas de 72; con 36 o 48 sí se cortan).
-- Hoja de 12 × 12 celdas (864 × 864). Pies apoyados en **y = 69**, eje del cuerpo en **x ≈ 36**.
+- Hoja de 12 × 12 celdas (864 × 864). Celda con pies hacia **y ≈ 66-69** (la 2.ª hoja apoya en 66), eje del cuerpo en **x ≈ 36**.
 - Transparencia binaria (alfa 0 o 255), sin semitransparencias ni antialias.
 - Vista lateral, mirando a la **derecha**. La izquierda se obtiene volteando en horizontal (el diseño es simétrico: desnudo, sin accesorios).
 
-## Proporciones (pose estática #0)
+Solo se usan las poses desde la fila 5 de la hoja (celda 48 en adelante): las 4 primeras filas no se usan (Lomi, 13/12).
+
+## Proporciones (pose de pie #48)
 - Alto total **{e['alto']} px**, ancho {e['ancho']} px.
 - Cabeza **{e['cabeza_alto']} × {e['cabeza_ancho']} px** → el cuerpo mide **{e['cabezas_de_alto']} cabezas** (chibi).
 - Poses de pie de la hoja: alto entre {pdp['alto_min']} y {pdp['alto_max']} px (mediana {pdp['alto_mediana']}); ancho de cabeza entre {pdp['cabeza_ancho_min']} y {pdp['cabeza_ancho_max']} px (mediana {pdp['cabeza_ancho_mediana']}).
@@ -508,6 +512,7 @@ Fecha: {ahora()} · Herramienta: `tools/anim/auditar.py` (se puede repetir; no m
 
 ## Hoja maestra (`assets/sprites/heroe_poses.png`)
 - Celda 72 × 72 confirmada por análisis (sin cruces de línea), 12 × 12, {len(celdas)} celdas con figura.
+- **Uso**: solo desde la fila 5 (celdas 48-116 de Lomi; 120-127 son barridos generados). Las filas 1-4 no se usan (Lomi, 13/12).
 - Paleta: 6 tonos del personaje. Celdas con algún píxel fuera de esa paleta: {fuera_paleta} (auras de color de las técnicas y restos de 1-2 px en las primeras filas).
 - Casi duplicadas (silueta ≥ 97 % igual): {len(casi)} pares, p. ej. {casi[:8]}.
 - Celdas que ninguna animación usa: {sin_usar}.

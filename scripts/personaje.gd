@@ -84,7 +84,7 @@ var arma_id := ""  # arma equipada con animaciones propias (ArmasAnim), "" = sin
 var capa_arma: AnimatedSprite2D
 
 
-func _frames_de(hoja: Texture2D) -> SpriteFrames:
+func _frames_de(hoja: Texture2D, es_cuerpo: bool = false) -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for nombre in anims:
@@ -93,6 +93,11 @@ func _frames_de(hoja: Texture2D) -> SpriteFrames:
 		frames.set_animation_speed(nombre, datos[1])
 		frames.set_animation_loop(nombre, datos[2])
 		for i in datos[0]:
+			if i >= 1000:  # pose nueva de las animaciones de arma (ArmasAnim)
+				var tp := ArmasAnim.textura_pose(hoja, i, es_cuerpo)
+				if tp:
+					frames.add_frame(nombre, tp)
+				continue
 			var at := AtlasTexture.new()
 			at.atlas = hoja
 			at.region = Rect2((i % COLUMNAS) * CELDA, (i / COLUMNAS) * CELDA, CELDA, CELDA)
@@ -102,7 +107,7 @@ func _frames_de(hoja: Texture2D) -> SpriteFrames:
 
 func crear_cuerpo(hoja: Texture2D) -> void:
 	cuerpo = AnimatedSprite2D.new()
-	cuerpo.sprite_frames = _frames_de(hoja)
+	cuerpo.sprite_frames = _frames_de(hoja, true)
 	cuerpo.centered = false
 	cuerpo.offset = Vector2(-CELDA / 2.0, -69)
 	var sh := Shader.new()

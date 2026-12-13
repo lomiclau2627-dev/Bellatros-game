@@ -1,9 +1,9 @@
 # Informe de auditoría de recursos — Belatross
 
-Fecha: 2026-12-13T18:15:32Z · Herramienta: `tools/anim/auditar.py` (se puede repetir; no modifica originales).
+Fecha: 2026-12-13T18:41:15Z · Herramienta: `tools/anim/auditar.py` (se puede repetir; no modifica originales).
 
 ## Resumen
-- **139 PNG** analizados: 14 con rejilla detectada, 6 sin rejilla (sprites sueltos), 102 hojas de efectos.
+- **140 PNG** analizados: 14 con rejilla detectada, 6 sin rejilla (sprites sueltos), 102 hojas de efectos.
 - **28 animaciones** del personaje en código y JSON; 10 JSON de efectos.
 - **28 capturas** de la demo (no son sprites).
 - **0 sprites de armas**: las armas actuales son polígonos en código. La espada del piloto se dibuja con la paleta del personaje.
@@ -39,6 +39,7 @@ Fecha: 2026-12-13T18:15:32Z · Herramienta: `tools/anim/auditar.py` (se puede re
 
 ## Hoja maestra (`assets/sprites/heroe_poses.png`)
 - Celda 72 × 72 confirmada por análisis (sin cruces de línea), 12 × 12, 124 celdas con figura.
+- **Uso**: solo desde la fila 5 (celdas 48-116 de Lomi; 120-127 son barridos generados). Las filas 1-4 no se usan (Lomi, 13/12).
 - Paleta: 6 tonos del personaje. Celdas con algún píxel fuera de esa paleta: [0, 99, 106, 109, 112, 115, 120, 121, 123, 124, 125, 126, 127] (auras de color de las técnicas y restos de 1-2 px en las primeras filas).
 - Casi duplicadas (silueta ≥ 97 % igual): 3 pares, p. ej. [[12, 14, 0.993], [63, 122, 1.0], [80, 123, 0.972]].
 - Celdas que ninguna animación usa: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 41, 42, 43, 44, 45, 46, 53, 64, 65, 66, 67, 68, 69, 75, 84, 87, 94, 96, 97, 105, 106, 109, 111, 112, 113, 115, 116].
@@ -53,16 +54,17 @@ Fecha: 2026-12-13T18:15:32Z · Herramienta: `tools/anim/auditar.py` (se puede re
 - **técnica**: tecnica, tecnica_arriba, tecnica_abajo, tec_cortina, tec_oleada, tec_embestida
 
 ## Poses reutilizables para armas
-- guardia: [31, 32, 33, 34, 35, 45, 98]
-- anticipacion_atras: [41, 61, 63, 81]
-- brazo_al_frente_medio: [42, 116, 107]
-- brazo_extendido: [43, 46, 60, 104, 107]
-- brazo_cruzado: [44, 85]
+- guardia: [98, 87, 84, 86]
+- anticipacion_atras: [61, 63, 81, 89, 105]
+- brazo_al_frente_medio: [116, 107, 113]
+- brazo_extendido: [60, 104, 107]
+- brazo_cruzado: [85, 65]
 - brazos_en_alto: [90, 92, 114]
-- agachado: [1, 103]
+- agachado: [103, 83]
 - caminar: [48, 49, 50, 51, 52, 53]
 - correr: [54, 55, 56, 57, 58, 59]
-- golpe_recibido: [37, 95]
+- golpe_recibido: [95, 97]
+- _nota: solo desde la fila 5 (celda 48): las 4 primeras filas no se usan (Lomi, 13/12)
 
 ## Equipo y armas
 - Capas de ropa: capucha.png, piernas.png, pies.png, torso.png, yelmo.png (rejilla 72, alineadas con la hoja maestra).

@@ -90,6 +90,12 @@
    "datos": null
   },
   {
+   "prueba": "poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
    "prueba": "fotogramas no vacíos ni rotos",
    "ok": true,
    "detalle": "vacíos: []",
@@ -128,23 +134,23 @@
   {
    "prueba": "parecido de silueta entre fotogramas (IoU, informativo)",
    "ok": true,
-   "detalle": "mín 0.469, media 0.81",
+   "detalle": "mín 0.591, media 0.831",
    "datos": [
-    0.469,
-    0.671,
+    0.677,
+    0.638,
+    0.894,
+    0.988,
+    0.985,
+    0.707,
+    0.678,
+    0.906,
+    0.931,
+    0.591,
+    0.929,
     0.959,
-    0.956,
-    0.514,
-    0.486,
-    0.94,
-    0.937,
-    0.983,
-    0.958,
-    0.957,
-    0.714,
-    0.937,
-    0.936,
-    0.737
+    0.716,
+    1.0,
+    0.865
    ]
   },
   {
@@ -153,21 +159,21 @@
    "detalle": "",
    "datos": [
     [
-     13,
+     16,
      -32,
      28,
-     12
+     13
     ],
     [
-     13,
+     16,
      -32,
      28,
-     11
+     10
     ],
     [
-     13,
+     16,
      -32,
-     27,
+     26,
      9
     ]
    ]
@@ -185,5 +191,5 @@
    "datos": null
   }
  ],
- "fecha": "2026-12-13T18:31:35Z"
+ "fecha": "2026-12-13T18:41:45Z"
 }

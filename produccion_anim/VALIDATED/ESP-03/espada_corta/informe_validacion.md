@@ -1,6 +1,6 @@
 # Informe de validación — ESP-03 (espada_corta)
 
-Fecha: 2026-12-13T18:31:35Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T18:41:45Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -18,13 +18,14 @@ Fecha: 2026-12-13T18:31:35Z · Estado: **validada** · Intentos: 1
 | fps y fotogramas | ✅ |  |
 | ventana de impacto dentro de la animación | ✅ |  |
 | cancelable después del impacto | ✅ |  |
+| poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango | ✅ |  |
 | fotogramas no vacíos ni rotos | ✅ | vacíos: [] |
 | colores dentro de la paleta (cuerpo y arma) | ✅ |  |
 | silueta y anatomía intactas (cuerpo = celda original) | ✅ |  |
 | arma en la mano y sin estirarse | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.469, media 0.81 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.591, media 0.831 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

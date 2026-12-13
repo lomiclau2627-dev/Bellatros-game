@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T18:15:32Z",
+ "generado": "2026-12-13T18:41:15Z",
  "hoja_maestra": "assets/sprites/heroe_poses.png",
  "tabla_personaje_base_sin_uso_en_heroe": {
   "quieto": {
@@ -868,35 +868,31 @@
  ],
  "poses_reutilizables": {
   "guardia": [
-   31,
-   32,
-   33,
-   34,
-   35,
-   45,
-   98
+   98,
+   87,
+   84,
+   86
   ],
   "anticipacion_atras": [
-   41,
    61,
    63,
-   81
+   81,
+   89,
+   105
   ],
   "brazo_al_frente_medio": [
-   42,
    116,
-   107
+   107,
+   113
   ],
   "brazo_extendido": [
-   43,
-   46,
    60,
    104,
    107
   ],
   "brazo_cruzado": [
-   44,
-   85
+   85,
+   65
   ],
   "brazos_en_alto": [
    90,
@@ -904,8 +900,8 @@
    114
   ],
   "agachado": [
-   1,
-   103
+   103,
+   83
   ],
   "caminar": [
    48,
@@ -924,9 +920,10 @@
    59
   ],
   "golpe_recibido": [
-   37,
-   95
-  ]
+   95,
+   97
+  ],
+  "_nota": "solo desde la fila 5 (celda 48): las 4 primeras filas no se usan (Lomi, 13/12)"
  },
  "armas": {
   "sprites": [],

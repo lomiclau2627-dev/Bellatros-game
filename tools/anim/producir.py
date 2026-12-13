@@ -51,6 +51,30 @@ def buscar_agarre(c, zona, d):
     return int(round(cx)), int(round(cy))
 
 
+REGISTRO_POSES = None
+INDICE_POSE_NUEVA = 1000  # en Godot, las celdas >= 1000 son poses nuevas (assets/sprites/armas/cuerpo_armas.png)
+
+
+def pose_nueva(hoja, spec):
+    """Pose editada por partes (tools/anim/poses.py). Devuelve (celda, puño, índice para Godot)."""
+    import poses as P
+    b = spec.get('base', 98)
+    base = P.base_sin_brazo(hoja, b)
+    c, puno = P.dibujar_brazo(base, tuple(spec['codo']), tuple(spec['puno']), hombro=P.BASES[b]['hombro'])
+    dx = spec.get('inclinar', 0)
+    if dx:
+        c = P.inclinar(c, dx)
+        if puno[1] <= 52:
+            puno = (puno[0] + dx, puno[1])
+    reg_r = ruta_prod('datos', 'poses_nuevas.json')
+    reg = leer_json(reg_r, {})
+    clave = json.dumps({k: spec[k] for k in sorted(spec)}, sort_keys=True)
+    if clave not in reg:
+        reg[clave] = len(reg)
+        escribir_json(reg_r, reg)
+    return c, puno, INDICE_POSE_NUEVA + reg[clave]
+
+
 def suave(t):
     return t * t * (3 - 2 * t)
 
@@ -100,8 +124,17 @@ def producir(rid, arma_id=None, salida_extra=None):
     orden = [p for p in plan if p['tipo'] == 'clave'] + [p for p in plan if p['tipo'] != 'clave']
     res = {}
     for p in orden:
-        c = celda(hoja, p['cuerpo'])
-        ag = buscar_agarre(c, p['agarre']['zona'], p['agarre']['dir'])
+        if isinstance(p['cuerpo'], dict):
+            c, ag, idx = pose_nueva(hoja, p['cuerpo'])
+            p['indice'] = idx
+            p['pose_nueva'] = c
+        else:
+            import poses as P
+            if p['cuerpo'] < P.PRIMERA_CELDA:
+                raise ValueError(f"fotograma {p['f']}: la celda {p['cuerpo']} es de las 4 primeras filas, que no se usan")
+            c = celda(hoja, p['cuerpo'])
+            p['indice'] = p['cuerpo']
+            ag = buscar_agarre(c, p['agarre']['zona'], p['agarre']['dir'])
         if ag is None:
             raise RuntimeError(f"fotograma {p['f']}: no se encuentra el puño en la zona {p['agarre']['zona']}")
         g = (ag[0] + DESP[0], ag[1] + DESP[1])
@@ -125,7 +158,9 @@ def producir(rid, arma_id=None, salida_extra=None):
         else:
             m = (capa[..., 3] > 0) & (cuerpo[..., 3] == 0)
             comp[m] = capa[m]
-        metodo = 'B adaptar + D componer' if p.get('barrido_desde') else 'B adaptar'
+        metodo = 'B adaptar' if not isinstance(p['cuerpo'], dict) else 'B pose nueva por partes'
+        if p.get('barrido_desde'):
+            metodo += ' + D estela'
         res[p['f']] = {'plan': p, 'cuerpo': cuerpo, 'capa': capa, 'comp': comp, 'agarre_celda': ag,
                        'agarre': g, 'metodo': metodo}
         if p['tipo'] == 'clave':
@@ -149,11 +184,22 @@ def producir(rid, arma_id=None, salida_extra=None):
             if b:
                 hb = [b[0] - PIE_LIENZO[0], b[1] - PIE_LIENZO[1], b[2] - b[0], b[3] - b[1]]
         p = f['plan']
-        fotos.append({'i': i, 'tipo': p['tipo'], 'cuerpo': p['cuerpo'], 'agarre': list(f['agarre']),
+        fotos.append({'i': i, 'tipo': p['tipo'], 'cuerpo': p['indice'], 'pose': p['cuerpo'] if isinstance(p['cuerpo'], dict) else None,
+                      'agarre': list(f['agarre']),
                       'arma': {k: round(v, 2) for k, v in p['arma'].items()}, 'capa': p.get('capa', 'delante'),
                       'barrido': bool(p.get('barrido_desde')), 'metodo': f['metodo'],
                       'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
+    nuevas = {}
+    for i in range(n):
+        p = res[i]['plan']
+        if 'pose_nueva' in p:
+            nuevas[p['indice']] = p['pose_nueva']
+    if nuevas:
+        tira_p = np.zeros((CELDA, CELDA * len(nuevas), 4), np.uint8)
+        for k, idx in enumerate(sorted(nuevas)):
+            tira_p[:, k * CELDA:(k + 1) * CELDA] = nuevas[idx]
+        Image.fromarray(tira_p).save(os.path.join(gen, 'poses_nuevas.png'))
     Image.fromarray(capa_h).save(os.path.join(gen, 'capa_arma.png'))
     fps = r['fps']
     meta = {
@@ -161,6 +207,7 @@ def producir(rid, arma_id=None, salida_extra=None):
         'arma': arma_id, 'fps': fps, 'bucle': r['bucle'], 'n': n, 'duracion_s': round(n / fps, 3),
         'lienzo': [W, H], 'pie': list(PIE_LIENZO), 'columnas': COLS_HOJA, 'filas': filas,
         'cuerpo_celdas': [f['cuerpo'] for f in fotos], 'impacto': r['impacto'],
+        'poses_nuevas': {str(k): poses_def(res, k) for k in sorted(nuevas)},
         'cancelable_desde': r['cancelable_desde'], 'recuperacion': [r['impacto'][-1] + 1, n - 1],
         'desplazamiento_real_px': {int(k): v for k, v in r.get('desplazamiento_real_px', {}).items()},
         'efectos': r.get('efectos', []), 'empuje': r.get('empuje', 60), 'dano_mult': r.get('dano_mult', 1.0),
@@ -179,6 +226,19 @@ def producir(rid, arma_id=None, salida_extra=None):
               metodos=sorted({f['metodo'] for f in fotos}), modelos_ia=[])
     print(f'{rid}/{arma_id}: {n} fotogramas en {os.path.relpath(gen, RAIZ)}')
     return gen
+
+
+def poses_def(res, idx):
+    """Cómo rehacer una pose nueva en otra capa (pelo, ropa...): su celda base, la caja del brazo borrado
+    y la inclinación. El juego lo aplica a las hojas de capas al cargarlas."""
+    import poses as P
+    for f in res.values():
+        p = f['plan']
+        if p.get('indice') == idx:
+            b = p['cuerpo'].get('base', 98)
+            return {'base': b, 'borrar': P.BASES[b]['borrar'], 'inclinar': p['cuerpo'].get('inclinar', 0),
+                    'codo': p['cuerpo']['codo'], 'puno': p['cuerpo']['puno']}
+    return None
 
 
 def aseprite_json(gen, meta):
@@ -230,7 +290,7 @@ def vista_previa(gen, meta, res, esc=4):
         bg.alpha_composite(Image.fromarray(res[i]['comp']))
         tira.alpha_composite(bg.resize((W * e2, H * e2), Image.NEAREST), (x, y + 18))
         f = meta['fotogramas'][i]
-        etiqueta = f"{i}  celda {f['cuerpo']}  {'CLAVE' if f['tipo'] == 'clave' else 'interm.'}"
+        etiqueta = f"{i}  {'NUEVA' if f['pose'] else 'celda ' + str(f['cuerpo'])}  {'CLAVE' if f['tipo'] == 'clave' else 'interm.'}"
         d.text((x + 4, y + 3), etiqueta, fill=(255, 220, 120) if f['tipo'] == 'clave' else (190, 200, 220))
         if f['hitbox']:
             hx, hy, hw, hh = f['hitbox']

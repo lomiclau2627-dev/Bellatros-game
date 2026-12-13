@@ -32,6 +32,7 @@ def exportar():
                                                    'dano_base', 'animaciones_compatibles', 'efectos', 'asimetrica')}
     os.makedirs(DEST_PNG, exist_ok=True)
     exportadas = []
+    poses = {}  # índice -> (definición, píxeles)
     for etapa, estado in (('VALIDATED', 'validada'), ('APPROVED', 'aprobada')):  # APPROVED gana
         for meta_r in sorted(glob.glob(os.path.join(PROD, etapa, '*', '*', 'meta.json'))):
             m = leer_json(meta_r)
@@ -52,7 +53,24 @@ def exportar():
                      'estado': estado, 'hojas_arma': {}}
                 cat['animaciones'][m['anim']] = e
             e['hojas_arma'][m['arma']] = 'res://assets/sprites/armas/' + png
+            if m.get('poses_nuevas'):
+                tira = rgba(os.path.join(d, 'poses_nuevas.png'))
+                for k, (idx, defi) in enumerate(sorted(m['poses_nuevas'].items(), key=lambda kv: int(kv[0]))):
+                    poses[int(idx)] = (defi, tira[:, k * CELDA:(k + 1) * CELDA])
             exportadas.append(f"{m['id']}/{m['arma']} ({estado})")
+    # cuerpo de las poses nuevas: una hoja de 72 px (columna = índice - 1000) para el cuerpo del juego
+    if poses:
+        import numpy as np
+        from PIL import Image
+        n = max(poses) - 1000 + 1
+        filas = (n + COLUMNAS - 1) // COLUMNAS
+        hoja = np.zeros((filas * CELDA, COLUMNAS * CELDA, 4), np.uint8)
+        for idx, (defi, px) in poses.items():
+            k = idx - 1000
+            hoja[(k // COLUMNAS) * CELDA:(k // COLUMNAS + 1) * CELDA, (k % COLUMNAS) * CELDA:(k % COLUMNAS + 1) * CELDA] = px
+        Image.fromarray(hoja).save(os.path.join(DEST_PNG, 'cuerpo_armas.png'))
+        cat['poses_nuevas'] = {'hoja': 'res://assets/sprites/armas/cuerpo_armas.png', 'columnas': COLUMNAS, 'primera': 1000,
+                               'poses': {str(i): {k: d[k] for k in ('base', 'borrar', 'inclinar')} for i, (d, _) in sorted(poses.items())}}
     escribir_json(DEST_CAT, cat)
     registrar('exportar', animaciones=exportadas)
     print('exportadas:', ', '.join(exportadas) or 'ninguna')

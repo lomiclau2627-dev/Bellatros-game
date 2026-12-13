@@ -34,8 +34,9 @@ godot --headless --fixed-fps 60 res://tools/prueba_espadas.tscn -- --comprobar
 Escena de pruebas con ventana: `res://tools/prueba_espadas.tscn` (←/→ lado, ↑ animación, espacio, `.` paso a paso, L lenta, H hitbox, A arma).
 
 ## Cómo se hace cada fotograma
-- **A reutilizar**: el cuerpo es siempre una celda de la hoja maestra, píxel a píxel.
-- **B adaptar**: se le compone el arma; el puño queda encima de la empuñadura.
+- **A reutilizar**: celdas de la hoja maestra desde la fila 5 (las 4 primeras no se usan, Lomi 13/12), píxel a píxel.
+- **B poses nuevas por partes** (`poses.py`): sobre la guardia 98 se borra el brazo delantero y se redibuja (hombro, codo, puño) con el grosor, contorno y paleta del personaje; el resto queda intacto y el validador lo comprueba. En Godot van en `assets/sprites/armas/cuerpo_armas.png` (índices 1000+); las capas (pelo, ojos, ropa) se rehacen solas desde su celda base.
+- **Arma**: se compone encima; el puño queda encima de la empuñadura.
 - **C IA visual** (opcional, `ia_visual.py`): solo para poses que no existen. Sin clave no se usa.
 - **D componer**: arma girada o en escorzo y estelas con contorno de 1 px, en Python.
 - **E validar**: `validar.py` (dimensiones, alfa, paleta, cuerpo intacto, arma en la mano, saltos, pies,

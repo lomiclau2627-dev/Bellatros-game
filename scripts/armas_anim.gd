@@ -127,3 +127,48 @@ static func hitbox(a: Dictionary, fotograma: int, mirando: int) -> Rect2:
 ## Píxeles que se mueve de verdad el personaje en ese fotograma (no el dibujo).
 static func desplazamiento(a: Dictionary, fotograma: int) -> float:
 	return float(a.get("desplazamiento_real_px", {}).get(str(fotograma), 0.0))
+
+
+## Celda de una pose nueva (índice >= 1000). Para el cuerpo, de la hoja cuerpo_armas.png; para una capa (pelo,
+## ojos, ropa), su celda base con la caja del brazo borrada y la misma inclinación: así las capas siguen al cuerpo.
+static var _cache_capas := {}
+
+static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
+	var pn: Dictionary = catalogo().get("poses_nuevas", {})
+	var d: Dictionary = pn.get("poses", {}).get(str(i), {})
+	if d.is_empty():
+		return null
+	const C := 72
+	if es_cuerpo:
+		var at := AtlasTexture.new()
+		at.atlas = load(pn["hoja"])
+		var k := i - int(pn.get("primera", 1000))
+		var cols := int(pn.get("columnas", 12))
+		at.region = Rect2((k % cols) * C, (k / cols) * C, C, C)
+		return at
+	var clave := "%s:%d" % [hoja.get_rid(), i]
+	if _cache_capas.has(clave):
+		return _cache_capas[clave]
+	var b := int(d["base"])
+	var img := hoja.get_image()
+	if img == null:
+		return null
+	if img.is_compressed():
+		img.decompress()
+	var cel := img.get_region(Rect2i((b % 12) * C, (b / 12) * C, C, C))
+	cel.convert(Image.FORMAT_RGBA8)
+	var bo: Array = d["borrar"]
+	cel.fill_rect(Rect2i(int(bo[0]), int(bo[1]), int(bo[2]), int(bo[3])), Color(0, 0, 0, 0))
+	var dx := int(d.get("inclinar", 0))
+	if dx != 0:  # mismas filas desplazadas que en tools/anim/poses.py inclinar()
+		var orig := cel.duplicate()
+		for y in range(28, 54):
+			var dd := dx if y <= 50 else int(round(dx * (53 - y) / 3.0))
+			if dd == 0:
+				continue
+			for x in C:
+				var sx := x - dd
+				cel.set_pixel(x, y, orig.get_pixel(sx, y) if sx >= 0 and sx < C else Color(0, 0, 0, 0))
+	var tex := ImageTexture.create_from_image(cel)
+	_cache_capas[clave] = tex
+	return tex

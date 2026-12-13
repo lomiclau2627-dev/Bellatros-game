@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-13T18:31:35Z",
+ "generado": "2026-12-13T18:41:45Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -117,22 +117,22 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    31,
-    41,
-    41,
-    41,
-    41,
-    42,
-    43,
-    43,
-    43,
-    43,
-    43,
-    43,
-    45,
-    45,
-    45,
-    31
+    98,
+    1000,
+    1001,
+    1002,
+    1002,
+    1002,
+    1003,
+    1004,
+    1004,
+    1004,
+    1005,
+    1005,
+    1005,
+    1006,
+    1006,
+    98
    ],
    "capas": [
     "delante",
@@ -153,43 +153,43 @@
     "delante"
    ],
    "impacto": [
-    6,
     7,
-    8
+    8,
+    9
    ],
-   "cancelable_desde": 12,
+   "cancelable_desde": 13,
    "desplazamiento_real_px": {
-    "5": 3,
-    "6": 5,
-    "7": 2
+    "6": 3,
+    "7": 5,
+    "8": 2
    },
    "hitbox": {
-    "6": [
-     13,
-     -32,
-     28,
-     12
-    ],
     "7": [
-     13,
+     16,
      -32,
      28,
-     11
+     13
     ],
     "8": [
-     13,
+     16,
      -32,
-     27,
+     28,
+     10
+    ],
+    "9": [
+     16,
+     -32,
+     26,
      9
     ]
    },
    "efectos": [
     {
-     "f": 6,
+     "f": 7,
      "tipo": "chispas_acero"
     },
     {
-     "f": 5,
+     "f": 6,
      "tipo": "sonido_corte"
     }
    ],
@@ -208,6 +208,83 @@
    "estado": "validada",
    "hojas_arma": {
     "espada_corta": "res://assets/sprites/armas/esp_corte_h__espada_corta.png"
+   }
+  }
+ },
+ "poses_nuevas": {
+  "hoja": "res://assets/sprites/armas/cuerpo_armas.png",
+  "columnas": 12,
+  "primera": 1000,
+  "poses": {
+   "1000": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": 0
+   },
+   "1001": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": -1
+   },
+   "1002": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": -1
+   },
+   "1003": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": 0
+   },
+   "1004": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": 1
+   },
+   "1005": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": 0
+   },
+   "1006": {
+    "base": 98,
+    "borrar": [
+     45,
+     36,
+     27,
+     14
+    ],
+    "inclinar": 0
    }
   }
  }
