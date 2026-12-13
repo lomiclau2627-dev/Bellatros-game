@@ -1,24 +1,26 @@
 {
  "version": 1,
- "generado": "2026-12-13T22:23:16Z",
+ "generado": "2026-12-13T22:27:15Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
    "empunaduras": [
     "una_mano",
-    "dos_manos"
+    "dos_manos",
+    "con_escudo"
    ],
    "largo_max": {
     "una_mano": 30,
-    "dos_manos": 44
+    "dos_manos": 44,
+    "con_escudo": 30
    },
    "acciones": {
-    "guardia": "ESP-01",
+    "guardia": "ESC-01",
     "caminar": "ESP-02",
-    "ataque_1": "ESP-03",
+    "ataque_1": "ESC-03",
     "ataque_2": "ESP-04",
-    "ataque_3": "ESP-05",
-    "bloqueo": "ESP-06"
+    "ataque_3": "ESC-05",
+    "bloqueo": "ESC-06"
    },
    "comparte_con": {}
   },
@@ -177,6 +179,30 @@
     "ESP-04",
     "ESP-05",
     "ESP-06"
+   ],
+   "efectos": {
+    "impacto": "chispas_acero",
+    "estela": "barrido_acero",
+    "elemento": "trazo del elemento activo si hay arma conjurada"
+   },
+   "asimetrica": false
+  },
+  "espada_escudo": {
+   "nombre": "Espada corta y escudo",
+   "familia": "espada",
+   "empunadura": "con_escudo",
+   "manos": [
+    "delantera",
+    "trasera"
+   ],
+   "alcance_px": 26,
+   "velocidad": 1.0,
+   "dano_base": 9,
+   "animaciones_compatibles": [
+    "ESC-01",
+    "ESC-03",
+    "ESC-05",
+    "ESC-06"
    ],
    "efectos": {
     "impacto": "chispas_acero",
@@ -824,6 +850,310 @@
    "estado": "validada",
    "hojas_arma": {
     "daga": "res://assets/sprites/armas/dag_bloqueo__daga.png"
+   }
+  },
+  "esc_guardia": {
+   "id": "ESC-01",
+   "nombre": "Guardia con espada y escudo",
+   "familia": "espada",
+   "empunadura": "con_escudo",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1103,
+    1103,
+    1103,
+    1103,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "espada_escudo": "res://assets/sprites/armas/esc_guardia__espada_escudo.png"
+   }
+  },
+  "esc_tajo": {
+   "id": "ESC-03",
+   "nombre": "Tajo con espada y escudo",
+   "familia": "espada",
+   "empunadura": "con_escudo",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1109,
+    1109,
+    1126,
+    1126,
+    1126,
+    1103,
+    1103,
+    1103,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    4,
+    5
+   ],
+   "cancelable_desde": 7,
+   "desplazamiento_real_px": {
+    "4": 3
+   },
+   "hitbox": {
+    "4": [
+     -14,
+     -47,
+     62,
+     41
+    ],
+    "5": [
+     -14,
+     -27,
+     57,
+     21
+    ]
+   },
+   "efectos": [
+    {
+     "f": 4,
+     "tipo": "sonido_corte"
+    },
+    {
+     "f": 5,
+     "tipo": "chispas_acero"
+    }
+   ],
+   "empuje": 50,
+   "dano_mult": 1.0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "espada_escudo": "res://assets/sprites/armas/esc_tajo__espada_escudo.png"
+   }
+  },
+  "esc_estocada": {
+   "id": "ESC-05",
+   "nombre": "Estocada con escudo",
+   "familia": "espada",
+   "empunadura": "con_escudo",
+   "accion": "ataque_3",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1107,
+    1107,
+    1127,
+    1127,
+    1127,
+    1127,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    4,
+    5
+   ],
+   "cancelable_desde": 7,
+   "desplazamiento_real_px": {
+    "4": 6
+   },
+   "hitbox": {
+    "4": [
+     -14,
+     -39,
+     56,
+     20
+    ],
+    "5": [
+     -14,
+     -39,
+     56,
+     19
+    ]
+   },
+   "efectos": [
+    {
+     "f": 4,
+     "tipo": "sonido_corte"
+    }
+   ],
+   "empuje": 60,
+   "dano_mult": 1.1,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "espada_escudo": "res://assets/sprites/armas/esc_estocada__espada_escudo.png"
+   }
+  },
+  "esc_bloqueo": {
+   "id": "ESC-06",
+   "nombre": "Bloqueo con el escudo",
+   "familia": "espada",
+   "empunadura": "con_escudo",
+   "accion": "bloqueo",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1128,
+    1128,
+    1128,
+    1128,
+    1128,
+    1128,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cancelable_desde": 7,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "2": [
+     7,
+     -46,
+     17,
+     31
+    ],
+    "3": [
+     7,
+     -46,
+     17,
+     31
+    ],
+    "4": [
+     7,
+     -46,
+     17,
+     31
+    ],
+    "5": [
+     7,
+     -46,
+     17,
+     31
+    ],
+    "6": [
+     7,
+     -46,
+     17,
+     31
+    ]
+   },
+   "efectos": [
+    {
+     "f": 2,
+     "tipo": "parada"
+    }
+   ],
+   "empuje": 50,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "espada_escudo": "res://assets/sprites/armas/esc_bloqueo__espada_escudo.png"
    }
   },
   "esp2m_guardia": {
@@ -2767,6 +3097,57 @@
     "base": 107,
     "borrar": [],
     "inclinar": 2,
+    "tipo": "partes",
+    "arriba": 107,
+    "piernas": 98,
+    "cintura": [
+     48,
+     51
+    ],
+    "desfase": [
+     2,
+     3
+    ],
+    "inclinar_desde": 28
+   },
+   "1126": {
+    "base": 87,
+    "borrar": [],
+    "inclinar": 2,
+    "tipo": "partes",
+    "arriba": 87,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     6,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1127": {
+    "base": 60,
+    "borrar": [],
+    "inclinar": 3,
+    "tipo": "partes",
+    "arriba": 60,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     2,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1128": {
+    "base": 107,
+    "borrar": [],
+    "inclinar": -1,
     "tipo": "partes",
     "arriba": 107,
     "piernas": 98,

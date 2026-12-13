@@ -4,11 +4,13 @@
   "nombre": "Espadas",
   "empunaduras": [
    "una_mano",
-   "dos_manos"
+   "dos_manos",
+   "con_escudo"
   ],
   "largo_max": {
    "una_mano": 30,
-   "dos_manos": 44
+   "dos_manos": 44,
+   "con_escudo": 30
   },
   "animaciones": {
    "ESP-01": {
@@ -45,6 +47,30 @@
    "ESP-06": {
     "id": "esp_bloqueo",
     "nombre": "Bloqueo",
+    "accion": "bloqueo",
+    "bucle": false
+   },
+   "ESC-01": {
+    "id": "esc_guardia",
+    "nombre": "Guardia con espada y escudo",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "ESC-03": {
+    "id": "esc_tajo",
+    "nombre": "Tajo con espada y escudo",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "ESC-05": {
+    "id": "esc_estocada",
+    "nombre": "Estocada con escudo",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "ESC-06": {
+    "id": "esc_bloqueo",
+    "nombre": "Bloqueo con el escudo",
     "accion": "bloqueo",
     "bucle": false
    }

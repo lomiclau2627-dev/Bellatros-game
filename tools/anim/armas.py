@@ -190,8 +190,28 @@ def dibujar_arco(arma, agarre, orient, tam, tiro=None, flecha=False):
     return o
 
 
+def dibujar_escudo(arma, agarre, orient, tam):
+    """Escudo redondo visto de canto (de perfil se ve como un óvalo alto), con el brazo detrás."""
+    from PIL import Image, ImageDraw
+    H, W = tam
+    d = arma['dimensiones_px']
+    rx, ry = d.get('escudo_rx', 3.5), d.get('escudo_ry', 8)
+    cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
+    (ax, ay), _ = direccion(orient)
+    cx, cy = agarre[0] + 0.5 + ax * 1.5, agarre[1] + 0.5 + ay * 1.5
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=tuple(cols['hoja_medio']) + (255,),
+               outline=tuple(cols['guarda_sombra']) + (255,))
+    dr.ellipse([cx - rx + 1, cy - ry + 1, cx, cy + ry - 1], fill=tuple(cols['hoja_luz']) + (255,))
+    dr.rectangle([cx - 0.5, cy - 1, cx + 0.5, cy + 1], fill=tuple(cols['guarda_luz']) + (255,))
+    return contornear(np.array(im), cols['contorno'])
+
+
 def dibujar(arma, agarre, orient, tam):
     """Capa RGBA (alto, ancho) con el arma; agarre = (x, y) en píxeles de la capa."""
+    if arma.get('tipo') == 'escudo':
+        return dibujar_escudo(arma, agarre, orient, tam)
     if arma.get('tipo') == 'arco':
         return dibujar_arco(arma, agarre, orient, tam)
     if 'sprite' in arma:

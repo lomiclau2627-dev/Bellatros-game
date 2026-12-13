@@ -214,8 +214,10 @@ def producir(rid, arma_id=None, salida_extra=None):
             # donde no hay cuerpo, así queda detrás aunque la capa se pinte delante.
             a2 = p['pose_def']['agarre2']
             g2 = (a2[0] + DESP[0], a2[1] + DESP[1])
-            capa2 = A.dibujar(arma, g2, p['arma2'], (H, W))
-            capa2[((xx - g2[0]) ** 2 + (yy - g2[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)] = 0
+            arma_b = A.cargar(r['arma2_id']) if r.get('arma2_id') else arma
+            capa2 = A.dibujar(arma_b, g2, p['arma2'], (H, W))
+            if arma_b.get('tipo') != 'escudo':
+                capa2[((xx - g2[0]) ** 2 + (yy - g2[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)] = 0
             if p.get('capa2', 'detras') == 'detras':
                 capa2[cuerpo[..., 3] > 0] = 0
             m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
