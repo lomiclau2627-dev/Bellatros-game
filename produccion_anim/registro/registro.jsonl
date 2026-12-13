@@ -373,3 +373,17 @@
 {"t": "2026-12-13T22:06:09Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
 {"t": "2026-12-13T22:06:09Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T22:06:23Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T22:08:51Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T22:08:51Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:08:52Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T22:08:53Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": false, "fallos": ["poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango"], "arreglos": []}
+{"t": "2026-12-13T22:08:56Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T22:08:56Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:08:57Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T22:08:58Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:05Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:05Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:06Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:06Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:07Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T22:09:14Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}

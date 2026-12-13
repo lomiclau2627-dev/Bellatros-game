@@ -209,6 +209,8 @@ def mascara_brazos(d, tam=72):
     for g in (0, br['grados']):
         pol = [mover(p, br['pivote'], g, d['desfase'], d.get('inclinar', 0)) for p in br['poli']]
         m |= mascara_poligono(pol, tam)
-    # margen de 1 px por el muestreo de RotSprite
-    p = np.pad(m, 1)
-    return p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    # margen de 2 px por el muestreo de RotSprite y la transición gradual de la inclinación
+    for _ in range(2):
+        p = np.pad(m, 1)
+        m = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    return m

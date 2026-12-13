@@ -3,8 +3,8 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 3,
- "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "_version": 4,
+ "_poses": "Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.",
  "id": "ESP-03-2M",
  "base_id": "ESP-03",
  "accion": "ataque_1",
@@ -16,26 +16,159 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": "GUA-003",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
    "arma": {
-    "angulo": 35
+    "angulo": 44
    },
    "nota": "guardia"
   },
   {
    "f": 1,
-   "cuerpo": "ATQ-031",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
    "arma": {
     "angulo": 110
    },
    "barrido_desde": {
-    "angulo": 40
+    "angulo": 44
    },
-   "nota": "sube la espada"
+   "nota": "sube la espada (tronco 85)"
   },
   {
    "f": 2,
-   "cuerpo": "ATQ-032",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -2
+   },
    "arma": {
     "angulo": 160
    },
@@ -43,11 +176,67 @@
    "barrido_desde": {
     "angulo": 110
    },
-   "nota": "armado: sobre el hombro de atrás"
+   "nota": "armado: espada atrás por encima del hombro (85, brazos +15°, tronco atrás)"
   },
   {
    "f": 4,
-   "cuerpo": "ATQ-032",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -2
+   },
    "arma": {
     "angulo": 166
    },
@@ -56,18 +245,97 @@
   },
   {
    "f": 5,
-   "cuerpo": "ATQ-033",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "inclinar": 1
+   },
    "arma": {
     "plano": 130
    },
    "barrido_desde": {
     "plano": 175
    },
-   "nota": "tajo: viene hacia la cámara"
+   "nota": "tajo: viene hacia la cámara (116)"
   },
   {
    "f": 6,
-   "cuerpo": "ATQ-034",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": -4
+    },
+    "inclinar": 2
+   },
    "arma": {
     "plano": 60
    },
@@ -77,18 +345,48 @@
   },
   {
    "f": 7,
-   "cuerpo": "ATQ-035",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     40
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "inclinar": 2
+   },
    "arma": {
     "plano": 0
    },
    "barrido_desde": {
     "plano": 60
    },
-   "nota": "impacto: brazos extendidos"
+   "nota": "impacto: brazos extendidos (107)"
   },
   {
    "f": 8,
-   "cuerpo": "ATQ-035",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     40
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "inclinar": 2
+   },
    "arma": {
     "plano": -20
    },
@@ -98,7 +396,22 @@
   },
   {
    "f": 9,
-   "cuerpo": "ATQ-036",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "inclinar": 1
+   },
    "arma": {
     "plano": -50
    },
@@ -106,11 +419,26 @@
    "barrido_desde": {
     "plano": -20
    },
-   "nota": "seguimiento: la hoja se va atrás"
+   "nota": "seguimiento: la hoja se va atrás (113)"
   },
   {
    "f": 11,
-   "cuerpo": "ATQ-036",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "inclinar": 1
+   },
    "arma": {
     "plano": -70
    },
@@ -118,7 +446,21 @@
   },
   {
    "f": 12,
-   "cuerpo": "REC-001",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ]
+   },
    "arma": {
     "angulo": 10
    },
@@ -126,9 +468,72 @@
   },
   {
    "f": 14,
-   "cuerpo": "GUA-003",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
    "arma": {
-    "angulo": 35
+    "angulo": 44
    },
    "nota": "guardia"
   }
