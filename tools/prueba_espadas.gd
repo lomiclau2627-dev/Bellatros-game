@@ -216,6 +216,41 @@ func _partida() -> void:
 	for arma_id in ["espada_corta", "mandoble"]:
 		print("--- partida con ", arma_id)
 		await _probar_arma(juego, h, arma_id)
+	await _probar_bloqueo(h)
+
+
+## Bloqueo del mandoble: con la tecla de bloquear, un golpe de frente en la ventana de parada no quita vida;
+## uno por la espalda sí. Con arma, en reposo se ve la guardia del arma.
+func _probar_bloqueo(h: Heroe) -> void:
+	h.equipar_arma("mandoble")
+	h.global_position = Vector2(400, 232)
+	h.velocity = Vector2.ZERO
+	h.orientar(1)
+	await _esperar(0.6)
+	var g := ArmasAnim.anim_para("mandoble", "guardia")
+	if g.is_empty() or String(h.cuerpo.animation) != g["anim"]:
+		_fallo("con el mandoble en reposo no se ve la guardia (%s)" % h.cuerpo.animation)
+	for por_detras in [false, true]:
+		h._invulnerable = 0.0
+		var vida0: int = h.vida
+		Input.action_press("bloquear")
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		Input.action_release("bloquear")
+		if not h.esta_bloqueando():
+			_fallo("la tecla de bloquear no bloquea")
+			return
+		var b: Dictionary = h.arma_anim
+		while not (h.cuerpo.frame in b["impacto"]):
+			await get_tree().physics_frame
+		h.herir(6, h.global_position + Vector2(-20 if por_detras else 20, -10))
+		print("bloqueo ", "por detrás" if por_detras else "de frente", ": vida ", vida0, " -> ", h.vida, ", paradas ", h.paradas)
+		if por_detras and h.vida >= vida0:
+			_fallo("el bloqueo para golpes por la espalda")
+		if not por_detras and h.vida != vida0:
+			_fallo("el bloqueo no para un golpe de frente")
+		await _esperar(1.0)
+		h.vida = h.vida_max
 
 
 func _probar_arma(juego, h: Heroe, arma_id: String) -> void:
@@ -239,7 +274,10 @@ func _probar_arma(juego, h: Heroe, arma_id: String) -> void:
 		print("desplazamiento real lado ", lado, ": ", snappedf(av, 0.1), " px (declarado ", dec, " px; el dibujo no mueve al personaje)")
 		if av < dec * 0.6 or av > dec * 1.6:
 			_fallo("lado %d: desplazamiento real %.1f px lejos de lo declarado %.1f" % [lado, av, dec])
-		if String(h.cuerpo.animation) != "quieto":
+		var reposo := "quieto"
+		if not ArmasAnim.anim_para(arma_id, "guardia").is_empty():
+			reposo = ArmasAnim.anim_para(arma_id, "guardia")["anim"]
+		if String(h.cuerpo.animation) != reposo:
 			_fallo("lado %d: tras el corte no vuelve a quieto (%s)" % [lado, h.cuerpo.animation])
 	if h.capa_arma == null:
 		_fallo("el héroe no tiene capa de arma")

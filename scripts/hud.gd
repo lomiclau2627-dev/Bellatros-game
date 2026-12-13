@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Interfaz: barras de Vida y Maná, elemento activo, experiencia, ranuras de técnica, avisos y controles táctiles.
 
 var heroe: Heroe
+var _boton_bloquear: TouchScreenButton
 var panel: Control
 var _aviso: Label
 var _info: Label
@@ -142,6 +143,8 @@ func _barra(pos: Vector2, ancho: float, valor: float, color: Color, texto: Strin
 func _dibujar() -> void:
 	if heroe == null:
 		return
+	if _boton_bloquear != null:
+		_boton_bloquear.visible = Datos.tactil and heroe.arma_id != "" and not ArmasAnim.anim_para(heroe.arma_id, "bloqueo").is_empty()
 	var e := Datos.elemento_activo
 	var c: Color = Datos.COLORES[e]
 	# emblema del elemento
@@ -216,6 +219,8 @@ func _controles_tactiles() -> void:
 	_boton("saltar", "Salto", Vector2(1, 1), Vector2(-50, -54), 20)
 	_boton("atacar", "Combo", Vector2(1, 1), Vector2(-96, -88), 20, Color(0.4, 0.1, 0.1, 0.45))
 	_boton("tecnica", "Técnica", Vector2(1, 1), Vector2(-50, -122), 20, Color(0.1, 0.2, 0.45, 0.45))
+	# bloqueo: solo se ve con un arma que sepa bloquear
+	_boton_bloquear = _boton("bloquear", "Bloq.", Vector2(1, 1), Vector2(-100, -138), 16, Color(0.35, 0.35, 0.4, 0.45))
 	_boton("elemento", "Elem.", Vector2(1, 0), Vector2(-88, 8), 15)
 	_boton("menu", "Menú", Vector2(1, 0), Vector2(-46, 8), 18, Color(0.45, 0.25, 0.05, 0.55))
 
