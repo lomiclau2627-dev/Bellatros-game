@@ -140,3 +140,73 @@ def empalmar(arriba, abajo, cint_arriba=None, cint_abajo=None, ajuste=(0, 0)):
     m = sup[..., 3] > 0
     out[m] = sup[m]
     return out
+
+
+def mover(p, pivote, grados, desf, inclinar):
+    """Dónde acaba un punto del tronco/brazos de la celda de arriba tras girar, empalmar e inclinar."""
+    import math
+    th = math.radians(grados)
+    dx, dy = p[0] - pivote[0], p[1] - pivote[1]
+    x = pivote[0] + math.cos(th) * dx + math.sin(th) * dy
+    y = pivote[1] - math.sin(th) * dx + math.cos(th) * dy
+    x, y = x + desf[0], y + desf[1]
+    if y <= 50:
+        x += inclinar
+    return [int(round(x)), int(round(y))]
+
+
+def pose_partes(hoja, spec):
+    """Pose por partes de las celdas de Lomi (su método del 13/12).
+    spec = {'partes': True, 'arriba': celda, 'piernas': celda, 'agarre': [x, y] (en la celda de arriba),
+            'manos': [x0, y0, x1, y1], 'brazos': {'poli': [...], 'pivote': [x, y], 'grados': g} (opcional),
+            'inclinar': n, 'ajuste': [dx, dy] (opcional)}
+    Devuelve (celda, agarre, definición)."""
+    import poses as P
+    from producir import celda
+    A, B = celda(hoja, spec['arriba']), celda(hoja, spec['piernas'])
+    br = spec.get('brazos') or {'poli': [[0, 0]], 'pivote': [0, 0], 'grados': 0}
+    ca, cb = cintura(A), cintura(B)
+    sup = pose(A, br['poli'], br['pivote'], br['grados']) if spec.get('brazos') else A
+    aj = tuple(spec.get('ajuste', (0, 0)))
+    (dx, dy), ya, yb = desfase(A, B, ca, cb, aj)
+    c = empalmar(sup, B, ca, cb, aj)
+    inc = spec.get('inclinar', 0)
+    desde = 28
+    if inc:
+        desde = min(28, int(np.where((c[..., 3] > 0).any(1))[0].min()))
+        c = P.inclinar(c, inc, desde=desde)
+    mv = lambda p: mover(p, br['pivote'], br['grados'], (dx, dy), inc)
+    ag = mv(spec['agarre'])
+    x0, y0, x1, y1 = spec['manos']
+    esq = [mv((x, y)) for x in (x0, x1) for y in (y0, y1)]
+    caja = [min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq)]
+    defi = {'tipo': 'partes', 'base': spec['arriba'], 'arriba': spec['arriba'], 'piernas': spec['piernas'],
+            'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
+            'brazos': spec.get('brazos'), 'borrar': [], 'segmentos': [], 'manos': [ag], 'caja_manos': caja}
+    return c, tuple(ag), defi
+
+
+def referencia_partes(hoja, d):
+    """La misma pose SIN girar los brazos: fuera de los brazos tiene que coincidir píxel a píxel."""
+    import poses as P
+    from producir import celda
+    A, B = celda(hoja, d['arriba']), celda(hoja, d['piernas'])
+    ya, yb = d['cintura']
+    c = empalmar(A, B, (ya, cintura(A)[1]), (yb, cintura(B)[1]))
+    if d.get('inclinar'):
+        c = P.inclinar(c, d['inclinar'], desde=d.get('inclinar_desde', 28))
+    return c
+
+
+def mascara_brazos(d, tam=72):
+    """Zona de los brazos (antes y después de girarlos) en la pose final."""
+    m = np.zeros((tam, tam), bool)
+    br = d.get('brazos')
+    if not br:
+        return m
+    for g in (0, br['grados']):
+        pol = [mover(p, br['pivote'], g, d['desfase'], d.get('inclinar', 0)) for p in br['poli']]
+        m |= mascara_poligono(pol, tam)
+    # margen de 1 px por el muestreo de RotSprite
+    p = np.pad(m, 1)
+    return p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]

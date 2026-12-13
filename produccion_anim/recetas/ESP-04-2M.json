@@ -3,8 +3,8 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 3,
- "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "_version": 4,
+ "_poses": "Método de Lomi (13/12): cada pose sale de partes de sus celdas (tronco y brazos de una, piernas de otra, unidas por la cintura); los brazos solo se giran desde el hombro con RotSprite. No se dibuja ningún brazo. Versión anterior en recetas/historial/ESP-04-2M_v3.json. Las piernas son siempre las de la celda 116 (como en el ejemplo de Lomi), así los pies no saltan.",
  "id": "ESP-04-2M",
  "base_id": "ESP-04",
  "accion": "ataque_2",
@@ -16,91 +16,616 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": "GUA-003",
-   "arma": {
-    "angulo": 35
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
    },
-   "nota": "guardia"
+   "arma": {
+    "angulo": 44
+   },
+   "nota": "guardia (tronco 116 + piernas 116)"
   },
   {
    "f": 1,
-   "cuerpo": "ATQ-043",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
    "arma": {
-    "angulo": 80
+    "angulo": 82
    },
    "barrido_desde": {
-    "angulo": 35
-   }
+    "angulo": 44
+   },
+   "nota": "alza la espada (tronco 85 + piernas 116)"
   },
   {
    "f": 2,
-   "cuerpo": "ATQ-044",
-   "arma": {
-    "angulo": 115
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -1
    },
-   "nota": "por encima de la cabeza"
+   "arma": {
+    "angulo": 118
+   },
+   "capa": "detras",
+   "nota": "por encima de la cabeza (brazos de 85 subidos 15°)"
   },
   {
    "f": 4,
-   "cuerpo": "ATQ-044",
-   "arma": {
-    "angulo": 122
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -1
    },
+   "arma": {
+    "angulo": 126
+   },
+   "capa": "detras",
    "nota": "carga"
   },
   {
    "f": 5,
-   "cuerpo": "ATQ-045",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ]
+   },
    "arma": {
-    "angulo": 40
+    "angulo": 30
    },
    "barrido_desde": {
-    "angulo": 120
+    "angulo": 122
    },
-   "nota": "baja"
+   "nota": "tajo: tronco 116 + piernas 116"
   },
   {
    "f": 6,
-   "cuerpo": "ATQ-046",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -10
+    },
+    "inclinar": 1
+   },
    "arma": {
-    "angulo": -10
+    "angulo": -28
    },
    "barrido_desde": {
-    "angulo": 40
+    "angulo": 30
    },
-   "nota": "impacto: las manos bajan"
+   "nota": "impacto (tronco 113 + piernas 116)"
   },
   {
    "f": 7,
-   "cuerpo": "ATQ-047",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -16
+    },
+    "inclinar": 2
+   },
    "arma": {
-    "angulo": -15
+    "angulo": -38
    },
    "barrido_desde": {
-    "angulo": -10
+    "angulo": -28
    },
-   "nota": "al suelo: manos a la altura de las rodillas"
+   "nota": "al suelo: manos hacia las rodillas"
   },
   {
    "f": 9,
-   "cuerpo": "ATQ-047",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -16
+    },
+    "inclinar": 2
+   },
    "arma": {
-    "angulo": -17
+    "angulo": -40
    }
   },
   {
    "f": 11,
-   "cuerpo": "REC-003",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": 0
+    },
+    "inclinar": 0
+   },
    "arma": {
     "angulo": 10
    },
-   "nota": "recupera"
+   "nota": "recupera (tronco 113 + piernas 116)"
   },
   {
    "f": 13,
-   "cuerpo": "GUA-003",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
    "arma": {
-    "angulo": 35
+    "angulo": 44
    }
   }
  ],

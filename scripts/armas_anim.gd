@@ -157,6 +157,31 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 		img.decompress()
 	var cel := img.get_region(Rect2i((b % 12) * C, (b / 12) * C, C, C))
 	cel.convert(Image.FORMAT_RGBA8)
+	if d.get("tipo", "") == "partes":
+		# pose por partes (tools/anim/trasplante.py empalmar): de la cintura para arriba la celda «arriba»
+		# desplazada, de la cintura para abajo la celda «piernas». La capa hace lo mismo con sus dos celdas.
+		var pb := int(d["piernas"])
+		var abajo := img.get_region(Rect2i((pb % 12) * C, (pb / 12) * C, C, C))
+		abajo.convert(Image.FORMAT_RGBA8)
+		var ya := int(d["cintura"][0])
+		var yb := int(d["cintura"][1])
+		var ddx := int(d["desfase"][0])
+		var ddy := int(d["desfase"][1])
+		var nueva := Image.create(C, C, false, Image.FORMAT_RGBA8)
+		for y in range(yb + 1, C):
+			for x in C:
+				nueva.set_pixel(x, y, abajo.get_pixel(x, y))
+		for y in range(0, ya + 1):
+			var ty := y + ddy
+			if ty < 0 or ty >= C:
+				continue
+			for x in C:
+				var sx := x - ddx
+				if sx >= 0 and sx < C:
+					var px := cel.get_pixel(sx, y)
+					if px.a > 0.0:
+						nueva.set_pixel(x, ty, px)
+		cel = nueva
 	var bo: Array = d["borrar"]
 	if not bo.is_empty() and typeof(bo[0]) != TYPE_ARRAY:
 		bo = [bo]  # formato antiguo: una sola caja
@@ -165,7 +190,7 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 	var dx := int(d.get("inclinar", 0))
 	if dx != 0:  # mismas filas desplazadas que en tools/anim/poses.py inclinar()
 		var orig := cel.duplicate()
-		for y in range(28, 54):
+		for y in range(int(d.get("inclinar_desde", 28)), 54):
 			var dd := dx if y <= 50 else int(round(dx * (53 - y) / 3.0))
 			if dd == 0:
 				continue

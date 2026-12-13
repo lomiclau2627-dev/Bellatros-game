@@ -63,6 +63,10 @@ def pose_nueva(hoja, spec, orient=None, arma=None):
     import poses as P
     b = spec.get('base', 98)
     dx = spec.get('inclinar', 0)
+    if spec.get('partes'):
+        import trasplante as T
+        c, puno, defi = T.pose_partes(hoja, spec)
+        return _registrar_pose(spec, {}, c, puno, defi)
     if spec.get('brazos'):
         br = spec['brazos']
         c, puno, info = P.pose_brazos(hoja, b, br['delante'], br['detras'], inclinar=dx)
@@ -193,7 +197,11 @@ def producir(rid, arma_id=None, salida_extra=None):
             capa[m] = est[m]
         # el puño tapa la empuñadura
         yy, xx = np.mgrid[0:H, 0:W]
-        if 'pose_def' in p and len(p['pose_def']['manos']) > 1:
+        if 'pose_def' in p and p['pose_def'].get('caja_manos'):
+            # pose por partes: las manos de Lomi van delante del mango en toda su caja
+            x0, y0, x1, y1 = p['pose_def']['caja_manos']
+            puno = (xx >= x0 + DESP[0]) & (xx <= x1 + DESP[0]) & (yy >= y0 + DESP[1]) & (yy <= y1 + DESP[1]) & (cuerpo[..., 3] > 0)
+        elif 'pose_def' in p and len(p['pose_def']['manos']) > 1:
             # dos manos: el puño cercano tapa el mango; el lejano queda detrás del mango
             mx, my = p['pose_def']['manos'][0]
             mx, my = mx + DESP[0], my + DESP[1]

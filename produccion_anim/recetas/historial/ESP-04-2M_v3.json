@@ -1,0 +1,128 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 3,
+ "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "id": "ESP-04-2M",
+ "base_id": "ESP-04",
+ "accion": "ataque_2",
+ "anim": "esp2m_corte_v",
+ "nombre": "Corte vertical a dos manos",
+ "bucle": false,
+ "estela_ancho": 0.95,
+ "estela_extra": 4.0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": "GUA-003",
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "guardia"
+  },
+  {
+   "f": 1,
+   "cuerpo": "ATQ-043",
+   "arma": {
+    "angulo": 80
+   },
+   "barrido_desde": {
+    "angulo": 35
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": "ATQ-044",
+   "arma": {
+    "angulo": 115
+   },
+   "nota": "por encima de la cabeza"
+  },
+  {
+   "f": 4,
+   "cuerpo": "ATQ-044",
+   "arma": {
+    "angulo": 122
+   },
+   "nota": "carga"
+  },
+  {
+   "f": 5,
+   "cuerpo": "ATQ-045",
+   "arma": {
+    "angulo": 40
+   },
+   "barrido_desde": {
+    "angulo": 120
+   },
+   "nota": "baja"
+  },
+  {
+   "f": 6,
+   "cuerpo": "ATQ-046",
+   "arma": {
+    "angulo": -10
+   },
+   "barrido_desde": {
+    "angulo": 40
+   },
+   "nota": "impacto: las manos bajan"
+  },
+  {
+   "f": 7,
+   "cuerpo": "ATQ-047",
+   "arma": {
+    "angulo": -15
+   },
+   "barrido_desde": {
+    "angulo": -10
+   },
+   "nota": "al suelo: manos a la altura de las rodillas"
+  },
+  {
+   "f": 9,
+   "cuerpo": "ATQ-047",
+   "arma": {
+    "angulo": -17
+   }
+  },
+  {
+   "f": 11,
+   "cuerpo": "REC-003",
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "recupera"
+  },
+  {
+   "f": 13,
+   "cuerpo": "GUA-003",
+   "arma": {
+    "angulo": 35
+   }
+  }
+ ],
+ "impacto": [
+  6,
+  7
+ ],
+ "cancelable_desde": 11,
+ "desplazamiento_real_px": {
+  "5": 2,
+  "6": 4
+ },
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 7,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "dano_mult": 1.4,
+ "empuje": 60
+}

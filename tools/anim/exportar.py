@@ -70,7 +70,9 @@ def exportar():
             hoja[(k // COLUMNAS) * CELDA:(k // COLUMNAS + 1) * CELDA, (k % COLUMNAS) * CELDA:(k % COLUMNAS + 1) * CELDA] = px
         Image.fromarray(hoja).save(os.path.join(DEST_PNG, 'cuerpo_armas.png'))
         cat['poses_nuevas'] = {'hoja': 'res://assets/sprites/armas/cuerpo_armas.png', 'columnas': COLUMNAS, 'primera': 1000,
-                               'poses': {str(i): {k: d[k] for k in ('base', 'borrar', 'inclinar')} for i, (d, _) in sorted(poses.items())}}
+                               'poses': {str(i): {k: d[k] for k in ('base', 'borrar', 'inclinar', 'tipo', 'arriba', 'piernas', 'cintura',
+                                                               'desfase', 'inclinar_desde') if k in d}
+                                         for i, (d, _) in sorted(poses.items())}}
     escribir_json(DEST_CAT, cat)
     registrar('exportar', animaciones=exportadas)
     print('exportadas:', ', '.join(exportadas) or 'ninguna')

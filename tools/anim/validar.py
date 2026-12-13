@@ -96,6 +96,18 @@ def validar_dir(gen):
         for k, (idx, d) in enumerate(sorted(meta['poses_nuevas'].items(), key=lambda kv: int(kv[0]))):
             c = tira[:, k * CELDA:(k + 1) * CELDA]
             nuevas[int(idx)] = c
+            if d.get('tipo') == 'partes':
+                # pose por partes de las celdas de Lomi: fuera de los brazos girados es su empalme píxel a píxel
+                import trasplante as T
+                m = ~T.mascara_brazos(d)
+                dif = int((c[m] != T.referencia_partes(hoja_o, d)[m]).any(-1).sum())
+                ok, det = validar_pose(c, [celda(hoja_o, i) for i in range(P.PRIMERA_CELDA, 117)])
+                colores_nuevos = len({tuple(v) for v in c[c[..., 3] > 0]} - {tuple(v) for i in (d['arriba'], d['piernas'])
+                                                                              for v in celda(hoja_o, i)[celda(hoja_o, i)[..., 3] > 0]})
+                if dif or not ok or colores_nuevos:
+                    errores_pose.append({'pose': int(idx), 'px_cambiados_fuera_de_los_brazos': dif, 'colores_nuevos': colores_nuevos,
+                                         'anatomia': det})
+                continue
             # fuera del brazo redibujado, la pose es la de Lomi píxel a píxel
             base = P.inclinar(celda(hoja_o, d['base']), d.get('inclinar', 0))
             m = np.ones((CELDA, CELDA), bool)
