@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 4,
+ "_version": 5,
  "_poses": "Método de Lomi (13/12): cada pose sale de partes de sus celdas (tronco y brazos de una, piernas de otra, unidas por la cintura); los brazos solo se giran desde el hombro con RotSprite. No se dibuja ningún brazo. Versión anterior en recetas/historial/ESP-04-2M_v3.json. Las piernas son siempre las de la celda 116 (como en el ejemplo de Lomi), así los pies no saltan.",
  "id": "ESP-04-2M",
  "base_id": "ESP-04",
@@ -328,12 +328,16 @@
       33,
       47
      ],
-     "grados": -10
+     "grados": -12
     },
-    "inclinar": 1
+    "inclinar": 2,
+    "ajuste": [
+     0,
+     1
+    ]
    },
    "arma": {
-    "angulo": -28
+    "angulo": -15
    },
    "barrido_desde": {
     "angulo": 30
@@ -403,15 +407,19 @@
       33,
       47
      ],
-     "grados": -16
+     "grados": -20
     },
-    "inclinar": 2
+    "inclinar": 3,
+    "ajuste": [
+     1,
+     2
+    ]
    },
    "arma": {
-    "angulo": -38
+    "angulo": -32
    },
    "barrido_desde": {
-    "angulo": -28
+    "angulo": -15
    },
    "nota": "al suelo: manos hacia las rodillas"
   },
@@ -478,12 +486,16 @@
       33,
       47
      ],
-     "grados": -16
+     "grados": -20
     },
-    "inclinar": 2
+    "inclinar": 3,
+    "ajuste": [
+     1,
+     2
+    ]
    },
    "arma": {
-    "angulo": -40
+    "angulo": -34
    }
   },
   {

@@ -192,7 +192,9 @@ def referencia_partes(hoja, d):
     from producir import celda
     A, B = celda(hoja, d['arriba']), celda(hoja, d['piernas'])
     ya, yb = d['cintura']
-    c = empalmar(A, B, (ya, cintura(A)[1]), (yb, cintura(B)[1]))
+    xa = cintura(A)[1]
+    # mismo desfase que la pose (incluye el «ajuste»)
+    c = empalmar(A, B, (ya, xa), (yb, xa + d['desfase'][0]), ajuste=(0, d['desfase'][1] - (yb - ya)))
     if d.get('inclinar'):
         c = P.inclinar(c, d['inclinar'], desde=d.get('inclinar_desde', 28))
     return c

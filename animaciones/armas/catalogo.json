@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-13T21:58:43Z",
+ "generado": "2026-12-13T22:06:23Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -401,11 +401,11 @@
     1086,
     1086,
     1081,
-    1082,
-    1083,
-    1083,
-    1083,
-    1083,
+    1088,
+    1089,
+    1089,
+    1089,
+    1089,
     1087,
     1087,
     1084
@@ -437,16 +437,16 @@
    },
    "hitbox": {
     "6": [
-     9,
-     -38,
-     36,
-     34
+     14,
+     -37,
+     32,
+     27
     ],
     "7": [
-     10,
-     -23,
+     11,
+     -18,
      32,
-     24
+     20
     ]
    },
    "efectos": [
@@ -1148,40 +1148,6 @@
     ],
     "inclinar_desde": 28
    },
-   "1082": {
-    "base": 113,
-    "borrar": [],
-    "inclinar": 1,
-    "tipo": "partes",
-    "arriba": 113,
-    "piernas": 116,
-    "cintura": [
-     53,
-     51
-    ],
-    "desfase": [
-     -1,
-     -2
-    ],
-    "inclinar_desde": 28
-   },
-   "1083": {
-    "base": 113,
-    "borrar": [],
-    "inclinar": 2,
-    "tipo": "partes",
-    "arriba": 113,
-    "piernas": 116,
-    "cintura": [
-     53,
-     51
-    ],
-    "desfase": [
-     -1,
-     -2
-    ],
-    "inclinar_desde": 28
-   },
    "1084": {
     "base": 116,
     "borrar": [],
@@ -1247,6 +1213,40 @@
     "desfase": [
      -1,
      -2
+    ],
+    "inclinar_desde": 28
+   },
+   "1088": {
+    "base": 113,
+    "borrar": [],
+    "inclinar": 2,
+    "tipo": "partes",
+    "arriba": 113,
+    "piernas": 116,
+    "cintura": [
+     53,
+     51
+    ],
+    "desfase": [
+     -1,
+     -1
+    ],
+    "inclinar_desde": 28
+   },
+   "1089": {
+    "base": 113,
+    "borrar": [],
+    "inclinar": 3,
+    "tipo": "partes",
+    "arriba": 113,
+    "piernas": 116,
+    "cintura": [
+     53,
+     51
+    ],
+    "desfase": [
+     0,
+     0
     ],
     "inclinar_desde": 28
    }
