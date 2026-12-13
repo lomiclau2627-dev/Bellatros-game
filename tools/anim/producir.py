@@ -187,7 +187,15 @@ def producir(rid, arma_id=None, salida_extra=None):
         g = (ag[0] + DESP[0], ag[1] + DESP[1])
         cuerpo = np.zeros((H, W, 4), np.uint8)
         cuerpo[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = c
-        capa = A.dibujar(arma, g, p['arma'], (H, W))
+        if arma.get('tipo') == 'arco' and p.get('tensa') and 'pose_def' in p and p['pose_def'].get('agarre2'):
+            t2 = p['pose_def']['agarre2']
+            capa = A.dibujar_arco(arma, g, p['arma'], (H, W), tiro=(t2[0] + DESP[0] + 0.5, t2[1] + DESP[1] + 0.5),
+                                  flecha=p.get('flecha', True))
+            # la cuerda tensada y la flecha pasan por detrás de la cabeza y del torso
+            _yy, _xx = np.mgrid[0:H, 0:W]
+            capa[(cuerpo[..., 3] > 0) & ((_xx - g[0]) ** 2 + (_yy - g[1]) ** 2 > 9)] = 0
+        else:
+            capa = A.dibujar(arma, g, p['arma'], (H, W))
         if p.get('estela_recta'):
             est = A.estela_recta(arma, g, p['arma'], p['estela_recta'], (H, W), ancho=r.get('estela_recta_ancho', 0))
             # la estela de la estocada sale de detrás del cuerpo: no lo tapa
@@ -201,7 +209,7 @@ def producir(rid, arma_id=None, salida_extra=None):
             capa[m] = est[m]
         yy, xx = np.mgrid[0:H, 0:W]
         g2 = None
-        if p.get('arma2') and 'pose_def' in p and p['pose_def'].get('agarre2'):
+        if p.get('arma2') and arma.get('tipo') != 'arco' and 'pose_def' in p and p['pose_def'].get('agarre2'):
             # segunda arma (dagas: una en cada mano). Va en la misma capa; si es «detras», solo se ve
             # donde no hay cuerpo, así queda detrás aunque la capa se pinte delante.
             a2 = p['pose_def']['agarre2']

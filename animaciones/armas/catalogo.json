@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-13T22:17:12Z",
+ "generado": "2026-12-13T22:20:29Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -64,9 +64,13 @@
     "dos_manos"
    ],
    "largo_max": {
-    "dos_manos": 30
+    "dos_manos": 40
    },
-   "acciones": {},
+   "acciones": {
+    "guardia": "ARC-01",
+    "ataque_1": "ARC-03",
+    "ataque_2": "ARC-04"
+   },
    "comparte_con": {}
   },
   "baston": {
@@ -103,6 +107,29 @@
   }
  },
  "armas": {
+  "arco": {
+   "nombre": "Arco corto",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "manos": [
+    "delantera",
+    "trasera"
+   ],
+   "alcance_px": 200,
+   "velocidad": 0.8,
+   "dano_base": 8,
+   "animaciones_compatibles": [
+    "ARC-01",
+    "ARC-03",
+    "ARC-04"
+   ],
+   "efectos": {
+    "impacto": "chispas_acero",
+    "estela": "barrido_acero",
+    "elemento": "trazo del elemento activo si hay arma conjurada"
+   },
+   "asimetrica": true
+  },
   "daga": {
    "nombre": "Daga",
    "familia": "dagas",
@@ -203,6 +230,194 @@
   }
  },
  "animaciones": {
+  "arc_guardia": {
+   "id": "ARC-01",
+   "nombre": "Guardia con arco",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1103,
+    1103,
+    1103,
+    1103,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": false,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "arco": "res://assets/sprites/armas/arc_guardia__arco.png"
+   }
+  },
+  "arc_disparo": {
+   "id": "ARC-03",
+   "nombre": "Tensar y disparar",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1120,
+    1120,
+    1121,
+    1121,
+    1121,
+    1122,
+    1122,
+    1123,
+    1123,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    7
+   ],
+   "cancelable_desde": 9,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "7": [
+     13,
+     -38,
+     8,
+     27
+    ]
+   },
+   "efectos": [
+    {
+     "f": 7,
+     "tipo": "flecha"
+    }
+   ],
+   "empuje": 30,
+   "dano_mult": 1.0,
+   "volteable": false,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "arco": "res://assets/sprites/armas/arc_disparo__arco.png"
+   }
+  },
+  "arc_disparo_rapido": {
+   "id": "ARC-04",
+   "nombre": "Disparo rápido",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "accion": "ataque_2",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1124,
+    1124,
+    1125,
+    1125,
+    1125,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    4
+   ],
+   "cancelable_desde": 6,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "4": [
+     13,
+     -39,
+     8,
+     27
+    ]
+   },
+   "efectos": [
+    {
+     "f": 4,
+     "tipo": "flecha"
+    }
+   ],
+   "empuje": 20,
+   "dano_mult": 0.7,
+   "volteable": false,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "arco": "res://assets/sprites/armas/arc_disparo_rapido__arco.png"
+   }
+  },
   "dag_guardia": {
    "id": "DAG-01",
    "nombre": "Guardia con dagas",
@@ -2085,6 +2300,108 @@
     "desfase": [
      6,
      2
+    ],
+    "inclinar_desde": 28
+   },
+   "1120": {
+    "base": 87,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 87,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     6,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1121": {
+    "base": 60,
+    "borrar": [],
+    "inclinar": -1,
+    "tipo": "partes",
+    "arriba": 60,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     2,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1122": {
+    "base": 60,
+    "borrar": [],
+    "inclinar": 1,
+    "tipo": "partes",
+    "arriba": 60,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     2,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1123": {
+    "base": 60,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 60,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     2,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1124": {
+    "base": 107,
+    "borrar": [],
+    "inclinar": 1,
+    "tipo": "partes",
+    "arriba": 107,
+    "piernas": 98,
+    "cintura": [
+     48,
+     51
+    ],
+    "desfase": [
+     2,
+     3
+    ],
+    "inclinar_desde": 28
+   },
+   "1125": {
+    "base": 107,
+    "borrar": [],
+    "inclinar": 2,
+    "tipo": "partes",
+    "arriba": 107,
+    "piernas": 98,
+    "cintura": [
+     48,
+     51
+    ],
+    "desfase": [
+     2,
+     3
     ],
     "inclinar_desde": 28
    }

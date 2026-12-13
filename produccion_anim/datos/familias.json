@@ -113,10 +113,29 @@
    "dos_manos"
   ],
   "largo_max": {
-   "dos_manos": 30
+   "dos_manos": 40
   },
   "asimetrica": true,
-  "animaciones": {}
+  "animaciones": {
+   "ARC-01": {
+    "id": "arc_guardia",
+    "nombre": "Guardia con arco",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "ARC-03": {
+    "id": "arc_disparo",
+    "nombre": "Tensar y disparar",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "ARC-04": {
+    "id": "arc_disparo_rapido",
+    "nombre": "Disparo rápido",
+    "accion": "ataque_2",
+    "bucle": false
+   }
+  }
  },
  "baston": {
   "nombre": "Bastones",

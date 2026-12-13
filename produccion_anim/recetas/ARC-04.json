@@ -1,0 +1,110 @@
+{
+ "familia": "arco",
+ "empunadura": "dos_manos",
+ "arma_piloto": "arco",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; la cuerda llega a su puño de atrás.",
+ "id": "ARC-04",
+ "base_id": "ARC-04",
+ "anim": "arc_disparo_rapido",
+ "nombre": "Disparo rápido",
+ "accion": "ataque_2",
+ "bucle": false,
+ "impacto": [
+  4
+ ],
+ "cancelable_desde": 6,
+ "efectos": [
+  {
+   "f": 4,
+   "tipo": "flecha"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0.7,
+ "empuje": 20,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 10
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "angulo": 0
+   },
+   "tensa": true,
+   "nota": "tensa corto a la altura del pecho (tronco 107)"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "angulo": 2
+   },
+   "nota": "suelta"
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 10
+   }
+  }
+ ]
+}

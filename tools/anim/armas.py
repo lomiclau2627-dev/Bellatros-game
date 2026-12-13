@@ -127,6 +127,8 @@ def colores_arma(arma):
 
 
 def largo_total(arma):
+    if arma.get('tipo') == 'arco':
+        return arma['dimensiones_px']['radio'] + 6
     if 'sprite' in arma:
         a, (gx, gy) = _sprite(arma)
         return a.shape[1] + 2
@@ -134,8 +136,50 @@ def largo_total(arma):
     return d['hoja_largo'] + d['guarda_grueso'] + d['mango_largo'] + d['pomo'] + 3
 
 
+def dibujar_arco(arma, agarre, orient, tam, tiro=None, flecha=False):
+    """Arco: dos palas curvas que nacen del puño y se van hacia atrás; la cuerda va de punta a punta o, al tensar,
+    hasta «tiro» (la mano de atrás). flecha=True añade la flecha montada en la cuerda."""
+    from PIL import Image, ImageDraw
+    H, W = tam
+    (ax, ay), _ = direccion(orient)
+    px, py = -ay, ax
+    d = arma['dimensiones_px']
+    R, B = d['radio'], d['curva']
+    cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
+    gx, gy = agarre[0] + 0.5, agarre[1] + 0.5
+    pts = []
+    for i in range(-10, 11):
+        t = i / 10.0
+        u, v = -B * t * t, R * t
+        pts.append((gx + u * ax + v * px, gy + u * ay + v * py))
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.line(pts, fill=tuple(cols['mango_luz']) + (255,), width=2)
+    out = contornear(np.array(im), cols['contorno'])
+    im2 = Image.fromarray(out)
+    dr = ImageDraw.Draw(im2)
+    a, b = pts[0], pts[-1]
+    cuerda = [a, tuple(tiro), b] if tiro is not None else [a, b]
+    # la cuerda: 1 px, color de sombra del mango
+    capa_c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(capa_c).line(cuerda, fill=tuple(cols['mango_sombra']) + (255,), width=1)
+    if flecha and tiro is not None:
+        fx, fy = tiro
+        ex, ey = gx + ax * 6, gy + ay * 6
+        ImageDraw.Draw(capa_c).line([(fx, fy), (ex, ey)], fill=tuple(cols['mango_luz']) + (255,), width=1)
+        ImageDraw.Draw(capa_c).polygon([(ex + ax * 3, ey + ay * 3), (ex + px * 1.5, ey + py * 1.5), (ex - px * 1.5, ey - py * 1.5)],
+                                       fill=tuple(cols['hoja_luz']) + (255,))
+    cc = np.array(capa_c)
+    o = np.array(im2)
+    m = (cc[..., 3] > 0) & (o[..., 3] == 0)
+    o[m] = cc[m]
+    return o
+
+
 def dibujar(arma, agarre, orient, tam):
     """Capa RGBA (alto, ancho) con el arma; agarre = (x, y) en píxeles de la capa."""
+    if arma.get('tipo') == 'arco':
+        return dibujar_arco(arma, agarre, orient, tam)
     if 'sprite' in arma:
         return dibujar_sprite(arma, agarre, orient, tam)
     H, W = tam
