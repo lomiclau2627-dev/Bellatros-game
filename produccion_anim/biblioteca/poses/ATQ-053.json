@@ -1,0 +1,92 @@
+{
+ "id": "ATQ-053",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Dagas: corte cruzado ante el pecho",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    47,
+    47
+   ],
+   [
+    40,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    41,
+    51
+   ],
+   [
+    53,
+    44
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-053/v1.png",
+   "sha256": "e7cf18311c4629ce4c76fcc8754f90aab8ef89b58cab37cbb612c4a6e8e55750",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "inclinar": 1,
+    "brazos": {
+     "delante": {
+      "puno": [
+       40,
+       51
+      ],
+      "codo": [
+       47,
+       47
+      ]
+     },
+     "detras": {
+      "puno": [
+       52,
+       44
+      ],
+      "codo": [
+       40,
+       47
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1065
+  }
+ ]
+}

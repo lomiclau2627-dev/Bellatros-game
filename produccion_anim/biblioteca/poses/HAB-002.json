@@ -1,0 +1,42 @@
+{
+ "id": "HAB-002",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 76 de tu hoja; la usan: tec_embestida",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 76
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "ATQ-001"
+ ],
+ "posteriores": [
+  "ATQ-005"
+ ],
+ "usada_en": [
+  "héroe: tec_embestida"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-002/v1.png",
+   "sha256": "c9bf5d8e4b5583a6a392eb120bf46c758f92fa4fd3f463cbbd10dc5e11c7f610",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 76,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 76
+  }
+ ]
+}

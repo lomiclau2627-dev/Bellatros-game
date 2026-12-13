@@ -1,0 +1,36 @@
+{
+ "id": "HAB-015",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 111 de tu hoja (aún sin animación)",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 111
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-015/v1.png",
+   "sha256": "006a783e27972b2883d13ae1e040df4e8e12e131e45228033ccf844a49c77c50",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 111,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 111
+  }
+ ]
+}

@@ -63,3 +63,19 @@ archivo (espada, hacha, lanza, arco, bastón...) o de la forma.
   con fotogramas y etiquetas para abrirla o retocarla. No hace falta para producir.
 - **Gemini** (Google AI Studio): `GEMINI_API_KEY`; ~0,034 $ por imagen 1K en los modelos de imagen más baratos.
   Su salida se trata como boceto: se normaliza a la escala, paleta, contorno y apoyo del personaje y se valida.
+
+## Biblioteca maestra de poses (13/12)
+
+Todo en `produccion_anim/biblioteca/`: una ficha por pose (`poses/<ID>.json`) con sus versiones (`poses/<ID>/vN.png`), el índice `biblioteca.json` y `fijadas.json` (la versión de cada pose que usa cada animación aprobada).
+
+- Categorías: GUA guardia, MOV movimiento, ATQ ataques, DEF defensa, SAL saltos, DAN daño, REC recuperación, HAB habilidades.
+- Tipos: `original` (celda de tu hoja, filas 5+, sin tocar) y `derivada` (brazos redibujados sobre la guardia 98; guarda su construcción).
+- Las recetas nombran la pose por ID (`"cuerpo": "GUA-003"`); producir.py la resuelve con `biblioteca.resolver_receta`. Una animación aprobada usa siempre la versión fijada, aunque la pose tenga versiones nuevas.
+- Para entrar, una pose pasa: anatomía y paleta, cuerpo intacto fuera de lo redibujado, brazos que nacen del hombro y que no sea un duplicado.
+
+```
+python3 tools/anim/biblioteca.py listar
+python3 tools/anim/biblioteca.py hoja --cat HAB --estado borrador
+python3 tools/anim/biblioteca.py aprobar HAB-021
+python3 tools/anim/lote_poses_nuevas.py          # lote 1 de poses nuevas (borrador)
+```

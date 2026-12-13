@@ -1,0 +1,86 @@
+{
+ "id": "ATQ-045",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Baja",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 5,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    49,
+    46
+   ],
+   [
+    38,
+    45
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    39
+   ],
+   [
+    44,
+    41
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-044"
+ ],
+ "posteriores": [
+  "ATQ-046"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-045/v1.png",
+   "sha256": "eb9220a91c6619c44e3f83d625bddeba36042a92b1782ab4f9eb727c10ea3801",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     40
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 40
+   },
+   "indice_godot": 1024
+  }
+ ]
+}

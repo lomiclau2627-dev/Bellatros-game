@@ -1,0 +1,86 @@
+{
+ "id": "GUA-004",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Respira: baja un poco",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-01-2M",
+  "fotograma": 4,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    39,
+    49
+   ],
+   [
+    35,
+    50
+   ]
+  ],
+  "manos": [
+   [
+    46,
+    47
+   ],
+   [
+    42,
+    49
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-003"
+ ],
+ "posteriores": [
+  "GUA-003"
+ ],
+ "usada_en": [
+  "ESP-01-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-004/v1.png",
+   "sha256": "5d016dfcad296320fd21c0e7b328e00a6952e3735d3f3d06dd4b363e2693513c",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     48
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 31
+   },
+   "indice_godot": 1008
+  }
+ ]
+}

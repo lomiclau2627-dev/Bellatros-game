@@ -209,3 +209,33 @@ def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_ab
             info['mano'][0] += inclinar
             info['mano_tras'][0] += inclinar
     return c, (int(round(ag[0])), int(round(ag[1]))), info
+
+
+def pose_brazos(hoja, base, delante, detras, inclinar=0):
+    """Pose con los dos brazos libres (dagas, escudo, magia...): cada brazo con su codo y su puño.
+    delante/detras = {'puno': (x, y), 'codo': (x, y)} o {'puno': (x, y), 'codo_abajo': bool} (codo por IK).
+    El brazo de atrás nace del hombro de atrás: si va hacia delante cruza el pecho (como en la celda 116 de
+    Lomi); si va hacia atrás sale por la espalda. Mismo grosor y tonos que los brazos de la hoja.
+    Devuelve (celda, puño delantero, info)."""
+    d = BASES[base]
+    b = base_sin_brazo(hoja, base, dos_manos=True)
+    st = d['hombro_tras']
+
+    def brazo(c, hombro, sp, **kw):
+        puno = tuple(sp['puno'])
+        if 'codo' in sp:
+            codo, mano = tuple(sp['codo']), puno
+        else:
+            codo, mano = codo_ik(hombro, puno, sp.get('codo_abajo', True))
+        c, _ = dibujar_brazo(c, codo, mano, hombro=hombro, **kw)
+        return c, list(codo), list(mano)
+
+    c, codo_t, mano_t = brazo(b, st, detras, r_brazo=1.55, r_antebrazo=1.3)
+    c, codo_d, mano_d = brazo(c, d['hombro'], delante)
+    info = {'hombro_tras': list(st), 'codo': codo_d, 'mano': mano_d, 'codo_tras': codo_t, 'mano_tras': mano_t}
+    if inclinar:
+        c = inclinar_f(c, inclinar)
+        for k in ('mano', 'mano_tras'):
+            if info[k][1] <= 52:
+                info[k] = [info[k][0] + inclinar, info[k][1]]
+    return c, tuple(info['mano']), info

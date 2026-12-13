@@ -1,0 +1,77 @@
+{
+ "id": "ATQ-040",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Tajo: la hoja viene hacia la cámara",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 6,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    49,
+    41
+   ]
+  ],
+  "manos": [
+   [
+    53,
+    39
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-039"
+ ],
+ "posteriores": [
+  "ATQ-041"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-040/v1.png",
+   "sha256": "ee5784a96273aeb50e9b96b045f278645a99b6663a452f0ee8c6ef33171fc0ad",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     49,
+     41
+    ],
+    "puno": [
+     53,
+     39
+    ]
+   },
+   "orient_muestra": {
+    "plano": 88
+   },
+   "indice_godot": 1003
+  }
+ ]
+}

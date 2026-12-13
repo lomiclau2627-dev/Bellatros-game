@@ -1,0 +1,86 @@
+{
+ "id": "ATQ-031",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Sube la espada",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03-2M",
+  "fotograma": 1,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    36,
+    44
+   ],
+   [
+    36,
+    45
+   ]
+  ],
+  "manos": [
+   [
+    43,
+    44
+   ],
+   [
+    41,
+    40
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-003"
+ ],
+ "posteriores": [
+  "ATQ-032"
+ ],
+ "usada_en": [
+  "ESP-03-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-031/v1.png",
+   "sha256": "7960d051ad8ae25ab99637ab3f6ce788a93aaf1b10b269cf76515fb7631104f4",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     42,
+     42
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 110
+   },
+   "indice_godot": 1009
+  }
+ ]
+}

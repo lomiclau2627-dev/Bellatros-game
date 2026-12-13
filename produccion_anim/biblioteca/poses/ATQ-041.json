@@ -1,0 +1,78 @@
+{
+ "id": "ATQ-041",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Impacto: brazo extendido",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 7,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    49,
+    42
+   ]
+  ],
+  "manos": [
+   [
+    57,
+    41
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-040"
+ ],
+ "posteriores": [
+  "ATQ-042"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-041/v1.png",
+   "sha256": "2aca25429731802ad40f77e3ce754f5faefc915397ecb9df7dcb3e23e4a2defc",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     49,
+     42
+    ],
+    "puno": [
+     56,
+     41
+    ],
+    "inclinar": 1
+   },
+   "orient_muestra": {
+    "plano": 8
+   },
+   "indice_godot": 1004
+  }
+ ]
+}

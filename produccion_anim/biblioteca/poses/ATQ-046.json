@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-046",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Impacto: las manos bajan",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 6,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    42,
+    50
+   ],
+   [
+    38,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    51,
+    48
+   ],
+   [
+    47,
+    48
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-045"
+ ],
+ "posteriores": [
+  "ATQ-047"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-046/v1.png",
+   "sha256": "7ab7a15c5a4d9ee6a7833782c4721092ba3bbd7bd8417cb8900db86e79f31b0d",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     47,
+     48
+    ],
+    "inclinar": 2
+   },
+   "orient_muestra": {
+    "angulo": -10
+   },
+   "indice_godot": 1038
+  }
+ ]
+}

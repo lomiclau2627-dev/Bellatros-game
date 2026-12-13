@@ -1,0 +1,77 @@
+{
+ "id": "ATQ-037",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Preparación: lleva la espada al pecho",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 1,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    46,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    47,
+    43
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-002"
+ ],
+ "posteriores": [
+  "ATQ-038"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-037/v1.png",
+   "sha256": "c7b9ab96f2b033251042d51902188d603913bf57a803cd49828f58cbfb43323d",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     46,
+     48
+    ],
+    "puno": [
+     47,
+     43
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 128
+   },
+   "indice_godot": 1000
+  }
+ ]
+}

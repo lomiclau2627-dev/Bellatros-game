@@ -1,0 +1,91 @@
+{
+ "id": "ATQ-056",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Arco: tensa la cuerda hasta la cara",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    50,
+    42
+   ],
+   [
+    30,
+    41
+   ]
+  ],
+  "manos": [
+   [
+    56,
+    42
+   ],
+   [
+    38,
+    41
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-056/v1.png",
+   "sha256": "cbb4101a4a8296c7518cdd6429cdcf7fb1a5ef3ed4546999ecc6eadcab18ecda",
+   "fecha": "2026-12-13T21:07:18Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       56,
+       42
+      ],
+      "codo": [
+       50,
+       42
+      ]
+     },
+     "detras": {
+      "puno": [
+       38,
+       41
+      ],
+      "codo": [
+       30,
+       41
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1069
+  }
+ ]
+}

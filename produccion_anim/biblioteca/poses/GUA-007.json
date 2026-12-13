@@ -1,0 +1,77 @@
+{
+ "id": "GUA-007",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Lanza: guardia, punta al frente",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    41,
+    50
+   ],
+   [
+    33,
+    52
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    48
+   ],
+   [
+    40,
+    50
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-007/v1.png",
+   "sha256": "03563fb71114bf085cd59a25e3127b6b9851029f572ebf9c1727919a99064251",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     49
+    ],
+    "sep": 8
+   },
+   "orient_muestra": {
+    "angulo": 12
+   },
+   "indice_godot": 1067
+  }
+ ]
+}

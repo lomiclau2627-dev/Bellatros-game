@@ -14,28 +14,14 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    }
   },
   {
    "f": 2,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     46,
-     44
-    ]
-   },
+   "cuerpo": "DEF-001",
    "arma": {
     "angulo": 95
    },
@@ -46,14 +32,7 @@
   },
   {
    "f": 7,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     46,
-     44
-    ]
-   },
+   "cuerpo": "DEF-001",
    "arma": {
     "angulo": 95
    },
@@ -61,28 +40,14 @@
   },
   {
    "f": 8,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     45,
-     45
-    ]
-   },
+   "cuerpo": "DEF-002",
    "arma": {
     "angulo": 70
    }
   },
   {
    "f": 10,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    }

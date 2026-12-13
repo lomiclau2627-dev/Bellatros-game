@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-035",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Impacto: brazos extendidos",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03-2M",
+  "fotograma": 7,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    45,
+    50
+   ],
+   [
+    38,
+    46
+   ]
+  ],
+  "manos": [
+   [
+    50,
+    44
+   ],
+   [
+    46,
+    44
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-034"
+ ],
+ "posteriores": [
+  "ATQ-036"
+ ],
+ "usada_en": [
+  "ESP-03-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-035/v1.png",
+   "sha256": "3eea92a826e4bf66696d9c2bb97daa9737704a29aa0262455c59eb47b54cea3a",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     47,
+     44
+    ],
+    "inclinar": 1
+   },
+   "orient_muestra": {
+    "plano": 0
+   },
+   "indice_godot": 1014
+  }
+ ]
+}

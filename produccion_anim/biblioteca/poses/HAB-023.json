@@ -1,0 +1,92 @@
+{
+ "id": "HAB-023",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Magia: lanza con las dos manos al frente",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    50,
+    44
+   ],
+   [
+    41,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    58,
+    43
+   ],
+   [
+    56,
+    46
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-023/v1.png",
+   "sha256": "3087dbaba52390b6ae9ab99cc546967228b214af494d9d2e632947dbb158dde7",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "inclinar": 2,
+    "brazos": {
+     "delante": {
+      "puno": [
+       56,
+       43
+      ],
+      "codo": [
+       50,
+       44
+      ]
+     },
+     "detras": {
+      "puno": [
+       54,
+       46
+      ],
+      "codo": [
+       41,
+       48
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1056
+  }
+ ]
+}

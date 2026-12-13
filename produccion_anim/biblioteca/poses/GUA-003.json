@@ -1,0 +1,97 @@
+{
+ "id": "GUA-003",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Guardia: espada al frente, las dos manos en el mango",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-01-2M",
+  "fotograma": 0,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    40,
+    49
+   ],
+   [
+    35,
+    49
+   ]
+  ],
+  "manos": [
+   [
+    46,
+    46
+   ],
+   [
+    42,
+    48
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-004",
+  "REC-001",
+  "REC-003",
+  "DEF-002"
+ ],
+ "posteriores": [
+  "GUA-004",
+  "ATQ-031",
+  "ATQ-043",
+  "ATQ-048",
+  "DEF-001"
+ ],
+ "usada_en": [
+  "ESP-01-2M",
+  "ESP-03-2M",
+  "ESP-04-2M",
+  "ESP-05-2M",
+  "ESP-06-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-003/v1.png",
+   "sha256": "3ef355bc5b2930d8cbc0ae32d9824e4bb8cdc946305c9fbd3acaff9020b6128e",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 35
+   },
+   "indice_godot": 1007
+  }
+ ]
+}

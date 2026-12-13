@@ -115,3 +115,238 @@
 {"t": "2026-12-13T20:32:28Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T20:32:29Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T20:35:27Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:05:18Z", "evento": "producir", "id": "ESP-03", "arma": "espada_corta", "fotogramas": 16, "metodos": ["B adaptar", "B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:18Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:20Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:21Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:24Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:25Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-001", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-002", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-003", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-004", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-005", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-006", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-007", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-008", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-009", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "MOV-010", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-001", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-001", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-002", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-003", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-004", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-005", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-006", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-007", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-008", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-009", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-010", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-011", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-012", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-013", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-014", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-015", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-016", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-017", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-002", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-018", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-019", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-020", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-021", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-003", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-004", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-005", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-006", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-007", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "GUA-001", "tipo": "original", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-022", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-008", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-023", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-009", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "SAL-001", "tipo": "original", "categoria": "SAL"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-010", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "SAL-002", "tipo": "original", "categoria": "SAL"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "DAN-001", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "DAN-002", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "DAN-003", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "DAN-004", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "GUA-002", "tipo": "original", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-024", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-025", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-026", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-027", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-028", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-011", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-029", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-030", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-012", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-013", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-014", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-015", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-016", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-017", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-018", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-019", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-020", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "HAB-021", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "GUA-003", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "GUA-004", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-031", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-032", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-033", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-034", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-035", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-036", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "REC-001", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:29Z", "evento": "biblioteca_alta", "id": "ATQ-037", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-038", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-039", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-040", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-041", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-042", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "REC-002", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-043", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-044", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-045", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-046", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-047", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "REC-003", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-048", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-049", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-050", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "ATQ-051", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "DEF-001", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:05:30Z", "evento": "biblioteca_alta", "id": "DEF-002", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-001", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-002", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-003", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-004", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-005", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-006", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-007", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-008", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-009", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "MOV-010", "tipo": "original", "categoria": "MOV"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-001", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-001", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-002", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-003", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-004", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-005", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-006", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-007", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-008", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-009", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-010", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-011", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-012", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-013", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-014", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-015", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-016", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-017", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-002", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-018", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-019", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-020", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-021", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-003", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-004", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-005", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-006", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-007", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "GUA-001", "tipo": "original", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-022", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-008", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-023", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-009", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "SAL-001", "tipo": "original", "categoria": "SAL"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "SAL-002", "tipo": "original", "categoria": "SAL"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "SAL-003", "tipo": "original", "categoria": "SAL"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "DAN-001", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "DAN-002", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "DAN-003", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "DAN-004", "tipo": "original", "categoria": "DAN"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "GUA-002", "tipo": "original", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-024", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-025", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-026", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-027", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-028", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-010", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-029", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "ATQ-030", "tipo": "original", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-011", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-012", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-013", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-014", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-015", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-016", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-017", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-018", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-019", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "HAB-020", "tipo": "original", "categoria": "HAB"}
+{"t": "2026-12-13T21:05:43Z", "evento": "biblioteca_alta", "id": "GUA-003", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "GUA-004", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-031", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-032", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-033", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-034", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-035", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-036", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "REC-001", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-037", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-038", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-039", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-040", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-041", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-042", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "REC-002", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-043", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-044", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-045", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-046", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-047", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "REC-003", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-048", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-049", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-050", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "ATQ-051", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "DEF-001", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:05:44Z", "evento": "biblioteca_alta", "id": "DEF-002", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:05:46Z", "evento": "producir", "id": "ESP-03", "arma": "espada_corta", "fotogramas": 16, "metodos": ["B adaptar", "B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:46Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:48Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:49Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:52Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:53Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T21:05:57Z", "evento": "validar", "id": "ESP-03", "arma": "espada_corta", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:05:57Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:05:58Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:05:59Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:05:59Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:05:59Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T21:07:16Z", "evento": "biblioteca_alta", "id": "HAB-021", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:16Z", "evento": "biblioteca_alta", "id": "HAB-022", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "HAB-023", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "HAB-024", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "HAB-025", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "HAB-026", "tipo": "derivada", "categoria": "HAB"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "DEF-003", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "DEF-004", "tipo": "derivada", "categoria": "DEF"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "GUA-005", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "ATQ-052", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "GUA-006", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "ATQ-053", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "ATQ-054", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:07:17Z", "evento": "biblioteca_alta", "id": "GUA-007", "tipo": "derivada", "categoria": "GUA"}
+{"t": "2026-12-13T21:07:18Z", "evento": "biblioteca_alta", "id": "ATQ-055", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:07:18Z", "evento": "biblioteca_alta", "id": "ATQ-056", "tipo": "derivada", "categoria": "ATQ"}
+{"t": "2026-12-13T21:07:18Z", "evento": "biblioteca_alta", "id": "REC-004", "tipo": "derivada", "categoria": "REC"}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T21:08:04Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}

@@ -1,0 +1,77 @@
+{
+ "id": "REC-002",
+ "categoria": "REC",
+ "categoria_nombre": "Recuperación",
+ "descripcion": "Recuperación",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 13,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    46,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    43
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-042"
+ ],
+ "posteriores": [
+  "GUA-002"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/REC-002/v1.png",
+   "sha256": "75dff03f1ccfdd8edefa71e26750f19d33334a63f387e17d6829d44710628d27",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     46,
+     48
+    ],
+    "puno": [
+     48,
+     43
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 72
+   },
+   "indice_godot": 1006
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Informe de validación — ESP-01-2M (mandoble)
 
-Fecha: 2026-12-13T20:32:26Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T21:05:57Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|

@@ -11,7 +11,7 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": 98,
+   "cuerpo": "GUA-002",
    "agarre": {
     "zona": [
      45,
@@ -31,17 +31,7 @@
   },
   {
    "f": 1,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     46,
-     48
-    ],
-    "puno": [
-     47,
-     43
-    ]
-   },
+   "cuerpo": "ATQ-037",
    "arma": {
     "angulo": 128
    },
@@ -52,18 +42,7 @@
   },
   {
    "f": 2,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     42,
-     48
-    ],
-    "puno": [
-     36,
-     44
-    ],
-    "inclinar": -1
-   },
+   "cuerpo": "ATQ-038",
    "arma": {
     "plano": 150
    },
@@ -71,18 +50,7 @@
   },
   {
    "f": 3,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     40,
-     47
-    ],
-    "puno": [
-     31,
-     43
-    ],
-    "inclinar": -1
-   },
+   "cuerpo": "ATQ-039",
    "arma": {
     "plano": 170
    },
@@ -90,18 +58,7 @@
   },
   {
    "f": 5,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     40,
-     47
-    ],
-    "puno": [
-     31,
-     43
-    ],
-    "inclinar": -1
-   },
+   "cuerpo": "ATQ-039",
    "arma": {
     "plano": 178
    },
@@ -109,17 +66,7 @@
   },
   {
    "f": 6,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     41
-    ],
-    "puno": [
-     53,
-     39
-    ]
-   },
+   "cuerpo": "ATQ-040",
    "arma": {
     "plano": 88
    },
@@ -130,18 +77,7 @@
   },
   {
    "f": 7,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     42
-    ],
-    "puno": [
-     56,
-     41
-    ],
-    "inclinar": 1
-   },
+   "cuerpo": "ATQ-041",
    "arma": {
     "plano": 8
    },
@@ -152,18 +88,7 @@
   },
   {
    "f": 8,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     42
-    ],
-    "puno": [
-     56,
-     41
-    ],
-    "inclinar": 1
-   },
+   "cuerpo": "ATQ-041",
    "arma": {
     "plano": -6
    },
@@ -173,35 +98,14 @@
   },
   {
    "f": 9,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     42
-    ],
-    "puno": [
-     56,
-     41
-    ],
-    "inclinar": 1
-   },
+   "cuerpo": "ATQ-041",
    "arma": {
     "plano": -16
    }
   },
   {
    "f": 10,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     47
-    ],
-    "puno": [
-     55,
-     49
-    ]
-   },
+   "cuerpo": "ATQ-042",
    "arma": {
     "plano": -42
    },
@@ -212,34 +116,14 @@
   },
   {
    "f": 12,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     49,
-     47
-    ],
-    "puno": [
-     55,
-     49
-    ]
-   },
+   "cuerpo": "ATQ-042",
    "arma": {
     "plano": -58
    }
   },
   {
    "f": 13,
-   "cuerpo": {
-    "base": 98,
-    "codo": [
-     46,
-     48
-    ],
-    "puno": [
-     48,
-     43
-    ]
-   },
+   "cuerpo": "REC-002",
    "arma": {
     "angulo": 72
    },
@@ -247,7 +131,7 @@
   },
   {
    "f": 15,
-   "cuerpo": 98,
+   "cuerpo": "GUA-002",
    "agarre": {
     "zona": [
      45,

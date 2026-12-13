@@ -1,0 +1,87 @@
+{
+ "id": "REC-003",
+ "categoria": "REC",
+ "categoria_nombre": "Recuperación",
+ "descripcion": "Recupera",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 11,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    40,
+    50
+   ],
+   [
+    36,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    47
+   ],
+   [
+    44,
+    47
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-047"
+ ],
+ "posteriores": [
+  "GUA-003"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/REC-003/v1.png",
+   "sha256": "1b3d04c8da51737afd4eb97971484fc11f3661f13bdccab5aa47afe8b42f8d36",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     45,
+     47
+    ],
+    "inclinar": 1
+   },
+   "orient_muestra": {
+    "angulo": 10
+   },
+   "indice_godot": 1028
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "ATQ-043",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Corte vertical a dos manos, fotograma 1",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 1,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    50,
+    42
+   ],
+   [
+    38,
+    46
+   ]
+  ],
+  "manos": [
+   [
+    44,
+    38
+   ],
+   [
+    44,
+    42
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-003"
+ ],
+ "posteriores": [
+  "ATQ-044"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-043/v1.png",
+   "sha256": "51adf0cec53adb54fd05cc03dc32b7b65fae749b0e8a8a7413cd26fe84b6dd4c",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     40
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 80
+   },
+   "indice_godot": 1021
+  }
+ ]
+}

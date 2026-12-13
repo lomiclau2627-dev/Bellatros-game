@@ -1,0 +1,42 @@
+{
+ "id": "HAB-008",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 88 de tu hoja; la usan: tecnica_abajo",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 88
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "HAB-005"
+ ],
+ "posteriores": [
+  "ATQ-028"
+ ],
+ "usada_en": [
+  "héroe: tecnica_abajo"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-008/v1.png",
+   "sha256": "b6d8ff46eee411ee43f3025a934767f28c9db13bd69c3f0c7f18e2d549d3b96b",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 88,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 88
+  }
+ ]
+}

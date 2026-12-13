@@ -14,14 +14,7 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    },
@@ -29,15 +22,7 @@
   },
   {
    "f": 2,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     31,
-     49
-    ],
-    "inclinar": -3
-   },
+   "cuerpo": "ATQ-048",
    "arma": {
     "angulo": 0
    },
@@ -46,15 +31,7 @@
   },
   {
    "f": 4,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     30,
-     49
-    ],
-    "inclinar": -3
-   },
+   "cuerpo": "ATQ-049",
    "arma": {
     "angulo": 0
    },
@@ -63,14 +40,7 @@
   },
   {
    "f": 5,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     42,
-     46
-    ]
-   },
+   "cuerpo": "ATQ-050",
    "arma": {
     "angulo": 0
    },
@@ -79,15 +49,7 @@
   },
   {
    "f": 6,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     49,
-     44
-    ],
-    "inclinar": 5
-   },
+   "cuerpo": "ATQ-051",
    "arma": {
     "angulo": 0
    },
@@ -96,15 +58,7 @@
   },
   {
    "f": 7,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     49,
-     44
-    ],
-    "inclinar": 5
-   },
+   "cuerpo": "ATQ-051",
    "arma": {
     "angulo": 0
    },
@@ -112,29 +66,14 @@
   },
   {
    "f": 9,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     49,
-     44
-    ],
-    "inclinar": 5
-   },
+   "cuerpo": "ATQ-051",
    "arma": {
     "angulo": 0
    }
   },
   {
    "f": 10,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     45,
-     46
-    ]
-   },
+   "cuerpo": "REC-001",
    "arma": {
     "angulo": 15
    },
@@ -142,14 +81,7 @@
   },
   {
    "f": 12,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    }

@@ -1,0 +1,40 @@
+{
+ "id": "ATQ-014",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Celda 72 de tu hoja; la usan: golpe2_2",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 72
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [
+  "ATQ-013"
+ ],
+ "usada_en": [
+  "héroe: golpe2_2"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-014/v1.png",
+   "sha256": "897063f340cc11222407a97437ecc45b529ab4c39243bd0bb5446f050d2d4693",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 72,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 72
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "MOV-001",
+ "categoria": "MOV",
+ "categoria_nombre": "Movimiento",
+ "descripcion": "Celda 48 de tu hoja; la usan: caminar",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 48
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [
+  "MOV-002"
+ ],
+ "usada_en": [
+  "héroe: caminar"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/MOV-001/v1.png",
+   "sha256": "bd25694025722042596741832b62661bf864dc2b8265efe0a92e05810ff2e9bc",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 48,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 48
+  }
+ ]
+}

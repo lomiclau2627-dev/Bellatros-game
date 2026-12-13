@@ -63,6 +63,15 @@ def pose_nueva(hoja, spec, orient=None, arma=None):
     import poses as P
     b = spec.get('base', 98)
     dx = spec.get('inclinar', 0)
+    if spec.get('brazos'):
+        br = spec['brazos']
+        c, puno, info = P.pose_brazos(hoja, b, br['delante'], br['detras'], inclinar=dx)
+        segs = [[list(P.BASES[b]['hombro']), info['codo'], info['mano']],
+                [info['hombro_tras'], info['codo_tras'], info['mano_tras']]]
+        manos = [info['mano'], info['mano_tras']]
+        clave_extra = {}
+        defi = {'base': b, 'borrar': P.cajas_borrar(b, True), 'inclinar': dx, 'segmentos': segs, 'manos': manos}
+        return _registrar_pose(spec, clave_extra, c, puno, defi)
     if spec.get('dos_manos'):
         (ex, ey), esc = A.direccion(orient)
         c, puno, info = P.pose_dos_manos(hoja, b, tuple(spec['agarre']), (ex * esc, ey * esc),
@@ -87,6 +96,11 @@ def pose_nueva(hoja, spec, orient=None, arma=None):
         clave_extra = {}
     defi = {'base': b, 'borrar': P.cajas_borrar(b, bool(spec.get('dos_manos'))), 'inclinar': dx,
             'segmentos': segs, 'manos': manos}
+    return _registrar_pose(spec, clave_extra, c, puno, defi)
+
+
+def _registrar_pose(spec, clave_extra, c, puno, defi):
+    """Índice fijo para Godot (1000+) de cada pose construida: el mismo spec da siempre el mismo índice."""
     reg_r = ruta_prod('datos', 'poses_nuevas.json')
     reg = leer_json(reg_r, {})
     clave = json.dumps(dict({k: spec[k] for k in sorted(spec)}, **clave_extra), sort_keys=True)
@@ -130,6 +144,8 @@ def plan_fotogramas(r):
 def producir(rid, arma_id=None, salida_extra=None):
     asegurar_estructura()
     r = receta(rid)
+    import biblioteca
+    r = biblioteca.resolver_receta(r)
     arma_id = arma_id or r['arma_piloto']
     arma = A.cargar(arma_id)
     if arma['familia'] != r['familia']:

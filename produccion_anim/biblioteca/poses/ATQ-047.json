@@ -1,0 +1,88 @@
+{
+ "id": "ATQ-047",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Al suelo: manos a la altura de las rodillas",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 7,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    33,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    44,
+    50
+   ],
+   [
+    38,
+    51
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    56
+   ],
+   [
+    44,
+    54
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-046"
+ ],
+ "posteriores": [
+  "REC-003"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-047/v1.png",
+   "sha256": "e630af9b3b3bdc2be49f746fd4e7f517fef40b2ebb2231d718d13f843c02418c",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     55
+    ],
+    "sep": 4,
+    "inclinar": 2
+   },
+   "orient_muestra": {
+    "angulo": -15
+   },
+   "indice_godot": 1039
+  }
+ ]
+}

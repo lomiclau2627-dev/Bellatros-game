@@ -16,14 +16,7 @@
  "claves": [
   {
    "f": 0,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    },
@@ -31,14 +24,7 @@
   },
   {
    "f": 1,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     40
-    ]
-   },
+   "cuerpo": "ATQ-043",
    "arma": {
     "angulo": 80
    },
@@ -48,15 +34,7 @@
   },
   {
    "f": 2,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     42,
-     37
-    ],
-    "inclinar": -1
-   },
+   "cuerpo": "ATQ-044",
    "arma": {
     "angulo": 115
    },
@@ -64,15 +42,7 @@
   },
   {
    "f": 4,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     42,
-     37
-    ],
-    "inclinar": -1
-   },
+   "cuerpo": "ATQ-044",
    "arma": {
     "angulo": 122
    },
@@ -80,14 +50,7 @@
   },
   {
    "f": 5,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     46,
-     40
-    ]
-   },
+   "cuerpo": "ATQ-045",
    "arma": {
     "angulo": 40
    },
@@ -98,15 +61,7 @@
   },
   {
    "f": 6,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     47,
-     48
-    ],
-    "inclinar": 2
-   },
+   "cuerpo": "ATQ-046",
    "arma": {
     "angulo": -10
    },
@@ -117,16 +72,7 @@
   },
   {
    "f": 7,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     46,
-     55
-    ],
-    "sep": 4,
-    "inclinar": 2
-   },
+   "cuerpo": "ATQ-047",
    "arma": {
     "angulo": -15
    },
@@ -137,31 +83,14 @@
   },
   {
    "f": 9,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     46,
-     55
-    ],
-    "sep": 4,
-    "inclinar": 2
-   },
+   "cuerpo": "ATQ-047",
    "arma": {
     "angulo": -17
    }
   },
   {
    "f": 11,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     45,
-     47
-    ],
-    "inclinar": 1
-   },
+   "cuerpo": "REC-003",
    "arma": {
     "angulo": 10
    },
@@ -169,14 +98,7 @@
   },
   {
    "f": 13,
-   "cuerpo": {
-    "base": 98,
-    "dos_manos": true,
-    "agarre": [
-     44,
-     47
-    ]
-   },
+   "cuerpo": "GUA-003",
    "arma": {
     "angulo": 35
    }

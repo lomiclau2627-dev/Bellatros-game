@@ -1,0 +1,48 @@
+{
+ "id": "SAL-002",
+ "categoria": "SAL",
+ "categoria_nombre": "Saltos",
+ "descripcion": "Celda 92 de tu hoja; la usan: caer, salto_completo, subir, tec_cortina, tec_oleada",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 92
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "SAL-001"
+ ],
+ "posteriores": [
+  "SAL-003",
+  "HAB-009",
+  "GUA-002"
+ ],
+ "usada_en": [
+  "héroe: caer",
+  "héroe: salto_completo",
+  "héroe: subir",
+  "héroe: tec_cortina",
+  "héroe: tec_oleada"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/SAL-002/v1.png",
+   "sha256": "974e8a3e5f673270f9d4030783b2e2a8f16a620bea8c31288a0af51f509acdd1",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 92,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 92
+  }
+ ]
+}
