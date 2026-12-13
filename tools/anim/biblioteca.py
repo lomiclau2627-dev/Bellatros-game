@@ -360,6 +360,8 @@ if __name__ == '__main__':
     ap.add_argument('--version', type=int)
     ap.add_argument('--salida')
     a = ap.parse_args()
+    if a.orden in ('version', 'aprobar') and not (a.id and ficha(a.id)):
+        sys.exit(f'falta el ID de una pose que exista (p. ej. {a.orden} HAB-021)')
     if a.orden == 'iniciar':
         iniciar()
     elif a.orden == 'relaciones':
