@@ -196,7 +196,7 @@ def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_ab
         codo_t, tras_ok = codo_ik(st, tras, codo_tras_abajo)
     # brazo lejano: nace del hombro de atrás (borde del torso, bajo la barbilla) y cruza el pecho hasta el mango,
     # con el mismo grosor que el brazo del personaje y un tono más oscuro (correcciones de Lomi, 13/12)
-    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, oscuro=False, r_brazo=1.4, r_antebrazo=1.25)[0]
+    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, oscuro=False, r_brazo=1.55, r_antebrazo=1.3)[0]
     codo_d, dela_ok = codo_ik(d['hombro'], dela, codo_delante_abajo)
     c, _ = dibujar_brazo(c, codo_d, dela_ok, hombro=d['hombro'])
     info = {'hombro_tras': list(st), 'codo': list(codo_d), 'mano': list(dela_ok), 'codo_tras': list(codo_t), 'mano_tras': list(tras_ok),
