@@ -1,0 +1,67 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "_version": 1,
+ "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "id": "ESP-01-2M",
+ "base_id": "ESP-01",
+ "accion": "guardia",
+ "anim": "esp2m_guardia",
+ "nombre": "Guardia a dos manos",
+ "bucle": true,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "guardia: espada al frente, las dos manos en el mango"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     48
+    ]
+   },
+   "arma": {
+    "angulo": 31
+   },
+   "nota": "respira: baja un poco"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "vuelve"
+  }
+ ],
+ "fps": 8,
+ "impacto": [],
+ "cancelable_desde": 0,
+ "efectos": [],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 0
+}

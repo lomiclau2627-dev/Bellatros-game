@@ -1,0 +1,23 @@
+{
+ "id": "mandoble",
+ "nombre": "Mandoble",
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "manos": ["delantera", "trasera"],
+ "dimensiones_px": {"hoja_largo": 22, "hoja_ancho": 4, "guarda_ancho": 9, "guarda_grueso": 2, "mango_largo": 7, "pomo": 2},
+ "punto_agarre": "centro del mango (origen local 0,0): las dos manos a 4,5 px una de otra",
+ "posicion": {"en_mano": "las dos manos en el mango", "en_reposo": "a la espalda"},
+ "alcance_px": 31,
+ "velocidad": 0.85,
+ "dano_base": 14,
+ "animaciones_compatibles": ["ESP-01-2M", "ESP-03-2M", "ESP-04-2M", "ESP-05-2M", "ESP-06-2M"],
+ "efectos": {"impacto": "chispas_acero", "estela": "barrido_amplio"},
+ "asimetrica": false,
+ "colores": {
+  "hoja_luz": "#eef2f8", "hoja_medio": "#b4bccc", "hoja_sombra": "#7c8598",
+  "guarda_luz": "#e0b450", "guarda_sombra": "#9a6a28",
+  "mango_luz": "#8a5634", "mango_sombra": "#5a3420",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py con el contorno y el grosor de píxel del personaje"
+}

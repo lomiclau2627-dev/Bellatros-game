@@ -1,0 +1,162 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "id": "ESP-05-2M",
+ "base_id": "ESP-05",
+ "accion": "ataque_3",
+ "anim": "esp2m_estocada",
+ "nombre": "Estocada a dos manos",
+ "bucle": false,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "guardia"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     40,
+     46
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 5
+   },
+   "nota": "recoge la espada atrás"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     40,
+     46
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 3
+   },
+   "nota": "carga"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     48,
+     44
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "angulo": 0
+   },
+   "estela_recta": 10,
+   "nota": "estocada"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     48,
+     44
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "angulo": 0
+   },
+   "estela_recta": 6
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     48,
+     44
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "angulo": 0
+   }
+  },
+  {
+   "f": 10,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     45,
+     46
+    ]
+   },
+   "arma": {
+    "angulo": 15
+   },
+   "nota": "recupera"
+  },
+  {
+   "f": 12,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   }
+  }
+ ],
+ "impacto": [
+  5,
+  6,
+  7
+ ],
+ "cancelable_desde": 10,
+ "desplazamiento_real_px": {
+  "5": 6,
+  "6": 3
+ },
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 6,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "dano_mult": 1.15,
+ "empuje": 110
+}

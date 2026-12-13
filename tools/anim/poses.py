@@ -15,30 +15,63 @@ L, M, S, H, LN = (PALETA_PJ[k] for k in ('luz', 'medio', 'sombra', 'sombra_honda
 PRIMERA_CELDA = 48
 # Cuerpos base: hombro delantero y caja (x, y, ancho, alto) donde todo es brazo delantero y se borra.
 BASES = {
-    98: {'hombro': (43, 43), 'borrar': [45, 36, 27, 14]},   # guardia de combate (la de los combos)
+    # guardia de combate (la de los combos). Brazo trasero: el hombro real queda tapado por el torso; se usa
+    # uno algo más adelantado para que el brazo alcance la empuñadura por detrás del cuerpo.
+    98: {'hombro': (43, 43), 'borrar': [45, 36, 27, 14],
+         'hombro_tras': (32, 44), 'borrar_tras': [14, 43, 12, 9]},
 }
+LARGO_BRAZO = (7.0, 7.0)  # hombro-codo y codo-puño, medidos en los brazos extendidos de la hoja
 
 
-def base_sin_brazo(hoja, base=98):
-    """Celda base sin el brazo delantero; el corte del hombro se cierra con contorno de 1 px."""
+def cajas_borrar(base, dos_manos=False):
+    d = BASES[base]
+    return [d['borrar']] + ([d['borrar_tras']] if dos_manos else [])
+
+
+def base_sin_brazo(hoja, base=98, dos_manos=False):
+    """Celda base sin el brazo delantero (y sin el trasero si es a dos manos); los cortes se cierran con
+    contorno de 1 px."""
     if base < PRIMERA_CELDA or base not in BASES:
         raise ValueError(f'base {base} no permitida (bases: {sorted(BASES)})')
-    c = celda(hoja, base)
-    x, y, w, h = BASES[base]['borrar']
-    b = c.copy()
-    b[y:y + h, x:x + w] = 0
+    b = celda(hoja, base).copy()
+    cajas = cajas_borrar(base, dos_manos)
+    for x, y, w, h in cajas:
+        b[y:y + h, x:x + w] = 0
     op = b[..., 3] > 0
     borde = np.zeros_like(op)
     borde[:, 1:] |= op[:, :-1]
+    borde[:, :-1] |= op[:, 1:]
     borde[1:] |= op[:-1]
     borde[:-1] |= op[1:]
     borde &= ~op
     zona = np.zeros_like(op)
-    zona[y:y + h, x:x + 2] = True
+    for x, y, w, h in cajas:
+        zona[max(0, y - 1):y + h + 1, max(0, x - 1):x + w + 1] = True
     nuevo = borde & zona
     b[nuevo, :3] = CONTORNO
     b[nuevo, 3] = 255
     return b
+
+
+def codo_ik(hombro, mano, abajo=True, largos=LARGO_BRAZO):
+    """Codo por cinemática inversa de dos segmentos. Si la mano no llega, el brazo se estira hacia ella
+    y se devuelve la mano alcanzada (el validador lo detecta)."""
+    (sx, sy), (hx, hy) = hombro, mano
+    l1, l2 = largos
+    dx, dy = hx - sx, hy - sy
+    d = math.hypot(dx, dy) or 1e-6
+    if d >= l1 + l2 - 0.3:
+        f = (l1 + l2 - 0.3) / d
+        hx, hy = sx + dx * f, sy + dy * f
+        d = l1 + l2 - 0.3
+    a = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    h = math.sqrt(max(l1 * l1 - a * a, 0.0))
+    mx, my = sx + dx * a / d, sy + dy * a / d
+    # dos soluciones; «abajo» = el codo queda por debajo de la línea hombro-mano
+    ox, oy = -dy / d * h, dx / d * h
+    c1, c2 = (mx + ox, my + oy), (mx - ox, my - oy)
+    codo = max((c1, c2), key=lambda c: c[1]) if abajo else min((c1, c2), key=lambda c: c[1])
+    return (int(round(codo[0])), int(round(codo[1]))), (int(round(hx)), int(round(hy)))
 
 
 def _seg_dist(px, py, a, b):
@@ -61,7 +94,7 @@ def _tono(off_y, r):
     return S
 
 
-def dibujar_brazo(base, codo, puno, hombro=BASES[98]['hombro'], r_brazo=1.55, r_antebrazo=1.25, r_puno=1.6):
+def dibujar_brazo(base, codo, puno, hombro=BASES[98]['hombro'], r_brazo=1.55, r_antebrazo=1.25, r_puno=1.6, detras=False, oscuro=None):
     """Pinta el brazo delantero encima de la base. Devuelve (celda, punto del puño)."""
     c = base.copy()
     relleno = np.zeros((CELDA, CELDA), bool)
@@ -93,6 +126,18 @@ def dibujar_brazo(base, codo, puno, hombro=BASES[98]['hombro'], r_brazo=1.55, r_
         for x in range(CELDA):
             if borde[y, x] and math.hypot(x - hx, y - hy) < 1.6 and base[y, x, 3]:
                 borde[y, x] = False
+    if oscuro is None:
+        oscuro = detras
+    if detras:
+        # brazo lejano: queda detrás del cuerpo (solo se pinta donde no hay cuerpo)
+        libre = base[..., 3] == 0
+        borde &= libre
+        relleno &= libre
+    if oscuro:  # el brazo lejano va un tono más oscuro, como el brazo trasero de la hoja
+        osc = {L: M, M: S, S: H}
+        for y, x in zip(*np.nonzero(relleno)):
+            t = tuple(int(v) for v in tonos[y, x])
+            tonos[y, x] = osc.get(t, t)
     c[borde, :3] = CONTORNO
     c[borde, 3] = 255
     c[relleno, :3] = tonos[relleno]
@@ -100,12 +145,16 @@ def dibujar_brazo(base, codo, puno, hombro=BASES[98]['hombro'], r_brazo=1.55, r_
     # dedos: una línea interior en el puño, como los puños de la hoja
     kx, ky = puno
     for dy in (0, 1):
-        if 0 <= ky + dy < CELDA and relleno[ky + dy, kx]:
+        if 0 <= ky + dy < CELDA and 0 <= kx < CELDA and relleno[ky + dy, kx]:
             c[ky + dy, kx, :3] = LN
     return c, (int(puno[0]), int(puno[1]))
 
 
 def inclinar(c, dx, desde=28, hasta=50):
+    return inclinar_f(c, dx, desde, hasta)
+
+
+def inclinar_f(c, dx, desde=28, hasta=50):
     """Inclina el tronco: desplaza filas enteras (cabeza y torso) dx px; la transición a la cadera es gradual."""
     if dx == 0:
         return c
@@ -121,3 +170,35 @@ def inclinar(c, dx, desde=28, hasta=50):
         else:
             out[y, :d] = fila[-d:]
     return out
+
+
+def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_abajo=True, codo_tras_abajo=True):
+    """Pose a dos manos: las dos manos en el mango, a sep px una de otra a lo largo del eje del arma y
+    centradas en «agarre». Cada brazo coge la mano que le queda más cerca (si la hoja apunta atrás, el brazo
+    lejano coge junto a la guarda). Brazo lejano: sale de detrás del torso, antebrazo y mano por delante y un
+    tono más oscuro; brazo cercano por encima de todo. Devuelve (celda, agarre, info)."""
+    d = BASES[base]
+    b = base_sin_brazo(hoja, base, dos_manos=True)
+    gx, gy = agarre
+    m1 = (gx + eje[0] * sep / 2, gy + eje[1] * sep / 2)
+    m2 = (gx - eje[0] * sep / 2, gy - eje[1] * sep / 2)
+    st = d['hombro_tras']
+    lejos_t = lambda m: math.hypot(m[0] - st[0], m[1] - st[1])
+    tras, dela = (m1, m2) if lejos_t(m1) < lejos_t(m2) else (m2, m1)
+    tras = (int(round(tras[0])), int(round(tras[1])))
+    dela = (int(round(dela[0])), int(round(dela[1])))
+    codo_t, tras_ok = codo_ik(st, tras, codo_tras_abajo)
+    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, detras=True)[0]
+    c = dibujar_brazo(c, codo_t, tras_ok, hombro=codo_t, oscuro=True)[0]
+    codo_d, dela_ok = codo_ik(d['hombro'], dela, codo_delante_abajo)
+    c, _ = dibujar_brazo(c, codo_d, dela_ok, hombro=d['hombro'])
+    info = {'codo': list(codo_d), 'mano': list(dela_ok), 'codo_tras': list(codo_t), 'mano_tras': list(tras_ok),
+            'alcanza': dela_ok == dela and tras_ok == tras}
+    ag = (gx, gy)
+    if inclinar:
+        c = inclinar_f(c, inclinar)
+        if gy <= 52:
+            ag = (gx + inclinar, gy)
+            info['mano'][0] += inclinar
+            info['mano_tras'][0] += inclinar
+    return c, (int(round(ag[0])), int(round(ag[1]))), info

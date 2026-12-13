@@ -186,7 +186,7 @@ def contornear(capa, color):
     return capa
 
 
-def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55):
+def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55, extra=0.0):
     """Estela del filo entre dos orientaciones: media luna que se estrecha hacia el principio del giro.
     desde/hasta: dicts de orientación del mismo tipo ('plano' o 'angulo')."""
     H, W = tam
@@ -204,7 +204,7 @@ def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55):
         o[clave] = desde[clave] + (hasta[clave] - desde[clave]) * t
         (ax, ay), esc = direccion(o)
         # cerca del final la estela es ancha (casi toda la hoja); al principio solo la punta
-        r1 = (uh + L) * esc
+        r1 = (uh + L) * esc + extra
         r0 = r1 - (L * esc) * (grosor * t ** 1.5 + 0.08)
         r = r0
         while r <= r1:
@@ -216,4 +216,22 @@ def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55):
                     out[y, x, 3] = 255
             r += 0.5
     # contorno de 1 px como los barridos de la hoja (golpes_fluidos.py): se lee también sobre el cuerpo claro
+    return contornear(out, (22, 20, 30))
+
+
+def estela_recta(arma, agarre, orient, retroceso, tam):
+    """Estela de una estocada: la silueta de la hoja arrastrada hacia atrás retroceso px a lo largo de su eje."""
+    H, W = tam
+    (ax, ay), esc = direccion(orient)
+    out = np.zeros((H, W, 4), np.uint8)
+    n = max(2, int(retroceso))
+    for k in range(1, n + 1):
+        g = (agarre[0] - ax * k, agarre[1] - ay * k)
+        capa = dibujar(arma, g, orient, tam)
+        m = capa[..., 3] > 0
+        # solo la parte de la hoja (no el mango): tonos claros de estela, más estrecha cuanto más atrás
+        c = (236, 244, 255) if k < n * 0.6 else (176, 196, 226)
+        nuevo = m & (out[..., 3] == 0)
+        out[nuevo, :3] = c
+        out[nuevo, 3] = 255
     return contornear(out, (22, 20, 30))

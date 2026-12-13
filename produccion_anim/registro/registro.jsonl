@@ -33,3 +33,20 @@
 {"t": "2026-12-13T18:41:45Z", "evento": "validar", "id": "ESP-03", "arma": "espada_corta", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T18:41:45Z", "evento": "exportar", "animaciones": ["ESP-03/espada_corta (validada)"]}
 {"t": "2026-12-13T18:41:45Z", "evento": "pipeline", "nuevos": 0, "trabajos": 1, "errores": 0}
+{"t": "2026-12-13T18:58:56Z", "evento": "aprobar", "id": "ESP-03", "arma": "espada_corta", "motivo": null}
+{"t": "2026-12-13T18:58:56Z", "evento": "exportar", "animaciones": ["ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T19:00:49Z", "evento": "producir", "id": "ESP-03", "arma": "espada_corta", "fotogramas": 16, "metodos": ["B adaptar", "B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T19:00:50Z", "evento": "validar", "id": "ESP-03", "arma": "espada_corta", "ok": false, "fallos": ["el validador pudo analizar la animación"], "arreglos": []}
+{"t": "2026-12-13T19:01:01Z", "evento": "producir", "id": "ESP-03", "arma": "espada_corta", "fotogramas": 16, "metodos": ["B adaptar", "B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T19:01:02Z", "evento": "validar", "id": "ESP-03", "arma": "espada_corta", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:03:35Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T19:03:35Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:03:37Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T19:03:38Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:03:40Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T19:03:41Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:03:43Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T19:03:43Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:03:44Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T19:03:45Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T19:04:06Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}

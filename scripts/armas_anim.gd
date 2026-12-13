@@ -158,7 +158,10 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 	var cel := img.get_region(Rect2i((b % 12) * C, (b / 12) * C, C, C))
 	cel.convert(Image.FORMAT_RGBA8)
 	var bo: Array = d["borrar"]
-	cel.fill_rect(Rect2i(int(bo[0]), int(bo[1]), int(bo[2]), int(bo[3])), Color(0, 0, 0, 0))
+	if not bo.is_empty() and typeof(bo[0]) != TYPE_ARRAY:
+		bo = [bo]  # formato antiguo: una sola caja
+	for cj in bo:  # brazo delantero (y el trasero en las poses a dos manos)
+		cel.fill_rect(Rect2i(int(cj[0]), int(cj[1]), int(cj[2]), int(cj[3])), Color(0, 0, 0, 0))
 	var dx := int(d.get("inclinar", 0))
 	if dx != 0:  # mismas filas desplazadas que en tools/anim/poses.py inclinar()
 		var orig := cel.duplicate()

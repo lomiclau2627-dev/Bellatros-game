@@ -1,6 +1,6 @@
 # Informe de validación — ESP-03 (espada_corta)
 
-Fecha: 2026-12-13T18:41:45Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T19:01:02Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -25,7 +25,7 @@ Fecha: 2026-12-13T18:41:45Z · Estado: **validada** · Intentos: 1
 | arma en la mano y sin estirarse | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.591, media 0.831 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.59, media 0.831 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

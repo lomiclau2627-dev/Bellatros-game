@@ -1,5 +1,7 @@
 {
  "id": "ESP-03",
+ "base_id": "ESP-03",
+ "accion": null,
  "anim": "esp_corte_h",
  "nombre": "Corte horizontal",
  "familia": "espada",
@@ -46,127 +48,239 @@
   "1000": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": 0,
-   "codo": [
-    46,
-    48
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      46,
+      48
+     ],
+     [
+      47,
+      43
+     ]
+    ]
    ],
-   "puno": [
-    47,
-    43
+   "manos": [
+    [
+     47,
+     43
+    ]
    ]
   },
   "1001": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": -1,
-   "codo": [
-    42,
-    48
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      42,
+      48
+     ],
+     [
+      36,
+      44
+     ]
+    ]
    ],
-   "puno": [
-    36,
-    44
+   "manos": [
+    [
+     35,
+     44
+    ]
    ]
   },
   "1002": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": -1,
-   "codo": [
-    40,
-    47
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      40,
+      47
+     ],
+     [
+      31,
+      43
+     ]
+    ]
    ],
-   "puno": [
-    31,
-    43
+   "manos": [
+    [
+     30,
+     43
+    ]
    ]
   },
   "1003": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": 0,
-   "codo": [
-    49,
-    41
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      49,
+      41
+     ],
+     [
+      53,
+      39
+     ]
+    ]
    ],
-   "puno": [
-    53,
-    39
+   "manos": [
+    [
+     53,
+     39
+    ]
    ]
   },
   "1004": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": 1,
-   "codo": [
-    49,
-    42
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      49,
+      42
+     ],
+     [
+      56,
+      41
+     ]
+    ]
    ],
-   "puno": [
-    56,
-    41
+   "manos": [
+    [
+     57,
+     41
+    ]
    ]
   },
   "1005": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": 0,
-   "codo": [
-    49,
-    47
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      49,
+      47
+     ],
+     [
+      55,
+      49
+     ]
+    ]
    ],
-   "puno": [
-    55,
-    49
+   "manos": [
+    [
+     55,
+     49
+    ]
    ]
   },
   "1006": {
    "base": 98,
    "borrar": [
-    45,
-    36,
-    27,
-    14
+    [
+     45,
+     36,
+     27,
+     14
+    ]
    ],
    "inclinar": 0,
-   "codo": [
-    46,
-    48
+   "segmentos": [
+    [
+     [
+      43,
+      43
+     ],
+     [
+      46,
+      48
+     ],
+     [
+      48,
+      43
+     ]
+    ]
    ],
-   "puno": [
-    48,
-    43
+   "manos": [
+    [
+     48,
+     43
+    ]
    ]
   }
  },
@@ -209,6 +323,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B adaptar",
+   "manos": [
+    [
+     49,
+     41
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -238,6 +358,12 @@
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
+   "manos": [
+    [
+     47,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -268,6 +394,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     35,
+     44
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -298,6 +430,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     30,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -328,6 +466,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     30,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": [
     3,
@@ -362,6 +506,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     30,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -391,6 +541,12 @@
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
+   "manos": [
+    [
+     53,
+     39
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -421,6 +577,12 @@
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
+   "manos": [
+    [
+     57,
+     41
+    ]
+   ],
    "hitbox": [
     16,
     -32,
@@ -456,6 +618,12 @@
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
+   "manos": [
+    [
+     57,
+     41
+    ]
+   ],
    "hitbox": [
     16,
     -32,
@@ -491,6 +659,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     57,
+     41
+    ]
+   ],
    "hitbox": [
     16,
     -32,
@@ -525,6 +699,12 @@
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
+   "manos": [
+    [
+     55,
+     49
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -554,6 +734,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     55,
+     49
+    ]
+   ],
    "hitbox": null,
    "interpolado": [
     10,
@@ -587,6 +773,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     55,
+     49
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -616,6 +808,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     48,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -645,6 +843,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
+   "manos": [
+    [
+     48,
+     43
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": 13
@@ -664,6 +868,12 @@
    "capa": "delante",
    "barrido": false,
    "metodo": "B adaptar",
+   "manos": [
+    [
+     49,
+     41
+    ]
+   ],
    "hitbox": null,
    "interpolado": null,
    "mantiene": null
@@ -680,5 +890,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-13T18:41:44Z"
+ "generado": "2026-12-13T19:01:01Z"
 }

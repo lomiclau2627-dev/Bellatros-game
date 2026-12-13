@@ -138,8 +138,14 @@ func _pruebas() -> void:
 	ArmasAnim.permitir_validadas = true
 	if anims.is_empty():
 		_fallo("no hay animaciones de arma validadas")
-	# 2) visor: reproducción completa a los dos lados
-	for nombre in anims:
+	# 2) visor: reproducción completa a los dos lados, con cada arma
+	var todas: Array = []
+	for ar in armas:
+		for n in ArmasAnim.anims_de_arma(ar):
+			todas.append([ar, n])
+	for par in todas:
+		var nombre: String = par[1]
+		pj.equipar_arma(par[0])
 		var a: Dictionary = ArmasAnim.catalogo()["animaciones"][nombre]
 		for lado in [1, -1]:
 			pj.orientar(lado)
@@ -172,6 +178,8 @@ func _pruebas() -> void:
 			if not a["bucle"] and pj.cuerpo.is_playing():
 				_fallo("%s no termina" % nombre)
 			print("visor ", nombre, " lado ", lado, ": ", vistos.size(), "/", a["cuerpo"].size(), " fotogramas, ", snappedf(t, 0.01), " s")
+		if a["impacto"].is_empty():
+			continue  # guardia: sin golpe
 		var r1 := ArmasAnim.hitbox(a, a["impacto"][0], 1)
 		var r2 := ArmasAnim.hitbox(a, a["impacto"][0], -1)
 		if not (r1.position.x + r1.size.x > 0 and r2.position.x < 0 and is_equal_approx(r1.position.x, -r2.end.x)):
@@ -205,7 +213,13 @@ func _partida() -> void:
 	for en in get_tree().get_nodes_in_group("enemigos"):
 		en.queue_free()
 	await _esperar(0.1)
-	h.equipar_arma("espada_corta")
+	for arma_id in ["espada_corta", "mandoble"]:
+		print("--- partida con ", arma_id)
+		await _probar_arma(juego, h, arma_id)
+
+
+func _probar_arma(juego, h: Heroe, arma_id: String) -> void:
+	h.equipar_arma(arma_id)
 	# desplazamiento real, sin nadie delante (con enemigo, la pausa de golpe y los choques lo alteran)
 	for lado in [1, -1]:
 		h.global_position = Vector2(400, 232)

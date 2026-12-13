@@ -41,7 +41,7 @@ def exportar():
             shutil.copy2(os.path.join(d, 'capa_arma.png'), os.path.join(DEST_PNG, png))
             e = cat['animaciones'].get(m['anim'])
             if e is None or estado == 'aprobada':
-                accion = next((v['accion'] for k, v in fam[m['familia']]['animaciones'].items() if k == m['id']), m['anim'])
+                accion = m.get('accion') or next((v['accion'] for k, v in fam[m['familia']]['animaciones'].items() if k == m['id']), m['anim'])
                 e = {'id': m['id'], 'nombre': m['nombre'], 'familia': m['familia'], 'empunadura': m['empunadura'],
                      'accion': accion, 'fps': m['fps'], 'bucle': m['bucle'], 'cuerpo': m['cuerpo_celdas'],
                      'capas': [f['capa'] for f in m['fotogramas']], 'impacto': m['impacto'],

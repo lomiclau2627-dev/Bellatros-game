@@ -146,7 +146,8 @@ def ejecutar(todo=False):
         arma = leer_json(ra)
         compatibles = [rid for rid, r in rs.items() if r['familia'] == arma['familia'] and r['empunadura'] == arma['empunadura']]
         familia_anims = fams.get(arma['familia'], {}).get('animaciones', {})
-        faltan = [k for k in familia_anims if k not in compatibles]
+        hechas = {rs[rid].get('base_id', rid) for rid in compatibles}
+        faltan = [k for k in familia_anims if k not in hechas]
         if faltan:
             lote['pendientes'].append({'arma': arma['id'], 'faltan': faltan,
                                        'motivo': f"sin receta para {arma['familia']} {arma['empunadura']}"})

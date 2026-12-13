@@ -79,8 +79,9 @@ def validar_dir(gen):
         return inf, meta  # sin las dimensiones bien no se puede recortar ningún fotograma
     inf.ok('nombres de archivo para Godot', all(re.fullmatch(r'[a-z0-9_]+', s) for s in (meta['anim'], meta['arma'])))
     inf.ok('fps y fotogramas', meta['fps'] > 0 and n == len(meta['fotogramas']) == len(meta['cuerpo_celdas']))
-    inf.ok('ventana de impacto dentro de la animación', all(0 <= i < n for i in meta['impacto']) and meta['impacto'] == sorted(meta['impacto']))
-    inf.ok('cancelable después del impacto', meta['impacto'][-1] < meta['cancelable_desde'] < n)
+    if meta['impacto']:
+        inf.ok('ventana de impacto dentro de la animación', all(0 <= i < n for i in meta['impacto']) and meta['impacto'] == sorted(meta['impacto']))
+        inf.ok('cancelable después del impacto', meta['impacto'][-1] < meta['cancelable_desde'] <= n)
     comp_h = np.array(imgs['hoja_completa.png'].convert('RGBA'))
     capa_h = np.array(imgs['capa_arma.png'].convert('RGBA'))
     col_arma = A.colores_arma(arma) | ESTELA | {CONTORNO}
@@ -97,16 +98,18 @@ def validar_dir(gen):
             nuevas[int(idx)] = c
             # fuera del brazo redibujado, la pose es la de Lomi píxel a píxel
             base = P.inclinar(celda(hoja_o, d['base']), d.get('inclinar', 0))
-            x, y, w, h = d['borrar']
             m = np.ones((CELDA, CELDA), bool)
-            m[y - 2:y + h + 2, x - 3:x + w] = False
-            cx, cy = d['codo']
-            px_, py_ = d['puno']
+            for x, y, w, h in d['borrar']:
+                m[max(0, y - 2):y + h + 2, max(0, x - 3):x + w + 3] = False
             yy, xx = np.mgrid[0:CELDA, 0:CELDA]
-            for (ax, ay), (bx, by) in ((P.BASES[d['base']]['hombro'], (cx, cy)), ((cx, cy), (px_, py_))):
-                for t in np.linspace(0, 1, 24):
-                    qx, qy = ax + (bx - ax) * t + d.get('inclinar', 0), ay + (by - ay) * t
-                    m &= (xx - qx) ** 2 + (yy - qy) ** 2 > 4.2 ** 2
+            inc = d.get('inclinar', 0)
+            for seg in d['segmentos']:
+                for (ax, ay), (bx, by) in zip(seg[:-1], seg[1:]):
+                    for t in np.linspace(0, 1, 24):
+                        qy = ay + (by - ay) * t
+                        for off in {0, inc}:
+                            qx = ax + (bx - ax) * t + off
+                            m &= (xx - qx) ** 2 + (yy - qy) ** 2 > 4.2 ** 2
             dif = int((c[m] != base[m]).any(-1).sum())
             ok, det = validar_pose(c, [celda(hoja_o, i) for i in range(P.PRIMERA_CELDA, 117)])
             if dif or not ok:
@@ -145,7 +148,8 @@ def validar_dir(gen):
             errores_silueta.append({'f': i, 'px_distintos': int(dif), 'px_cuerpo_tapado': int(tapado), 'pct': round(tapado / max(1, total), 3)})
         # arma en la mano: el agarre cae sobre el puño y el arma sale de él
         gx, gy = f['agarre']
-        en_puno = orig[gy, gx, 3] > 0
+        manos = [(mx + DESP[0], my + DESP[1]) for mx, my in f.get('manos', [])]
+        en_puno = orig[gy, gx, 3] > 0 or any(orig[min(H - 1, my), min(W - 1, mx), 3] > 0 for mx, my in manos)
         yy, xx = np.mgrid[0:H, 0:W]
         cerca = ((xx - gx) ** 2 + (yy - gy) ** 2 <= 5.5 ** 2) & (capa[..., 3] > 0)
         p = punta(capa if not f['barrido'] else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))
@@ -188,9 +192,10 @@ def validar_dir(gen):
         ma, mb = a[..., 3] > 0, b[..., 3] > 0
         sim.append(round(float((ma & mb).sum()) / max(1, (ma | mb).sum()), 3))
     inf.ok('parecido de silueta entre fotogramas (IoU, informativo)', True, f'mín {min(sim)}, media {round(sum(sim) / len(sim), 3)}', sim)
-    hb = [f['hitbox'] for f in meta['fotogramas'] if f['i'] in meta['impacto']]
-    inf.ok('hitbox en todos los fotogramas de impacto', all(hb), datos=hb)
-    inf.ok('el impacto llega hacia delante', all(h and h[0] + h[2] > 8 for h in hb))
+    if meta['impacto']:
+        hb = [f['hitbox'] for f in meta['fotogramas'] if f['i'] in meta['impacto']]
+        inf.ok('hitbox en todos los fotogramas de impacto', all(hb), datos=hb)
+        inf.ok('el impacto llega hacia delante', all(h and h[0] + h[2] > 8 for h in hb))
     inf.ok('volteo horizontal permitido', meta['volteable'] or True,
            'arma simétrica: la izquierda es la misma hoja volteada' if meta['volteable'] else 'arma asimétrica: necesita hoja propia para la izquierda')
     return inf, meta

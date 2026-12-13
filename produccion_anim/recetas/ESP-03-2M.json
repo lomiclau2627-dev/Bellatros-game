@@ -1,0 +1,245 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "id": "ESP-03-2M",
+ "base_id": "ESP-03",
+ "accion": "ataque_1",
+ "anim": "esp2m_corte_h",
+ "nombre": "Corte horizontal a dos manos",
+ "bucle": false,
+ "estela_ancho": 0.8,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "guardia"
+  },
+  {
+   "f": 1,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     42,
+     42
+    ]
+   },
+   "arma": {
+    "angulo": 110
+   },
+   "barrido_desde": {
+    "angulo": 40
+   },
+   "nota": "sube la espada"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     40,
+     39
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 160
+   },
+   "capa": "detras",
+   "nota": "armado: sobre el hombro, detrás"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     40,
+     39
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 168
+   },
+   "capa": "detras",
+   "nota": "carga"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     42
+    ]
+   },
+   "arma": {
+    "plano": 130
+   },
+   "barrido_desde": {
+    "plano": 175
+   },
+   "nota": "tajo: viene hacia la cámara"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     43
+    ]
+   },
+   "arma": {
+    "plano": 60
+   },
+   "barrido_desde": {
+    "plano": 130
+   }
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     47,
+     44
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": 0
+   },
+   "barrido_desde": {
+    "plano": 60
+   },
+   "nota": "impacto: brazos extendidos"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     47,
+     44
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": -20
+   },
+   "barrido_desde": {
+    "plano": 10
+   }
+  },
+  {
+   "f": 9,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     45
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": -50
+   },
+   "capa": "detras",
+   "barrido_desde": {
+    "plano": -20
+   },
+   "nota": "seguimiento: la hoja se va atrás"
+  },
+  {
+   "f": 11,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     45
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": -70
+   },
+   "capa": "detras"
+  },
+  {
+   "f": 12,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     45,
+     46
+    ]
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "recupera"
+  },
+  {
+   "f": 14,
+   "cuerpo": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     44,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 35
+   },
+   "nota": "guardia"
+  }
+ ],
+ "impacto": [
+  6,
+  7,
+  8
+ ],
+ "cancelable_desde": 12,
+ "desplazamiento_real_px": {
+  "5": 3,
+  "6": 5,
+  "7": 3
+ },
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 7,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "dano_mult": 1.25,
+ "empuje": 90
+}

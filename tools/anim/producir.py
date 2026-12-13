@@ -55,24 +55,43 @@ REGISTRO_POSES = None
 INDICE_POSE_NUEVA = 1000  # en Godot, las celdas >= 1000 son poses nuevas (assets/sprites/armas/cuerpo_armas.png)
 
 
-def pose_nueva(hoja, spec):
-    """Pose editada por partes (tools/anim/poses.py). Devuelve (celda, puño, índice para Godot)."""
+def pose_nueva(hoja, spec, orient=None):
+    """Pose editada por partes (tools/anim/poses.py). Devuelve (celda, agarre, índice para Godot, definición).
+    Una mano: brazo delantero (hombro, codo, puño). Dos manos: los dos brazos, con las manos en el mango
+    según la orientación del arma en ese fotograma."""
     import poses as P
     b = spec.get('base', 98)
-    base = P.base_sin_brazo(hoja, b)
-    c, puno = P.dibujar_brazo(base, tuple(spec['codo']), tuple(spec['puno']), hombro=P.BASES[b]['hombro'])
     dx = spec.get('inclinar', 0)
-    if dx:
-        c = P.inclinar(c, dx)
-        if puno[1] <= 52:
-            puno = (puno[0] + dx, puno[1])
+    if spec.get('dos_manos'):
+        (ex, ey), esc = A.direccion(orient)
+        c, puno, info = P.pose_dos_manos(hoja, b, tuple(spec['agarre']), (ex * esc, ey * esc),
+                                         sep=spec.get('sep', 4.5), inclinar=dx,
+                                         codo_delante_abajo=spec.get('codo_abajo', True))
+        if not info['alcanza']:
+            registrar('pose_no_alcanza', spec=spec, info=info)
+        segs = [[list(P.BASES[b]['hombro']), info['codo'], info['mano']],
+                [list(P.BASES[b]['hombro_tras']), info['codo_tras'], info['mano_tras']]]
+        manos = [info['mano'], info['mano_tras']]
+        clave_extra = {'eje': [round(ex * esc, 2), round(ey * esc, 2)]}
+    else:
+        base = P.base_sin_brazo(hoja, b)
+        c, puno = P.dibujar_brazo(base, tuple(spec['codo']), tuple(spec['puno']), hombro=P.BASES[b]['hombro'])
+        if dx:
+            c = P.inclinar(c, dx)
+            if puno[1] <= 52:
+                puno = (puno[0] + dx, puno[1])
+        segs = [[list(P.BASES[b]['hombro']), list(spec['codo']), list(spec['puno'])]]
+        manos = [list(puno)]
+        clave_extra = {}
+    defi = {'base': b, 'borrar': P.cajas_borrar(b, bool(spec.get('dos_manos'))), 'inclinar': dx,
+            'segmentos': segs, 'manos': manos}
     reg_r = ruta_prod('datos', 'poses_nuevas.json')
     reg = leer_json(reg_r, {})
-    clave = json.dumps({k: spec[k] for k in sorted(spec)}, sort_keys=True)
+    clave = json.dumps(dict({k: spec[k] for k in sorted(spec)}, **clave_extra), sort_keys=True)
     if clave not in reg:
         reg[clave] = len(reg)
         escribir_json(reg_r, reg)
-    return c, puno, INDICE_POSE_NUEVA + reg[clave]
+    return c, puno, INDICE_POSE_NUEVA + reg[clave], defi
 
 
 def suave(t):
@@ -92,6 +111,7 @@ def plan_fotogramas(r):
             continue
         f = dict(a, tipo='intermedio', f=i)
         f.pop('barrido_desde', None)
+        f.pop('estela_recta', None)
         f.pop('nota', None)
         if a['cuerpo'] == b['cuerpo'] and set(a['arma']) == set(b['arma']):
             t = suave((i - a['f']) / float(b['f'] - a['f']))
@@ -125,9 +145,10 @@ def producir(rid, arma_id=None, salida_extra=None):
     res = {}
     for p in orden:
         if isinstance(p['cuerpo'], dict):
-            c, ag, idx = pose_nueva(hoja, p['cuerpo'])
+            c, ag, idx, defi = pose_nueva(hoja, p['cuerpo'], p['arma'])
             p['indice'] = idx
             p['pose_nueva'] = c
+            p['pose_def'] = defi
         else:
             import poses as P
             if p['cuerpo'] < P.PRIMERA_CELDA:
@@ -141,14 +162,25 @@ def producir(rid, arma_id=None, salida_extra=None):
         cuerpo = np.zeros((H, W, 4), np.uint8)
         cuerpo[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = c
         capa = A.dibujar(arma, g, p['arma'], (H, W))
+        if p.get('estela_recta'):
+            est = A.estela_recta(arma, g, p['arma'], p['estela_recta'], (H, W))
+            m = (est[..., 3] > 0) & (capa[..., 3] == 0)
+            capa[m] = est[m]
         if p.get('barrido_desde'):
-            est = A.barrido(arma, g, p['barrido_desde'], p['arma'], (H, W))
+            est = A.barrido(arma, g, p['barrido_desde'], p['arma'], (H, W), grosor=r.get('estela_ancho', 0.55),
+                            extra=r.get('estela_extra', 0.0))
             # la estela va bajo el arma
             m = (est[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m] = est[m]
         # el puño tapa la empuñadura
         yy, xx = np.mgrid[0:H, 0:W]
-        puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
+        if 'pose_def' in p and len(p['pose_def']['manos']) > 1:
+            # dos manos: el puño cercano tapa el mango; el lejano queda detrás del mango
+            mx, my = p['pose_def']['manos'][0]
+            mx, my = mx + DESP[0], my + DESP[1]
+            puno = ((xx - mx) ** 2 + (yy - my) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
+        else:
+            puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
         delante = p.get('capa', 'delante') == 'delante'
         comp = cuerpo.copy()
@@ -159,7 +191,7 @@ def producir(rid, arma_id=None, salida_extra=None):
             m = (capa[..., 3] > 0) & (cuerpo[..., 3] == 0)
             comp[m] = capa[m]
         metodo = 'B adaptar' if not isinstance(p['cuerpo'], dict) else 'B pose nueva por partes'
-        if p.get('barrido_desde'):
+        if p.get('barrido_desde') or p.get('estela_recta'):
             metodo += ' + D estela'
         res[p['f']] = {'plan': p, 'cuerpo': cuerpo, 'capa': capa, 'comp': comp, 'agarre_celda': ag,
                        'agarre': g, 'metodo': metodo}
@@ -187,7 +219,8 @@ def producir(rid, arma_id=None, salida_extra=None):
         fotos.append({'i': i, 'tipo': p['tipo'], 'cuerpo': p['indice'], 'pose': p['cuerpo'] if isinstance(p['cuerpo'], dict) else None,
                       'agarre': list(f['agarre']),
                       'arma': {k: round(v, 2) for k, v in p['arma'].items()}, 'capa': p.get('capa', 'delante'),
-                      'barrido': bool(p.get('barrido_desde')), 'metodo': f['metodo'],
+                      'barrido': bool(p.get('barrido_desde') or p.get('estela_recta')), 'metodo': f['metodo'],
+                      'manos': p['pose_def']['manos'] if 'pose_def' in p else [list(f['agarre_celda'])],
                       'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
     nuevas = {}
@@ -203,12 +236,12 @@ def producir(rid, arma_id=None, salida_extra=None):
     Image.fromarray(capa_h).save(os.path.join(gen, 'capa_arma.png'))
     fps = r['fps']
     meta = {
-        'id': rid, 'anim': r['anim'], 'nombre': r['nombre'], 'familia': r['familia'], 'empunadura': r['empunadura'],
+        'id': rid, 'base_id': r.get('base_id', rid), 'accion': r.get('accion'), 'anim': r['anim'], 'nombre': r['nombre'], 'familia': r['familia'], 'empunadura': r['empunadura'],
         'arma': arma_id, 'fps': fps, 'bucle': r['bucle'], 'n': n, 'duracion_s': round(n / fps, 3),
         'lienzo': [W, H], 'pie': list(PIE_LIENZO), 'columnas': COLS_HOJA, 'filas': filas,
         'cuerpo_celdas': [f['cuerpo'] for f in fotos], 'impacto': r['impacto'],
         'poses_nuevas': {str(k): poses_def(res, k) for k in sorted(nuevas)},
-        'cancelable_desde': r['cancelable_desde'], 'recuperacion': [r['impacto'][-1] + 1, n - 1],
+        'cancelable_desde': r.get('cancelable_desde', n), 'recuperacion': [r['impacto'][-1] + 1, n - 1] if r['impacto'] else [],
         'desplazamiento_real_px': {int(k): v for k, v in r.get('desplazamiento_real_px', {}).items()},
         'efectos': r.get('efectos', []), 'empuje': r.get('empuje', 60), 'dano_mult': r.get('dano_mult', 1.0),
         'volteable': not arma.get('asimetrica', False),
@@ -231,13 +264,10 @@ def producir(rid, arma_id=None, salida_extra=None):
 def poses_def(res, idx):
     """Cómo rehacer una pose nueva en otra capa (pelo, ropa...): su celda base, la caja del brazo borrado
     y la inclinación. El juego lo aplica a las hojas de capas al cargarlas."""
-    import poses as P
     for f in res.values():
         p = f['plan']
         if p.get('indice') == idx:
-            b = p['cuerpo'].get('base', 98)
-            return {'base': b, 'borrar': P.BASES[b]['borrar'], 'inclinar': p['cuerpo'].get('inclinar', 0),
-                    'codo': p['cuerpo']['codo'], 'puno': p['cuerpo']['puno']}
+            return p['pose_def']
     return None
 
 
@@ -253,7 +283,7 @@ def aseprite_json(gen, meta):
     d = {'frames': fr, 'meta': {'app': 'belatross tools/anim', 'image': 'hoja_completa.png', 'format': 'RGBA8888',
                                 'size': {'w': meta['columnas'] * W, 'h': meta['filas'] * H}, 'scale': '1',
                                 'frameTags': [{'name': meta['anim'], 'from': 0, 'to': meta['n'] - 1, 'direction': 'forward'},
-                                              {'name': 'impacto', 'from': meta['impacto'][0], 'to': meta['impacto'][-1], 'direction': 'forward'}]}}
+                                              ] + ([{'name': 'impacto', 'from': meta['impacto'][0], 'to': meta['impacto'][-1], 'direction': 'forward'}] if meta['impacto'] else [])}}
     escribir_json(os.path.join(gen, 'hoja_completa.aseprite.json'), d)
 
 
