@@ -80,7 +80,32 @@
   "largo_max": {
    "dos_manos": 56
   },
-  "animaciones": {}
+  "animaciones": {
+   "LAN-01": {
+    "id": "lan_guardia",
+    "nombre": "Guardia con lanza",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "LAN-03": {
+    "id": "lan_estocada",
+    "nombre": "Estocada larga",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "LAN-04": {
+    "id": "lan_golpe_alto",
+    "nombre": "Golpe alto con la lanza",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "LAN-06": {
+    "id": "lan_bloqueo",
+    "nombre": "Bloqueo con el asta",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
  },
  "arco": {
   "nombre": "Arcos",

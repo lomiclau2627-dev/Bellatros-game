@@ -227,6 +227,12 @@ def producir(rid, arma_id=None, salida_extra=None):
         else:
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
+        if p.get('cabeza_delante'):
+            # armas largas que cruzan el cuerpo (lanza): van delante del torso pero la cabeza las tapa
+            filas = np.nonzero((cuerpo[..., 3] > 0).any(1))[0]
+            if len(filas):
+                cab = (yy <= filas.min() + 13) & (cuerpo[..., 3] > 0)
+                capa[cab] = 0
         delante = p.get('capa', 'delante') == 'delante'
         comp = cuerpo.copy()
         if delante:

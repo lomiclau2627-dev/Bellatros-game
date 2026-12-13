@@ -1,0 +1,100 @@
+{
+ "familia": "lanza",
+ "empunadura": "dos_manos",
+ "arma_piloto": "lanza",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; el asta pasa por sus dos puños.",
+ "id": "LAN-06",
+ "base_id": "LAN-06",
+ "anim": "lan_bloqueo",
+ "nombre": "Bloqueo con el asta",
+ "accion": "bloqueo",
+ "bucle": false,
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "cancelable_desde": 7,
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "parada"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 30,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     35,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 12.1
+   },
+   "cabeza_delante": true
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 89,
+    "piernas": 98,
+    "agarre": [
+     35,
+     42
+    ],
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 22.1
+   },
+   "cabeza_delante": true,
+   "nota": "levanta el asta delante para parar (tronco 89)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 89,
+    "piernas": 98,
+    "agarre": [
+     35,
+     42
+    ],
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 22.1
+   },
+   "cabeza_delante": true
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     35,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 12.1
+   },
+   "cabeza_delante": true
+  }
+ ]
+}

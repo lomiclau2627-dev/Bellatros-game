@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-13T22:13:41Z",
+ "generado": "2026-12-13T22:17:12Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -50,7 +50,12 @@
    "largo_max": {
     "dos_manos": 56
    },
-   "acciones": {},
+   "acciones": {
+    "guardia": "LAN-01",
+    "ataque_1": "LAN-03",
+    "ataque_2": "LAN-04",
+    "bloqueo": "LAN-06"
+   },
    "comparte_con": {}
   },
   "arco": {
@@ -140,6 +145,30 @@
     "ESP-04",
     "ESP-05",
     "ESP-06"
+   ],
+   "efectos": {
+    "impacto": "chispas_acero",
+    "estela": "barrido_acero",
+    "elemento": "trazo del elemento activo si hay arma conjurada"
+   },
+   "asimetrica": false
+  },
+  "lanza": {
+   "nombre": "Lanza",
+   "familia": "lanza",
+   "empunadura": "dos_manos",
+   "manos": [
+    "delantera",
+    "trasera"
+   ],
+   "alcance_px": 40,
+   "velocidad": 0.9,
+   "dano_base": 10,
+   "animaciones_compatibles": [
+    "LAN-01",
+    "LAN-03",
+    "LAN-04",
+    "LAN-06"
    ],
    "efectos": {
     "impacto": "chispas_acero",
@@ -1098,6 +1127,312 @@
    "hojas_arma": {
     "mandoble": "res://assets/sprites/armas/esp2m_bloqueo__mandoble.png"
    }
+  },
+  "lan_guardia": {
+   "id": "LAN-01",
+   "nombre": "Guardia con lanza",
+   "familia": "lanza",
+   "empunadura": "dos_manos",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1112,
+    1112,
+    1112,
+    1112,
+    1113,
+    1113,
+    1113,
+    1113,
+    1112
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "lanza": "res://assets/sprites/armas/lan_guardia__lanza.png"
+   }
+  },
+  "lan_estocada": {
+   "id": "LAN-03",
+   "nombre": "Estocada larga",
+   "familia": "lanza",
+   "empunadura": "dos_manos",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1112,
+    1112,
+    1114,
+    1114,
+    1115,
+    1115,
+    1115,
+    1115,
+    1112
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    4,
+    5,
+    6
+   ],
+   "cancelable_desde": 8,
+   "desplazamiento_real_px": {
+    "4": 8,
+    "5": 4
+   },
+   "hitbox": {
+    "4": [
+     -28,
+     -35,
+     60,
+     16
+    ],
+    "5": [
+     -14,
+     -30,
+     46,
+     10
+    ],
+    "6": [
+     -14,
+     -30,
+     46,
+     10
+    ]
+   },
+   "efectos": [
+    {
+     "f": 4,
+     "tipo": "sonido_corte"
+    }
+   ],
+   "empuje": 100,
+   "dano_mult": 1.2,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "lanza": "res://assets/sprites/armas/lan_estocada__lanza.png"
+   }
+  },
+  "lan_golpe_alto": {
+   "id": "LAN-04",
+   "nombre": "Golpe alto con la lanza",
+   "familia": "lanza",
+   "empunadura": "dos_manos",
+   "accion": "ataque_2",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1112,
+    1112,
+    1118,
+    1118,
+    1118,
+    1119,
+    1119,
+    1119,
+    1119,
+    1112
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    5,
+    6
+   ],
+   "cancelable_desde": 8,
+   "desplazamiento_real_px": {
+    "5": 3
+   },
+   "hitbox": {
+    "5": [
+     -11,
+     -30,
+     49,
+     15
+    ],
+    "6": [
+     -11,
+     -23,
+     46,
+     8
+    ]
+   },
+   "efectos": [
+    {
+     "f": 5,
+     "tipo": "sonido_corte"
+    }
+   ],
+   "empuje": 60,
+   "dano_mult": 1.3,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "lanza": "res://assets/sprites/armas/lan_golpe_alto__lanza.png"
+   }
+  },
+  "lan_bloqueo": {
+   "id": "LAN-06",
+   "nombre": "Bloqueo con el asta",
+   "familia": "lanza",
+   "empunadura": "dos_manos",
+   "accion": "bloqueo",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1112,
+    1112,
+    1118,
+    1118,
+    1118,
+    1118,
+    1118,
+    1118,
+    1112
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cancelable_desde": 7,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "2": [
+     -21,
+     -38,
+     43,
+     20
+    ],
+    "3": [
+     -21,
+     -38,
+     43,
+     20
+    ],
+    "4": [
+     -21,
+     -38,
+     43,
+     20
+    ],
+    "5": [
+     -21,
+     -38,
+     43,
+     20
+    ],
+    "6": [
+     -21,
+     -38,
+     43,
+     20
+    ]
+   },
+   "efectos": [
+    {
+     "f": 2,
+     "tipo": "parada"
+    }
+   ],
+   "empuje": 30,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "lanza": "res://assets/sprites/armas/lan_bloqueo__lanza.png"
+   }
   }
  },
  "poses_nuevas": {
@@ -1648,6 +1983,108 @@
     "desfase": [
      -2,
      -3
+    ],
+    "inclinar_desde": 28
+   },
+   "1112": {
+    "base": 98,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 98,
+    "piernas": 98,
+    "cintura": [
+     51,
+     51
+    ],
+    "desfase": [
+     0,
+     0
+    ],
+    "inclinar_desde": 28
+   },
+   "1113": {
+    "base": 98,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 98,
+    "piernas": 98,
+    "cintura": [
+     51,
+     51
+    ],
+    "desfase": [
+     0,
+     1
+    ],
+    "inclinar_desde": 28
+   },
+   "1114": {
+    "base": 98,
+    "borrar": [],
+    "inclinar": -3,
+    "tipo": "partes",
+    "arriba": 98,
+    "piernas": 98,
+    "cintura": [
+     51,
+     51
+    ],
+    "desfase": [
+     0,
+     0
+    ],
+    "inclinar_desde": 28
+   },
+   "1115": {
+    "base": 60,
+    "borrar": [],
+    "inclinar": 3,
+    "tipo": "partes",
+    "arriba": 60,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     2,
+     2
+    ],
+    "inclinar_desde": 28
+   },
+   "1118": {
+    "base": 89,
+    "borrar": [],
+    "inclinar": -2,
+    "tipo": "partes",
+    "arriba": 89,
+    "piernas": 98,
+    "cintura": [
+     52,
+     51
+    ],
+    "desfase": [
+     0,
+     -1
+    ],
+    "inclinar_desde": 27
+   },
+   "1119": {
+    "base": 87,
+    "borrar": [],
+    "inclinar": 3,
+    "tipo": "partes",
+    "arriba": 87,
+    "piernas": 98,
+    "cintura": [
+     49,
+     51
+    ],
+    "desfase": [
+     6,
+     2
     ],
     "inclinar_desde": 28
    }

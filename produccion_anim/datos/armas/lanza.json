@@ -1,0 +1,49 @@
+{
+ "id": "lanza",
+ "nombre": "Lanza",
+ "familia": "lanza",
+ "empunadura": "dos_manos",
+ "manos": [
+  "delantera",
+  "trasera"
+ ],
+ "dimensiones_px": {
+  "hoja_largo": 8,
+  "hoja_ancho": 3,
+  "guarda_ancho": 3,
+  "guarda_grueso": 1,
+  "mango_largo": 34,
+  "pomo": 1
+ },
+ "punto_agarre": "centro del mango (origen local 0,0); la hoja apunta a +x",
+ "posicion": {
+  "en_mano": "las dos manos separadas en el asta",
+  "en_reposo": "a la espalda"
+ },
+ "alcance_px": 40,
+ "velocidad": 0.9,
+ "dano_base": 10,
+ "animaciones_compatibles": [
+  "LAN-01",
+  "LAN-03",
+  "LAN-04",
+  "LAN-06"
+ ],
+ "efectos": {
+  "impacto": "chispas_acero",
+  "estela": "barrido_acero",
+  "elemento": "trazo del elemento activo si hay arma conjurada"
+ },
+ "asimetrica": false,
+ "colores": {
+  "hoja_luz": "#eef2f8",
+  "hoja_medio": "#b4bccc",
+  "hoja_sombra": "#7c8598",
+  "guarda_luz": "#8a5634",
+  "guarda_sombra": "#5a3420",
+  "mango_luz": "#8a5634",
+  "mango_sombra": "#5a3420",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py (no había lanzas en el repo)"
+}
