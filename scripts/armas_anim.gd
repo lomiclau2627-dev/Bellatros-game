@@ -1,0 +1,129 @@
+class_name ArmasAnim
+extends RefCounted
+## Animaciones de armas por familias (generadas por tools/anim, catálogo en animaciones/armas/catalogo.json).
+##
+## Cada animación de arma tiene dos partes:
+## - cuerpo: celdas de heroe_poses.png (se añaden a la tabla de animaciones del personaje, así la ropa, el pelo
+##   y los ojos siguen sus fotogramas igual que en el resto de animaciones);
+## - capa del arma: una hoja por arma (assets/sprites/armas/<anim>__<arma>.png) que va encima o debajo del
+##   cuerpo según el fotograma.
+## Las armas de una familia comparten movimiento: se elige la animación por familia, empuñadura y acción.
+## El juego solo usa animaciones «aprobada»; la escena de pruebas activa también las «validada».
+
+const RUTA := "res://animaciones/armas/catalogo.json"
+const Z_DELANTE := 40
+const Z_DETRAS := -1
+
+static var permitir_validadas := false
+static var _cat: Dictionary = {}
+
+
+static func catalogo() -> Dictionary:
+	if _cat.is_empty() and FileAccess.file_exists(RUTA):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(RUTA))
+		if typeof(d) == TYPE_DICTIONARY:
+			_cat = d
+			# JSON da números decimales: los índices de fotograma pasan a enteros (si no, 6 in [6.0] es false)
+			for a in _cat.get("animaciones", {}).values():
+				for k in ["cuerpo", "impacto"]:
+					var ints: Array = []
+					for v in a.get(k, []):
+						ints.append(int(v))
+					a[k] = ints
+				a["cancelable_desde"] = int(a.get("cancelable_desde", 999))
+	return _cat
+
+
+static func recargar() -> void:
+	_cat = {}
+	catalogo()
+
+
+static func arma(id: String) -> Dictionary:
+	return catalogo().get("armas", {}).get(id, {})
+
+
+static func usable(a: Dictionary) -> bool:
+	var e := str(a.get("estado", ""))
+	return e == "aprobada" or (permitir_validadas and e == "validada")
+
+
+## Animaciones que puede usar un arma (de su familia, su empuñadura y con hoja dibujada para ella).
+static func anims_de_arma(arma_id: String) -> Array:
+	var res: Array = []
+	var ar := arma(arma_id)
+	if ar.is_empty():
+		return res
+	var anims: Dictionary = catalogo().get("animaciones", {})
+	for nombre in anims:
+		var a: Dictionary = anims[nombre]
+		if a.get("familia") == ar.get("familia") and a.get("empunadura") == ar.get("empunadura") \
+				and a.get("hojas_arma", {}).has(arma_id) and usable(a):
+			res.append(nombre)
+	return res
+
+
+## Datos de la animación del arma para una acción (ataque_1, guardia, bloqueo...), o {} si no hay.
+static func anim_para(arma_id: String, accion: String) -> Dictionary:
+	for nombre in anims_de_arma(arma_id):
+		var a: Dictionary = catalogo()["animaciones"][nombre]
+		if a.get("accion") == accion:
+			var r := a.duplicate()
+			r["anim"] = nombre
+			return r
+	return {}
+
+
+## Tabla del cuerpo para Personaje.anims: nombre -> [celdas, fps, bucle]. Incluye todas las del catálogo
+## (aunque no estén aprobadas) para que las capas tengan siempre las mismas animaciones que el cuerpo.
+static func tabla_cuerpo() -> Dictionary:
+	var t := {}
+	var anims: Dictionary = catalogo().get("animaciones", {})
+	for nombre in anims:
+		var a: Dictionary = anims[nombre]
+		var celdas: Array = []
+		for c in a.get("cuerpo", []):
+			celdas.append(int(c))
+		t[nombre] = [celdas, float(a.get("fps", 24)), bool(a.get("bucle", false))]
+	return t
+
+
+## SpriteFrames de la capa del arma: una animación por cada animación usable del arma.
+static func frames_arma(arma_id: String) -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	sf.remove_animation("default")
+	var anims: Dictionary = catalogo().get("animaciones", {})
+	for nombre in anims_de_arma(arma_id):
+		var a: Dictionary = anims[nombre]
+		var tex: Texture2D = load(a["hojas_arma"][arma_id])
+		if tex == null:
+			push_warning("ArmasAnim: falta la hoja de %s" % arma_id)
+			continue
+		var w := int(a["lienzo"][0])
+		var h := int(a["lienzo"][1])
+		var cols := int(a["columnas"])
+		sf.add_animation(nombre)
+		sf.set_animation_speed(nombre, float(a["fps"]))
+		sf.set_animation_loop(nombre, bool(a["bucle"]))
+		for i in a["cuerpo"].size():
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2((i % cols) * w, (i / cols) * h, w, h)
+			sf.add_frame(nombre, at)
+	return sf
+
+
+## Hitbox del fotograma (relativa a los pies, en px) volteada según hacia dónde mira. Rect2() si no golpea.
+static func hitbox(a: Dictionary, fotograma: int, mirando: int) -> Rect2:
+	var hb = a.get("hitbox", {}).get(str(fotograma))
+	if hb == null:
+		return Rect2()
+	var r := Rect2(float(hb[0]), float(hb[1]), float(hb[2]), float(hb[3]))
+	if mirando < 0:
+		r.position.x = -r.position.x - r.size.x
+	return r
+
+
+## Píxeles que se mueve de verdad el personaje en ese fotograma (no el dibujo).
+static func desplazamiento(a: Dictionary, fotograma: int) -> float:
+	return float(a.get("desplazamiento_real_px", {}).get(str(fotograma), 0.0))

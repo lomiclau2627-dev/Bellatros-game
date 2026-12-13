@@ -1,0 +1,22 @@
+{
+ "_nota": "Familias de armas. Las armas de una familia comparten el movimiento (poses del cuerpo, agarre, ángulos, impacto e hitbox relativos); el sistema solo vuelve a dibujar la capa del arma. Un arma que no encaje (más larga que largo_max, otra empuñadura o asimétrica) pide animaciones propias.",
+ "espada": {
+  "nombre": "Espadas", "empunaduras": ["una_mano", "dos_manos"],
+  "largo_max": {"una_mano": 30, "dos_manos": 44},
+  "animaciones": {
+   "ESP-01": {"id": "esp_guardia", "nombre": "Guardia con espada", "accion": "guardia", "bucle": true},
+   "ESP-02": {"id": "esp_caminar", "nombre": "Caminar con espada", "accion": "caminar", "bucle": true},
+   "ESP-03": {"id": "esp_corte_h", "nombre": "Corte horizontal", "accion": "ataque_1", "bucle": false, "piloto": true},
+   "ESP-04": {"id": "esp_corte_v", "nombre": "Corte vertical", "accion": "ataque_2", "bucle": false},
+   "ESP-05": {"id": "esp_estocada", "nombre": "Estocada", "accion": "ataque_3", "bucle": false},
+   "ESP-06": {"id": "esp_bloqueo", "nombre": "Bloqueo", "accion": "bloqueo", "bucle": false}
+  },
+  "reutilizable_dos_manos": "poses del cuerpo y tiempos de ESP-01/03/04/06; cambian el agarre (dos puños juntos) y el largo. ESP-05 a dos manos necesita poses nuevas."
+ },
+ "hacha": {"nombre": "Hachas", "empunaduras": ["una_mano", "dos_manos"], "largo_max": {"una_mano": 26, "dos_manos": 40},
+  "comparte_con": {"espada": ["ESP-01", "ESP-02", "ESP-04", "ESP-06"]}, "animaciones": {}},
+ "lanza": {"nombre": "Lanzas", "empunaduras": ["dos_manos"], "largo_max": {"dos_manos": 56}, "animaciones": {}},
+ "arco": {"nombre": "Arcos", "empunaduras": ["dos_manos"], "largo_max": {"dos_manos": 30}, "asimetrica": true, "animaciones": {}},
+ "baston": {"nombre": "Bastones", "empunaduras": ["una_mano", "dos_manos"], "largo_max": {"una_mano": 34, "dos_manos": 50},
+  "comparte_con": {"lanza": []}, "animaciones": {}}
+}

@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "generado": "2026-12-13T18:31:35Z",
+ "familias": {
+  "espada": {
+   "nombre": "Espadas",
+   "empunaduras": [
+    "una_mano",
+    "dos_manos"
+   ],
+   "largo_max": {
+    "una_mano": 30,
+    "dos_manos": 44
+   },
+   "acciones": {
+    "guardia": "ESP-01",
+    "caminar": "ESP-02",
+    "ataque_1": "ESP-03",
+    "ataque_2": "ESP-04",
+    "ataque_3": "ESP-05",
+    "bloqueo": "ESP-06"
+   },
+   "comparte_con": {}
+  },
+  "hacha": {
+   "nombre": "Hachas",
+   "empunaduras": [
+    "una_mano",
+    "dos_manos"
+   ],
+   "largo_max": {
+    "una_mano": 26,
+    "dos_manos": 40
+   },
+   "acciones": {},
+   "comparte_con": {
+    "espada": [
+     "ESP-01",
+     "ESP-02",
+     "ESP-04",
+     "ESP-06"
+    ]
+   }
+  },
+  "lanza": {
+   "nombre": "Lanzas",
+   "empunaduras": [
+    "dos_manos"
+   ],
+   "largo_max": {
+    "dos_manos": 56
+   },
+   "acciones": {},
+   "comparte_con": {}
+  },
+  "arco": {
+   "nombre": "Arcos",
+   "empunaduras": [
+    "dos_manos"
+   ],
+   "largo_max": {
+    "dos_manos": 30
+   },
+   "acciones": {},
+   "comparte_con": {}
+  },
+  "baston": {
+   "nombre": "Bastones",
+   "empunaduras": [
+    "una_mano",
+    "dos_manos"
+   ],
+   "largo_max": {
+    "una_mano": 34,
+    "dos_manos": 50
+   },
+   "acciones": {},
+   "comparte_con": {
+    "lanza": []
+   }
+  }
+ },
+ "armas": {
+  "espada_corta": {
+   "nombre": "Espada corta",
+   "familia": "espada",
+   "empunadura": "una_mano",
+   "manos": [
+    "delantera"
+   ],
+   "alcance_px": 26,
+   "velocidad": 1.0,
+   "dano_base": 9,
+   "animaciones_compatibles": [
+    "ESP-01",
+    "ESP-02",
+    "ESP-03",
+    "ESP-04",
+    "ESP-05",
+    "ESP-06"
+   ],
+   "efectos": {
+    "impacto": "chispas_acero",
+    "estela": "barrido_acero",
+    "elemento": "trazo del elemento activo si hay arma conjurada"
+   },
+   "asimetrica": false
+  }
+ },
+ "animaciones": {
+  "esp_corte_h": {
+   "id": "ESP-03",
+   "nombre": "Corte horizontal",
+   "familia": "espada",
+   "empunadura": "una_mano",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    31,
+    41,
+    41,
+    41,
+    41,
+    42,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    45,
+    45,
+    45,
+    31
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    6,
+    7,
+    8
+   ],
+   "cancelable_desde": 12,
+   "desplazamiento_real_px": {
+    "5": 3,
+    "6": 5,
+    "7": 2
+   },
+   "hitbox": {
+    "6": [
+     13,
+     -32,
+     28,
+     12
+    ],
+    "7": [
+     13,
+     -32,
+     28,
+     11
+    ],
+    "8": [
+     13,
+     -32,
+     27,
+     9
+    ]
+   },
+   "efectos": [
+    {
+     "f": 6,
+     "tipo": "chispas_acero"
+    },
+    {
+     "f": 5,
+     "tipo": "sonido_corte"
+    }
+   ],
+   "empuje": 70,
+   "dano_mult": 1.0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "validada",
+   "hojas_arma": {
+    "espada_corta": "res://assets/sprites/armas/esp_corte_h__espada_corta.png"
+   }
+  }
+ }
+}

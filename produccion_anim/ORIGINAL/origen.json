@@ -1,0 +1,18 @@
+{
+ "heroe_poses.png": {
+  "origen": "/home/user/bellatros-game/assets/sprites/heroe_poses.png",
+  "sha256": "fa48855002756c281897ceec34166741c5a5402effd8f620d36e5c1cb6ec1e0c"
+ },
+ "cuerpo_base.png": {
+  "origen": "/home/user/bellatros-game/assets/sprites/cuerpo_base.png",
+  "sha256": "b7fe44d51ae40f873e16823374300b9b62c5c64be9c7bc202b5e07629feb5445"
+ },
+ "base_poses_extra.png": {
+  "origen": "/mnt/project-files/belatross/referencias/base_poses_extra.png",
+  "sha256": "5e642266100ff0d4e88b526cba19f3736abd741de7711cbbfdf0a950996339ba"
+ },
+ "tipos_cuerpo.png": {
+  "origen": "/mnt/project-files/belatross/referencias/tipos_cuerpo.png",
+  "sha256": "2f28c5edfff9c56625abcb867b8e0ee38a1fd7698882677939847ffcb310ab91"
+ }
+}

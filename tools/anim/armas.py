@@ -1,0 +1,219 @@
+"""Dibujo de armas en pixel art a partir de sus metadatos (produccion_anim/datos/armas/<id>.json).
+
+El arma se describe en coordenadas locales: el origen es el centro del mango (punto de agarre) y la hoja
+apunta a +u. Cada píxel de pantalla se transforma a (u, v) y se muestrea 4x4 para decidir la pieza y el tono:
+sin escalar ni rotar imágenes, así el grosor de píxel y el contorno de 1 px se mantienen como en el personaje.
+
+Dos formas de orientar:
+- angulo: giro en el plano de la pantalla (grados, 0 = adelante, 90 = arriba). Cortes verticales, guardia.
+- plano: giro en un plano horizontal visto de lado (phi: 180 = atrás, 90 = hacia la cámara, 0 = adelante).
+  La hoja se acorta (escorzo) y baja un poco al venir hacia la cámara. Cortes horizontales.
+"""
+import math, os
+import numpy as np
+from comun import PROD, leer_json
+
+DIR_ARMAS = os.path.join(PROD, 'datos', 'armas')
+
+
+def hexrgb(h):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def cargar(arma_id):
+    a = leer_json(os.path.join(DIR_ARMAS, arma_id + '.json'))
+    if a is None:
+        raise FileNotFoundError('arma sin metadatos: ' + arma_id)
+    return a
+
+
+def direccion(orient):
+    """(eje unitario en pantalla, factor de escorzo, cara visible) a partir de {'angulo'} o {'plano', 'k'}."""
+    if 'plano' in orient:
+        phi = math.radians(orient['plano'])
+        k = orient.get('k', 0.32)
+        dx, dy = math.cos(phi), k * math.sin(phi)  # hacia la cámara = abajo en pantalla
+        largo = math.hypot(dx, dy)
+        if largo < 1e-3:
+            dx, dy, largo = 0.0, 1.0, 1e-3
+        return (dx / largo, dy / largo), max(largo, 0.18)
+    th = math.radians(orient.get('angulo', 0.0))
+    return (math.cos(th), -math.sin(th)), 1.0
+
+
+def piezas(arma):
+    d = arma['dimensiones_px']
+    L, w = d['hoja_largo'], d['hoja_ancho'] / 2.0
+    g, gw = d['guarda_grueso'], d['guarda_ancho'] / 2.0
+    m, p = d['mango_largo'], d['pomo']
+    u_guarda = m / 2.0
+    u_hoja = u_guarda + g
+    return L, w, g, gw, m, p, u_guarda, u_hoja
+
+
+def pieza_en(arma, u, v):
+    """Pieza y tono en coordenadas locales (sin escorzo), o None."""
+    L, w, g, gw, m, p, ug, uh = piezas(arma)
+    if uh <= u <= uh + L:
+        punta = uh + L - u
+        ancho = w if punta > 3.5 else w * max(punta, 0.0) / 3.5
+        if abs(v) <= ancho:
+            if v < -0.35:
+                return 'hoja_luz'
+            return 'hoja_medio' if v < 0.75 else 'hoja_sombra'
+    if ug <= u < uh and abs(v) <= gw:
+        return 'guarda_luz' if v < 0 else 'guarda_sombra'
+    if -m / 2.0 <= u < ug and abs(v) <= 1.0:
+        return 'mango_luz' if int(math.floor(u)) % 2 == 0 else 'mango_sombra'
+    if -m / 2.0 - p <= u < -m / 2.0 and abs(v) <= 1.5:
+        return 'guarda_luz' if v < 0 else 'guarda_sombra'
+    return None
+
+
+def _sprite(arma):
+    """Arma dibujada por Lomi (PNG): se carga una vez, apuntando a la derecha, con su punto de agarre."""
+    if '_px' not in arma:
+        from PIL import Image
+        ruta = arma['sprite'] if os.path.isabs(arma['sprite']) else os.path.join(PROD, arma['sprite'])
+        a = np.array(Image.open(ruta).convert('RGBA'))
+        a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+        gx, gy = arma['sprite_agarre']
+        if arma.get('sprite_orientacion') == 'arriba':  # hoja hacia arriba: girar 90° a la derecha
+            h = a.shape[0]
+            a = np.rot90(a, -1).copy()
+            gx, gy = h - 1 - gy, gx
+        arma['_px'], arma['_ag'] = a, (gx, gy)
+    return arma['_px'], arma['_ag']
+
+
+def dibujar_sprite(arma, agarre, orient, tam):
+    """Gira el PNG del arma muestreando por el vecino más cercano (4x4 votos): conserva sus colores exactos."""
+    H, W = tam
+    a, (sx0, sy0) = _sprite(arma)
+    (ax, ay), esc = direccion(orient)
+    px, py = -ay, ax
+    if ax < 0:
+        px, py = -px, -py
+    alcance = max(a.shape[:2]) * 1.5
+    gx, gy = agarre
+    out = np.zeros((H, W, 4), np.uint8)
+    sub = [(i + 0.5) / 4.0 for i in range(4)]
+    for y in range(max(0, int(gy - alcance)), min(H, int(gy + alcance))):
+        for x in range(max(0, int(gx - alcance)), min(W, int(gx + alcance))):
+            votos = {}
+            for sy in sub:
+                for sx in sub:
+                    dx, dy = x + sx - gx - 0.5, y + sy - gy - 0.5
+                    u = (dx * ax + dy * ay) / esc
+                    v = dx * px + dy * py
+                    ix, iy = int(math.floor(sx0 + 0.5 + u)), int(math.floor(sy0 + 0.5 + v))
+                    if 0 <= iy < a.shape[0] and 0 <= ix < a.shape[1] and a[iy, ix, 3]:
+                        c = tuple(int(t) for t in a[iy, ix, :3])
+                        votos[c] = votos.get(c, 0) + 1
+            if votos and sum(votos.values()) >= 6:
+                c = max(votos.items(), key=lambda kv: kv[1])[0]
+                out[y, x, :3] = c
+                out[y, x, 3] = 255
+    return out
+
+
+def colores_arma(arma):
+    if 'sprite' in arma:
+        a, _ = _sprite(arma)
+        op = a[..., 3] > 0
+        return {tuple(int(t) for t in c) for c in a[op][:, :3]}
+    return {hexrgb(v) for v in arma['colores'].values()}
+
+
+def largo_total(arma):
+    if 'sprite' in arma:
+        a, (gx, gy) = _sprite(arma)
+        return a.shape[1] + 2
+    d = arma['dimensiones_px']
+    return d['hoja_largo'] + d['guarda_grueso'] + d['mango_largo'] + d['pomo'] + 3
+
+
+def dibujar(arma, agarre, orient, tam):
+    """Capa RGBA (alto, ancho) con el arma; agarre = (x, y) en píxeles de la capa."""
+    if 'sprite' in arma:
+        return dibujar_sprite(arma, agarre, orient, tam)
+    H, W = tam
+    (ax, ay), esc = direccion(orient)
+    px, py = -ay, ax  # perpendicular (v positivo = lado de sombra)
+    if ax < 0:  # la luz viene de arriba: la cara iluminada mira hacia arriba también al apuntar atrás
+        px, py = -px, -py
+    cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
+    L, w, g, gw, m, p, ug, uh = piezas(arma)
+    alcance = (uh + L) * esc + gw + 2
+    gx, gy = agarre
+    out = np.zeros((H, W, 4), np.uint8)
+    x0, x1 = max(0, int(gx - alcance - 2)), min(W, int(gx + alcance + 3))
+    y0, y1 = max(0, int(gy - alcance - 2)), min(H, int(gy + alcance + 3))
+    sub = [(i + 0.5) / 4.0 for i in range(4)]
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            votos = {}
+            for sy in sub:
+                for sx in sub:
+                    dx, dy = x + sx - gx - 0.5, y + sy - gy - 0.5
+                    u = (dx * ax + dy * ay)
+                    v = (dx * px + dy * py)
+                    # escorzo: solo a lo largo del eje (la hoja se acorta, el ancho no)
+                    u = u / esc
+                    k = pieza_en(arma, u, v)
+                    if k:
+                        votos[k] = votos.get(k, 0) + 1
+            if votos:
+                k, n = max(votos.items(), key=lambda kv: kv[1])
+                if sum(votos.values()) >= 6:
+                    out[y, x, :3] = cols[k]
+                    out[y, x, 3] = 255
+    return contornear(out, cols['contorno'])
+
+
+def contornear(capa, color):
+    op = capa[..., 3] > 0
+    borde = np.zeros_like(op)
+    borde[1:] |= op[:-1]
+    borde[:-1] |= op[1:]
+    borde[:, 1:] |= op[:, :-1]
+    borde[:, :-1] |= op[:, 1:]
+    borde &= ~op
+    capa = capa.copy()
+    capa[borde, :3] = color
+    capa[borde, 3] = 255
+    return capa
+
+
+def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55):
+    """Estela del filo entre dos orientaciones: media luna que se estrecha hacia el principio del giro.
+    desde/hasta: dicts de orientación del mismo tipo ('plano' o 'angulo')."""
+    H, W = tam
+    if 'sprite' in arma:
+        a, (sx0, _) = _sprite(arma)
+        L, uh = a.shape[1] - sx0 - 4, 4
+    else:
+        L, w, g, gw, m, p, ug, uh = piezas(arma)
+    out = np.zeros((H, W, 4), np.uint8)
+    clave = 'plano' if 'plano' in desde else 'angulo'
+    luz, medio = (236, 244, 255), (176, 196, 226)
+    for i in range(pasos * 4 + 1):
+        t = i / (pasos * 4.0)
+        o = dict(desde)
+        o[clave] = desde[clave] + (hasta[clave] - desde[clave]) * t
+        (ax, ay), esc = direccion(o)
+        # cerca del final la estela es ancha (casi toda la hoja); al principio solo la punta
+        r1 = (uh + L) * esc
+        r0 = r1 - (L * esc) * (grosor * t ** 1.5 + 0.08)
+        r = r0
+        while r <= r1:
+            x, y = int(round(agarre[0] + ax * r)), int(round(agarre[1] + ay * r))
+            if 0 <= x < W and 0 <= y < H:
+                c = luz if r > r1 - max(1.2, (r1 - r0) * 0.45) else medio
+                if out[y, x, 3] == 0 or c == luz:
+                    out[y, x, :3] = c
+                    out[y, x, 3] = 255
+            r += 0.5
+    # contorno de 1 px como los barridos de la hoja (golpes_fluidos.py): se lee también sobre el cuerpo claro
+    return contornear(out, (22, 20, 30))

@@ -1,0 +1,23 @@
+{
+ "id": "espada_corta",
+ "nombre": "Espada corta",
+ "familia": "espada",
+ "empunadura": "una_mano",
+ "manos": ["delantera"],
+ "dimensiones_px": {"hoja_largo": 17, "hoja_ancho": 3, "guarda_ancho": 7, "guarda_grueso": 2, "mango_largo": 4, "pomo": 2},
+ "punto_agarre": "centro del mango (origen local 0,0); la hoja apunta a +x",
+ "posicion": {"en_mano": "mano delantera (la del lado de la cámara)", "en_reposo": "a la espalda"},
+ "alcance_px": 26,
+ "velocidad": 1.0,
+ "dano_base": 9,
+ "animaciones_compatibles": ["ESP-01", "ESP-02", "ESP-03", "ESP-04", "ESP-05", "ESP-06"],
+ "efectos": {"impacto": "chispas_acero", "estela": "barrido_acero", "elemento": "trazo del elemento activo si hay arma conjurada"},
+ "asimetrica": false,
+ "colores": {
+  "hoja_luz": "#eef2f8", "hoja_medio": "#b4bccc", "hoja_sombra": "#7c8598",
+  "guarda_luz": "#e0b450", "guarda_sombra": "#9a6a28",
+  "mango_luz": "#8a5634", "mango_sombra": "#5a3420",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py con el contorno y el grosor de píxel del personaje"
+}

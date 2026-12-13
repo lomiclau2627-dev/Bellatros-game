@@ -1,0 +1,64 @@
+# Sistema de animaciones por familias de armas (Belatross)
+
+Produce, valida, exporta e integra animaciones de arma a partir de la hoja maestra del personaje
+(`assets/sprites/heroe_poses.png`) sin redibujar el cuerpo. Todo es Python 3 + Pillow + NumPy.
+
+## Carpetas (`produccion_anim/`, Godot no la importa: lleva `.gdignore`)
+| carpeta | qué hay |
+|---|---|
+| `ORIGINAL/` | copias de los originales con su SHA-256 (`origen.json`). Nunca se editan. |
+| `REFERENCES/` | referencia anatómica |
+| `WORKING/` | poses clave de cada producción, para revisarlas |
+| `GENERATED/` | resultado de producir: fotogramas, hojas, `meta.json`, vistas previas |
+| `VALIDATED/` | lo que pasó el validador (pendiente de tu aprobación) |
+| `APPROVED/` | lo aprobado: es lo único que usa el juego |
+| `REJECTED/` | lo que no pasó el validador o rechazaste, con su informe |
+| `ENTRADA/` | deja aquí PNG de armas nuevas o JSON de metadatos |
+| `catalogo/` | auditoría: catálogos, referencia visual, informe |
+| `datos/` | `familias.json` y `armas/<id>.json` |
+| `recetas/` | una receta por animación (poses clave, impacto, desplazamiento...) |
+| `registro/` | `registro.jsonl` (qué originales, herramientas y modelos se usaron), último lote, pendientes |
+
+## Comandos
+```
+python3 tools/anim/auditar.py                 # fase 1: auditoría (repetible)
+python3 tools/anim/pipeline.py                # detecta cambios y hace todo lo que toque
+nohup python3 tools/anim/pipeline.py --vigilar 30 > produccion_anim/registro/vigilar.log 2>&1 &   # en segundo plano
+python3 tools/anim/producir.py ESP-03 --arma espada_corta
+python3 tools/anim/validar.py ESP-03 --arma espada_corta
+python3 tools/anim/aprobar.py ESP-03          # tu visto bueno → APPROVED → entra en el juego
+python3 tools/anim/aprobar.py ESP-03 --rechazar "motivo"
+python3 tools/anim/probar_sistema.py          # el validador detecta errores inyectados
+godot --headless --fixed-fps 60 res://tools/prueba_espadas.tscn -- --comprobar
+```
+Escena de pruebas con ventana: `res://tools/prueba_espadas.tscn` (←/→ lado, ↑ animación, espacio, `.` paso a paso, L lenta, H hitbox, A arma).
+
+## Cómo se hace cada fotograma
+- **A reutilizar**: el cuerpo es siempre una celda de la hoja maestra, píxel a píxel.
+- **B adaptar**: se le compone el arma; el puño queda encima de la empuñadura.
+- **C IA visual** (opcional, `ia_visual.py`): solo para poses que no existen. Sin clave no se usa.
+- **D componer**: arma girada o en escorzo y estelas con contorno de 1 px, en Python.
+- **E validar**: `validar.py` (dimensiones, alfa, paleta, cuerpo intacto, arma en la mano, saltos, pies,
+  vacíos, hitbox, compatibilidad con Godot). Corrige lo sencillo, revalida y si no, a `REJECTED/`.
+Primero se hacen las poses clave (`WORKING/`) y luego los intermedios (solo se interpola el arma si el cuerpo no cambia).
+
+## Familias
+Las armas de una familia comparten receta (movimiento, impacto, hitbox relativa); el sistema solo redibuja la
+capa del arma. Un arma más larga que `largo_max` de su empuñadura, o asimétrica, pide receta propia.
+Armas por PNG: se giran por vecino más cercano y conservan sus colores. La familia sale del nombre del
+archivo (espada, hacha, lanza, arco, bastón...) o de la forma.
+
+## En Godot
+- `scripts/armas_anim.gd` (ArmasAnim) lee `animaciones/armas/catalogo.json`.
+- El cuerpo usa la hoja maestra (ropa, pelo y ojos siguen funcionando); la capa del arma
+  (`assets/sprites/armas/<anim>__<arma>.png`) va delante o detrás según el fotograma.
+- `Personaje.equipar_arma(id)`; el héroe con arma ataca con la animación de su familia: daño en la ventana
+  de impacto (una vez por enemigo), desplazamiento real por fotograma (no el del dibujo), efectos sincronizados
+  (`Heroe.efecto_arma`), recuperación y vuelta al estado normal. Izquierda = volteo, hitbox incluida.
+- El juego solo usa animaciones «aprobada». `ArmasAnim.permitir_validadas` solo lo activa la escena de pruebas.
+
+## Herramientas externas
+- **Aseprite** (19,99 $, de pago) o **LibreSprite** (gratis): cada hoja lleva `hoja_completa.aseprite.json`
+  con fotogramas y etiquetas para abrirla o retocarla. No hace falta para producir.
+- **Gemini** (Google AI Studio): `GEMINI_API_KEY`; ~0,034 $ por imagen 1K en los modelos de imagen más baratos.
+  Su salida se trata como boceto: se normaliza a la escala, paleta, contorno y apoyo del personaje y se valida.

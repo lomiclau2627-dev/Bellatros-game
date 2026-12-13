@@ -1,0 +1,12170 @@
+{
+ "generado": "2026-12-13T18:15:32Z",
+ "recursos": [
+  {
+   "archivo": "repo:assets/sprites/cuerpo_base.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/cuerpo_base.png",
+   "rol": "hoja_personaje",
+   "ancho": 864,
+   "alto": 432,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 725,
+   "paleta_principal": [
+    [
+     "#f5f5fb",
+     14673
+    ],
+    [
+     "#16141e",
+     8619
+    ],
+    [
+     "#96969c",
+     6501
+    ],
+    [
+     "#c8c8ce",
+     6393
+    ],
+    [
+     "#28282e",
+     6042
+    ],
+    [
+     "#5f5f65",
+     135
+    ],
+    [
+     "#001d2f",
+     2
+    ],
+    [
+     "#003100",
+     2
+    ]
+   ],
+   "sha256": "b7fe44d51ae40f873e16823374300b9b62c5c64be9c7bc202b5e07629feb5445",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 6,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 69,
+    "celdas_vacias": [
+     69,
+     70,
+     71
+    ],
+    "duplicadas": []
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/equipo/capucha.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/equipo/capucha.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#747474",
+     10436
+    ],
+    [
+     "#1c1a22",
+     7873
+    ],
+    [
+     "#b0b0b0",
+     7575
+    ],
+    [
+     "#ececec",
+     2513
+    ]
+   ],
+   "sha256": "b2551dc0f581e852a02165ce833e3cb543a7ef0c9780ce6defd9483ef27ba372",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/equipo/piernas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/equipo/piernas.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#1c1a22",
+     4715
+    ],
+    [
+     "#747474",
+     3240
+    ],
+    [
+     "#b0b0b0",
+     2332
+    ],
+    [
+     "#ececec",
+     2059
+    ]
+   ],
+   "sha256": "d34e04345e12df3188cbce3716ee7351e65b61ee45872ac0c011bab025edd1a2",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 111,
+    "celdas_vacias": [
+     19,
+     27,
+     38,
+     39,
+     40,
+     47,
+     63,
+     64,
+     81,
+     94,
+     95,
+     96,
+     97,
+     117,
+     118,
+     119,
+     122,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      31,
+      44
+     ],
+     [
+      32,
+      35
+     ],
+     [
+      43,
+      45
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/equipo/pies.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/equipo/pies.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#1c1a22",
+     1999
+    ],
+    [
+     "#747474",
+     584
+    ],
+    [
+     "#ececec",
+     280
+    ],
+    [
+     "#b0b0b0",
+     277
+    ]
+   ],
+   "sha256": "69ee17c669b4253c99a6e0912dda1473a6601f0e8a7aaef0c3869546c7cb3c11",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      11,
+      13
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      31,
+      43,
+      44,
+      45
+     ],
+     [
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/equipo/torso.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/equipo/torso.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#ececec",
+     9138
+    ],
+    [
+     "#1c1a22",
+     8479
+    ],
+    [
+     "#747474",
+     5520
+    ],
+    [
+     "#b0b0b0",
+     4701
+    ]
+   ],
+   "sha256": "51a49e9fd10b614ed49ce4df9556ec17cf3651c9399bfd57cb19b10332a6bac8",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      60,
+      120
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      89,
+      125
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/equipo/yelmo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/equipo/yelmo.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     12574
+    ],
+    [
+     "#1c1a22",
+     6614
+    ],
+    [
+     "#747474",
+     3502
+    ],
+    [
+     "#ececec",
+     2513
+    ]
+   ],
+   "sha256": "e860d00af12aa6ff34fad30f65f4c5bbbd8ce01080f840603427e47d41cc79b4",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/heroe_poses.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/heroe_poses.png",
+   "rol": "hoja_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 730,
+   "paleta_principal": [
+    [
+     "#f5f5fb",
+     25227
+    ],
+    [
+     "#16141e",
+     18204
+    ],
+    [
+     "#96969c",
+     13859
+    ],
+    [
+     "#c8c8ce",
+     11024
+    ],
+    [
+     "#28282e",
+     6557
+    ],
+    [
+     "#5f5f65",
+     141
+    ],
+    [
+     "#f6f7fb",
+     122
+    ],
+    [
+     "#22222e",
+     92
+    ]
+   ],
+   "sha256": "fa48855002756c281897ceec34166741c5a5402effd8f620d36e5c1cb6ec1e0c",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      63,
+      122
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/ojos.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/ojos.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     162
+    ],
+    [
+     "#ececec",
+     122
+    ],
+    [
+     "#747474",
+     13
+    ]
+   ],
+   "sha256": "cc6b77ff3cb146a896642eabe6aca5fc658c8b72e57e4e54f48347e507ad505c",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 122,
+    "celdas_vacias": [
+     37,
+     47,
+     74,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      2,
+      6,
+      8,
+      9
+     ],
+     [
+      4,
+      5,
+      7,
+      20
+     ],
+     [
+      11,
+      13
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      19,
+      28
+     ],
+     [
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      31,
+      43,
+      44,
+      45
+     ],
+     [
+      48,
+      52,
+      53
+     ],
+     [
+      50,
+      51,
+      82,
+      106
+     ],
+     [
+      57,
+      111
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      71,
+      105
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      87,
+      98
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      90,
+      91
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/pelos/coleta.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/pelos/coleta.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     11155
+    ],
+    [
+     "#747474",
+     9542
+    ],
+    [
+     "#1c1a22",
+     8049
+    ],
+    [
+     "#ececec",
+     1341
+    ]
+   ],
+   "sha256": "7917fa91688762076bd93bf9c3a756bd801774372a948c8b06879b75acfa2d50",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/pelos/corto.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/pelos/corto.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     10710
+    ],
+    [
+     "#1c1a22",
+     6261
+    ],
+    [
+     "#747474",
+     3128
+    ],
+    [
+     "#ececec",
+     1341
+    ]
+   ],
+   "sha256": "7bb3ea594763f399469817e91a6f5a94375def3fb929ad33643989ca7fa54e11",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/pelos/largo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/pelos/largo.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#747474",
+     11515
+    ],
+    [
+     "#b0b0b0",
+     11132
+    ],
+    [
+     "#1c1a22",
+     8707
+    ],
+    [
+     "#ececec",
+     1341
+    ]
+   ],
+   "sha256": "fed6fc3a746865d34908cdf036e0f51fa432f8893903b032fcde5fbe3b4319da",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/pelos/mono.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/pelos/mono.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     10913
+    ],
+    [
+     "#1c1a22",
+     6437
+    ],
+    [
+     "#ececec",
+     3721
+    ],
+    [
+     "#747474",
+     3128
+    ]
+   ],
+   "sha256": "82436a47152a61371508fd63418f49bc357a5fee9659a03d964a12dd40297d1f",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/sprites/pelos/punta.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/sprites/pelos/punta.png",
+   "rol": "capa_personaje",
+   "ancho": 864,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#b0b0b0",
+     12892
+    ],
+    [
+     "#1c1a22",
+     8990
+    ],
+    [
+     "#ececec",
+     7761
+    ],
+    [
+     "#747474",
+     3128
+    ]
+   ],
+   "sha256": "308a7339957b0f21477d445782204d660d65cd88975d56c432d75c48a5381391",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 12,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 124,
+    "celdas_vacias": [
+     47,
+     117,
+     118,
+     119,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ],
+    "duplicadas": [
+     [
+      0,
+      21,
+      25,
+      29,
+      32,
+      33,
+      34,
+      35
+     ],
+     [
+      2,
+      6,
+      8,
+      9,
+      48,
+      52,
+      53
+     ],
+     [
+      5,
+      7,
+      20,
+      91
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      11,
+      13,
+      18
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      15,
+      36
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      31,
+      44
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      42,
+      43,
+      45
+     ],
+     [
+      50,
+      51,
+      82
+     ],
+     [
+      60,
+      120
+     ],
+     [
+      62,
+      121
+     ],
+     [
+      63,
+      122
+     ],
+     [
+      68,
+      72
+     ],
+     [
+      73,
+      74
+     ],
+     [
+      79,
+      124
+     ],
+     [
+      80,
+      123
+     ],
+     [
+      89,
+      125
+     ],
+     [
+      100,
+      126
+     ],
+     [
+      104,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "repo:assets/meditar/estrella_poses.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/meditar/estrella_poses.png",
+   "rol": "meditar",
+   "ancho": 2560,
+   "alto": 320,
+   "modo": "RGBA",
+   "transparencia": "semitransparente",
+   "colores_opacos": 29236,
+   "paleta_principal": [
+    [
+     "#808080",
+     29020
+    ],
+    [
+     "#008080",
+     9689
+    ],
+    [
+     "#55aaaa",
+     5720
+    ],
+    [
+     "#4080bf",
+     3537
+    ],
+    [
+     "#55aad4",
+     3269
+    ],
+    [
+     "#6699cc",
+     3006
+    ],
+    [
+     "#55aae3",
+     1621
+    ],
+    [
+     "#5db9e8",
+     1546
+    ]
+   ],
+   "sha256": "ea71aea85755db5ea51c1fe282cb7f4a6bbf4cdad040debaac28f6a96fd5d283"
+  },
+  {
+   "archivo": "repo:assets/meditar/nucleo_base.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/meditar/nucleo_base.png",
+   "rol": "meditar",
+   "ancho": 342,
+   "alto": 342,
+   "modo": "RGBA",
+   "transparencia": "semitransparente",
+   "colores_opacos": 44606,
+   "paleta_principal": [
+    [
+     "#ebebeb",
+     503
+    ],
+    [
+     "#ededed",
+     477
+    ],
+    [
+     "#eaeaea",
+     384
+    ],
+    [
+     "#ececec",
+     373
+    ],
+    [
+     "#eeeeee",
+     362
+    ],
+    [
+     "#f0f0f0",
+     330
+    ],
+    [
+     "#efefef",
+     318
+    ],
+    [
+     "#e8e8e8",
+     268
+    ]
+   ],
+   "sha256": "6034cbc5f25499964e85b8a0b31116015bcda9de5375275c6a36c73737cd28c2"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_chorro.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_chorro.png",
+   "rol": "efecto",
+   "ancho": 475,
+   "alto": 28,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2455,
+   "paleta_principal": [
+    [
+     "#ccfeff",
+     3
+    ],
+    [
+     "#d2ffff",
+     3
+    ],
+    [
+     "#d8ffff",
+     3
+    ],
+    [
+     "#ddfffd",
+     3
+    ],
+    [
+     "#172152",
+     2
+    ],
+    [
+     "#1d3b76",
+     2
+    ],
+    [
+     "#1e3b72",
+     2
+    ],
+    [
+     "#1f2451",
+     2
+    ]
+   ],
+   "sha256": "e628914dcc6fd51224863500c19d9ac13838e34a2c7479733230e227a0a3a36f"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_estrella.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_estrella.png",
+   "rol": "efecto",
+   "ancho": 100,
+   "alto": 26,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1049,
+   "paleta_principal": [
+    [
+     "#50a3d8",
+     2
+    ],
+    [
+     "#e4fcff",
+     2
+    ],
+    [
+     "#e9f4ff",
+     2
+    ],
+    [
+     "#ecf5ff",
+     2
+    ],
+    [
+     "#f0ffff",
+     2
+    ],
+    [
+     "#002c5c",
+     1
+    ],
+    [
+     "#042d65",
+     1
+    ],
+    [
+     "#043462",
+     1
+    ]
+   ],
+   "sha256": "5b515f3001b203d11e86371cf45a73d514fd7ef650a1cde34036e8ddcf21a153"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_geiser.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_geiser.png",
+   "rol": "efecto",
+   "ancho": 192,
+   "alto": 59,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3029,
+   "paleta_principal": [
+    [
+     "#3077c8",
+     5
+    ],
+    [
+     "#284d7a",
+     2
+    ],
+    [
+     "#2e83c0",
+     2
+    ],
+    [
+     "#2f6ec4",
+     2
+    ],
+    [
+     "#2f70c1",
+     2
+    ],
+    [
+     "#3178c9",
+     2
+    ],
+    [
+     "#318fcf",
+     2
+    ],
+    [
+     "#3284c1",
+     2
+    ]
+   ],
+   "sha256": "76f6ccda3317c5b9e46d75c52ea049711668a36066c31b3455c36ef3f9122302"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_geiser_peq.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_geiser_peq.png",
+   "rol": "efecto",
+   "ancho": 138,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 751,
+   "paleta_principal": [
+    [
+     "#24476c",
+     2
+    ],
+    [
+     "#294c6f",
+     2
+    ],
+    [
+     "#5eacd1",
+     2
+    ],
+    [
+     "#003359",
+     1
+    ],
+    [
+     "#09385e",
+     1
+    ],
+    [
+     "#0b3a51",
+     1
+    ],
+    [
+     "#0d2d5c",
+     1
+    ],
+    [
+     "#0e273c",
+     1
+    ]
+   ],
+   "sha256": "0490119a4c5ead1f77b2d2082885c58881503fc3236320ca8caa0ed067f43bc0"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_orbe.png",
+   "rol": "efecto",
+   "ancho": 66,
+   "alto": 22,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 886,
+   "paleta_principal": [
+    [
+     "#8b9aac",
+     2
+    ],
+    [
+     "#b9fbff",
+     2
+    ],
+    [
+     "#002c67",
+     1
+    ],
+    [
+     "#010d2c",
+     1
+    ],
+    [
+     "#011647",
+     1
+    ],
+    [
+     "#013d7a",
+     1
+    ],
+    [
+     "#013f76",
+     1
+    ],
+    [
+     "#022455",
+     1
+    ]
+   ],
+   "sha256": "01c91566932a606d2be844f3e13aaadb8bfb981fe6e575222cd2f2483208e531"
+  },
+  {
+   "archivo": "repo:assets/efectos/agua_salpicon.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/agua_salpicon.png",
+   "rol": "efecto",
+   "ancho": 170,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1715,
+   "paleta_principal": [
+    [
+     "#254e8a",
+     3
+    ],
+    [
+     "#51627f",
+     3
+    ],
+    [
+     "#297ac6",
+     2
+    ],
+    [
+     "#297fc8",
+     2
+    ],
+    [
+     "#2f82cf",
+     2
+    ],
+    [
+     "#516280",
+     2
+    ],
+    [
+     "#8e9daf",
+     2
+    ],
+    [
+     "#9aa9bb",
+     2
+    ]
+   ],
+   "sha256": "4ff60a0dc14aec8f7932026f881858b5baacb7c62f31be1bf085e3588284f033"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_anillo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_anillo.png",
+   "rol": "efecto",
+   "ancho": 360,
+   "alto": 44,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2992,
+   "paleta_principal": [
+    [
+     "#1d1f3e",
+     47
+    ],
+    [
+     "#1c1e3d",
+     43
+    ],
+    [
+     "#1f2140",
+     27
+    ],
+    [
+     "#1e203f",
+     24
+    ],
+    [
+     "#191d3c",
+     20
+    ],
+    [
+     "#1b1c3c",
+     18
+    ],
+    [
+     "#191b3b",
+     15
+    ],
+    [
+     "#1b1c3e",
+     14
+    ]
+   ],
+   "sha256": "c464193adc5ef5bb55b1c9d9fad2002d2c697cb91aceeb79bf57c411713a44e2"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_cometa.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_cometa.png",
+   "rol": "efecto",
+   "ancho": 54,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 382,
+   "paleta_principal": [
+    [
+     "#1d2340",
+     2
+    ],
+    [
+     "#272e4a",
+     2
+    ],
+    [
+     "#2b2f4d",
+     2
+    ],
+    [
+     "#343857",
+     2
+    ],
+    [
+     "#373e5b",
+     2
+    ],
+    [
+     "#848494",
+     2
+    ],
+    [
+     "#9196a5",
+     2
+    ],
+    [
+     "#10152e",
+     1
+    ]
+   ],
+   "sha256": "6de8b837175541ba86fa0e63a33167eda2193f16a0df5c47ecbad0f3cea602c1"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_estallido.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_estallido.png",
+   "rol": "efecto",
+   "ancho": 43,
+   "alto": 32,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 660,
+   "paleta_principal": [
+    [
+     "#22274c",
+     3
+    ],
+    [
+     "#1d1d3f",
+     2
+    ],
+    [
+     "#1e2243",
+     2
+    ],
+    [
+     "#202447",
+     2
+    ],
+    [
+     "#22233e",
+     2
+    ],
+    [
+     "#222643",
+     2
+    ],
+    [
+     "#232541",
+     2
+    ],
+    [
+     "#252b4e",
+     2
+    ]
+   ],
+   "sha256": "4858dab9f008589962830a077f42d92c14b96454acb180286e7767e92d0c49f6"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_estrella.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_estrella.png",
+   "rol": "efecto",
+   "ancho": 168,
+   "alto": 21,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 794,
+   "paleta_principal": [
+    [
+     "#1e2139",
+     2
+    ],
+    [
+     "#2b2d47",
+     2
+    ],
+    [
+     "#2b3851",
+     2
+    ],
+    [
+     "#2c3250",
+     2
+    ],
+    [
+     "#353543",
+     2
+    ],
+    [
+     "#3e3d41",
+     2
+    ],
+    [
+     "#44454e",
+     2
+    ],
+    [
+     "#545454",
+     2
+    ]
+   ],
+   "sha256": "d2bb894c26e975329fc1a20621f9a4743560e83c27298b7074491724076aa31c"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_galaxia.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_galaxia.png",
+   "rol": "efecto",
+   "ancho": 222,
+   "alto": 37,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3730,
+   "paleta_principal": [
+    [
+     "#272541",
+     7
+    ],
+    [
+     "#232136",
+     6
+    ],
+    [
+     "#25213b",
+     6
+    ],
+    [
+     "#1e1c34",
+     5
+    ],
+    [
+     "#1e1c36",
+     5
+    ],
+    [
+     "#242442",
+     5
+    ],
+    [
+     "#252444",
+     5
+    ],
+    [
+     "#18172c",
+     4
+    ]
+   ],
+   "sha256": "6be1a759e4c946ed9cee631414dc01130e9721c2eca12d0e1cf0601a7e0b05e7"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_meteoro.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_meteoro.png",
+   "rol": "efecto",
+   "ancho": 104,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 670,
+   "paleta_principal": [
+    [
+     "#25274c",
+     3
+    ],
+    [
+     "#2a2d50",
+     3
+    ],
+    [
+     "#2c2f53",
+     3
+    ],
+    [
+     "#2e3157",
+     3
+    ],
+    [
+     "#44496e",
+     3
+    ],
+    [
+     "#252748",
+     2
+    ],
+    [
+     "#25284b",
+     2
+    ],
+    [
+     "#252a4e",
+     2
+    ]
+   ],
+   "sha256": "cbcc714c28075659da728b824ce4621b218135850ce5ea98db977f76961c9646"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_orbe.png",
+   "rol": "efecto",
+   "ancho": 132,
+   "alto": 22,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1487,
+   "paleta_principal": [
+    [
+     "#24274a",
+     4
+    ],
+    [
+     "#1d1e40",
+     3
+    ],
+    [
+     "#1f2045",
+     3
+    ],
+    [
+     "#262a4b",
+     3
+    ],
+    [
+     "#262c5c",
+     3
+    ],
+    [
+     "#2d3565",
+     3
+    ],
+    [
+     "#2f3769",
+     3
+    ],
+    [
+     "#191c37",
+     2
+    ]
+   ],
+   "sha256": "582da94af481c0aee9be99e2aee304b38c9b73413c06d5bf8782b4b0052539c8"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_pulso.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_pulso.png",
+   "rol": "efecto",
+   "ancho": 315,
+   "alto": 32,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3517,
+   "paleta_principal": [
+    [
+     "#21253d",
+     4
+    ],
+    [
+     "#2c3758",
+     4
+    ],
+    [
+     "#33395b",
+     4
+    ],
+    [
+     "#373d5d",
+     4
+    ],
+    [
+     "#444f73",
+     4
+    ],
+    [
+     "#212747",
+     3
+    ],
+    [
+     "#242a48",
+     3
+    ],
+    [
+     "#242a4d",
+     3
+    ]
+   ],
+   "sha256": "a319d9e797353298068041a34933e50b4cc6d002bda899aa43c02a9359136e2a"
+  },
+  {
+   "archivo": "repo:assets/efectos/cosmico_rayo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/cosmico_rayo.png",
+   "rol": "efecto",
+   "ancho": 129,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1379,
+   "paleta_principal": [
+    [
+     "#232341",
+     4
+    ],
+    [
+     "#23233f",
+     3
+    ],
+    [
+     "#242c4e",
+     3
+    ],
+    [
+     "#292f50",
+     3
+    ],
+    [
+     "#2f3356",
+     3
+    ],
+    [
+     "#323a5c",
+     3
+    ],
+    [
+     "#383e5f",
+     3
+    ],
+    [
+     "#484e70",
+     3
+    ]
+   ],
+   "sha256": "ebbf2f5eb392463c9a3dad3faca983d291c2a3017d4653c0c8bfcc476360ac27"
+  },
+  {
+   "archivo": "repo:assets/efectos/curacion_aura.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/curacion_aura.png",
+   "rol": "efecto",
+   "ancho": 162,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2010,
+   "paleta_principal": [
+    [
+     "#fffbec",
+     5
+    ],
+    [
+     "#fffded",
+     5
+    ],
+    [
+     "#fffbe3",
+     4
+    ],
+    [
+     "#fffced",
+     4
+    ],
+    [
+     "#fffcee",
+     4
+    ],
+    [
+     "#fffdf0",
+     4
+    ],
+    [
+     "#f0ebd2",
+     3
+    ],
+    [
+     "#f3eed5",
+     3
+    ]
+   ],
+   "sha256": "6c6cb37a12d02d1ab366f190caf24a09a0069d1449bebf679bbaefea7997be75"
+  },
+  {
+   "archivo": "repo:assets/efectos/curacion_hojas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/curacion_hojas.png",
+   "rol": "efecto",
+   "ancho": 150,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1203,
+   "paleta_principal": [
+    [
+     "#fcfdf0",
+     3
+    ],
+    [
+     "#fdfae9",
+     3
+    ],
+    [
+     "#e4feef",
+     2
+    ],
+    [
+     "#eaf0cf",
+     2
+    ],
+    [
+     "#ece9d0",
+     2
+    ],
+    [
+     "#edf0db",
+     2
+    ],
+    [
+     "#edf1dc",
+     2
+    ],
+    [
+     "#efdaaf",
+     2
+    ]
+   ],
+   "sha256": "114b4490c0e0d60d09a923fb7525cc237cd781ae852463ce8786749b1cdcaafb"
+  },
+  {
+   "archivo": "repo:assets/efectos/curacion_ola.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/curacion_ola.png",
+   "rol": "efecto",
+   "ancho": 162,
+   "alto": 29,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2017,
+   "paleta_principal": [
+    [
+     "#fffded",
+     6
+    ],
+    [
+     "#fffdef",
+     6
+    ],
+    [
+     "#fffcea",
+     5
+    ],
+    [
+     "#fffced",
+     5
+    ],
+    [
+     "#fefcef",
+     4
+    ],
+    [
+     "#fffde9",
+     4
+    ],
+    [
+     "#fffdee",
+     4
+    ],
+    [
+     "#d0eed4",
+     3
+    ]
+   ],
+   "sha256": "ebb87d3eb5ce5de286c05d5240a3ffe71e090912511c0e045b62574bfec5b7bd"
+  },
+  {
+   "archivo": "repo:assets/efectos/curacion_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/curacion_orbe.png",
+   "rol": "efecto",
+   "ancho": 126,
+   "alto": 21,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1360,
+   "paleta_principal": [
+    [
+     "#fefcef",
+     10
+    ],
+    [
+     "#fefaef",
+     7
+    ],
+    [
+     "#fefbee",
+     7
+    ],
+    [
+     "#fefbef",
+     7
+    ],
+    [
+     "#fdfcf0",
+     6
+    ],
+    [
+     "#fefcf0",
+     6
+    ],
+    [
+     "#fdfbee",
+     5
+    ],
+    [
+     "#fef8e3",
+     5
+    ]
+   ],
+   "sha256": "317e17973a991d06636018d2df6cb5d8f7f5f016cc987fa31676f7a4ffeb8fec"
+  },
+  {
+   "archivo": "repo:assets/efectos/curacion_pilar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/curacion_pilar.png",
+   "rol": "efecto",
+   "ancho": 138,
+   "alto": 49,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3430,
+   "paleta_principal": [
+    [
+     "#fffdec",
+     7
+    ],
+    [
+     "#fcfade",
+     5
+    ],
+    [
+     "#fffce8",
+     5
+    ],
+    [
+     "#fffcef",
+     5
+    ],
+    [
+     "#fffded",
+     5
+    ],
+    [
+     "#fffdee",
+     5
+    ],
+    [
+     "#f9fbed",
+     4
+    ],
+    [
+     "#faf4dc",
+     4
+    ]
+   ],
+   "sha256": "986088af8615b54b7c6054fb1a2f0167b0ae728959f8a44b3f26bc43c8cb5b7e"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_anillo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_anillo.png",
+   "rol": "efecto",
+   "ancho": 49,
+   "alto": 94,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1998,
+   "paleta_principal": [
+    [
+     "#fdfad1",
+     5
+    ],
+    [
+     "#721e25",
+     3
+    ],
+    [
+     "#fffad2",
+     3
+    ],
+    [
+     "#521e27",
+     2
+    ],
+    [
+     "#5e212b",
+     2
+    ],
+    [
+     "#64212a",
+     2
+    ],
+    [
+     "#6a1f2b",
+     2
+    ],
+    [
+     "#6c1d27",
+     2
+    ]
+   ],
+   "sha256": "65a093672f5a2c24aedbb85a20de9c4a7b00b4342a95ae42ac8b730fe0e1a9a8"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_bola.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_bola.png",
+   "rol": "efecto",
+   "ancho": 96,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1221,
+   "paleta_principal": [
+    [
+     "#fffce0",
+     4
+    ],
+    [
+     "#fefbd8",
+     3
+    ],
+    [
+     "#fbfbe0",
+     2
+    ],
+    [
+     "#fdfbda",
+     2
+    ],
+    [
+     "#fefbd6",
+     2
+    ],
+    [
+     "#ff9d3f",
+     2
+    ],
+    [
+     "#ffce6a",
+     2
+    ],
+    [
+     "#ffeb9d",
+     2
+    ]
+   ],
+   "sha256": "e0617ee5ffba72322dfb282148e4f86da7cced6709e5228197eae30e30291bb6"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_bola_loop.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_bola_loop.png",
+   "rol": "efecto",
+   "ancho": 162,
+   "alto": 28,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2043,
+   "paleta_principal": [
+    [
+     "#fefdd9",
+     9
+    ],
+    [
+     "#fdfcd4",
+     3
+    ],
+    [
+     "#fdfcd6",
+     3
+    ],
+    [
+     "#fefbd6",
+     3
+    ],
+    [
+     "#fefcd4",
+     3
+    ],
+    [
+     "#fefcdb",
+     3
+    ],
+    [
+     "#671e28",
+     2
+    ],
+    [
+     "#761b21",
+     2
+    ]
+   ],
+   "sha256": "66a377480f19f4001d4a8fba72211fd115f342f45902032a7e06675b393caa55"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_chorro.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_chorro.png",
+   "rol": "efecto",
+   "ancho": 145,
+   "alto": 14,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 767,
+   "paleta_principal": [
+    [
+     "#362025",
+     1
+    ],
+    [
+     "#431925",
+     1
+    ],
+    [
+     "#431d25",
+     1
+    ],
+    [
+     "#49252f",
+     1
+    ],
+    [
+     "#501926",
+     1
+    ],
+    [
+     "#53363e",
+     1
+    ],
+    [
+     "#56373c",
+     1
+    ],
+    [
+     "#572b38",
+     1
+    ]
+   ],
+   "sha256": "499f796fdf40ca2eaff40d3534259c74a7cfeaa0f592824476b2cf37f3645248"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_chorro_largo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_chorro_largo.png",
+   "rol": "efecto",
+   "ancho": 147,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1542,
+   "paleta_principal": [
+    [
+     "#fffcdb",
+     10
+    ],
+    [
+     "#fffcd9",
+     7
+    ],
+    [
+     "#fefcdd",
+     5
+    ],
+    [
+     "#fffdde",
+     5
+    ],
+    [
+     "#fffdd7",
+     4
+    ],
+    [
+     "#fffaca",
+     3
+    ],
+    [
+     "#84202b",
+     2
+    ],
+    [
+     "#e24a27",
+     2
+    ]
+   ],
+   "sha256": "16e940b0d87b59a1e73571410265cdc4d32c7282cf8aa61d572e3b80b494dd36"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_destello.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_destello.png",
+   "rol": "efecto",
+   "ancho": 42,
+   "alto": 19,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 278,
+   "paleta_principal": [
+    [
+     "#ffefb4",
+     2
+    ],
+    [
+     "#433135",
+     1
+    ],
+    [
+     "#683233",
+     1
+    ],
+    [
+     "#693e3b",
+     1
+    ],
+    [
+     "#6d3740",
+     1
+    ],
+    [
+     "#6f252c",
+     1
+    ],
+    [
+     "#725757",
+     1
+    ],
+    [
+     "#732f2e",
+     1
+    ]
+   ],
+   "sha256": "dcd9e27f01fd92a1b6b8ea94cacc04bb611a2b3de0f37e6bc5d7f2b8555b6e49"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_impacto.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_impacto.png",
+   "rol": "efecto",
+   "ancho": 212,
+   "alto": 33,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1776,
+   "paleta_principal": [
+    [
+     "#5b2a2f",
+     2
+    ],
+    [
+     "#f69753",
+     2
+    ],
+    [
+     "#fa974b",
+     2
+    ],
+    [
+     "#fc9a54",
+     2
+    ],
+    [
+     "#ffe3cf",
+     2
+    ],
+    [
+     "#fff6ca",
+     2
+    ],
+    [
+     "#32171d",
+     1
+    ],
+    [
+     "#401d22",
+     1
+    ]
+   ],
+   "sha256": "34968a9f0d4a5c62f1c7c875cd2612911cf50be8554f9f2b9bbf2d7be690fe64"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_llama.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_llama.png",
+   "rol": "efecto",
+   "ancho": 85,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 794,
+   "paleta_principal": [
+    [
+     "#fcfbe6",
+     2
+    ],
+    [
+     "#fcfdde",
+     2
+    ],
+    [
+     "#ffd987",
+     2
+    ],
+    [
+     "#ffe3ac",
+     2
+    ],
+    [
+     "#fff6dd",
+     2
+    ],
+    [
+     "#fff7e1",
+     2
+    ],
+    [
+     "#37232a",
+     1
+    ],
+    [
+     "#38111c",
+     1
+    ]
+   ],
+   "sha256": "bfcaf786a395542980a70e1c5f6878ac99f070c97d36c5995ce3dc7153172463"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_pilar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_pilar.png",
+   "rol": "efecto",
+   "ancho": 286,
+   "alto": 56,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3282,
+   "paleta_principal": [
+    [
+     "#fefbd6",
+     6
+    ],
+    [
+     "#fffbdc",
+     5
+    ],
+    [
+     "#fdfad5",
+     4
+    ],
+    [
+     "#fdfbd6",
+     4
+    ],
+    [
+     "#fefbd4",
+     4
+    ],
+    [
+     "#fdfad8",
+     3
+    ],
+    [
+     "#fefbd7",
+     3
+    ],
+    [
+     "#fefbd9",
+     3
+    ]
+   ],
+   "sha256": "f27f52267ca2ad9b70aa26a9a366c895692ea272beb78b97cb1b2a4a2d5f8907"
+  },
+  {
+   "archivo": "repo:assets/efectos/fuego_vortice.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/fuego_vortice.png",
+   "rol": "efecto",
+   "ancho": 66,
+   "alto": 22,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 540,
+   "paleta_principal": [
+    [
+     "#3c1925",
+     1
+    ],
+    [
+     "#3d1724",
+     1
+    ],
+    [
+     "#3e252c",
+     1
+    ],
+    [
+     "#3f1923",
+     1
+    ],
+    [
+     "#461626",
+     1
+    ],
+    [
+     "#461724",
+     1
+    ],
+    [
+     "#462627",
+     1
+    ],
+    [
+     "#4b212c",
+     1
+    ]
+   ],
+   "sha256": "68d17608ae8e7dd1de742fc7cb7669eb78d66b840936b8c05dfae445a88d22ed"
+  },
+  {
+   "archivo": "repo:assets/efectos/gravedad_aplastar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/gravedad_aplastar.png",
+   "rol": "efecto",
+   "ancho": 282,
+   "alto": 17,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2270,
+   "paleta_principal": [
+    [
+     "#35145c",
+     2
+    ],
+    [
+     "#37155e",
+     2
+    ],
+    [
+     "#644183",
+     2
+    ],
+    [
+     "#664b7e",
+     2
+    ],
+    [
+     "#6c5d7e",
+     2
+    ],
+    [
+     "#6d5282",
+     2
+    ],
+    [
+     "#6e5085",
+     2
+    ],
+    [
+     "#774497",
+     2
+    ]
+   ],
+   "sha256": "2941dc72fc4226ce242f09ea926814a0007b8409e37944e70fe439e8a7208deb"
+  },
+  {
+   "archivo": "repo:assets/efectos/gravedad_campo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/gravedad_campo.png",
+   "rol": "efecto",
+   "ancho": 258,
+   "alto": 34,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4052,
+   "paleta_principal": [
+    [
+     "#a3898e",
+     5
+    ],
+    [
+     "#a5898e",
+     5
+    ],
+    [
+     "#c9a8d5",
+     4
+    ],
+    [
+     "#e2c7ee",
+     4
+    ],
+    [
+     "#eacaf9",
+     4
+    ],
+    [
+     "#684d6b",
+     3
+    ],
+    [
+     "#9d8488",
+     3
+    ],
+    [
+     "#a38894",
+     3
+    ]
+   ],
+   "sha256": "73fe00212bb15b93d3b19b0af55cb9c9351bdc805b5a69696362742bd015810e"
+  },
+  {
+   "archivo": "repo:assets/efectos/gravedad_escombros.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/gravedad_escombros.png",
+   "rol": "efecto",
+   "ancho": 204,
+   "alto": 43,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2646,
+   "paleta_principal": [
+    [
+     "#332446",
+     2
+    ],
+    [
+     "#3e2e56",
+     2
+    ],
+    [
+     "#402959",
+     2
+    ],
+    [
+     "#462f67",
+     2
+    ],
+    [
+     "#4c356a",
+     2
+    ],
+    [
+     "#4d3367",
+     2
+    ],
+    [
+     "#523375",
+     2
+    ],
+    [
+     "#553b71",
+     2
+    ]
+   ],
+   "sha256": "110b579f239f5a7a6551f65650193ed821b14270f85b0161877fee145484896f"
+  },
+  {
+   "archivo": "repo:assets/efectos/gravedad_singular.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/gravedad_singular.png",
+   "rol": "efecto",
+   "ancho": 198,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3218,
+   "paleta_principal": [
+    [
+     "#0c0820",
+     7
+    ],
+    [
+     "#0d091f",
+     7
+    ],
+    [
+     "#0e0821",
+     7
+    ],
+    [
+     "#0b0a1d",
+     5
+    ],
+    [
+     "#0c081c",
+     3
+    ],
+    [
+     "#0d071f",
+     3
+    ],
+    [
+     "#0d0821",
+     3
+    ],
+    [
+     "#0d0823",
+     3
+    ]
+   ],
+   "sha256": "402b4edfa0209d16999b5d31b4e08953a1ebed3dc269321f12b2df990bc4f130"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_barrera.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_barrera.png",
+   "rol": "efecto",
+   "ancho": 344,
+   "alto": 28,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2820,
+   "paleta_principal": [
+    [
+     "#d9fbff",
+     3
+    ],
+    [
+     "#ddf8ff",
+     3
+    ],
+    [
+     "#4f8cd2",
+     2
+    ],
+    [
+     "#5089cf",
+     2
+    ],
+    [
+     "#5486cd",
+     2
+    ],
+    [
+     "#5492d2",
+     2
+    ],
+    [
+     "#5c96d3",
+     2
+    ],
+    [
+     "#5f9cd0",
+     2
+    ]
+   ],
+   "sha256": "9afaa0d3115e5acd263ba956eaede6f070e27854c3bb697d970edbce5479fe0a"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_carambano.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_carambano.png",
+   "rol": "efecto",
+   "ancho": 378,
+   "alto": 17,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1381,
+   "paleta_principal": [
+    [
+     "#132c49",
+     2
+    ],
+    [
+     "#2b324c",
+     2
+    ],
+    [
+     "#626f88",
+     2
+    ],
+    [
+     "#828ea8",
+     2
+    ],
+    [
+     "#c3f4fe",
+     2
+    ],
+    [
+     "#cdfcfe",
+     2
+    ],
+    [
+     "#d0ecf3",
+     2
+    ],
+    [
+     "#dcf0f7",
+     2
+    ]
+   ],
+   "sha256": "a83ad2182f771f59f78613639743cfef7a265d87b0684a5d610e5bc37600b79e"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_estallido.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_estallido.png",
+   "rol": "efecto",
+   "ancho": 195,
+   "alto": 35,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2426,
+   "paleta_principal": [
+    [
+     "#d9ecfb",
+     7
+    ],
+    [
+     "#d7edf9",
+     6
+    ],
+    [
+     "#d7edfa",
+     6
+    ],
+    [
+     "#dbedfb",
+     6
+    ],
+    [
+     "#d1ebf8",
+     5
+    ],
+    [
+     "#d3eaf9",
+     5
+    ],
+    [
+     "#bdd6ec",
+     4
+    ],
+    [
+     "#d4eefa",
+     4
+    ]
+   ],
+   "sha256": "eb73b9cec103ce6de6d7381f0b8efb6070d4794f95ab5eb51b7782cd8c8cd6db"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_nova.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_nova.png",
+   "rol": "efecto",
+   "ancho": 343,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1784,
+   "paleta_principal": [
+    [
+     "#e9f7ff",
+     5
+    ],
+    [
+     "#f0fcff",
+     5
+    ],
+    [
+     "#ddeef6",
+     3
+    ],
+    [
+     "#e0eff8",
+     3
+    ],
+    [
+     "#e5f6fd",
+     3
+    ],
+    [
+     "#edf8ff",
+     3
+    ],
+    [
+     "#eef9fd",
+     3
+    ],
+    [
+     "#f0faff",
+     3
+    ]
+   ],
+   "sha256": "26f233b7fc362cb665a086c4ec97c1302b78ebbc508c2300a4105e1b60e54aa7"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_orbe.png",
+   "rol": "efecto",
+   "ancho": 155,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2852,
+   "paleta_principal": [
+    [
+     "#dcf9ff",
+     4
+    ],
+    [
+     "#b4e8f4",
+     3
+    ],
+    [
+     "#dbf9fd",
+     3
+    ],
+    [
+     "#4481b9",
+     2
+    ],
+    [
+     "#5180af",
+     2
+    ],
+    [
+     "#73c8e5",
+     2
+    ],
+    [
+     "#74c4de",
+     2
+    ],
+    [
+     "#81b8d9",
+     2
+    ]
+   ],
+   "sha256": "223bf0757f411b726ee36d988ad093b66850bee68104fca12b9f055274b3add5"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_pincho.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_pincho.png",
+   "rol": "efecto",
+   "ancho": 148,
+   "alto": 35,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1172,
+   "paleta_principal": [
+    [
+     "#6a96c3",
+     2
+    ],
+    [
+     "#6eafe3",
+     2
+    ],
+    [
+     "#8ec7e8",
+     2
+    ],
+    [
+     "#91bad2",
+     2
+    ],
+    [
+     "#99a4b3",
+     2
+    ],
+    [
+     "#bae9f9",
+     2
+    ],
+    [
+     "#d4f5fe",
+     2
+    ],
+    [
+     "#ebfeff",
+     2
+    ]
+   ],
+   "sha256": "accef053009355521525a4b64362c394af8945be2a564fe7e728e941bc624f91"
+  },
+  {
+   "archivo": "repo:assets/efectos/hielo_tajo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/hielo_tajo.png",
+   "rol": "efecto",
+   "ancho": 336,
+   "alto": 22,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2096,
+   "paleta_principal": [
+    [
+     "#ecfbfc",
+     4
+    ],
+    [
+     "#f1fcfe",
+     4
+    ],
+    [
+     "#d2f8ff",
+     3
+    ],
+    [
+     "#d4f3fa",
+     3
+    ],
+    [
+     "#ddf7ff",
+     3
+    ],
+    [
+     "#e4faff",
+     3
+    ],
+    [
+     "#e6fbfe",
+     3
+    ],
+    [
+     "#e6fbff",
+     3
+    ]
+   ],
+   "sha256": "f44dde10ea8904c5f3d1995596a47fc22282e9b14f956b55e950854519402685"
+  },
+  {
+   "archivo": "repo:assets/efectos/luz_escudo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/luz_escudo.png",
+   "rol": "efecto",
+   "ancho": 150,
+   "alto": 28,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2484,
+   "paleta_principal": [
+    [
+     "#fefcf0",
+     7
+    ],
+    [
+     "#fdfbef",
+     5
+    ],
+    [
+     "#fefbee",
+     5
+    ],
+    [
+     "#fcf8e7",
+     4
+    ],
+    [
+     "#fcfcee",
+     4
+    ],
+    [
+     "#fdf9d3",
+     4
+    ],
+    [
+     "#fdfaee",
+     4
+    ],
+    [
+     "#fdfbe6",
+     4
+    ]
+   ],
+   "sha256": "09b9132fd74692a442e5509892e4042bd79606e5433e4363d616e2a2c726801a"
+  },
+  {
+   "archivo": "repo:assets/efectos/luz_estrella.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/luz_estrella.png",
+   "rol": "efecto",
+   "ancho": 144,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 846,
+   "paleta_principal": [
+    [
+     "#fffdef",
+     8
+    ],
+    [
+     "#fffcee",
+     7
+    ],
+    [
+     "#fffbe9",
+     5
+    ],
+    [
+     "#fffbea",
+     5
+    ],
+    [
+     "#fffdee",
+     5
+    ],
+    [
+     "#fffae4",
+     4
+    ],
+    [
+     "#fffce9",
+     4
+    ],
+    [
+     "#fdfae7",
+     3
+    ]
+   ],
+   "sha256": "cf191eb0260139a762aaa837d4936b072b604b6e62404e115ff2cd2ce503242b"
+  },
+  {
+   "archivo": "repo:assets/efectos/luz_motas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/luz_motas.png",
+   "rol": "efecto",
+   "ancho": 90,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 755,
+   "paleta_principal": [
+    [
+     "#fffdea",
+     5
+    ],
+    [
+     "#fffdf0",
+     5
+    ],
+    [
+     "#fffeee",
+     5
+    ],
+    [
+     "#fffded",
+     4
+    ],
+    [
+     "#fffeef",
+     4
+    ],
+    [
+     "#fdfdec",
+     3
+    ],
+    [
+     "#fefded",
+     3
+    ],
+    [
+     "#fffce9",
+     3
+    ]
+   ],
+   "sha256": "944968b7943ab669ead92f6e74be1e0b7e04f82f84145bf5d0e98b5de40f1ad8"
+  },
+  {
+   "archivo": "repo:assets/efectos/luz_pulso.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/luz_pulso.png",
+   "rol": "efecto",
+   "ancho": 156,
+   "alto": 24,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1621,
+   "paleta_principal": [
+    [
+     "#fffce9",
+     10
+    ],
+    [
+     "#fffcec",
+     8
+    ],
+    [
+     "#fffdea",
+     8
+    ],
+    [
+     "#fffbe7",
+     7
+    ],
+    [
+     "#fffceb",
+     7
+    ],
+    [
+     "#fffcea",
+     6
+    ],
+    [
+     "#fffdec",
+     6
+    ],
+    [
+     "#fffded",
+     6
+    ]
+   ],
+   "sha256": "081456f22e2b942687b5508298ca994da312562188f8f6bfd9a0f50207138d2e"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_chorro.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_chorro.png",
+   "rol": "efecto",
+   "ancho": 111,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1070,
+   "paleta_principal": [
+    [
+     "#bc4544",
+     2
+    ],
+    [
+     "#de4f3f",
+     2
+    ],
+    [
+     "#e44d3c",
+     2
+    ],
+    [
+     "#fbf2d1",
+     2
+    ],
+    [
+     "#fdf1cd",
+     2
+    ],
+    [
+     "#ffefbe",
+     2
+    ],
+    [
+     "#2a292a",
+     1
+    ],
+    [
+     "#4b4b4b",
+     1
+    ]
+   ],
+   "sha256": "ab3ce8abab61c3550ba1f8be7a426ce89021d84013a347413f2cdd531d374801"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_erupcion.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_erupcion.png",
+   "rol": "efecto",
+   "ancho": 176,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1397,
+   "paleta_principal": [
+    [
+     "#7d574a",
+     2
+    ],
+    [
+     "#7e5548",
+     2
+    ],
+    [
+     "#7e5649",
+     2
+    ],
+    [
+     "#895a4c",
+     2
+    ],
+    [
+     "#8d6251",
+     2
+    ],
+    [
+     "#8d6556",
+     2
+    ],
+    [
+     "#8e6052",
+     2
+    ],
+    [
+     "#906252",
+     2
+    ]
+   ],
+   "sha256": "5de06dd5dbbddba1543e58c8a0d5e96afad0592fd9b2e1f296d95e60dd6f33ec"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_estallido.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_estallido.png",
+   "rol": "efecto",
+   "ancho": 52,
+   "alto": 37,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 652,
+   "paleta_principal": [
+    [
+     "#392933",
+     2
+    ],
+    [
+     "#655958",
+     2
+    ],
+    [
+     "#87393e",
+     2
+    ],
+    [
+     "#241f23",
+     1
+    ],
+    [
+     "#2d2424",
+     1
+    ],
+    [
+     "#312128",
+     1
+    ],
+    [
+     "#312227",
+     1
+    ],
+    [
+     "#31252f",
+     1
+    ]
+   ],
+   "sha256": "e439c8232e4700c367bb572ec73b045b08e590aacc92cb2cc3ddbec7d286851d"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_impacto.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_impacto.png",
+   "rol": "efecto",
+   "ancho": 93,
+   "alto": 28,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 787,
+   "paleta_principal": [
+    [
+     "#433434",
+     2
+    ],
+    [
+     "#573634",
+     2
+    ],
+    [
+     "#5a3f3e",
+     2
+    ],
+    [
+     "#2f2929",
+     1
+    ],
+    [
+     "#302f2f",
+     1
+    ],
+    [
+     "#332220",
+     1
+    ],
+    [
+     "#332b30",
+     1
+    ],
+    [
+     "#363534",
+     1
+    ]
+   ],
+   "sha256": "b09fee6bf6e3fb6da94e5d35e385c1c10c27c3bc5707f8e6c4f2542e39611e87"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_ola.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_ola.png",
+   "rol": "efecto",
+   "ancho": 157,
+   "alto": 18,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1546,
+   "paleta_principal": [
+    [
+     "#443535",
+     4
+    ],
+    [
+     "#37282d",
+     3
+    ],
+    [
+     "#463737",
+     3
+    ],
+    [
+     "#483536",
+     3
+    ],
+    [
+     "#4c3538",
+     3
+    ],
+    [
+     "#665756",
+     3
+    ],
+    [
+     "#6f5f5f",
+     3
+    ],
+    [
+     "#312326",
+     2
+    ]
+   ],
+   "sha256": "6bd8e3a3fbd83918979e9bcb21b38315e966015df9511455eaebae7f5936dcf0"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_orbe.png",
+   "rol": "efecto",
+   "ancho": 62,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1304,
+   "paleta_principal": [
+    [
+     "#63232e",
+     2
+    ],
+    [
+     "#f5c994",
+     2
+    ],
+    [
+     "#392e32",
+     1
+    ],
+    [
+     "#3c1c25",
+     1
+    ],
+    [
+     "#3d1826",
+     1
+    ],
+    [
+     "#3d242f",
+     1
+    ],
+    [
+     "#3e1f2e",
+     1
+    ],
+    [
+     "#3f181f",
+     1
+    ]
+   ],
+   "sha256": "881deec3072b5bce98940444423387c5f35dde35c6d57ddfaff13eaa1feb3f89"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_pilar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_pilar.png",
+   "rol": "efecto",
+   "ancho": 108,
+   "alto": 38,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1431,
+   "paleta_principal": [
+    [
+     "#37272a",
+     4
+    ],
+    [
+     "#302426",
+     3
+    ],
+    [
+     "#37282d",
+     3
+    ],
+    [
+     "#372b2f",
+     3
+    ],
+    [
+     "#38282b",
+     3
+    ],
+    [
+     "#35272a",
+     2
+    ],
+    [
+     "#35272b",
+     2
+    ],
+    [
+     "#352a30",
+     2
+    ]
+   ],
+   "sha256": "e001f55d740be638f776232e75dc3fc3d39e702b4a8b2ece7ab21ae11be98e61"
+  },
+  {
+   "archivo": "repo:assets/efectos/magma_volcan.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/magma_volcan.png",
+   "rol": "efecto",
+   "ancho": 43,
+   "alto": 59,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1558,
+   "paleta_principal": [
+    [
+     "#886c61",
+     4
+    ],
+    [
+     "#574747",
+     3
+    ],
+    [
+     "#574948",
+     3
+    ],
+    [
+     "#584949",
+     3
+    ],
+    [
+     "#5c4c4c",
+     3
+    ],
+    [
+     "#3a2930",
+     2
+    ],
+    [
+     "#3c2d32",
+     2
+    ],
+    [
+     "#3d292b",
+     2
+    ]
+   ],
+   "sha256": "541ee475fc148c3eb881d98c31577b1df76f35c4630a9773eebb4f62007c410d"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_arco.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_arco.png",
+   "rol": "efecto",
+   "ancho": 192,
+   "alto": 16,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 398,
+   "paleta_principal": [
+    [
+     "#25334c",
+     2
+    ],
+    [
+     "#3e4c61",
+     2
+    ],
+    [
+     "#4c5b70",
+     2
+    ],
+    [
+     "#151e29",
+     1
+    ],
+    [
+     "#1c1d25",
+     1
+    ],
+    [
+     "#1c242c",
+     1
+    ],
+    [
+     "#1d2832",
+     1
+    ],
+    [
+     "#212735",
+     1
+    ]
+   ],
+   "sha256": "d83545f5ee7be0e53bca2a9a69072903646cd3875cf92df0bb1de1eb7cecdeb6"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_destello.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_destello.png",
+   "rol": "efecto",
+   "ancho": 155,
+   "alto": 24,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 513,
+   "paleta_principal": [
+    [
+     "#b4b9bd",
+     4
+    ],
+    [
+     "#c0c5c8",
+     4
+    ],
+    [
+     "#c1c5c8",
+     4
+    ],
+    [
+     "#afb4bb",
+     3
+    ],
+    [
+     "#b0b3b8",
+     3
+    ],
+    [
+     "#b2b7ba",
+     3
+    ],
+    [
+     "#b6bbbf",
+     3
+    ],
+    [
+     "#b7bbbe",
+     3
+    ]
+   ],
+   "sha256": "9daa5606d38a28012dc4f0ee3f18ba71fe1dbb698243a4ef8379ff0cc81eb00d"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_metralla.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_metralla.png",
+   "rol": "efecto",
+   "ancho": 185,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1651,
+   "paleta_principal": [
+    [
+     "#dddbce",
+     7
+    ],
+    [
+     "#d3cfc3",
+     4
+    ],
+    [
+     "#b2aea9",
+     3
+    ],
+    [
+     "#b6b0a5",
+     3
+    ],
+    [
+     "#b7b3ac",
+     3
+    ],
+    [
+     "#b9b3ab",
+     3
+    ],
+    [
+     "#c5b9aa",
+     3
+    ],
+    [
+     "#c7c3ba",
+     3
+    ]
+   ],
+   "sha256": "a80b0f2e36c17641536f2dea0aea89fed5e0e20770a9426be20dcf3ecfd23bc3"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_pilar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_pilar.png",
+   "rol": "efecto",
+   "ancho": 304,
+   "alto": 43,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4194,
+   "paleta_principal": [
+    [
+     "#889aa8",
+     4
+    ],
+    [
+     "#dedccd",
+     4
+    ],
+    [
+     "#dfddce",
+     4
+    ],
+    [
+     "#2f364a",
+     3
+    ],
+    [
+     "#343a50",
+     3
+    ],
+    [
+     "#394156",
+     3
+    ],
+    [
+     "#3c455f",
+     3
+    ],
+    [
+     "#404d66",
+     3
+    ]
+   ],
+   "sha256": "9aa3a35d4776d901cc037f80eed241093504d977ccd0ad4bac010613b8f1c0f7"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_pincho.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_pincho.png",
+   "rol": "efecto",
+   "ancho": 238,
+   "alto": 37,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1499,
+   "paleta_principal": [
+    [
+     "#2e2b3d",
+     2
+    ],
+    [
+     "#304662",
+     2
+    ],
+    [
+     "#312c39",
+     2
+    ],
+    [
+     "#343144",
+     2
+    ],
+    [
+     "#373449",
+     2
+    ],
+    [
+     "#3b3746",
+     2
+    ],
+    [
+     "#3d4054",
+     2
+    ],
+    [
+     "#3e3c46",
+     2
+    ]
+   ],
+   "sha256": "84be6841eb34fcfee3481974ce39fb42459837d53f32f5989256bdcb99fd29ed"
+  },
+  {
+   "archivo": "repo:assets/efectos/metal_sierra.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/metal_sierra.png",
+   "rol": "efecto",
+   "ancho": 162,
+   "alto": 24,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1811,
+   "paleta_principal": [
+    [
+     "#3d537c",
+     3
+    ],
+    [
+     "#6e6f73",
+     3
+    ],
+    [
+     "#728da4",
+     3
+    ],
+    [
+     "#849aa8",
+     3
+    ],
+    [
+     "#c4ccce",
+     3
+    ],
+    [
+     "#272e3e",
+     2
+    ],
+    [
+     "#3a3b40",
+     2
+    ],
+    [
+     "#3a4768",
+     2
+    ]
+   ],
+   "sha256": "11e93458e4e108dd3315ed9814aae62c0f5f6b88a50b8d8683685e9301bf0f02"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_anillo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_anillo.png",
+   "rol": "efecto",
+   "ancho": 104,
+   "alto": 33,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 777,
+   "paleta_principal": [
+    [
+     "#1c192c",
+     13
+    ],
+    [
+     "#1b152c",
+     12
+    ],
+    [
+     "#1a1429",
+     10
+    ],
+    [
+     "#1a142b",
+     10
+    ],
+    [
+     "#1c162d",
+     10
+    ],
+    [
+     "#1a162a",
+     9
+    ],
+    [
+     "#171525",
+     6
+    ],
+    [
+     "#191329",
+     6
+    ]
+   ],
+   "sha256": "04e7e0c7b470eee73c8ff02a4933fecde0173c5726738e103a0e98bb4d7c27fb"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_humo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_humo.png",
+   "rol": "efecto",
+   "ancho": 132,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 885,
+   "paleta_principal": [
+    [
+     "#2d2b3a",
+     5
+    ],
+    [
+     "#282536",
+     4
+    ],
+    [
+     "#302d3e",
+     4
+    ],
+    [
+     "#312f3d",
+     4
+    ],
+    [
+     "#55515e",
+     4
+    ],
+    [
+     "#7a767c",
+     4
+    ],
+    [
+     "#b0b0b0",
+     4
+    ],
+    [
+     "#b7b7b7",
+     4
+    ]
+   ],
+   "sha256": "faa351971c50f350c1ad374cc07df69cc33f0200f3a5fdb1d19c7081a208a1bb"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_impacto.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_impacto.png",
+   "rol": "efecto",
+   "ancho": 110,
+   "alto": 38,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 889,
+   "paleta_principal": [
+    [
+     "#171525",
+     24
+    ],
+    [
+     "#181627",
+     17
+    ],
+    [
+     "#1a1728",
+     15
+    ],
+    [
+     "#3d3a4b",
+     12
+    ],
+    [
+     "#1a162a",
+     10
+    ],
+    [
+     "#1b1829",
+     10
+    ],
+    [
+     "#181828",
+     8
+    ],
+    [
+     "#1b182b",
+     8
+    ]
+   ],
+   "sha256": "c01e87c3d1921b9be4f6356cbec51eac0410ee74768eb72a08c763b1668f955c"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_orbe.png",
+   "rol": "efecto",
+   "ancho": 72,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 686,
+   "paleta_principal": [
+    [
+     "#141122",
+     6
+    ],
+    [
+     "#161324",
+     3
+    ],
+    [
+     "#161326",
+     3
+    ],
+    [
+     "#181327",
+     3
+    ],
+    [
+     "#191327",
+     3
+    ],
+    [
+     "#251f33",
+     3
+    ],
+    [
+     "#271e3a",
+     3
+    ],
+    [
+     "#281e3d",
+     3
+    ]
+   ],
+   "sha256": "016e302fc02c7efee0d2283e8e4aad38ef53d89bb41048a8cc85b4c88cfc33cf"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_pincho.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_pincho.png",
+   "rol": "efecto",
+   "ancho": 216,
+   "alto": 43,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1346,
+   "paleta_principal": [
+    [
+     "#171727",
+     9
+    ],
+    [
+     "#19182b",
+     9
+    ],
+    [
+     "#1a1a2a",
+     9
+    ],
+    [
+     "#181828",
+     8
+    ],
+    [
+     "#191929",
+     7
+    ],
+    [
+     "#171629",
+     5
+    ],
+    [
+     "#1e1e2c",
+     5
+    ],
+    [
+     "#1e1e2e",
+     5
+    ]
+   ],
+   "sha256": "4f53998b9128e4e9622d25a541776ac23ed816f9a83632ef019b32acf51fec8c"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_singular.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_singular.png",
+   "rol": "efecto",
+   "ancho": 204,
+   "alto": 32,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1907,
+   "paleta_principal": [
+    [
+     "#110f20",
+     11
+    ],
+    [
+     "#100d20",
+     7
+    ],
+    [
+     "#110e20",
+     6
+    ],
+    [
+     "#110e22",
+     6
+    ],
+    [
+     "#100e1c",
+     5
+    ],
+    [
+     "#110f1e",
+     5
+    ],
+    [
+     "#241a3b",
+     5
+    ],
+    [
+     "#100e1a",
+     4
+    ]
+   ],
+   "sha256": "1e80683d1a2f74788013e92f7be716452b686d1ae30717fb198eca6be8a20b59"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_tajo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_tajo.png",
+   "rol": "efecto",
+   "ancho": 198,
+   "alto": 14,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 467,
+   "paleta_principal": [
+    [
+     "#181623",
+     4
+    ],
+    [
+     "#1a1825",
+     4
+    ],
+    [
+     "#22202c",
+     4
+    ],
+    [
+     "#171523",
+     3
+    ],
+    [
+     "#1a1823",
+     3
+    ],
+    [
+     "#1a1824",
+     3
+    ],
+    [
+     "#1c1a28",
+     3
+    ],
+    [
+     "#201d30",
+     3
+    ]
+   ],
+   "sha256": "ec70fad34e203195bd55b2e90273e68e3d2c571545636a467a4376b2527354e1"
+  },
+  {
+   "archivo": "repo:assets/efectos/oscuridad_tentaculos.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/oscuridad_tentaculos.png",
+   "rol": "efecto",
+   "ancho": 180,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 797,
+   "paleta_principal": [
+    [
+     "#3f3e45",
+     6
+    ],
+    [
+     "#1e1d26",
+     5
+    ],
+    [
+     "#211f2b",
+     5
+    ],
+    [
+     "#23212d",
+     5
+    ],
+    [
+     "#2c2a36",
+     5
+    ],
+    [
+     "#2f2d37",
+     5
+    ],
+    [
+     "#3b3a3f",
+     5
+    ],
+    [
+     "#171525",
+     4
+    ]
+   ],
+   "sha256": "0f6c5b759836ae4b0c3c263cb1bfa411304e3c9100b8d0ea00903ff81869b438"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_chispas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_chispas.png",
+   "rol": "efecto",
+   "ancho": 280,
+   "alto": 29,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2471,
+   "paleta_principal": [
+    [
+     "#f3ffff",
+     8
+    ],
+    [
+     "#eeffff",
+     7
+    ],
+    [
+     "#f0ffff",
+     7
+    ],
+    [
+     "#f2ffff",
+     6
+    ],
+    [
+     "#e8fdff",
+     4
+    ],
+    [
+     "#e8ffff",
+     4
+    ],
+    [
+     "#ebffff",
+     4
+    ],
+    [
+     "#ecffff",
+     4
+    ]
+   ],
+   "sha256": "fc50824892708e864a5a8e4602ffff26571989683dc0a663beeb486881981de4"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_descarga.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_descarga.png",
+   "rol": "efecto",
+   "ancho": 272,
+   "alto": 29,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2159,
+   "paleta_principal": [
+    [
+     "#f0ffff",
+     5
+    ],
+    [
+     "#f2ffff",
+     5
+    ],
+    [
+     "#e6ffff",
+     4
+    ],
+    [
+     "#ecffff",
+     4
+    ],
+    [
+     "#f3ffff",
+     4
+    ],
+    [
+     "#eafeff",
+     3
+    ],
+    [
+     "#eeffff",
+     3
+    ],
+    [
+     "#f1fcff",
+     3
+    ]
+   ],
+   "sha256": "4fa93456841d5a11bb1ce2dcb544380164b287ffa2a59732dac9144d47de836e"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_orbe.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_orbe.png",
+   "rol": "efecto",
+   "ancho": 280,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3195,
+   "paleta_principal": [
+    [
+     "#f0ffff",
+     5
+    ],
+    [
+     "#effffc",
+     4
+    ],
+    [
+     "#2d2759",
+     3
+    ],
+    [
+     "#ecffff",
+     3
+    ],
+    [
+     "#eefffe",
+     3
+    ],
+    [
+     "#eeffff",
+     3
+    ],
+    [
+     "#eff9ff",
+     3
+    ],
+    [
+     "#f2feff",
+     3
+    ]
+   ],
+   "sha256": "07941c649adb3b485313a70921c59387107922e0f1ee0670d3756c2b3695b7b1"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_rayo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_rayo.png",
+   "rol": "efecto",
+   "ancho": 280,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2446,
+   "paleta_principal": [
+    [
+     "#efffff",
+     11
+    ],
+    [
+     "#ecffff",
+     7
+    ],
+    [
+     "#f2ffff",
+     7
+    ],
+    [
+     "#eeffff",
+     6
+    ],
+    [
+     "#f3ffff",
+     6
+    ],
+    [
+     "#e9ffff",
+     5
+    ],
+    [
+     "#edffff",
+     5
+    ],
+    [
+     "#f0ffff",
+     5
+    ]
+   ],
+   "sha256": "3e6923f4936e05846e830877bc14512fbaec03a591d8b25aaf3d8089b27676c7"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_tajo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_tajo.png",
+   "rol": "efecto",
+   "ancho": 280,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2075,
+   "paleta_principal": [
+    [
+     "#f2ffff",
+     14
+    ],
+    [
+     "#edffff",
+     5
+    ],
+    [
+     "#defeff",
+     4
+    ],
+    [
+     "#e3ffff",
+     4
+    ],
+    [
+     "#e8ffff",
+     4
+    ],
+    [
+     "#e9feff",
+     4
+    ],
+    [
+     "#ecffff",
+     4
+    ],
+    [
+     "#f4ffff",
+     4
+    ]
+   ],
+   "sha256": "e0dc149c02b3998bd30ce84da1486aed5c78bf796314c2063f46645a59781a90"
+  },
+  {
+   "archivo": "repo:assets/efectos/rayo_zigzag.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/rayo_zigzag.png",
+   "rol": "efecto",
+   "ancho": 288,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2030,
+   "paleta_principal": [
+    [
+     "#ecffff",
+     9
+    ],
+    [
+     "#edffff",
+     9
+    ],
+    [
+     "#f0ffff",
+     7
+    ],
+    [
+     "#e5ffff",
+     5
+    ],
+    [
+     "#eaffff",
+     5
+    ],
+    [
+     "#eeffff",
+     5
+    ],
+    [
+     "#efffff",
+     5
+    ],
+    [
+     "#f2ffff",
+     5
+    ]
+   ],
+   "sha256": "131124886cb4bc36dabaf17fe9ad7a2ee616db9aa53b2e62d37df2a74f7ac6fb"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_anillo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_anillo.png",
+   "rol": "efecto",
+   "ancho": 210,
+   "alto": 23,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2058,
+   "paleta_principal": [
+    [
+     "#535a67",
+     5
+    ],
+    [
+     "#98a0ab",
+     5
+    ],
+    [
+     "#5a6173",
+     4
+    ],
+    [
+     "#6d737c",
+     4
+    ],
+    [
+     "#7c838e",
+     4
+    ],
+    [
+     "#80848f",
+     4
+    ],
+    [
+     "#313745",
+     3
+    ],
+    [
+     "#363d49",
+     3
+    ]
+   ],
+   "sha256": "226004c3c9892939bb5f6e4311fb932f85089e6df9e20aefa07ceb9548c6a880"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_cresta.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_cresta.png",
+   "rol": "efecto",
+   "ancho": 288,
+   "alto": 21,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1607,
+   "paleta_principal": [
+    [
+     "#505d66",
+     6
+    ],
+    [
+     "#56646d",
+     6
+    ],
+    [
+     "#536069",
+     5
+    ],
+    [
+     "#77858e",
+     5
+    ],
+    [
+     "#839099",
+     5
+    ],
+    [
+     "#84929b",
+     5
+    ],
+    [
+     "#86949c",
+     5
+    ],
+    [
+     "#54626b",
+     4
+    ]
+   ],
+   "sha256": "472ffd3dfe9b39c6b451ef56798c9f211fc24e1768f10f31fcfd300e2db4b1ca"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_eco.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_eco.png",
+   "rol": "efecto",
+   "ancho": 192,
+   "alto": 20,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 361,
+   "paleta_principal": [
+    [
+     "#d2d3d5",
+     6
+    ],
+    [
+     "#e2e3e5",
+     6
+    ],
+    [
+     "#dbdcde",
+     5
+    ],
+    [
+     "#e1e2e4",
+     5
+    ],
+    [
+     "#e3e4e6",
+     5
+    ],
+    [
+     "#cdced0",
+     4
+    ],
+    [
+     "#d0d4d5",
+     4
+    ],
+    [
+     "#d4d6d5",
+     4
+    ]
+   ],
+   "sha256": "e702df9a9c1ec218db433cec74b5296f23c1accac6f84bb1a553099117c85499"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_estallido.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_estallido.png",
+   "rol": "efecto",
+   "ancho": 288,
+   "alto": 24,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2127,
+   "paleta_principal": [
+    [
+     "#aaafb2",
+     4
+    ],
+    [
+     "#b6bbbe",
+     4
+    ],
+    [
+     "#5d6770",
+     3
+    ],
+    [
+     "#6e747a",
+     3
+    ],
+    [
+     "#6f7379",
+     3
+    ],
+    [
+     "#748188",
+     3
+    ],
+    [
+     "#79838c",
+     3
+    ],
+    [
+     "#7f8082",
+     3
+    ]
+   ],
+   "sha256": "dcba47fb3caf40da34159fc76f66c606f1e4c017b246c347dd21441ecfd6998b"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_ondas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_ondas.png",
+   "rol": "efecto",
+   "ancho": 272,
+   "alto": 33,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3784,
+   "paleta_principal": [
+    [
+     "#a3adb6",
+     7
+    ],
+    [
+     "#cbd3da",
+     7
+    ],
+    [
+     "#dfe4e9",
+     7
+    ],
+    [
+     "#909da6",
+     6
+    ],
+    [
+     "#b0b9c1",
+     6
+    ],
+    [
+     "#b7bfc6",
+     6
+    ],
+    [
+     "#bbc4cc",
+     6
+    ],
+    [
+     "#c1cad2",
+     6
+    ]
+   ],
+   "sha256": "73dbabb6d1e7ab34c8bd89f05a3dbec9e002c74ae3e388c8a5bf4b4e54a38512"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_pulso.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_pulso.png",
+   "rol": "efecto",
+   "ancho": 180,
+   "alto": 17,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 747,
+   "paleta_principal": [
+    [
+     "#dbe4e7",
+     3
+    ],
+    [
+     "#44515a",
+     2
+    ],
+    [
+     "#4a535c",
+     2
+    ],
+    [
+     "#4e575f",
+     2
+    ],
+    [
+     "#4f5861",
+     2
+    ],
+    [
+     "#535d66",
+     2
+    ],
+    [
+     "#5b656f",
+     2
+    ],
+    [
+     "#5d676f",
+     2
+    ]
+   ],
+   "sha256": "ddc94dbe6b20a574b5871ad361fa37cffbe29c6e9638af222f577c843f57fa7a"
+  },
+  {
+   "archivo": "repo:assets/efectos/sonido_resonancia.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/sonido_resonancia.png",
+   "rol": "efecto",
+   "ancho": 280,
+   "alto": 24,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2824,
+   "paleta_principal": [
+    [
+     "#e1e5e9",
+     6
+    ],
+    [
+     "#848e97",
+     5
+    ],
+    [
+     "#a6afb5",
+     5
+    ],
+    [
+     "#d0d8db",
+     5
+    ],
+    [
+     "#5e6973",
+     4
+    ],
+    [
+     "#626e78",
+     4
+    ],
+    [
+     "#6c767f",
+     4
+    ],
+    [
+     "#727b83",
+     4
+    ]
+   ],
+   "sha256": "ded17f26ab524eaa8549844502c0af3ec5441febaa4b95fd8bb0680fedc9cd22"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_estallido.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_estallido.png",
+   "rol": "efecto",
+   "ancho": 176,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 452,
+   "paleta_principal": [
+    [
+     "#7c6346",
+     26
+    ],
+    [
+     "#796044",
+     25
+    ],
+    [
+     "#7b6245",
+     25
+    ],
+    [
+     "#806648",
+     23
+    ],
+    [
+     "#755d42",
+     21
+    ],
+    [
+     "#745c41",
+     20
+    ],
+    [
+     "#7a6145",
+     20
+    ],
+    [
+     "#6d563d",
+     19
+    ]
+   ],
+   "sha256": "f47aa20f12374f0cace440c193665471887528d83e83fe44abd49a4d48cf010a"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_ola.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_ola.png",
+   "rol": "efecto",
+   "ancho": 157,
+   "alto": 18,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1098,
+   "paleta_principal": [
+    [
+     "#71593f",
+     10
+    ],
+    [
+     "#755d42",
+     10
+    ],
+    [
+     "#7b6245",
+     8
+    ],
+    [
+     "#53413c",
+     7
+    ],
+    [
+     "#725a40",
+     7
+    ],
+    [
+     "#7c6346",
+     7
+    ],
+    [
+     "#856a4b",
+     7
+    ],
+    [
+     "#3d2e2b",
+     6
+    ]
+   ],
+   "sha256": "c86385aea00f374522c3b0f520d8fc74f9e9d5ef0645dbaa6abf6ea69085bec0"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_pilar.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_pilar.png",
+   "rol": "efecto",
+   "ancho": 108,
+   "alto": 38,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1086,
+   "paleta_principal": [
+    [
+     "#6b543c",
+     9
+    ],
+    [
+     "#796044",
+     9
+    ],
+    [
+     "#3d2e2a",
+     8
+    ],
+    [
+     "#6d563d",
+     8
+    ],
+    [
+     "#6f583e",
+     8
+    ],
+    [
+     "#806648",
+     8
+    ],
+    [
+     "#725a40",
+     7
+    ],
+    [
+     "#604b36",
+     6
+    ]
+   ],
+   "sha256": "bad6ec918f420a762c3155efd4501ac7b3afe2845558060bbcec1c432653069e"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_pinchos.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_pinchos.png",
+   "rol": "efecto",
+   "ancho": 50,
+   "alto": 33,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 435,
+   "paleta_principal": [
+    [
+     "#745c41",
+     8
+    ],
+    [
+     "#5e4934",
+     7
+    ],
+    [
+     "#806648",
+     7
+    ],
+    [
+     "#856a4b",
+     7
+    ],
+    [
+     "#5f4a35",
+     5
+    ],
+    [
+     "#654f39",
+     5
+    ],
+    [
+     "#665039",
+     5
+    ],
+    [
+     "#68523a",
+     5
+    ]
+   ],
+   "sha256": "4cfdb261e777a9cea7af079e1d6447858e395569cf75e3b3d42aac697fab586f"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_polvo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_polvo.png",
+   "rol": "efecto",
+   "ancho": 78,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 950,
+   "paleta_principal": [
+    [
+     "#977f73",
+     9
+    ],
+    [
+     "#5b4c43",
+     8
+    ],
+    [
+     "#5e4d44",
+     8
+    ],
+    [
+     "#615046",
+     8
+    ],
+    [
+     "#5b4a42",
+     7
+    ],
+    [
+     "#5e4d45",
+     6
+    ],
+    [
+     "#5b4c44",
+     5
+    ],
+    [
+     "#5c4a42",
+     5
+    ]
+   ],
+   "sha256": "f445ef205a3e52cb045b34fc4ff9592e03d8eb535fc0418c477d1b6b724eb09c"
+  },
+  {
+   "archivo": "repo:assets/efectos/tierra_roca.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/tierra_roca.png",
+   "rol": "efecto",
+   "ancho": 81,
+   "alto": 25,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 645,
+   "paleta_principal": [
+    [
+     "#3e3131",
+     10
+    ],
+    [
+     "#3b2f2e",
+     9
+    ],
+    [
+     "#3d3030",
+     9
+    ],
+    [
+     "#3d3130",
+     9
+    ],
+    [
+     "#3e3231",
+     6
+    ],
+    [
+     "#3a2e2d",
+     5
+    ],
+    [
+     "#3d3131",
+     5
+    ],
+    [
+     "#403432",
+     5
+    ]
+   ],
+   "sha256": "d387dd55c8f773159a1bc565ec54d6312246f2b0b0b9464ae150d334b3f3bd75"
+  },
+  {
+   "archivo": "repo:assets/efectos/todos_efectos.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/todos_efectos.png",
+   "rol": "efecto",
+   "ancho": 1200,
+   "alto": 896,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 159132,
+   "paleta_principal": [
+    [
+     "#1f143e",
+     1015
+    ],
+    [
+     "#1e123d",
+     362
+    ],
+    [
+     "#1e143e",
+     324
+    ],
+    [
+     "#20153f",
+     271
+    ],
+    [
+     "#1f1340",
+     237
+    ],
+    [
+     "#201441",
+     201
+    ],
+    [
+     "#1c133d",
+     153
+    ],
+    [
+     "#1f163f",
+     129
+    ]
+   ],
+   "sha256": "ee79c41d0c791368e5d2db65a49b21f960cf16107e3b7724536da5c0bdaae206"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_anillo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_anillo.png",
+   "rol": "efecto",
+   "ancho": 252,
+   "alto": 27,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1632,
+   "paleta_principal": [
+    [
+     "#e5e7e9",
+     15
+    ],
+    [
+     "#dfe1e3",
+     11
+    ],
+    [
+     "#e6e8ea",
+     10
+    ],
+    [
+     "#e7e9eb",
+     10
+    ],
+    [
+     "#cbcdcf",
+     8
+    ],
+    [
+     "#eaeced",
+     8
+    ],
+    [
+     "#ebedee",
+     8
+    ],
+    [
+     "#ced0cf",
+     7
+    ]
+   ],
+   "sha256": "16e82575e1955afc28c292e31ad188d4fd3f6b961dad183e3bafbbfc01e010f3"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_bocanada.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_bocanada.png",
+   "rol": "efecto",
+   "ancho": 270,
+   "alto": 33,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2514,
+   "paleta_principal": [
+    [
+     "#dae3e5",
+     72
+    ],
+    [
+     "#d9e2e4",
+     42
+    ],
+    [
+     "#dee5e7",
+     33
+    ],
+    [
+     "#dee7e8",
+     31
+    ],
+    [
+     "#dde6e7",
+     30
+    ],
+    [
+     "#dce4e6",
+     27
+    ],
+    [
+     "#dde4e6",
+     24
+    ],
+    [
+     "#dce2e5",
+     23
+    ]
+   ],
+   "sha256": "3182ff3a95fb8241c725984df4460b4f5ad95f158d2f96482b79e16430b1b0f0"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_chorro.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_chorro.png",
+   "rol": "efecto",
+   "ancho": 264,
+   "alto": 35,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2354,
+   "paleta_principal": [
+    [
+     "#b3bbc1",
+     10
+    ],
+    [
+     "#d3dce0",
+     8
+    ],
+    [
+     "#c9d1d7",
+     7
+    ],
+    [
+     "#d9e2e4",
+     7
+    ],
+    [
+     "#dae3e5",
+     7
+    ],
+    [
+     "#bac2c8",
+     6
+    ],
+    [
+     "#d0d2d4",
+     6
+    ],
+    [
+     "#8f9ba5",
+     5
+    ]
+   ],
+   "sha256": "f7e219adc9d5efa7a9878439bef2842f1cc03cba4150322f4a101c59871ffe29"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_nube.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_nube.png",
+   "rol": "efecto",
+   "ancho": 294,
+   "alto": 34,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2671,
+   "paleta_principal": [
+    [
+     "#929fa6",
+     15
+    ],
+    [
+     "#dae0e2",
+     15
+    ],
+    [
+     "#a6b3ba",
+     14
+    ],
+    [
+     "#d4dadd",
+     13
+    ],
+    [
+     "#d7e0e1",
+     13
+    ],
+    [
+     "#a7b4bb",
+     12
+    ],
+    [
+     "#c9cdd0",
+     12
+    ],
+    [
+     "#e3e7eb",
+     12
+    ]
+   ],
+   "sha256": "73758a9149f0689944b9e5f907353fce55d9582606caf387cad7db96efa33dc2"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_nucleo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_nucleo.png",
+   "rol": "efecto",
+   "ancho": 324,
+   "alto": 32,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1761,
+   "paleta_principal": [
+    [
+     "#e5e8e5",
+     11
+    ],
+    [
+     "#dfe2e1",
+     8
+    ],
+    [
+     "#e1e4e1",
+     7
+    ],
+    [
+     "#e3e5e4",
+     7
+    ],
+    [
+     "#e6e9e6",
+     7
+    ],
+    [
+     "#e0e3e0",
+     6
+    ],
+    [
+     "#e6e9e8",
+     6
+    ],
+    [
+     "#5b6168",
+     5
+    ]
+   ],
+   "sha256": "06a92f72db045b852ef28d3a302582d5b55ea3d6e0eca070065db63cf075b614"
+  },
+  {
+   "archivo": "repo:assets/efectos/vapor_rayo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/vapor_rayo.png",
+   "rol": "efecto",
+   "ancho": 194,
+   "alto": 29,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1817,
+   "paleta_principal": [
+    [
+     "#dce2e5",
+     16
+    ],
+    [
+     "#dadee1",
+     14
+    ],
+    [
+     "#d6dce1",
+     11
+    ],
+    [
+     "#d6dddf",
+     10
+    ],
+    [
+     "#b5bec2",
+     9
+    ],
+    [
+     "#b6bec5",
+     9
+    ],
+    [
+     "#b6bfc3",
+     9
+    ],
+    [
+     "#c9d0d2",
+     9
+    ]
+   ],
+   "sha256": "884363d8b43e7f4c1cb08a756c82b6ee26da03f0ce83f293df412a2921262603"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_ciclon.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_ciclon.png",
+   "rol": "efecto",
+   "ancho": 264,
+   "alto": 43,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 7146,
+   "paleta_principal": [
+    [
+     "#f2ffff",
+     9
+    ],
+    [
+     "#f4fcff",
+     9
+    ],
+    [
+     "#395d6a",
+     7
+    ],
+    [
+     "#3a666e",
+     6
+    ],
+    [
+     "#f6ffff",
+     6
+    ],
+    [
+     "#3f6e73",
+     5
+    ],
+    [
+     "#ddecee",
+     5
+    ],
+    [
+     "#f1f9f9",
+     5
+    ]
+   ],
+   "sha256": "3d7506d8236a06c64d03a63a3893af7b3b0b123c4ea3a4af07bd960859160f75"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_cinta.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_cinta.png",
+   "rol": "efecto",
+   "ancho": 139,
+   "alto": 32,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1379,
+   "paleta_principal": [
+    [
+     "#ecfdf7",
+     13
+    ],
+    [
+     "#edfef8",
+     11
+    ],
+    [
+     "#f5fffc",
+     8
+    ],
+    [
+     "#eafdf7",
+     5
+    ],
+    [
+     "#ebfbf6",
+     5
+    ],
+    [
+     "#f3fcf9",
+     5
+    ],
+    [
+     "#f4fefa",
+     5
+    ],
+    [
+     "#f5fffd",
+     5
+    ]
+   ],
+   "sha256": "4b09c8b107c030d3cbe6c3155c1594321703b8749b4c7c1b2a0869dd8f1cceda"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_corte.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_corte.png",
+   "rol": "efecto",
+   "ancho": 171,
+   "alto": 16,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 813,
+   "paleta_principal": [
+    [
+     "#eafdf9",
+     5
+    ],
+    [
+     "#ecfcf9",
+     5
+    ],
+    [
+     "#ecfdf7",
+     4
+    ],
+    [
+     "#edfdf8",
+     4
+    ],
+    [
+     "#eefffc",
+     4
+    ],
+    [
+     "#e8fbf7",
+     3
+    ],
+    [
+     "#ebfdf7",
+     3
+    ],
+    [
+     "#edfef8",
+     3
+    ]
+   ],
+   "sha256": "f93965efda1ba2775a9f231dbcff7f298a64b67a81d8a66378c56adaaf714cb2"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_cuchilla.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_cuchilla.png",
+   "rol": "efecto",
+   "ancho": 130,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1067,
+   "paleta_principal": [
+    [
+     "#eafdf7",
+     6
+    ],
+    [
+     "#ecfbf6",
+     6
+    ],
+    [
+     "#effffa",
+     6
+    ],
+    [
+     "#f1fefc",
+     6
+    ],
+    [
+     "#f4fefc",
+     6
+    ],
+    [
+     "#e7fdf6",
+     5
+    ],
+    [
+     "#e8fbf5",
+     5
+    ],
+    [
+     "#e8fef7",
+     5
+    ]
+   ],
+   "sha256": "61abedf6a8d81bae489a1a33ea3e854d395e6fa3230e353f7ab5255e6a970ff7"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_hojas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_hojas.png",
+   "rol": "efecto",
+   "ancho": 150,
+   "alto": 30,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1898,
+   "paleta_principal": [
+    [
+     "#f5fffd",
+     5
+    ],
+    [
+     "#e2f8f3",
+     4
+    ],
+    [
+     "#c4d3cf",
+     3
+    ],
+    [
+     "#cee6de",
+     3
+    ],
+    [
+     "#daf0eb",
+     3
+    ],
+    [
+     "#def2eb",
+     3
+    ],
+    [
+     "#e3f4f0",
+     3
+    ],
+    [
+     "#e5f8f4",
+     3
+    ]
+   ],
+   "sha256": "5cfeed6cd26ddee669c818cc8fb7a2589d998b025fbe811676c313dab34978ee"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_impacto.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_impacto.png",
+   "rol": "efecto",
+   "ancho": 165,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1670,
+   "paleta_principal": [
+    [
+     "#f5fefe",
+     8
+    ],
+    [
+     "#f6ffff",
+     7
+    ],
+    [
+     "#c8e5de",
+     4
+    ],
+    [
+     "#e2faf4",
+     4
+    ],
+    [
+     "#e6fdf8",
+     4
+    ],
+    [
+     "#e9fcf8",
+     4
+    ],
+    [
+     "#eafaf5",
+     4
+    ],
+    [
+     "#edfef8",
+     4
+    ]
+   ],
+   "sha256": "b2c91da9fbcaf79b043c90d2f778a5278fe6d7943f948dc73b837828b50d5f25"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_rafaga.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_rafaga.png",
+   "rol": "efecto",
+   "ancho": 155,
+   "alto": 31,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1245,
+   "paleta_principal": [
+    [
+     "#f3fcf9",
+     12
+    ],
+    [
+     "#e6f7f1",
+     10
+    ],
+    [
+     "#ebfbf6",
+     10
+    ],
+    [
+     "#f4fefa",
+     9
+    ],
+    [
+     "#d9eae4",
+     8
+    ],
+    [
+     "#f4fcf9",
+     8
+    ],
+    [
+     "#e5f6f0",
+     7
+    ],
+    [
+     "#e8faf4",
+     7
+    ]
+   ],
+   "sha256": "78ef114c892f8c0f81460a247048fe415ff64025eea494b282b0d43126e3339e"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_tajo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_tajo.png",
+   "rol": "efecto",
+   "ancho": 148,
+   "alto": 35,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 1734,
+   "paleta_principal": [
+    [
+     "#f5fefe",
+     5
+    ],
+    [
+     "#eafdf9",
+     4
+    ],
+    [
+     "#f2fdfa",
+     4
+    ],
+    [
+     "#f6fffd",
+     4
+    ],
+    [
+     "#9ab9b3",
+     3
+    ],
+    [
+     "#cbebe5",
+     3
+    ],
+    [
+     "#ceeee8",
+     3
+    ],
+    [
+     "#ecfef8",
+     3
+    ]
+   ],
+   "sha256": "9c4c145ef5afe7d1e5ad46d0b682ddb69ab3a74ad87e4207d8706776259c2c9c"
+  },
+  {
+   "archivo": "repo:assets/efectos/viento_vortice.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/efectos/viento_vortice.png",
+   "rol": "efecto",
+   "ancho": 270,
+   "alto": 58,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 5170,
+   "paleta_principal": [
+    [
+     "#f6ffff",
+     10
+    ],
+    [
+     "#f8ffff",
+     9
+    ],
+    [
+     "#f7fffd",
+     8
+    ],
+    [
+     "#f7ffff",
+     8
+    ],
+    [
+     "#a0c1bb",
+     7
+    ],
+    [
+     "#e7f7f4",
+     7
+    ],
+    [
+     "#f5ffff",
+     7
+    ],
+    [
+     "#effbf7",
+     6
+    ]
+   ],
+   "sha256": "f17e017933c60ba2c22e2bb8b368eb6fab79d1c3c9f6098b0ded622dcce75794"
+  },
+  {
+   "archivo": "repo:assets/fondo/bosque.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/bosque.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 5,
+   "paleta_principal": [
+    [
+     "#122a32",
+     50365
+    ],
+    [
+     "#224a42",
+     12816
+    ],
+    [
+     "#281c22",
+     11278
+    ],
+    [
+     "#462e2e",
+     1285
+    ],
+    [
+     "#609658",
+     885
+    ]
+   ],
+   "sha256": "98e0c3ae84ff14b03a7ffdeeed07d56ac318181cd80caf02b0f2b0cf766f6e18"
+  },
+  {
+   "archivo": "repo:assets/fondo/bosque_lejano.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/bosque_lejano.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3,
+   "paleta_principal": [
+    [
+     "#222c4a",
+     65854
+    ],
+    [
+     "#324060",
+     7273
+    ],
+    [
+     "#785c82",
+     375
+    ]
+   ],
+   "sha256": "a2b973a8868e1f451ffc00c1ba5cca7015532b19a3ce1e8b3bd5ecb2b0745ad8"
+  },
+  {
+   "archivo": "repo:assets/fondo/cielo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/cielo.png",
+   "rol": "fondo_ui",
+   "ancho": 480,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "ninguna",
+   "colores_opacos": 167,
+   "paleta_principal": [
+    [
+     "#221a43",
+     4675
+    ],
+    [
+     "#1e183e",
+     4554
+    ],
+    [
+     "#1a163a",
+     4432
+    ],
+    [
+     "#372459",
+     4273
+    ],
+    [
+     "#261c47",
+     4118
+    ],
+    [
+     "#3b265d",
+     4116
+    ],
+    [
+     "#2f2050",
+     3830
+    ],
+    [
+     "#2b1e4c",
+     3741
+    ]
+   ],
+   "sha256": "5b0defe1a0f35ec60af3938f256ffdc6ceeabdf1d4e73abfcb7e47ebadbf747f"
+  },
+  {
+   "archivo": "repo:assets/fondo/ciudadela.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/ciudadela.png",
+   "rol": "fondo_ui",
+   "ancho": 600,
+   "alto": 335,
+   "modo": "RGB",
+   "transparencia": "ninguna",
+   "colores_opacos": 93899,
+   "paleta_principal": [
+    [
+     "#95cff5",
+     1099
+    ],
+    [
+     "#95cff4",
+     712
+    ],
+    [
+     "#96d0f5",
+     291
+    ],
+    [
+     "#95d0f5",
+     288
+    ],
+    [
+     "#94cef4",
+     280
+    ],
+    [
+     "#94d0f5",
+     258
+    ],
+    [
+     "#94cff4",
+     229
+    ],
+    [
+     "#96cff4",
+     213
+    ]
+   ],
+   "sha256": "5fae7c90e15fd9a2e25c07d1071e618c35e77bdc56e6b7217827770e947d2cbc"
+  },
+  {
+   "archivo": "repo:assets/fondo/hierba_frontal.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/hierba_frontal.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 40,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 2,
+   "paleta_principal": [
+    [
+     "#0e221e",
+     13025
+    ],
+    [
+     "#163026",
+     2176
+    ]
+   ],
+   "sha256": "9b088a139ec83d3cc2cf016d45ba58d7975ad5edd02d95f94785810c7d08b6a1"
+  },
+  {
+   "archivo": "repo:assets/fondo/marco_hojas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/marco_hojas.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 80,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#0c1c1a",
+     19536
+    ],
+    [
+     "#163028",
+     1862
+    ],
+    [
+     "#1c3c2e",
+     1819
+    ],
+    [
+     "#224a34",
+     1258
+    ]
+   ],
+   "sha256": "db736ba75c6546f6d2dabc61577efbb0cce9a3dc84bb6c5dc7cb1cf31cdecab6"
+  },
+  {
+   "archivo": "repo:assets/fondo/montanas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/montanas.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3,
+   "paleta_principal": [
+    [
+     "#3e2e60",
+     51291
+    ],
+    [
+     "#784a70",
+     27600
+    ],
+    [
+     "#965682",
+     1790
+    ]
+   ],
+   "sha256": "c9999a27d1b49606e5ecc34de3c17d3f2b1b454d902f7657df1301672e1b19db"
+  },
+  {
+   "archivo": "repo:assets/fondo/montanas_lejanas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/montanas_lejanas.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 3,
+   "paleta_principal": [
+    [
+     "#604280",
+     74803
+    ],
+    [
+     "#be7080",
+     49680
+    ],
+    [
+     "#c47896",
+     1726
+    ]
+   ],
+   "sha256": "7128baa980bb433e1fad3d991aaf920330b950798241fe157f87a5eb673fa21b"
+  },
+  {
+   "archivo": "repo:assets/fondo/nieve_frontal.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/nieve_frontal.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 40,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 4,
+   "paleta_principal": [
+    [
+     "#bacae0",
+     4160
+    ],
+    [
+     "#d6e2f0",
+     3120
+    ],
+    [
+     "#ecf3fa",
+     520
+    ],
+    [
+     "#ffffff",
+     520
+    ]
+   ],
+   "sha256": "9601c84b43310d26a525359020a15cf86ae5a12197c2f692ba114ca91851efa1"
+  },
+  {
+   "archivo": "repo:assets/fondo/plataforma.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/plataforma.png",
+   "rol": "fondo_ui",
+   "ancho": 96,
+   "alto": 20,
+   "modo": "RGBA",
+   "transparencia": "ninguna",
+   "colores_opacos": 6,
+   "paleta_principal": [
+    [
+     "#7a7080",
+     621
+    ],
+    [
+     "#6c6274",
+     620
+    ],
+    [
+     "#3e3646",
+     202
+    ],
+    [
+     "#78be54",
+     192
+    ],
+    [
+     "#428246",
+     189
+    ],
+    [
+     "#2c2434",
+     96
+    ]
+   ],
+   "sha256": "f66e6df42f03680645f49316c37b77258ee257d7e81e59de89c01e34d019f402"
+  },
+  {
+   "archivo": "repo:assets/fondo/plataforma_nieve.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/plataforma_nieve.png",
+   "rol": "fondo_ui",
+   "ancho": 96,
+   "alto": 20,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 9,
+   "paleta_principal": [
+    [
+     "#706a70",
+     1034
+    ],
+    [
+     "#2c2832",
+     240
+    ],
+    [
+     "#d6e2f0",
+     206
+    ],
+    [
+     "#ecf3fa",
+     192
+    ],
+    [
+     "#96a8c6",
+     96
+    ],
+    [
+     "#fafcff",
+     94
+    ],
+    [
+     "#423c46",
+     47
+    ],
+    [
+     "#bacae0",
+     5
+    ]
+   ],
+   "sha256": "67342a5607412e49a9d3295d20d6210d263856da1941cd6723a848499667f9c7"
+  },
+  {
+   "archivo": "repo:assets/fondo/ruinas.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/ruinas.png",
+   "rol": "fondo_ui",
+   "ancho": 960,
+   "alto": 270,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 8,
+   "paleta_principal": [
+    [
+     "#605676",
+     4608
+    ],
+    [
+     "#463e5c",
+     3041
+    ],
+    [
+     "#80708c",
+     1815
+    ],
+    [
+     "#3c7846",
+     1306
+    ],
+    [
+     "#2e2842",
+     600
+    ],
+    [
+     "#8c7e9c",
+     487
+    ],
+    [
+     "#64aa50",
+     393
+    ],
+    [
+     "#6e6282",
+     226
+    ]
+   ],
+   "sha256": "dc1680ce9790794ecfcd978feae376fdc9826956ac4ebda6d941e6c5f9828733"
+  },
+  {
+   "archivo": "repo:assets/fondo/suelo.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/suelo.png",
+   "rol": "fondo_ui",
+   "ancho": 64,
+   "alto": 96,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 10,
+   "paleta_principal": [
+    [
+     "#3a2428",
+     2834
+    ],
+    [
+     "#4e3230",
+     1713
+    ],
+    [
+     "#624038",
+     551
+    ],
+    [
+     "#2e6840",
+     223
+    ],
+    [
+     "#58a04c",
+     129
+    ],
+    [
+     "#94ce5c",
+     110
+    ],
+    [
+     "#584c5a",
+     84
+    ],
+    [
+     "#ace26e",
+     54
+    ]
+   ],
+   "sha256": "9ab2f70d407116d82a911dffb17339eedeef0f76d2770224745aef68789841da"
+  },
+  {
+   "archivo": "repo:assets/fondo/suelo_nieve.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/fondo/suelo_nieve.png",
+   "rol": "fondo_ui",
+   "ancho": 64,
+   "alto": 96,
+   "modo": "RGBA",
+   "transparencia": "ninguna",
+   "colores_opacos": 55,
+   "paleta_principal": [
+    [
+     "#847e82",
+     440
+    ],
+    [
+     "#423c46",
+     413
+    ],
+    [
+     "#706a70",
+     412
+    ],
+    [
+     "#5c565e",
+     403
+    ],
+    [
+     "#ecf3fa",
+     310
+    ],
+    [
+     "#d6e2f0",
+     128
+    ],
+    [
+     "#342e3a",
+     127
+    ],
+    [
+     "#37313d",
+     127
+    ]
+   ],
+   "sha256": "7a310ebc67f0fee6d77d252f184ce50abb757df79a91632400fe25349dd05555"
+  },
+  {
+   "archivo": "repo:assets/ui/meditacion.png",
+   "ruta_absoluta": "/home/user/bellatros-game/assets/ui/meditacion.png",
+   "rol": "fondo_ui",
+   "ancho": 420,
+   "alto": 234,
+   "modo": "RGB",
+   "transparencia": "ninguna",
+   "colores_opacos": 14414,
+   "paleta_principal": [
+    [
+     "#091222",
+     1967
+    ],
+    [
+     "#060b17",
+     1816
+    ],
+    [
+     "#070c18",
+     1804
+    ],
+    [
+     "#0a1020",
+     1513
+    ],
+    [
+     "#050915",
+     979
+    ],
+    [
+     "#040b17",
+     923
+    ],
+    [
+     "#060e19",
+     887
+    ],
+    [
+     "#050d18",
+     880
+    ]
+   ],
+   "sha256": "905bea543bc16b13deec06dcfb95ade6007fc678e63dc69175ef87c77d2b7b41"
+  },
+  {
+   "archivo": "proyecto:belatross/sprites/base_limpia_72.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/sprites/base_limpia_72.png",
+   "rol": "hoja_personaje",
+   "ancho": 864,
+   "alto": 432,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 725,
+   "paleta_principal": [
+    [
+     "#f5f5fb",
+     14673
+    ],
+    [
+     "#16141e",
+     8619
+    ],
+    [
+     "#96969c",
+     6501
+    ],
+    [
+     "#c8c8ce",
+     6393
+    ],
+    [
+     "#28282e",
+     6042
+    ],
+    [
+     "#5f5f65",
+     135
+    ],
+    [
+     "#001d2f",
+     2
+    ],
+    [
+     "#003100",
+     2
+    ]
+   ],
+   "sha256": "b7fe44d51ae40f873e16823374300b9b62c5c64be9c7bc202b5e07629feb5445",
+   "rejilla": {
+    "celda": [
+     72,
+     72
+    ],
+    "columnas": 12,
+    "filas": 6,
+    "cruces_de_linea": 0,
+    "celdas_llenas": 69,
+    "celdas_vacias": [
+     69,
+     70,
+     71
+    ],
+    "duplicadas": []
+   }
+  },
+  {
+   "archivo": "proyecto:belatross/sprites/vista_previa_limpia.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/sprites/vista_previa_limpia.png",
+   "rol": "hoja_personaje",
+   "ancho": 1728,
+   "alto": 864,
+   "modo": "RGBA",
+   "transparencia": "ninguna",
+   "colores_opacos": 726,
+   "paleta_principal": [
+    [
+     "#46965a",
+     1320608
+    ],
+    [
+     "#f5f5fb",
+     58692
+    ],
+    [
+     "#16141e",
+     34476
+    ],
+    [
+     "#96969c",
+     26004
+    ],
+    [
+     "#c8c8ce",
+     25572
+    ],
+    [
+     "#28282e",
+     24168
+    ],
+    [
+     "#5f5f65",
+     540
+    ],
+    [
+     "#001d2f",
+     8
+    ]
+   ],
+   "sha256": "573a59410a64e043bc4547387cba72522e6530fdf281d0bec8422b600418de03",
+   "sin_rejilla": {
+    "sprites_detectados": 71,
+    "tamano_tipico": [
+     68,
+     82
+    ],
+    "cajas": [
+     [
+      190,
+      42,
+      242,
+      136
+     ],
+     [
+      330,
+      42,
+      390,
+      136
+     ],
+     [
+      478,
+      42,
+      528,
+      136
+     ],
+     [
+      44,
+      44,
+      98,
+      136
+     ],
+     [
+      628,
+      46,
+      668,
+      136
+     ],
+     [
+      762,
+      46,
+      820,
+      136
+     ],
+     [
+      902,
+      48,
+      968,
+      136
+     ],
+     [
+      1040,
+      54,
+      1120,
+      136
+     ],
+     [
+      1624,
+      56,
+      1686,
+      136
+     ],
+     [
+      1332,
+      58,
+      1404,
+      136
+     ],
+     [
+      1190,
+      60,
+      1258,
+      136
+     ],
+     [
+      1476,
+      62,
+      1548,
+      136
+     ],
+     [
+      1346,
+      186,
+      1390,
+      280
+     ],
+     [
+      1046,
+      188,
+      1114,
+      280
+     ],
+     [
+      184,
+      190,
+      248,
+      280
+     ],
+     [
+      1196,
+      190,
+      1252,
+      280
+     ],
+     [
+      322,
+      192,
+      396,
+      280
+     ],
+     [
+      1474,
+      192,
+      1548,
+      280
+     ],
+     [
+      1622,
+      192,
+      1690,
+      280
+     ],
+     [
+      32,
+      198,
+      112,
+      280
+     ],
+     [
+      898,
+      198,
+      954,
+      280
+     ],
+     [
+      760,
+      200,
+      824,
+      280
+     ],
+     [
+      466,
+      210,
+      542,
+      280
+     ],
+     [
+      604,
+      210,
+      692,
+      280
+     ],
+     [
+      952,
+      220,
+      972,
+      240
+     ],
+     [
+      1038,
+      330,
+      1122,
+      424
+     ],
+     [
+      1486,
+      330,
+      1536,
+      424
+     ],
+     [
+      758,
+      332,
+      824,
+      424
+     ],
+     [
+      36,
+      334,
+      106,
+      424
+     ],
+     [
+      1170,
+      342,
+      1278,
+      424
+     ],
+     [
+      182,
+      346,
+      248,
+      424
+     ],
+     [
+      326,
+      346,
+      392,
+      424
+     ],
+     [
+      1622,
+      346,
+      1688,
+      424
+     ],
+     [
+      462,
+      350,
+      546,
+      424
+     ],
+     [
+      898,
+      352,
+      974,
+      424
+     ],
+     [
+      1334,
+      352,
+      1402,
+      424
+     ],
+     [
+      608,
+      358,
+      688,
+      424
+     ],
+     [
+      894,
+      476,
+      978,
+      568
+     ],
+     [
+      1050,
+      476,
+      1110,
+      568
+     ],
+     [
+      1186,
+      476,
+      1260,
+      568
+     ],
+     [
+      1338,
+      484,
+      1396,
+      568
+     ],
+     [
+      38,
+      486,
+      106,
+      568
+     ],
+     [
+      184,
+      486,
+      246,
+      568
+     ],
+     [
+      750,
+      486,
+      832,
+      568
+     ],
+     [
+      462,
+      488,
+      544,
+      568
+     ],
+     [
+      326,
+      492,
+      394,
+      568
+     ],
+     [
+      616,
+      492,
+      678,
+      568
+     ],
+     [
+      1616,
+      500,
+      1694,
+      568
+     ],
+     [
+      1462,
+      526,
+      1560,
+      568
+     ],
+     [
+      1470,
+      610,
+      1552,
+      712
+     ],
+     [
+      758,
+      620,
+      824,
+      712
+     ],
+     [
+      1190,
+      622,
+      1258,
+      712
+     ],
+     [
+      460,
+      624,
+      548,
+      712
+     ],
+     [
+      1334,
+      624,
+      1402,
+      712
+     ],
+     [
+      1620,
+      624,
+      1692,
+      712
+     ],
+     [
+      610,
+      626,
+      684,
+      712
+     ],
+     [
+      904,
+      626,
+      968,
+      712
+     ],
+     [
+      322,
+      632,
+      396,
+      712
+     ],
+     [
+      176,
+      642,
+      254,
+      712
+     ],
+     [
+      1046,
+      644,
+      1114,
+      712
+     ],
+     [
+      22,
+      658,
+      120,
+      712
+     ],
+     [
+      176,
+      762,
+      256,
+      856
+     ],
+     [
+      1018,
+      764,
+      1140,
+      856
+     ],
+     [
+      616,
+      770,
+      680,
+      856
+     ],
+     [
+      476,
+      778,
+      530,
+      856
+     ],
+     [
+      756,
+      778,
+      826,
+      856
+     ],
+     [
+      330,
+      780,
+      390,
+      856
+     ],
+     [
+      906,
+      780,
+      984,
+      856
+     ],
+     [
+      1190,
+      780,
+      1258,
+      856
+     ],
+     [
+      38,
+      782,
+      104,
+      856
+     ],
+     [
+      886,
+      798,
+      902,
+      818
+     ]
+    ]
+   }
+  },
+  {
+   "archivo": "proyecto:belatross/referencias/base_poses_extra.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/referencias/base_poses_extra.png",
+   "rol": "referencia",
+   "ancho": 420,
+   "alto": 460,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 11,
+   "paleta_principal": [
+    [
+     "#e7ecee",
+     20386
+    ],
+    [
+     "#000000",
+     8656
+    ],
+    [
+     "#010100",
+     216
+    ],
+    [
+     "#caced0",
+     144
+    ],
+    [
+     "#010101",
+     103
+    ],
+    [
+     "#ffffff",
+     55
+    ],
+    [
+     "#a2a4a5",
+     47
+    ],
+    [
+     "#000001",
+     27
+    ]
+   ],
+   "sha256": "5e642266100ff0d4e88b526cba19f3736abd741de7711cbbfdf0a950996339ba",
+   "sin_rejilla": {
+    "sprites_detectados": 54,
+    "tamano_tipico": [
+     36,
+     43
+    ],
+    "cajas": [
+     [
+      79,
+      23,
+      113,
+      71
+     ],
+     [
+      158,
+      23,
+      188,
+      72
+     ],
+     [
+      117,
+      24,
+      155,
+      73
+     ],
+     [
+      8,
+      27,
+      36,
+      74
+     ],
+     [
+      41,
+      30,
+      74,
+      70
+     ],
+     [
+      10,
+      86,
+      38,
+      135
+     ],
+     [
+      82,
+      86,
+      109,
+      135
+     ],
+     [
+      46,
+      87,
+      77,
+      135
+     ],
+     [
+      113,
+      87,
+      138,
+      135
+     ],
+     [
+      143,
+      88,
+      173,
+      136
+     ],
+     [
+      266,
+      89,
+      308,
+      132
+     ],
+     [
+      224,
+      90,
+      259,
+      135
+     ],
+     [
+      316,
+      90,
+      351,
+      135
+     ],
+     [
+      363,
+      90,
+      406,
+      133
+     ],
+     [
+      175,
+      93,
+      217,
+      134
+     ],
+     [
+      248,
+      168,
+      281,
+      215
+     ],
+     [
+      286,
+      168,
+      320,
+      218
+     ],
+     [
+      88,
+      169,
+      121,
+      215
+     ],
+     [
+      128,
+      169,
+      171,
+      214
+     ],
+     [
+      211,
+      169,
+      245,
+      218
+     ],
+     [
+      5,
+      171,
+      37,
+      215
+     ],
+     [
+      326,
+      171,
+      360,
+      207
+     ],
+     [
+      41,
+      172,
+      82,
+      215
+     ],
+     [
+      172,
+      172,
+      210,
+      208
+     ],
+     [
+      10,
+      221,
+      46,
+      267
+     ],
+     [
+      52,
+      223,
+      96,
+      270
+     ],
+     [
+      255,
+      224,
+      291,
+      271
+     ],
+     [
+      104,
+      227,
+      147,
+      268
+     ],
+     [
+      152,
+      227,
+      196,
+      265
+     ],
+     [
+      295,
+      228,
+      355,
+      270
+     ],
+     [
+      205,
+      234,
+      250,
+      270
+     ],
+     [
+      43,
+      290,
+      79,
+      337
+     ],
+     [
+      85,
+      290,
+      116,
+      337
+     ],
+     [
+      127,
+      290,
+      160,
+      337
+     ],
+     [
+      169,
+      290,
+      193,
+      337
+     ],
+     [
+      200,
+      293,
+      232,
+      337
+     ],
+     [
+      0,
+      295,
+      36,
+      337
+     ],
+     [
+      326,
+      321,
+      367,
+      366
+     ],
+     [
+      302,
+      322,
+      324,
+      368
+     ],
+     [
+      242,
+      323,
+      287,
+      342
+     ],
+     [
+      259,
+      343,
+      298,
+      364
+     ],
+     [
+      8,
+      353,
+      49,
+      393
+     ],
+     [
+      116,
+      354,
+      158,
+      393
+     ],
+     [
+      347,
+      355,
+      397,
+      392
+     ],
+     [
+      62,
+      362,
+      111,
+      392
+     ],
+     [
+      298,
+      362,
+      331,
+      385
+     ],
+     [
+      232,
+      367,
+      296,
+      379
+     ],
+     [
+      163,
+      369,
+      214,
+      393
+     ],
+     [
+      94,
+      404,
+      137,
+      446
+     ],
+     [
+      136,
+      404,
+      169,
+      446
+     ],
+     [
+      177,
+      404,
+      213,
+      446
+     ],
+     [
+      220,
+      404,
+      262,
+      446
+     ],
+     [
+      13,
+      405,
+      42,
+      446
+     ],
+     [
+      53,
+      405,
+      89,
+      446
+     ]
+    ]
+   },
+   "uso": "poses base de Lomi (estático, salto, caída...)"
+  },
+  {
+   "archivo": "proyecto:belatross/referencias/menu_meditacion.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/referencias/menu_meditacion.png",
+   "rol": "referencia",
+   "ancho": 1376,
+   "alto": 768,
+   "modo": "RGB",
+   "transparencia": "ninguna",
+   "colores_opacos": 14526,
+   "paleta_principal": [
+    [
+     "#060b17",
+     29768
+    ],
+    [
+     "#091222",
+     26186
+    ],
+    [
+     "#070c18",
+     25597
+    ],
+    [
+     "#050915",
+     21172
+    ],
+    [
+     "#0a1020",
+     21097
+    ],
+    [
+     "#040b17",
+     20034
+    ],
+    [
+     "#050d18",
+     16502
+    ],
+    [
+     "#060e19",
+     15445
+    ]
+   ],
+   "sha256": "8f54ff82731ed833b35d43d7d488990899b48622749b79d888c37f715f997316",
+   "sin_rejilla": {
+    "sprites_detectados": 234,
+    "tamano_tipico": [
+     13,
+     13
+    ],
+    "cajas": [
+     [
+      0,
+      0,
+      1376,
+      768
+     ],
+     [
+      231,
+      10,
+      239,
+      18
+     ],
+     [
+      262,
+      12,
+      278,
+      25
+     ],
+     [
+      187,
+      16,
+      201,
+      30
+     ],
+     [
+      1344,
+      16,
+      1360,
+      37
+     ],
+     [
+      86,
+      18,
+      98,
+      31
+     ],
+     [
+      50,
+      22,
+      61,
+      31
+     ],
+     [
+      159,
+      22,
+      170,
+      37
+     ],
+     [
+      1370,
+      22,
+      1376,
+      38
+     ],
+     [
+      228,
+      24,
+      251,
+      59
+     ],
+     [
+      289,
+      24,
+      297,
+      34
+     ],
+     [
+      1238,
+      29,
+      1251,
+      54
+     ],
+     [
+      39,
+      32,
+      53,
+      49
+     ],
+     [
+      64,
+      34,
+      75,
+      48
+     ],
+     [
+      448,
+      35,
+      458,
+      45
+     ],
+     [
+      207,
+      37,
+      221,
+      49
+     ],
+     [
+      87,
+      38,
+      98,
+      50
+     ],
+     [
+      1174,
+      38,
+      1221,
+      89
+     ],
+     [
+      134,
+      39,
+      146,
+      50
+     ],
+     [
+      30,
+      43,
+      42,
+      58
+     ],
+     [
+      1134,
+      44,
+      1172,
+      65
+     ],
+     [
+      1222,
+      45,
+      1230,
+      53
+     ],
+     [
+      471,
+      46,
+      482,
+      65
+     ],
+     [
+      1111,
+      47,
+      1133,
+      74
+     ],
+     [
+      110,
+      55,
+      146,
+      96
+     ],
+     [
+      54,
+      57,
+      65,
+      67
+     ],
+     [
+      80,
+      57,
+      89,
+      67
+     ],
+     [
+      292,
+      58,
+      301,
+      66
+     ],
+     [
+      88,
+      60,
+      104,
+      74
+     ],
+     [
+      175,
+      62,
+      186,
+      73
+     ],
+     [
+      66,
+      63,
+      75,
+      73
+     ],
+     [
+      449,
+      63,
+      457,
+      72
+     ],
+     [
+      1135,
+      64,
+      1146,
+      72
+     ],
+     [
+      1222,
+      64,
+      1237,
+      77
+     ],
+     [
+      266,
+      69,
+      306,
+      91
+     ],
+     [
+      377,
+      70,
+      386,
+      80
+     ],
+     [
+      22,
+      71,
+      34,
+      82
+     ],
+     [
+      202,
+      71,
+      211,
+      80
+     ],
+     [
+      165,
+      72,
+      173,
+      82
+     ],
+     [
+      67,
+      75,
+      78,
+      82
+     ],
+     [
+      98,
+      76,
+      108,
+      85
+     ],
+     [
+      80,
+      78,
+      95,
+      93
+     ],
+     [
+      206,
+      78,
+      245,
+      115
+     ],
+     [
+      241,
+      78,
+      257,
+      90
+     ],
+     [
+      428,
+      78,
+      443,
+      89
+     ],
+     [
+      158,
+      79,
+      193,
+      107
+     ],
+     [
+      361,
+      79,
+      376,
+      94
+     ],
+     [
+      54,
+      86,
+      74,
+      105
+     ],
+     [
+      306,
+      86,
+      323,
+      105
+     ],
+     [
+      17,
+      102,
+      34,
+      120
+     ],
+     [
+      314,
+      102,
+      330,
+      127
+     ],
+     [
+      1320,
+      102,
+      1333,
+      114
+     ],
+     [
+      102,
+      103,
+      118,
+      130
+     ],
+     [
+      259,
+      103,
+      269,
+      114
+     ],
+     [
+      281,
+      105,
+      299,
+      122
+     ],
+     [
+      38,
+      108,
+      48,
+      121
+     ],
+     [
+      117,
+      111,
+      150,
+      138
+     ],
+     [
+      190,
+      117,
+      209,
+      129
+     ],
+     [
+      266,
+      117,
+      281,
+      130
+     ],
+     [
+      1291,
+      117,
+      1310,
+      130
+     ],
+     [
+      69,
+      118,
+      90,
+      137
+     ],
+     [
+      246,
+      118,
+      266,
+      147
+     ],
+     [
+      198,
+      119,
+      241,
+      151
+     ],
+     [
+      571,
+      121,
+      584,
+      133
+     ],
+     [
+      634,
+      123,
+      654,
+      138
+     ],
+     [
+      176,
+      124,
+      184,
+      133
+     ],
+     [
+      621,
+      124,
+      630,
+      136
+     ],
+     [
+      52,
+      125,
+      62,
+      137
+     ],
+     [
+      598,
+      126,
+      618,
+      138
+     ],
+     [
+      16,
+      136,
+      41,
+      162
+     ],
+     [
+      62,
+      138,
+      74,
+      150
+     ],
+     [
+      1321,
+      143,
+      1330,
+      153
+     ],
+     [
+      102,
+      146,
+      122,
+      162
+     ],
+     [
+      171,
+      146,
+      185,
+      161
+     ],
+     [
+      238,
+      149,
+      259,
+      176
+     ],
+     [
+      225,
+      150,
+      233,
+      158
+     ],
+     [
+      261,
+      155,
+      269,
+      164
+     ],
+     [
+      159,
+      158,
+      169,
+      166
+     ],
+     [
+      134,
+      159,
+      158,
+      176
+     ],
+     [
+      182,
+      162,
+      199,
+      186
+     ]
+    ]
+   },
+   "uso": "referencia de interfaz (Meditar)"
+  },
+  {
+   "archivo": "proyecto:belatross/referencias/solo_referencia_poses_1.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/referencias/solo_referencia_poses_1.png",
+   "rol": "referencia",
+   "ancho": 956,
+   "alto": 418,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 193,
+   "paleta_principal": [
+    [
+     "#000000",
+     14095
+    ],
+    [
+     "#e7b8a0",
+     7326
+    ],
+    [
+     "#ffffff",
+     6380
+    ],
+    [
+     "#929bb7",
+     6368
+    ],
+    [
+     "#ffddcb",
+     4643
+    ],
+    [
+     "#0d0f16",
+     4399
+    ],
+    [
+     "#ffd7bf",
+     2614
+    ],
+    [
+     "#434f72",
+     2263
+    ]
+   ],
+   "sha256": "fe91807a59d8239a9ec44b996679736cc2c716465b23051faf0dbb6936e5fb16",
+   "sin_rejilla": {
+    "sprites_detectados": 106,
+    "tamano_tipico": [
+     37,
+     46
+    ],
+    "cajas": [
+     [
+      478,
+      6,
+      512,
+      57
+     ],
+     [
+      17,
+      7,
+      72,
+      56
+     ],
+     [
+      119,
+      7,
+      169,
+      49
+     ],
+     [
+      178,
+      7,
+      225,
+      50
+     ],
+     [
+      246,
+      7,
+      273,
+      62
+     ],
+     [
+      384,
+      8,
+      414,
+      56
+     ],
+     [
+      426,
+      8,
+      462,
+      56
+     ],
+     [
+      513,
+      9,
+      557,
+      57
+     ],
+     [
+      299,
+      11,
+      331,
+      59
+     ],
+     [
+      337,
+      13,
+      374,
+      61
+     ],
+     [
+      73,
+      16,
+      111,
+      55
+     ],
+     [
+      565,
+      16,
+      609,
+      51
+     ],
+     [
+      742,
+      16,
+      788,
+      63
+     ],
+     [
+      830,
+      17,
+      862,
+      55
+     ],
+     [
+      637,
+      29,
+      674,
+      75
+     ],
+     [
+      691,
+      30,
+      730,
+      65
+     ],
+     [
+      838,
+      39,
+      907,
+      118
+     ],
+     [
+      176,
+      57,
+      210,
+      98
+     ],
+     [
+      221,
+      59,
+      253,
+      106
+     ],
+     [
+      553,
+      59,
+      592,
+      103
+     ],
+     [
+      61,
+      61,
+      88,
+      112
+     ],
+     [
+      89,
+      61,
+      122,
+      112
+     ],
+     [
+      131,
+      61,
+      155,
+      112
+     ],
+     [
+      12,
+      62,
+      50,
+      105
+     ],
+     [
+      426,
+      62,
+      457,
+      113
+     ],
+     [
+      265,
+      65,
+      318,
+      113
+     ],
+     [
+      803,
+      65,
+      841,
+      111
+     ],
+     [
+      467,
+      66,
+      539,
+      110
+     ],
+     [
+      742,
+      69,
+      785,
+      115
+     ],
+     [
+      338,
+      70,
+      371,
+      115
+     ],
+     [
+      386,
+      72,
+      411,
+      118
+     ],
+     [
+      606,
+      95,
+      642,
+      138
+     ],
+     [
+      855,
+      109,
+      877,
+      119
+     ],
+     [
+      674,
+      110,
+      720,
+      133
+     ],
+     [
+      10,
+      114,
+      48,
+      158
+     ],
+     [
+      162,
+      115,
+      198,
+      163
+     ],
+     [
+      208,
+      115,
+      238,
+      163
+     ],
+     [
+      563,
+      116,
+      605,
+      166
+     ],
+     [
+      242,
+      118,
+      281,
+      163
+     ],
+     [
+      518,
+      118,
+      557,
+      160
+     ],
+     [
+      458,
+      119,
+      496,
+      162
+     ],
+     [
+      112,
+      120,
+      149,
+      167
+     ],
+     [
+      409,
+      121,
+      440,
+      169
+     ],
+     [
+      63,
+      122,
+      90,
+      171
+     ],
+     [
+      289,
+      123,
+      347,
+      168
+     ],
+     [
+      357,
+      123,
+      387,
+      164
+     ],
+     [
+      638,
+      130,
+      684,
+      168
+     ],
+     [
+      697,
+      138,
+      744,
+      182
+     ],
+     [
+      771,
+      138,
+      809,
+      182
+     ],
+     [
+      832,
+      146,
+      870,
+      178
+     ],
+     [
+      574,
+      161,
+      616,
+      210
+     ],
+     [
+      269,
+      172,
+      297,
+      219
+     ],
+     [
+      309,
+      172,
+      330,
+      219
+     ],
+     [
+      344,
+      172,
+      372,
+      219
+     ],
+     [
+      457,
+      172,
+      491,
+      214
+     ],
+     [
+      519,
+      174,
+      549,
+      209
+     ],
+     [
+      223,
+      175,
+      252,
+      223
+     ],
+     [
+      642,
+      176,
+      688,
+      220
+     ],
+     [
+      391,
+      181,
+      439,
+      223
+     ],
+     [
+      108,
+      185,
+      133,
+      233
+     ],
+     [
+      144,
+      185,
+      170,
+      233
+     ],
+     [
+      175,
+      185,
+      204,
+      233
+     ],
+     [
+      64,
+      186,
+      94,
+      231
+     ],
+     [
+      858,
+      187,
+      887,
+      224
+     ],
+     [
+      14,
+      188,
+      52,
+      231
+     ],
+     [
+      731,
+      201,
+      762,
+      257
+     ],
+     [
+      761,
+      217,
+      804,
+      253
+     ],
+     [
+      551,
+      225,
+      614,
+      273
+     ],
+     [
+      489,
+      231,
+      527,
+      273
+     ],
+     [
+      304,
+      236,
+      338,
+      282
+     ],
+     [
+      417,
+      236,
+      462,
+      274
+     ],
+     [
+      205,
+      238,
+      243,
+      285
+     ],
+     [
+      250,
+      238,
+      297,
+      280
+     ],
+     [
+      618,
+      238,
+      660,
+      283
+     ],
+     [
+      670,
+      238,
+      707,
+      283
+     ],
+     [
+      104,
+      240,
+      139,
+      291
+     ],
+     [
+      353,
+      240,
+      399,
+      285
+     ],
+     [
+      62,
+      241,
+      92,
+      286
+     ],
+     [
+      11,
+      243,
+      50,
+      286
+     ],
+     [
+      823,
+      244,
+      854,
+      295
+     ]
+    ]
+   },
+   "uso": "no se usa en producción (decisión previa del proyecto)",
+   "excluido_produccion": true
+  },
+  {
+   "archivo": "proyecto:belatross/referencias/solo_referencia_poses_2.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/referencias/solo_referencia_poses_2.png",
+   "rol": "referencia",
+   "ancho": 956,
+   "alto": 418,
+   "modo": "RGBA",
+   "transparencia": "binaria",
+   "colores_opacos": 115,
+   "paleta_principal": [
+    [
+     "#000000",
+     8668
+    ],
+    [
+     "#e7b8a0",
+     4204
+    ],
+    [
+     "#929bb7",
+     3876
+    ],
+    [
+     "#ffffff",
+     3501
+    ],
+    [
+     "#ffddcb",
+     3198
+    ],
+    [
+     "#434f72",
+     1541
+    ],
+    [
+     "#d79978",
+     1182
+    ],
+    [
+     "#0d0f16",
+     1173
+    ]
+   ],
+   "sha256": "45e911f12245c35c5c982e7f5855fba65bc35c36e1e53ed4cce6dcb905cd91b3",
+   "sin_rejilla": {
+    "sprites_detectados": 56,
+    "tamano_tipico": [
+     38,
+     45
+    ],
+    "cajas": [
+     [
+      529,
+      11,
+      560,
+      67
+     ],
+     [
+      18,
+      17,
+      56,
+      61
+     ],
+     [
+      269,
+      18,
+      307,
+      64
+     ],
+     [
+      205,
+      19,
+      244,
+      63
+     ],
+     [
+      692,
+      19,
+      734,
+      64
+     ],
+     [
+      70,
+      20,
+      120,
+      62
+     ],
+     [
+      393,
+      20,
+      439,
+      64
+     ],
+     [
+      580,
+      20,
+      615,
+      64
+     ],
+     [
+      140,
+      21,
+      187,
+      64
+     ],
+     [
+      459,
+      21,
+      498,
+      63
+     ],
+     [
+      635,
+      21,
+      673,
+      66
+     ],
+     [
+      326,
+      22,
+      364,
+      65
+     ],
+     [
+      279,
+      85,
+      315,
+      128
+     ],
+     [
+      143,
+      87,
+      187,
+      126
+     ],
+     [
+      18,
+      89,
+      56,
+      128
+     ],
+     [
+      393,
+      89,
+      425,
+      127
+     ],
+     [
+      81,
+      92,
+      125,
+      127
+     ],
+     [
+      210,
+      95,
+      256,
+      125
+     ],
+     [
+      336,
+      95,
+      366,
+      130
+     ],
+     [
+      429,
+      149,
+      471,
+      198
+     ],
+     [
+      15,
+      154,
+      49,
+      200
+     ],
+     [
+      88,
+      155,
+      134,
+      200
+     ],
+     [
+      296,
+      156,
+      330,
+      198
+     ],
+     [
+      224,
+      157,
+      271,
+      199
+     ],
+     [
+      361,
+      157,
+      406,
+      195
+     ],
+     [
+      159,
+      159,
+      197,
+      201
+     ],
+     [
+      278,
+      217,
+      303,
+      263
+     ],
+     [
+      218,
+      219,
+      251,
+      264
+     ],
+     [
+      329,
+      220,
+      359,
+      261
+     ],
+     [
+      73,
+      224,
+      109,
+      272
+     ],
+     [
+      13,
+      226,
+      52,
+      271
+     ],
+     [
+      134,
+      228,
+      163,
+      270
+     ],
+     [
+      479,
+      280,
+      518,
+      328
+     ],
+     [
+      552,
+      281,
+      599,
+      325
+     ],
+     [
+      740,
+      281,
+      767,
+      330
+     ],
+     [
+      417,
+      282,
+      454,
+      329
+     ],
+     [
+      687,
+      282,
+      716,
+      330
+     ],
+     [
+      801,
+      282,
+      839,
+      329
+     ],
+     [
+      15,
+      284,
+      59,
+      329
+     ],
+     [
+      152,
+      284,
+      194,
+      332
+     ],
+     [
+      82,
+      286,
+      130,
+      328
+     ],
+     [
+      212,
+      286,
+      256,
+      334
+     ],
+     [
+      346,
+      286,
+      388,
+      331
+     ],
+     [
+      285,
+      287,
+      322,
+      332
+     ],
+     [
+      869,
+      298,
+      908,
+      333
+     ],
+     [
+      418,
+      346,
+      449,
+      396
+     ],
+     [
+      298,
+      347,
+      328,
+      402
+     ],
+     [
+      228,
+      349,
+      268,
+      397
+     ],
+     [
+      799,
+      349,
+      836,
+      395
+     ],
+     [
+      478,
+      350,
+      516,
+      394
+     ],
+     [
+      13,
+      351,
+      59,
+      398
+     ],
+     [
+      158,
+      351,
+      198,
+      401
+     ],
+     [
+      736,
+      351,
+      765,
+      399
+     ],
+     [
+      89,
+      352,
+      132,
+      398
+     ],
+     [
+      687,
+      352,
+      717,
+      400
+     ],
+     [
+      357,
+      353,
+      390,
+      396
+     ]
+    ]
+   },
+   "uso": "no se usa en producción (decisión previa del proyecto)",
+   "excluido_produccion": true
+  },
+  {
+   "archivo": "proyecto:belatross/referencias/tipos_cuerpo.png",
+   "ruta_absoluta": "/mnt/project-files/belatross/referencias/tipos_cuerpo.png",
+   "rol": "referencia",
+   "ancho": 658,
+   "alto": 202,
+   "modo": "RGB",
+   "transparencia": "ninguna",
+   "colores_opacos": 10358,
+   "paleta_principal": [
+    [
+     "#4842fe",
+     58524
+    ],
+    [
+     "#ffffff",
+     7682
+    ],
+    [
+     "#000000",
+     2083
+    ],
+    [
+     "#b8b9b1",
+     1421
+    ],
+    [
+     "#fffffd",
+     975
+    ],
+    [
+     "#000100",
+     767
+    ],
+    [
+     "#fefefe",
+     482
+    ],
+    [
+     "#fffffb",
+     466
+    ]
+   ],
+   "sha256": "2f28c5edfff9c56625abcb867b8e0ee38a1fd7698882677939847ffcb310ab91",
+   "sin_rejilla": {
+    "sprites_detectados": 2,
+    "tamano_tipico": [
+     371,
+     99
+    ],
+    "cajas": [
+     [
+      0,
+      0,
+      652,
+      179
+     ],
+     [
+      65,
+      183,
+      156,
+      202
+     ]
+    ]
+   },
+   "uso": "complexiones (razas)"
+  }
+ ],
+ "capturas": {
+  "cantidad": 28,
+  "uso": "capturas de pantalla de la demo; no son recursos de sprite",
+  "archivos": [
+   "capturas/efectos_fuego_viento.png",
+   "capturas/fase2_inventario.png",
+   "capturas/fase2_nivel.png",
+   "capturas/habilidades/1_vista_previa_magica.png",
+   "capturas/habilidades/2_entrenamiento_magica.png",
+   "capturas/habilidades/3_vista_previa_fisica.png",
+   "capturas/habilidades/4_entrenamiento_fisica.png",
+   "capturas/habilidades/5_modificar.png",
+   "capturas/habilidades/6_juego_postura_fisica.png",
+   "capturas/habilidades/7_iluminacion.png",
+   "capturas/habilidades/8_tecnica_afinidad.png",
+   "capturas/heroe_animaciones.png",
+   "capturas/meditar/meditar_elementos.png",
+   "capturas/meditar/meditar_fisico.png",
+   "capturas/meditar/meditar_magico.png",
+   "capturas/meditar/ruleta_resultado.png",
+   "capturas/meditar_nucleos/1_presentacion.png",
+   "capturas/meditar_nucleos/2_rama_magica.png",
+   "capturas/meditar_nucleos/3_rama_fisica.png",
+   "capturas/meditar_nucleos/4a_magico_antes.png",
+   "capturas/meditar_nucleos/4c_magico_despues.png",
+   "capturas/meditar_nucleos/5a_fisico_antes.png",
+   "capturas/meditar_nucleos/5b_fisico_estrella_nueva.png",
+   "capturas/meditar_nucleos/5c_fisico_despues.png",
+   "capturas/meditar_nucleos/6_tabla_grados.png",
+   "capturas/menu_y_juego.png",
+   "capturas/ruleta.png",
+   "capturas/tecnicas_y_arbol.png"
+  ]
+ },
+ "archivos_animacion": [
+  "animaciones/fuego_anillo.json",
+  "animaciones/fuego_bola.json",
+  "animaciones/fuego_bola_loop.json",
+  "animaciones/fuego_chorro.json",
+  "animaciones/fuego_chorro_largo.json",
+  "animaciones/fuego_destello.json",
+  "animaciones/fuego_impacto.json",
+  "animaciones/fuego_llama.json",
+  "animaciones/fuego_pilar.json",
+  "animaciones/heroe_poses.json",
+  "animaciones/todos_efectos.json"
+ ],
+ "comprimidos": [
+  {
+   "archivo": "/mnt/project-files/WOTU_sprites.zip",
+   "tamano_mb": 52.0,
+   "excluido_produccion": true
+  },
+  {
+   "archivo": "/mnt/project-files/belatross/codigo/Belatross_codigo.zip",
+   "tamano_mb": 2.5,
+   "entradas": 233,
+   "png": 130
+  },
+  {
+   "archivo": "/mnt/project-files/salida.zip",
+   "tamano_mb": 66.5,
+   "excluido_produccion": true
+  }
+ ],
+ "duplicados_entre_archivos": [
+  [
+   "repo:assets/sprites/cuerpo_base.png",
+   "proyecto:belatross/sprites/base_limpia_72.png"
+  ]
+ ],
+ "hoja_maestra": {
+  "archivo": "assets/sprites/heroe_poses.png",
+  "celdas": [
+   {
+    "caja": [
+     24,
+     25,
+     48,
+     68
+    ],
+    "alto": 43,
+    "ancho": 24,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.07,
+    "area": 612,
+    "pie_y": 68,
+    "centro_x": 35.8,
+    "pct_contorno": 0.299,
+    "indice": 0,
+    "grupo": "estático",
+    "colores": 6,
+    "px_fuera_de_paleta": 6
+   },
+   {
+    "caja": [
+     20,
+     32,
+     49,
+     68
+    ],
+    "alto": 36,
+    "ancho": 29,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.0,
+    "area": 583,
+    "pie_y": 68,
+    "centro_x": 34.9,
+    "pct_contorno": 0.297,
+    "indice": 1,
+    "grupo": "agachado",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     19,
+     24,
+     49,
+     68
+    ],
+    "alto": 44,
+    "ancho": 30,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 22,
+    "cabezas_de_alto": 2.44,
+    "area": 616,
+    "pie_y": 68,
+    "centro_x": 35.0,
+    "pct_contorno": 0.299,
+    "indice": 2,
+    "grupo": "salto",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     23,
+     51,
+     68
+    ],
+    "alto": 45,
+    "ancho": 34,
+    "cabeza_alto": 9,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 5.0,
+    "area": 593,
+    "pie_y": 68,
+    "centro_x": 35.8,
+    "pct_contorno": 0.278,
+    "indice": 3,
+    "grupo": "salto",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     23,
+     48,
+     68
+    ],
+    "alto": 45,
+    "ancho": 26,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 23,
+    "cabezas_de_alto": 3.75,
+    "area": 596,
+    "pie_y": 68,
+    "centro_x": 35.3,
+    "pct_contorno": 0.29,
+    "indice": 4,
+    "grupo": "salto",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     24,
+     23,
+     48,
+     68
+    ],
+    "alto": 45,
+    "ancho": 24,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.21,
+    "area": 564,
+    "pie_y": 68,
+    "centro_x": 35.8,
+    "pct_contorno": 0.309,
+    "indice": 5,
+    "grupo": "caminar",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     24,
+     50,
+     68
+    ],
+    "alto": 44,
+    "ancho": 27,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.14,
+    "area": 596,
+    "pie_y": 68,
+    "centro_x": 36.1,
+    "pct_contorno": 0.314,
+    "indice": 6,
+    "grupo": "caminar",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     25,
+     23,
+     48,
+     68
+    ],
+    "alto": 45,
+    "ancho": 23,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.21,
+    "area": 585,
+    "pie_y": 68,
+    "centro_x": 35.9,
+    "pct_contorno": 0.287,
+    "indice": 7,
+    "grupo": "caminar",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     27,
+     24,
+     48,
+     68
+    ],
+    "alto": 44,
+    "ancho": 21,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.14,
+    "area": 519,
+    "pie_y": 68,
+    "centro_x": 36.1,
+    "pct_contorno": 0.316,
+    "indice": 8,
+    "grupo": "caminar",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     24,
+     48,
+     68
+    ],
+    "alto": 44,
+    "ancho": 26,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.32,
+    "area": 620,
+    "pie_y": 68,
+    "centro_x": 34.6,
+    "pct_contorno": 0.277,
+    "indice": 9,
+    "grupo": "caminar",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     12,
+     31,
+     50,
+     68
+    ],
+    "alto": 37,
+    "ancho": 38,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 22,
+    "cabezas_de_alto": 2.18,
+    "area": 617,
+    "pie_y": 68,
+    "centro_x": 32.0,
+    "pct_contorno": 0.293,
+    "indice": 10,
+    "grupo": "correr",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     13,
+     27,
+     44,
+     68
+    ],
+    "alto": 41,
+    "ancho": 31,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.28,
+    "area": 551,
+    "pie_y": 68,
+    "centro_x": 31.1,
+    "pct_contorno": 0.298,
+    "indice": 11,
+    "grupo": "correr",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     12,
+     29,
+     50,
+     68
+    ],
+    "alto": 39,
+    "ancho": 38,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.17,
+    "area": 598,
+    "pie_y": 68,
+    "centro_x": 31.2,
+    "pct_contorno": 0.293,
+    "indice": 12,
+    "grupo": "correr",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     13,
+     27,
+     44,
+     68
+    ],
+    "alto": 41,
+    "ancho": 31,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.28,
+    "area": 550,
+    "pie_y": 68,
+    "centro_x": 31.3,
+    "pct_contorno": 0.309,
+    "indice": 13,
+    "grupo": "correr",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     11,
+     29,
+     50,
+     68
+    ],
+    "alto": 39,
+    "ancho": 39,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.17,
+    "area": 602,
+    "pie_y": 68,
+    "centro_x": 31.1,
+    "pct_contorno": 0.296,
+    "indice": 14,
+    "grupo": "correr",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     28,
+     48,
+     68
+    ],
+    "alto": 40,
+    "ancho": 28,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 4.0,
+    "area": 567,
+    "pie_y": 68,
+    "centro_x": 34.1,
+    "pct_contorno": 0.323,
+    "indice": 15,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     29,
+     57,
+     68
+    ],
+    "alto": 39,
+    "ancho": 37,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.9,
+    "area": 639,
+    "pie_y": 68,
+    "centro_x": 35.7,
+    "pct_contorno": 0.311,
+    "indice": 16,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     19,
+     26,
+     48,
+     68
+    ],
+    "alto": 42,
+    "ancho": 29,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.33,
+    "area": 596,
+    "pie_y": 68,
+    "centro_x": 34.7,
+    "pct_contorno": 0.324,
+    "indice": 17,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     27,
+     55,
+     68
+    ],
+    "alto": 41,
+    "ancho": 39,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.93,
+    "area": 704,
+    "pie_y": 68,
+    "centro_x": 35.3,
+    "pct_contorno": 0.307,
+    "indice": 18,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     36,
+     52,
+     68
+    ],
+    "alto": 32,
+    "ancho": 34,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 25,
+    "cabezas_de_alto": 1.78,
+    "area": 515,
+    "pie_y": 68,
+    "centro_x": 34.9,
+    "pct_contorno": 0.328,
+    "indice": 19,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     23,
+     51,
+     68
+    ],
+    "alto": 45,
+    "ancho": 30,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.65,
+    "area": 575,
+    "pie_y": 68,
+    "centro_x": 36.2,
+    "pct_contorno": 0.315,
+    "indice": 20,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     25,
+     52,
+     68
+    ],
+    "alto": 43,
+    "ancho": 29,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.53,
+    "area": 568,
+    "pie_y": 68,
+    "centro_x": 37.1,
+    "pct_contorno": 0.315,
+    "indice": 21,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     25,
+     22,
+     55,
+     68
+    ],
+    "alto": 46,
+    "ancho": 30,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 3.07,
+    "area": 566,
+    "pie_y": 68,
+    "centro_x": 38.1,
+    "pct_contorno": 0.304,
+    "indice": 22,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     15,
+     36,
+     45,
+     68
+    ],
+    "alto": 32,
+    "ancho": 30,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 3.2,
+    "area": 519,
+    "pie_y": 68,
+    "centro_x": 32.5,
+    "pct_contorno": 0.324,
+    "indice": 23,
+    "grupo": "puñetazos",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     28,
+     26,
+     60,
+     68
+    ],
+    "alto": 42,
+    "ancho": 32,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.8,
+    "area": 542,
+    "pie_y": 68,
+    "centro_x": 39.6,
+    "pct_contorno": 0.343,
+    "indice": 24,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     25,
+     63,
+     68
+    ],
+    "alto": 43,
+    "ancho": 40,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.53,
+    "area": 578,
+    "pie_y": 68,
+    "centro_x": 38.7,
+    "pct_contorno": 0.313,
+    "indice": 25,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     31,
+     60,
+     68
+    ],
+    "alto": 37,
+    "ancho": 39,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 3.08,
+    "area": 559,
+    "pie_y": 68,
+    "centro_x": 39.3,
+    "pct_contorno": 0.29,
+    "indice": 26,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     34,
+     56,
+     68
+    ],
+    "alto": 34,
+    "ancho": 40,
+    "cabeza_alto": 9,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.78,
+    "area": 580,
+    "pie_y": 68,
+    "centro_x": 32.7,
+    "pct_contorno": 0.309,
+    "indice": 27,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     15,
+     36,
+     56,
+     68
+    ],
+    "alto": 32,
+    "ancho": 41,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.2,
+    "area": 623,
+    "pie_y": 68,
+    "centro_x": 34.5,
+    "pct_contorno": 0.308,
+    "indice": 28,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     25,
+     52,
+     68
+    ],
+    "alto": 43,
+    "ancho": 32,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.39,
+    "area": 562,
+    "pie_y": 68,
+    "centro_x": 36.0,
+    "pct_contorno": 0.329,
+    "indice": 29,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     8,
+     30,
+     64,
+     68
+    ],
+    "alto": 38,
+    "ancho": 56,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.8,
+    "area": 697,
+    "pie_y": 68,
+    "centro_x": 32.4,
+    "pct_contorno": 0.308,
+    "indice": 30,
+    "grupo": "patadas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     30,
+     50,
+     68
+    ],
+    "alto": 38,
+    "ancho": 32,
+    "cabeza_alto": 21,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 1.81,
+    "area": 616,
+    "pie_y": 68,
+    "centro_x": 34.3,
+    "pct_contorno": 0.31,
+    "indice": 31,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     25,
+     53,
+     68
+    ],
+    "alto": 43,
+    "ancho": 32,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.26,
+    "area": 624,
+    "pie_y": 68,
+    "centro_x": 36.2,
+    "pct_contorno": 0.309,
+    "indice": 32,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     25,
+     48,
+     68
+    ],
+    "alto": 43,
+    "ancho": 27,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.26,
+    "area": 600,
+    "pie_y": 68,
+    "centro_x": 35.5,
+    "pct_contorno": 0.303,
+    "indice": 33,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     24,
+     25,
+     53,
+     68
+    ],
+    "alto": 43,
+    "ancho": 29,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.07,
+    "area": 628,
+    "pie_y": 68,
+    "centro_x": 36.2,
+    "pct_contorno": 0.309,
+    "indice": 34,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     27,
+     25,
+     47,
+     68
+    ],
+    "alto": 43,
+    "ancho": 20,
+    "cabeza_alto": 23,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 1.87,
+    "area": 531,
+    "pie_y": 68,
+    "centro_x": 36.2,
+    "pct_contorno": 0.328,
+    "indice": 35,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     28,
+     51,
+     68
+    ],
+    "alto": 40,
+    "ancho": 28,
+    "cabeza_alto": 23,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 1.74,
+    "area": 538,
+    "pie_y": 68,
+    "centro_x": 36.5,
+    "pct_contorno": 0.322,
+    "indice": 36,
+    "grupo": "guardias",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     32,
+     53,
+     68
+    ],
+    "alto": 36,
+    "ancho": 37,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 4.5,
+    "area": 590,
+    "pie_y": 68,
+    "centro_x": 34.1,
+    "pct_contorno": 0.329,
+    "indice": 37,
+    "grupo": "golpe recibido y caída",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     13,
+     42,
+     58,
+     68
+    ],
+    "alto": 26,
+    "ancho": 45,
+    "cabeza_alto": 6,
+    "cabeza_ancho": 7,
+    "cabezas_de_alto": 4.33,
+    "area": 612,
+    "pie_y": 68,
+    "centro_x": 33.0,
+    "pct_contorno": 0.304,
+    "indice": 38,
+    "grupo": "golpe recibido y caída",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     33,
+     59,
+     68
+    ],
+    "alto": 35,
+    "ancho": 38,
+    "cabeza_alto": 11,
+    "cabeza_ancho": 28,
+    "cabezas_de_alto": 3.18,
+    "area": 603,
+    "pie_y": 68,
+    "centro_x": 39.7,
+    "pct_contorno": 0.303,
+    "indice": 39,
+    "grupo": "golpe recibido y caída",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     13,
+     48,
+     60,
+     68
+    ],
+    "alto": 20,
+    "ancho": 47,
+    "cabeza_alto": 6,
+    "cabeza_ancho": 12,
+    "cabezas_de_alto": 3.33,
+    "area": 536,
+    "pie_y": 68,
+    "centro_x": 33.8,
+    "pct_contorno": 0.269,
+    "indice": 40,
+    "grupo": "golpe recibido y caída",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     31,
+     45,
+     68
+    ],
+    "alto": 37,
+    "ancho": 25,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 24,
+    "cabezas_de_alto": 2.18,
+    "area": 570,
+    "pie_y": 68,
+    "centro_x": 32.1,
+    "pct_contorno": 0.281,
+    "indice": 41,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     31,
+     52,
+     68
+    ],
+    "alto": 37,
+    "ancho": 32,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.47,
+    "area": 603,
+    "pie_y": 68,
+    "centro_x": 36.3,
+    "pct_contorno": 0.303,
+    "indice": 42,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     30,
+     57,
+     68
+    ],
+    "alto": 38,
+    "ancho": 39,
+    "cabeza_alto": 13,
+    "cabeza_ancho": 22,
+    "cabezas_de_alto": 2.92,
+    "area": 627,
+    "pie_y": 68,
+    "centro_x": 35.0,
+    "pct_contorno": 0.317,
+    "indice": 43,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     30,
+     49,
+     68
+    ],
+    "alto": 38,
+    "ancho": 29,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 2.53,
+    "area": 545,
+    "pie_y": 68,
+    "centro_x": 35.4,
+    "pct_contorno": 0.325,
+    "indice": 44,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     30,
+     50,
+     68
+    ],
+    "alto": 38,
+    "ancho": 32,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 26,
+    "cabezas_de_alto": 2.11,
+    "area": 608,
+    "pie_y": 68,
+    "centro_x": 34.2,
+    "pct_contorno": 0.303,
+    "indice": 45,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     14,
+     30,
+     52,
+     68
+    ],
+    "alto": 38,
+    "ancho": 38,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 4.75,
+    "area": 614,
+    "pie_y": 68,
+    "centro_x": 31.6,
+    "pct_contorno": 0.318,
+    "indice": 46,
+    "grupo": "técnicas",
+    "colores": 4,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     23,
+     48,
+     67
+    ],
+    "alto": 44,
+    "ancho": 25,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 3.14,
+    "area": 622,
+    "pie_y": 67,
+    "centro_x": 35.3,
+    "pct_contorno": 0.172,
+    "indice": 48,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     24,
+     22,
+     48,
+     67
+    ],
+    "alto": 45,
+    "ancho": 24,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.21,
+    "area": 560,
+    "pie_y": 67,
+    "centro_x": 35.8,
+    "pct_contorno": 0.212,
+    "indice": 49,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     22,
+     50,
+     67
+    ],
+    "alto": 45,
+    "ancho": 28,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.21,
+    "area": 572,
+    "pie_y": 67,
+    "centro_x": 35.8,
+    "pct_contorno": 0.241,
+    "indice": 50,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     24,
+     22,
+     47,
+     67
+    ],
+    "alto": 45,
+    "ancho": 23,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.21,
+    "area": 587,
+    "pie_y": 67,
+    "centro_x": 35.1,
+    "pct_contorno": 0.199,
+    "indice": 51,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     27,
+     24,
+     45,
+     67
+    ],
+    "alto": 43,
+    "ancho": 18,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 3.07,
+    "area": 496,
+    "pie_y": 67,
+    "centro_x": 35.8,
+    "pct_contorno": 0.21,
+    "indice": 52,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     24,
+     49,
+     67
+    ],
+    "alto": 43,
+    "ancho": 27,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.39,
+    "area": 665,
+    "pie_y": 67,
+    "centro_x": 34.7,
+    "pct_contorno": 0.179,
+    "indice": 53,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     25,
+     51,
+     67
+    ],
+    "alto": 42,
+    "ancho": 31,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.33,
+    "area": 530,
+    "pie_y": 67,
+    "centro_x": 38.7,
+    "pct_contorno": 0.211,
+    "indice": 54,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     28,
+     55,
+     67
+    ],
+    "alto": 39,
+    "ancho": 38,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.05,
+    "area": 591,
+    "pie_y": 67,
+    "centro_x": 36.6,
+    "pct_contorno": 0.24,
+    "indice": 55,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     31,
+     52,
+     67
+    ],
+    "alto": 36,
+    "ancho": 32,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.0,
+    "area": 517,
+    "pie_y": 67,
+    "centro_x": 39.0,
+    "pct_contorno": 0.209,
+    "indice": 56,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     19,
+     30,
+     53,
+     67
+    ],
+    "alto": 37,
+    "ancho": 34,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.18,
+    "area": 560,
+    "pie_y": 67,
+    "centro_x": 37.5,
+    "pct_contorno": 0.229,
+    "indice": 57,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     19,
+     32,
+     53,
+     67
+    ],
+    "alto": 35,
+    "ancho": 34,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 1.75,
+    "area": 605,
+    "pie_y": 67,
+    "centro_x": 35.6,
+    "pct_contorno": 0.231,
+    "indice": 58,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     29,
+     50,
+     67
+    ],
+    "alto": 38,
+    "ancho": 29,
+    "cabeza_alto": 16,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.38,
+    "area": 550,
+    "pie_y": 67,
+    "centro_x": 35.2,
+    "pct_contorno": 0.205,
+    "indice": 59,
+    "grupo": "caminar/correr (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     28,
+     55,
+     67
+    ],
+    "alto": 39,
+    "ancho": 38,
+    "cabeza_alto": 11,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.55,
+    "area": 620,
+    "pie_y": 67,
+    "centro_x": 32.6,
+    "pct_contorno": 0.226,
+    "indice": 60,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     24,
+     51,
+     67
+    ],
+    "alto": 43,
+    "ancho": 30,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 2.39,
+    "area": 605,
+    "pie_y": 67,
+    "centro_x": 36.7,
+    "pct_contorno": 0.195,
+    "indice": 61,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     25,
+     53,
+     67
+    ],
+    "alto": 42,
+    "ancho": 35,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.8,
+    "area": 695,
+    "pie_y": 67,
+    "centro_x": 33.5,
+    "pct_contorno": 0.227,
+    "indice": 62,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     34,
+     54,
+     67
+    ],
+    "alto": 33,
+    "ancho": 36,
+    "cabeza_alto": 11,
+    "cabeza_ancho": 25,
+    "cabezas_de_alto": 3.0,
+    "area": 547,
+    "pie_y": 67,
+    "centro_x": 36.6,
+    "pct_contorno": 0.185,
+    "indice": 63,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     15,
+     34,
+     57,
+     67
+    ],
+    "alto": 33,
+    "ancho": 42,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.3,
+    "area": 608,
+    "pie_y": 67,
+    "centro_x": 34.9,
+    "pct_contorno": 0.224,
+    "indice": 64,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     29,
+     51,
+     67
+    ],
+    "alto": 38,
+    "ancho": 30,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 1.9,
+    "area": 602,
+    "pie_y": 67,
+    "centro_x": 34.6,
+    "pct_contorno": 0.209,
+    "indice": 65,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     28,
+     53,
+     67
+    ],
+    "alto": 39,
+    "ancho": 35,
+    "cabeza_alto": 13,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.0,
+    "area": 587,
+    "pie_y": 67,
+    "centro_x": 31.6,
+    "pct_contorno": 0.204,
+    "indice": 66,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     23,
+     52,
+     67
+    ],
+    "alto": 44,
+    "ancho": 32,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.93,
+    "area": 669,
+    "pie_y": 67,
+    "centro_x": 34.7,
+    "pct_contorno": 0.226,
+    "indice": 67,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     24,
+     49,
+     67
+    ],
+    "alto": 43,
+    "ancho": 26,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.07,
+    "area": 591,
+    "pie_y": 67,
+    "centro_x": 35.5,
+    "pct_contorno": 0.203,
+    "indice": 68,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     26,
+     22,
+     46,
+     67
+    ],
+    "alto": 45,
+    "ancho": 20,
+    "cabeza_alto": 24,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 1.88,
+    "area": 529,
+    "pie_y": 67,
+    "centro_x": 34.6,
+    "pct_contorno": 0.223,
+    "indice": 69,
+    "grupo": "golpes de puño (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     25,
+     53,
+     67
+    ],
+    "alto": 42,
+    "ancho": 35,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.1,
+    "area": 663,
+    "pie_y": 67,
+    "centro_x": 33.9,
+    "pct_contorno": 0.183,
+    "indice": 70,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     25,
+     52,
+     67
+    ],
+    "alto": 42,
+    "ancho": 32,
+    "cabeza_alto": 23,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 1.83,
+    "area": 572,
+    "pie_y": 67,
+    "centro_x": 35.0,
+    "pct_contorno": 0.229,
+    "indice": 71,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     19,
+     24,
+     52,
+     67
+    ],
+    "alto": 43,
+    "ancho": 33,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.39,
+    "area": 563,
+    "pie_y": 67,
+    "centro_x": 34.4,
+    "pct_contorno": 0.224,
+    "indice": 72,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     30,
+     51,
+     67
+    ],
+    "alto": 37,
+    "ancho": 31,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.64,
+    "area": 535,
+    "pie_y": 67,
+    "centro_x": 31.9,
+    "pct_contorno": 0.187,
+    "indice": 73,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     30,
+     51,
+     67
+    ],
+    "alto": 37,
+    "ancho": 31,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.08,
+    "area": 434,
+    "pie_y": 67,
+    "centro_x": 31.2,
+    "pct_contorno": 0.263,
+    "indice": 74,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     32,
+     56,
+     67
+    ],
+    "alto": 35,
+    "ancho": 40,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 2.92,
+    "area": 586,
+    "pie_y": 67,
+    "centro_x": 32.9,
+    "pct_contorno": 0.235,
+    "indice": 75,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     36,
+     55,
+     67
+    ],
+    "alto": 31,
+    "ancho": 38,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 2.21,
+    "area": 493,
+    "pie_y": 67,
+    "centro_x": 32.7,
+    "pct_contorno": 0.254,
+    "indice": 76,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     23,
+     51,
+     67
+    ],
+    "alto": 44,
+    "ancho": 31,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.14,
+    "area": 591,
+    "pie_y": 67,
+    "centro_x": 35.5,
+    "pct_contorno": 0.215,
+    "indice": 77,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     33,
+     54,
+     67
+    ],
+    "alto": 34,
+    "ancho": 36,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 2.43,
+    "area": 544,
+    "pie_y": 67,
+    "centro_x": 35.8,
+    "pct_contorno": 0.213,
+    "indice": 78,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     22,
+     56,
+     67
+    ],
+    "alto": 45,
+    "ancho": 40,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.0,
+    "area": 579,
+    "pie_y": 67,
+    "centro_x": 33.0,
+    "pct_contorno": 0.223,
+    "indice": 79,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     10,
+     28,
+     62,
+     67
+    ],
+    "alto": 39,
+    "ancho": 52,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.9,
+    "area": 696,
+    "pie_y": 67,
+    "centro_x": 33.4,
+    "pct_contorno": 0.217,
+    "indice": 80,
+    "grupo": "patadas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     33,
+     52,
+     67
+    ],
+    "alto": 34,
+    "ancho": 32,
+    "cabeza_alto": 11,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 3.09,
+    "area": 591,
+    "pie_y": 67,
+    "centro_x": 36.6,
+    "pct_contorno": 0.198,
+    "indice": 81,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     24,
+     22,
+     47,
+     67
+    ],
+    "alto": 45,
+    "ancho": 23,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.25,
+    "area": 562,
+    "pie_y": 67,
+    "centro_x": 35.1,
+    "pct_contorno": 0.215,
+    "indice": 82,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     30,
+     51,
+     67
+    ],
+    "alto": 37,
+    "ancho": 31,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 1.95,
+    "area": 594,
+    "pie_y": 67,
+    "centro_x": 35.6,
+    "pct_contorno": 0.199,
+    "indice": 83,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     28,
+     52,
+     67
+    ],
+    "alto": 39,
+    "ancho": 32,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 25,
+    "cabezas_de_alto": 2.17,
+    "area": 586,
+    "pie_y": 67,
+    "centro_x": 35.9,
+    "pct_contorno": 0.224,
+    "indice": 84,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     28,
+     50,
+     67
+    ],
+    "alto": 39,
+    "ancho": 29,
+    "cabeza_alto": 13,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 3.0,
+    "area": 537,
+    "pie_y": 67,
+    "centro_x": 36.2,
+    "pct_contorno": 0.218,
+    "indice": 85,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     31,
+     52,
+     67
+    ],
+    "alto": 36,
+    "ancho": 32,
+    "cabeza_alto": 18,
+    "cabeza_ancho": 26,
+    "cabezas_de_alto": 2.0,
+    "area": 593,
+    "pie_y": 67,
+    "centro_x": 36.2,
+    "pct_contorno": 0.204,
+    "indice": 86,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     29,
+     55,
+     67
+    ],
+    "alto": 38,
+    "ancho": 39,
+    "cabeza_alto": 16,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 2.38,
+    "area": 625,
+    "pie_y": 67,
+    "centro_x": 34.3,
+    "pct_contorno": 0.227,
+    "indice": 87,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     31,
+     50,
+     67
+    ],
+    "alto": 36,
+    "ancho": 29,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 3.0,
+    "area": 563,
+    "pie_y": 67,
+    "centro_x": 37.6,
+    "pct_contorno": 0.206,
+    "indice": 88,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     28,
+     55,
+     67
+    ],
+    "alto": 39,
+    "ancho": 39,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 4.88,
+    "area": 597,
+    "pie_y": 67,
+    "centro_x": 34.3,
+    "pct_contorno": 0.241,
+    "indice": 89,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     23,
+     56,
+     67
+    ],
+    "alto": 44,
+    "ancho": 40,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 5.5,
+    "area": 627,
+    "pie_y": 67,
+    "centro_x": 35.4,
+    "pct_contorno": 0.223,
+    "indice": 90,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     23,
+     50,
+     67
+    ],
+    "alto": 44,
+    "ancho": 28,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.2,
+    "area": 630,
+    "pie_y": 67,
+    "centro_x": 34.7,
+    "pct_contorno": 0.179,
+    "indice": 91,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     23,
+     53,
+     67
+    ],
+    "alto": 44,
+    "ancho": 35,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 5.5,
+    "area": 615,
+    "pie_y": 67,
+    "centro_x": 36.8,
+    "pct_contorno": 0.21,
+    "indice": 92,
+    "grupo": "técnicas y saltos (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     22,
+     27,
+     49,
+     67
+    ],
+    "alto": 40,
+    "ancho": 27,
+    "cabeza_alto": 20,
+    "cabeza_ancho": 25,
+    "cabezas_de_alto": 2.0,
+    "area": 609,
+    "pie_y": 67,
+    "centro_x": 35.1,
+    "pct_contorno": 0.171,
+    "indice": 93,
+    "grupo": "caída y suelo (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     12,
+     48,
+     59,
+     67
+    ],
+    "alto": 19,
+    "ancho": 47,
+    "cabeza_alto": 6,
+    "cabeza_ancho": 12,
+    "cabezas_de_alto": 3.17,
+    "area": 542,
+    "pie_y": 67,
+    "centro_x": 32.7,
+    "pct_contorno": 0.197,
+    "indice": 94,
+    "grupo": "caída y suelo (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     35,
+     54,
+     67
+    ],
+    "alto": 32,
+    "ancho": 37,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 4.0,
+    "area": 580,
+    "pie_y": 67,
+    "centro_x": 34.8,
+    "pct_contorno": 0.198,
+    "indice": 95,
+    "grupo": "caída y suelo (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     12,
+     42,
+     59,
+     67
+    ],
+    "alto": 25,
+    "ancho": 47,
+    "cabeza_alto": 6,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 4.17,
+    "area": 624,
+    "pie_y": 67,
+    "centro_x": 33.2,
+    "pct_contorno": 0.189,
+    "indice": 96,
+    "grupo": "caída y suelo (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     34,
+     54,
+     67
+    ],
+    "alto": 33,
+    "ancho": 37,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 29,
+    "cabezas_de_alto": 1.94,
+    "area": 592,
+    "pie_y": 67,
+    "centro_x": 35.6,
+    "pct_contorno": 0.208,
+    "indice": 97,
+    "grupo": "caída y suelo (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     18,
+     29,
+     53,
+     67
+    ],
+    "alto": 38,
+    "ancho": 35,
+    "cabeza_alto": 21,
+    "cabeza_ancho": 21,
+    "cabezas_de_alto": 1.81,
+    "area": 618,
+    "pie_y": 67,
+    "centro_x": 34.6,
+    "pct_contorno": 0.236,
+    "indice": 98,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     15,
+     25,
+     57,
+     67
+    ],
+    "alto": 42,
+    "ancho": 42,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 35,
+    "cabezas_de_alto": 3.0,
+    "area": 1108,
+    "pie_y": 67,
+    "centro_x": 35.4,
+    "pct_contorno": 0.12,
+    "indice": 99,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 118,
+    "px_fuera_de_paleta": 113
+   },
+   {
+    "caja": [
+     18,
+     26,
+     53,
+     67
+    ],
+    "alto": 41,
+    "ancho": 35,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.73,
+    "area": 654,
+    "pie_y": 67,
+    "centro_x": 32.2,
+    "pct_contorno": 0.226,
+    "indice": 100,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     23,
+     51,
+     67
+    ],
+    "alto": 44,
+    "ancho": 31,
+    "cabeza_alto": 17,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 2.59,
+    "area": 647,
+    "pie_y": 67,
+    "centro_x": 36.2,
+    "pct_contorno": 0.19,
+    "indice": 101,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     26,
+     51,
+     67
+    ],
+    "alto": 41,
+    "ancho": 30,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 19,
+    "cabezas_de_alto": 2.16,
+    "area": 569,
+    "pie_y": 67,
+    "centro_x": 34.8,
+    "pct_contorno": 0.206,
+    "indice": 102,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     35,
+     52,
+     67
+    ],
+    "alto": 32,
+    "ancho": 32,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 20,
+    "cabezas_de_alto": 3.2,
+    "area": 538,
+    "pie_y": 67,
+    "centro_x": 37.8,
+    "pct_contorno": 0.19,
+    "indice": 103,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     24,
+     52,
+     67
+    ],
+    "alto": 43,
+    "ancho": 32,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.07,
+    "area": 630,
+    "pie_y": 67,
+    "centro_x": 31.8,
+    "pct_contorno": 0.208,
+    "indice": 104,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     25,
+     52,
+     67
+    ],
+    "alto": 42,
+    "ancho": 32,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 23,
+    "cabezas_de_alto": 2.8,
+    "area": 617,
+    "pie_y": 67,
+    "centro_x": 33.5,
+    "pct_contorno": 0.196,
+    "indice": 105,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     16,
+     18,
+     55,
+     67
+    ],
+    "alto": 49,
+    "ancho": 39,
+    "cabeza_alto": 25,
+    "cabeza_ancho": 31,
+    "cabezas_de_alto": 1.96,
+    "area": 1150,
+    "pie_y": 67,
+    "centro_x": 33.1,
+    "pct_contorno": 0.122,
+    "indice": 106,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 182,
+    "px_fuera_de_paleta": 179
+   },
+   {
+    "caja": [
+     19,
+     25,
+     53,
+     67
+    ],
+    "alto": 42,
+    "ancho": 34,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.8,
+    "area": 626,
+    "pie_y": 67,
+    "centro_x": 33.1,
+    "pct_contorno": 0.232,
+    "indice": 107,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     20,
+     32,
+     51,
+     67
+    ],
+    "alto": 35,
+    "ancho": 31,
+    "cabeza_alto": 6,
+    "cabeza_ancho": 7,
+    "cabezas_de_alto": 5.83,
+    "area": 582,
+    "pie_y": 67,
+    "centro_x": 36.0,
+    "pct_contorno": 0.211,
+    "indice": 108,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     22,
+     55,
+     67
+    ],
+    "alto": 45,
+    "ancho": 38,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 27,
+    "cabezas_de_alto": 3.0,
+    "area": 1098,
+    "pie_y": 67,
+    "centro_x": 36.0,
+    "pct_contorno": 0.126,
+    "indice": 109,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 94,
+    "px_fuera_de_paleta": 91
+   },
+   {
+    "caja": [
+     22,
+     31,
+     50,
+     67
+    ],
+    "alto": 36,
+    "ancho": 28,
+    "cabeza_alto": 19,
+    "cabeza_ancho": 17,
+    "cabezas_de_alto": 1.89,
+    "area": 555,
+    "pie_y": 67,
+    "centro_x": 37.1,
+    "pct_contorno": 0.2,
+    "indice": 110,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     23,
+     30,
+     48,
+     67
+    ],
+    "alto": 37,
+    "ancho": 25,
+    "cabeza_alto": 21,
+    "cabeza_ancho": 24,
+    "cabezas_de_alto": 1.76,
+    "area": 570,
+    "pie_y": 67,
+    "centro_x": 35.8,
+    "pct_contorno": 0.181,
+    "indice": 111,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     21,
+     26,
+     51,
+     67
+    ],
+    "alto": 41,
+    "ancho": 30,
+    "cabeza_alto": 13,
+    "cabeza_ancho": 28,
+    "cabezas_de_alto": 3.15,
+    "area": 854,
+    "pie_y": 67,
+    "centro_x": 36.1,
+    "pct_contorno": 0.133,
+    "indice": 112,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 55,
+    "px_fuera_de_paleta": 49
+   },
+   {
+    "caja": [
+     19,
+     30,
+     52,
+     67
+    ],
+    "alto": 37,
+    "ancho": 33,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.47,
+    "area": 590,
+    "pie_y": 67,
+    "centro_x": 36.7,
+    "pct_contorno": 0.186,
+    "indice": 113,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     12,
+     31,
+     59,
+     67
+    ],
+    "alto": 36,
+    "ancho": 47,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 3.0,
+    "area": 579,
+    "pie_y": 67,
+    "centro_x": 36.2,
+    "pct_contorno": 0.231,
+    "indice": 114,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     6,
+     23,
+     65,
+     67
+    ],
+    "alto": 44,
+    "ancho": 59,
+    "cabeza_alto": 13,
+    "cabeza_ancho": 26,
+    "cabezas_de_alto": 3.38,
+    "area": 1340,
+    "pie_y": 67,
+    "centro_x": 36.6,
+    "pct_contorno": 0.133,
+    "indice": 115,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 300,
+    "px_fuera_de_paleta": 301
+   },
+   {
+    "caja": [
+     20,
+     31,
+     52,
+     67
+    ],
+    "alto": 36,
+    "ancho": 32,
+    "cabeza_alto": 12,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.0,
+    "area": 540,
+    "pie_y": 67,
+    "centro_x": 34.8,
+    "pct_contorno": 0.209,
+    "indice": 116,
+    "grupo": "golpes y técnicas (2ª hoja)",
+    "colores": 5,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     17,
+     28,
+     55,
+     67
+    ],
+    "alto": 39,
+    "ancho": 38,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.9,
+    "area": 653,
+    "pie_y": 67,
+    "centro_x": 33.2,
+    "pct_contorno": 0.214,
+    "indice": 120,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 7,
+    "px_fuera_de_paleta": 33
+   },
+   {
+    "caja": [
+     18,
+     25,
+     53,
+     67
+    ],
+    "alto": 42,
+    "ancho": 35,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 2.8,
+    "area": 736,
+    "pie_y": 67,
+    "centro_x": 34.1,
+    "pct_contorno": 0.215,
+    "indice": 121,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 9,
+    "px_fuera_de_paleta": 41
+   },
+   {
+    "caja": [
+     18,
+     34,
+     54,
+     67
+    ],
+    "alto": 33,
+    "ancho": 36,
+    "cabeza_alto": 11,
+    "cabeza_ancho": 25,
+    "cabezas_de_alto": 3.0,
+    "area": 547,
+    "pie_y": 67,
+    "centro_x": 36.6,
+    "pct_contorno": 0.185,
+    "indice": 122,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 6,
+    "px_fuera_de_paleta": 0
+   },
+   {
+    "caja": [
+     10,
+     28,
+     62,
+     67
+    ],
+    "alto": 39,
+    "ancho": 52,
+    "cabeza_alto": 10,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.9,
+    "area": 716,
+    "pie_y": 67,
+    "centro_x": 33.9,
+    "pct_contorno": 0.211,
+    "indice": 123,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 9,
+    "px_fuera_de_paleta": 20
+   },
+   {
+    "caja": [
+     16,
+     22,
+     56,
+     67
+    ],
+    "alto": 45,
+    "ancho": 40,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.0,
+    "area": 612,
+    "pie_y": 67,
+    "centro_x": 33.6,
+    "pct_contorno": 0.211,
+    "indice": 124,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 9,
+    "px_fuera_de_paleta": 33
+   },
+   {
+    "caja": [
+     16,
+     28,
+     55,
+     67
+    ],
+    "alto": 39,
+    "ancho": 39,
+    "cabeza_alto": 8,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 4.88,
+    "area": 620,
+    "pie_y": 67,
+    "centro_x": 34.8,
+    "pct_contorno": 0.232,
+    "indice": 125,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 9,
+    "px_fuera_de_paleta": 23
+   },
+   {
+    "caja": [
+     18,
+     26,
+     53,
+     67
+    ],
+    "alto": 41,
+    "ancho": 35,
+    "cabeza_alto": 15,
+    "cabeza_ancho": 15,
+    "cabezas_de_alto": 2.73,
+    "area": 708,
+    "pie_y": 67,
+    "centro_x": 33.2,
+    "pct_contorno": 0.209,
+    "indice": 126,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 9,
+    "px_fuera_de_paleta": 54
+   },
+   {
+    "caja": [
+     20,
+     24,
+     52,
+     67
+    ],
+    "alto": 43,
+    "ancho": 32,
+    "cabeza_alto": 14,
+    "cabeza_ancho": 16,
+    "cabezas_de_alto": 3.07,
+    "area": 661,
+    "pie_y": 67,
+    "centro_x": 32.4,
+    "pct_contorno": 0.198,
+    "indice": 127,
+    "grupo": "barridos generados (golpes_fluidos.py)",
+    "colores": 8,
+    "px_fuera_de_paleta": 31
+   }
+  ],
+  "casi_duplicadas": [
+   [
+    12,
+    14,
+    0.993
+   ],
+   [
+    63,
+    122,
+    1.0
+   ],
+   [
+    80,
+    123,
+    0.972
+   ]
+  ]
+ },
+ "equipo": {
+  "capas": [
+   "assets/sprites/equipo/capucha.png",
+   "assets/sprites/equipo/piernas.png",
+   "assets/sprites/equipo/pies.png",
+   "assets/sprites/equipo/torso.png",
+   "assets/sprites/equipo/yelmo.png"
+  ],
+  "pelos": [
+   "assets/sprites/pelos/coleta.png",
+   "assets/sprites/pelos/corto.png",
+   "assets/sprites/pelos/largo.png",
+   "assets/sprites/pelos/mono.png",
+   "assets/sprites/pelos/punta.png"
+  ],
+  "armas_sprite": []
+ }
+}

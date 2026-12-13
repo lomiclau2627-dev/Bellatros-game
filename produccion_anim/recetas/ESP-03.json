@@ -1,0 +1,286 @@
+{
+ "id": "ESP-03",
+ "anim": "esp_corte_h",
+ "nombre": "Corte horizontal",
+ "familia": "espada",
+ "empunadura": "una_mano",
+ "arma_piloto": "espada_corta",
+ "fps": 24,
+ "bucle": false,
+ "_claves": "Poses clave. f = fotograma; cuerpo = celda de heroe_poses.png (reutilizada tal cual); agarre = zona (x0,y0,x1,y1 en la celda) y dirección en la que está el puño; arma = orientación (angulo en pantalla o plano horizontal visto de lado); barrido_desde = estela desde esa orientación. Los fotogramas entre claves con el mismo cuerpo se interpolan (solo el arma, con suavizado); con cuerpo distinto se mantiene la clave anterior.",
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": 31,
+   "agarre": {
+    "zona": [
+     40,
+     42,
+     52,
+     54
+    ],
+    "dir": [
+     1,
+     0
+    ]
+   },
+   "arma": {
+    "angulo": 55
+   },
+   "nota": "guardia (ESP-01)"
+  },
+  {
+   "f": 1,
+   "cuerpo": 41,
+   "agarre": {
+    "zona": [
+     14,
+     44,
+     28,
+     56
+    ],
+    "dir": [
+     -1,
+     0
+    ]
+   },
+   "arma": {
+    "angulo": 122
+   },
+   "barrido_desde": {
+    "angulo": 60
+   },
+   "nota": "recoge la espada hacia atrás (estela corta)"
+  },
+  {
+   "f": 2,
+   "cuerpo": 41,
+   "agarre": {
+    "zona": [
+     14,
+     44,
+     28,
+     56
+    ],
+    "dir": [
+     -1,
+     0
+    ]
+   },
+   "arma": {
+    "plano": 158
+   },
+   "nota": "anticipación: brazo atrás"
+  },
+  {
+   "f": 4,
+   "cuerpo": 41,
+   "agarre": {
+    "zona": [
+     14,
+     44,
+     28,
+     56
+    ],
+    "dir": [
+     -1,
+     0
+    ]
+   },
+   "arma": {
+    "plano": 178
+   },
+   "nota": "carga máxima"
+  },
+  {
+   "f": 5,
+   "cuerpo": 42,
+   "agarre": {
+    "zona": [
+     44,
+     40,
+     58,
+     52
+    ],
+    "dir": [
+     1,
+     0
+    ]
+   },
+   "arma": {
+    "plano": 68
+   },
+   "barrido_desde": {
+    "plano": 170
+   },
+   "nota": "barrido: la hoja viene hacia la cámara"
+  },
+  {
+   "f": 6,
+   "cuerpo": 43,
+   "agarre": {
+    "zona": [
+     48,
+     34,
+     60,
+     46
+    ],
+    "dir": [
+     1,
+     -0.2
+    ]
+   },
+   "arma": {
+    "plano": 8
+   },
+   "barrido_desde": {
+    "plano": 68
+   },
+   "nota": "impacto"
+  },
+  {
+   "f": 7,
+   "cuerpo": 43,
+   "agarre": {
+    "zona": [
+     48,
+     34,
+     60,
+     46
+    ],
+    "dir": [
+     1,
+     -0.2
+    ]
+   },
+   "arma": {
+    "plano": -6
+   },
+   "barrido_desde": {
+    "plano": 45
+   },
+   "nota": "impacto mantenido, la estela se apaga"
+  },
+  {
+   "f": 9,
+   "cuerpo": 43,
+   "agarre": {
+    "zona": [
+     48,
+     34,
+     60,
+     46
+    ],
+    "dir": [
+     1,
+     -0.2
+    ]
+   },
+   "arma": {
+    "plano": -16
+   }
+  },
+  {
+   "f": 11,
+   "cuerpo": 43,
+   "agarre": {
+    "zona": [
+     48,
+     34,
+     60,
+     46
+    ],
+    "dir": [
+     1,
+     -0.2
+    ]
+   },
+   "arma": {
+    "plano": -38
+   },
+   "nota": "seguimiento"
+  },
+  {
+   "f": 12,
+   "cuerpo": 45,
+   "agarre": {
+    "zona": [
+     40,
+     36,
+     54,
+     48
+    ],
+    "dir": [
+     1,
+     -0.5
+    ]
+   },
+   "arma": {
+    "angulo": 80
+   },
+   "nota": "recuperación"
+  },
+  {
+   "f": 14,
+   "cuerpo": 45,
+   "agarre": {
+    "zona": [
+     40,
+     36,
+     54,
+     48
+    ],
+    "dir": [
+     1,
+     -0.5
+    ]
+   },
+   "arma": {
+    "angulo": 68
+   }
+  },
+  {
+   "f": 15,
+   "cuerpo": 31,
+   "agarre": {
+    "zona": [
+     40,
+     42,
+     52,
+     54
+    ],
+    "dir": [
+     1,
+     0
+    ]
+   },
+   "arma": {
+    "angulo": 55
+   },
+   "nota": "vuelve a la guardia"
+  }
+ ],
+ "impacto": [
+  6,
+  7,
+  8
+ ],
+ "cancelable_desde": 12,
+ "desplazamiento_real_px": {
+  "5": 3,
+  "6": 5,
+  "7": 2
+ },
+ "efectos": [
+  {
+   "f": 6,
+   "tipo": "chispas_acero"
+  },
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  }
+ ],
+ "dano_mult": 1.0,
+ "empuje": 70
+}

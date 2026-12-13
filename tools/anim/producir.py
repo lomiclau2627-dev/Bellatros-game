@@ -1,0 +1,250 @@
+"""Producción de una animación de arma a partir de su receta (produccion_anim/recetas/<ID>.json).
+
+Método por fotograma (se elige el más adecuado y se registra):
+  A reutilizar  - celda existente de la hoja maestra, sin tocar.
+  B adaptar     - celda existente + arma compuesta (capa propia), puño encima de la empuñadura.
+  C ia_visual   - pose nueva propuesta por un modelo visual (tools/anim/ia_visual.py), cuantizada a la paleta.
+  D componer    - estelas/barridos y capa del arma dibujados con Python (armas.py).
+Primero se producen las poses clave; después los intermedios (interpolando solo el arma cuando el cuerpo
+no cambia). Todo se escribe en produccion_anim/WORKING y GENERATED; nunca en los originales.
+
+Uso: python3 tools/anim/producir.py ESP-03 [--arma espada_corta]
+"""
+import argparse, json, math, os, shutil, sys
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comun import *  # noqa
+import armas as A
+
+LIENZO = (96, 128)        # alto, ancho de cada fotograma con arma
+DESP = (28, 24)            # dónde va la celda de 72 dentro del lienzo
+PIE_LIENZO = (PIE[0] + DESP[0], PIE[1] + DESP[1])  # (64, 93)
+COLS_HOJA = 8
+
+
+def receta(rid):
+    r = leer_json(ruta_prod('recetas', rid + '.json'))
+    if r is None:
+        raise FileNotFoundError('no hay receta ' + rid)
+    return r
+
+
+def buscar_agarre(c, zona, d):
+    """Centro del puño: píxel opaco más lejano en la dirección d dentro de la zona, retrocedido 2,5 px,
+    y promediado con los píxeles del puño que lo rodean."""
+    x0, y0, x1, y1 = zona
+    op = c[..., 3] > 0
+    ys, xs = np.nonzero(op[y0:y1, x0:x1])
+    if len(xs) == 0:
+        return None
+    xs, ys = xs + x0, ys + y0
+    dn = np.array(d, float) / max(1e-6, math.hypot(*d))
+    proy = xs * dn[0] + ys * dn[1]
+    sel = proy >= proy.max() - 1.0
+    ex, ey = xs[sel].mean(), ys[sel].mean()
+    cx, cy = ex - dn[0] * 2.5, ey - dn[1] * 2.5
+    cerca = (xs - cx) ** 2 + (ys - cy) ** 2 <= 2.5 ** 2
+    if cerca.any():
+        cx, cy = xs[cerca].mean(), ys[cerca].mean()
+    return int(round(cx)), int(round(cy))
+
+
+def suave(t):
+    return t * t * (3 - 2 * t)
+
+
+def plan_fotogramas(r):
+    """Lista de fotogramas: claves tal cual e intermedios calculados."""
+    claves = sorted(r['claves'], key=lambda k: k['f'])
+    n = claves[-1]['f'] + 1
+    fot = []
+    for i in range(n):
+        a = max((k for k in claves if k['f'] <= i), key=lambda k: k['f'])
+        b = min((k for k in claves if k['f'] >= i), key=lambda k: k['f'])
+        if a['f'] == i:
+            fot.append(dict(a, tipo='clave'))
+            continue
+        f = dict(a, tipo='intermedio', f=i)
+        f.pop('barrido_desde', None)
+        f.pop('nota', None)
+        if a['cuerpo'] == b['cuerpo'] and set(a['arma']) == set(b['arma']):
+            t = suave((i - a['f']) / float(b['f'] - a['f']))
+            k = 'plano' if 'plano' in a['arma'] else 'angulo'
+            f['arma'] = dict(a['arma'])
+            f['arma'][k] = a['arma'][k] + (b['arma'][k] - a['arma'][k]) * t
+            f['interpolado'] = [a['f'], b['f'], round(t, 3)]
+        else:
+            f['mantiene'] = a['f']
+        fot.append(f)
+    return fot
+
+
+def producir(rid, arma_id=None, salida_extra=None):
+    asegurar_estructura()
+    r = receta(rid)
+    arma_id = arma_id or r['arma_piloto']
+    arma = A.cargar(arma_id)
+    if arma['familia'] != r['familia']:
+        raise ValueError(f"{arma_id} es de la familia {arma['familia']}, la receta es de {r['familia']}")
+    hoja = rgba(os.path.join(PROD, 'ORIGINAL', 'heroe_poses.png'))
+    H, W = LIENZO
+    trabajo = ruta_prod('WORKING', rid, arma_id)
+    gen = ruta_prod('GENERATED', rid, arma_id)
+    for d in (trabajo, gen):
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(os.path.join(d, 'fotogramas'), exist_ok=True)
+    plan = plan_fotogramas(r)
+    # 1) poses clave primero (se guardan aparte para revisarlas), 2) intermedios
+    orden = [p for p in plan if p['tipo'] == 'clave'] + [p for p in plan if p['tipo'] != 'clave']
+    res = {}
+    for p in orden:
+        c = celda(hoja, p['cuerpo'])
+        ag = buscar_agarre(c, p['agarre']['zona'], p['agarre']['dir'])
+        if ag is None:
+            raise RuntimeError(f"fotograma {p['f']}: no se encuentra el puño en la zona {p['agarre']['zona']}")
+        g = (ag[0] + DESP[0], ag[1] + DESP[1])
+        cuerpo = np.zeros((H, W, 4), np.uint8)
+        cuerpo[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = c
+        capa = A.dibujar(arma, g, p['arma'], (H, W))
+        if p.get('barrido_desde'):
+            est = A.barrido(arma, g, p['barrido_desde'], p['arma'], (H, W))
+            # la estela va bajo el arma
+            m = (est[..., 3] > 0) & (capa[..., 3] == 0)
+            capa[m] = est[m]
+        # el puño tapa la empuñadura
+        yy, xx = np.mgrid[0:H, 0:W]
+        puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
+        capa[puno] = 0
+        delante = p.get('capa', 'delante') == 'delante'
+        comp = cuerpo.copy()
+        if delante:
+            m = capa[..., 3] > 0
+            comp[m] = capa[m]
+        else:
+            m = (capa[..., 3] > 0) & (cuerpo[..., 3] == 0)
+            comp[m] = capa[m]
+        metodo = 'B adaptar + D componer' if p.get('barrido_desde') else 'B adaptar'
+        res[p['f']] = {'plan': p, 'cuerpo': cuerpo, 'capa': capa, 'comp': comp, 'agarre_celda': ag,
+                       'agarre': g, 'metodo': metodo}
+        if p['tipo'] == 'clave':
+            Image.fromarray(comp).save(os.path.join(trabajo, f"clave_{p['f']:02d}.png"))
+    n = len(plan)
+    # hojas: completa (cuerpo + arma) y capa del arma sola, misma rejilla
+    filas = (n + COLS_HOJA - 1) // COLS_HOJA
+    completa = np.zeros((filas * H, COLS_HOJA * W, 4), np.uint8)
+    capa_h = np.zeros_like(completa)
+    fotos = []
+    for i in range(n):
+        f = res[i]
+        x, y = (i % COLS_HOJA) * W, (i // COLS_HOJA) * H
+        completa[y:y + H, x:x + W] = f['comp']
+        capa_h[y:y + H, x:x + W] = f['capa']
+        Image.fromarray(f['comp']).save(os.path.join(gen, 'fotogramas', f'f{i:02d}.png'))
+        # hitbox: lo que ocupa el arma (hoja + estela) en los fotogramas de impacto, relativo al pie
+        hb = None
+        if i in r['impacto']:
+            b = caja(f['capa'])
+            if b:
+                hb = [b[0] - PIE_LIENZO[0], b[1] - PIE_LIENZO[1], b[2] - b[0], b[3] - b[1]]
+        p = f['plan']
+        fotos.append({'i': i, 'tipo': p['tipo'], 'cuerpo': p['cuerpo'], 'agarre': list(f['agarre']),
+                      'arma': {k: round(v, 2) for k, v in p['arma'].items()}, 'capa': p.get('capa', 'delante'),
+                      'barrido': bool(p.get('barrido_desde')), 'metodo': f['metodo'],
+                      'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
+    Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
+    Image.fromarray(capa_h).save(os.path.join(gen, 'capa_arma.png'))
+    fps = r['fps']
+    meta = {
+        'id': rid, 'anim': r['anim'], 'nombre': r['nombre'], 'familia': r['familia'], 'empunadura': r['empunadura'],
+        'arma': arma_id, 'fps': fps, 'bucle': r['bucle'], 'n': n, 'duracion_s': round(n / fps, 3),
+        'lienzo': [W, H], 'pie': list(PIE_LIENZO), 'columnas': COLS_HOJA, 'filas': filas,
+        'cuerpo_celdas': [f['cuerpo'] for f in fotos], 'impacto': r['impacto'],
+        'cancelable_desde': r['cancelable_desde'], 'recuperacion': [r['impacto'][-1] + 1, n - 1],
+        'desplazamiento_real_px': {int(k): v for k, v in r.get('desplazamiento_real_px', {}).items()},
+        'efectos': r.get('efectos', []), 'empuje': r.get('empuje', 60), 'dano_mult': r.get('dano_mult', 1.0),
+        'volteable': not arma.get('asimetrica', False),
+        'fotogramas': fotos,
+        'origen': {'hoja_maestra': 'produccion_anim/ORIGINAL/heroe_poses.png',
+                   'sha256_hoja': sha256(os.path.join(PROD, 'ORIGINAL', 'heroe_poses.png')),
+                   'arma': f'produccion_anim/datos/armas/{arma_id}.json', 'receta': f'produccion_anim/recetas/{rid}.json',
+                   'herramientas': ['tools/anim/producir.py', 'tools/anim/armas.py'], 'modelos_ia': []},
+        'generado': ahora(),
+    }
+    escribir_json(os.path.join(gen, 'meta.json'), meta)
+    aseprite_json(gen, meta)
+    vista_previa(gen, meta, res)
+    registrar('producir', id=rid, arma=arma_id, fotogramas=n,
+              metodos=sorted({f['metodo'] for f in fotos}), modelos_ia=[])
+    print(f'{rid}/{arma_id}: {n} fotogramas en {os.path.relpath(gen, RAIZ)}')
+    return gen
+
+
+def aseprite_json(gen, meta):
+    """Datos de la hoja en el formato de Aseprite (array), para abrirla en Aseprite/LibreSprite o importarla."""
+    W, H = meta['lienzo']
+    fr = []
+    for f in meta['fotogramas']:
+        i = f['i']
+        fr.append({'filename': f"{meta['anim']} {i}", 'frame': {'x': (i % meta['columnas']) * W, 'y': (i // meta['columnas']) * H, 'w': W, 'h': H},
+                   'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, 'w': W, 'h': H},
+                   'sourceSize': {'w': W, 'h': H}, 'duration': int(round(1000 / meta['fps']))})
+    d = {'frames': fr, 'meta': {'app': 'belatross tools/anim', 'image': 'hoja_completa.png', 'format': 'RGBA8888',
+                                'size': {'w': meta['columnas'] * W, 'h': meta['filas'] * H}, 'scale': '1',
+                                'frameTags': [{'name': meta['anim'], 'from': 0, 'to': meta['n'] - 1, 'direction': 'forward'},
+                                              {'name': 'impacto', 'from': meta['impacto'][0], 'to': meta['impacto'][-1], 'direction': 'forward'}]}}
+    escribir_json(os.path.join(gen, 'hoja_completa.aseprite.json'), d)
+
+
+def vista_previa(gen, meta, res, esc=4):
+    """GIF a tamaño x4 (derecha e izquierda) y tira de fotogramas con número, impacto e hitbox."""
+    W, H = meta['lienzo']
+    fondo = (58, 66, 86, 255)
+    cuadros = []
+    for i in range(meta['n']):
+        f = res[i]['comp']
+        img = Image.new('RGBA', (W * 2, H), fondo)
+        a = Image.fromarray(f)
+        img.alpha_composite(a, (0, 0))
+        img.alpha_composite(a.transpose(Image.FLIP_LEFT_RIGHT), (W, 0))
+        d = ImageDraw.Draw(img)
+        d.line([0, PIE_LIENZO[1] + 1, W * 2, PIE_LIENZO[1] + 1], fill=(90, 100, 124))
+        if i in meta['impacto']:
+            d.rectangle([2, 2, 6, 6], fill=(255, 90, 60))
+        cuadros.append(img.resize((W * 2 * esc, H * esc), Image.NEAREST).convert('P', palette=Image.ADAPTIVE, colors=64))
+    dur = [int(round(1000 / meta['fps']))] * meta['n']
+    dur[-1] = 400
+    cuadros[0].save(os.path.join(gen, 'vista_previa.gif'), save_all=True, append_images=cuadros[1:], duration=dur, loop=0, disposal=2)
+    lenta = [d * 4 for d in dur[:-1]] + [800]
+    cuadros[0].save(os.path.join(gen, 'vista_previa_lenta.gif'), save_all=True, append_images=cuadros[1:], duration=lenta, loop=0, disposal=2)
+    # tira
+    cols = 8
+    filas = (meta['n'] + cols - 1) // cols
+    e2 = 3
+    tira = Image.new('RGBA', (cols * W * e2, filas * (H * e2 + 18)), (40, 46, 62, 255))
+    d = ImageDraw.Draw(tira)
+    for i in range(meta['n']):
+        x, y = (i % cols) * W * e2, (i // cols) * (H * e2 + 18)
+        bg = Image.new('RGBA', (W, H), fondo)
+        bg.alpha_composite(Image.fromarray(res[i]['comp']))
+        tira.alpha_composite(bg.resize((W * e2, H * e2), Image.NEAREST), (x, y + 18))
+        f = meta['fotogramas'][i]
+        etiqueta = f"{i}  celda {f['cuerpo']}  {'CLAVE' if f['tipo'] == 'clave' else 'interm.'}"
+        d.text((x + 4, y + 3), etiqueta, fill=(255, 220, 120) if f['tipo'] == 'clave' else (190, 200, 220))
+        if f['hitbox']:
+            hx, hy, hw, hh = f['hitbox']
+            d.rectangle([x + (hx + PIE_LIENZO[0]) * e2, y + 18 + (hy + PIE_LIENZO[1]) * e2,
+                         x + (hx + hw + PIE_LIENZO[0]) * e2, y + 18 + (hy + hh + PIE_LIENZO[1]) * e2], outline=(255, 80, 60))
+            d.text((x + W * e2 - 60, y + 3), 'IMPACTO', fill=(255, 100, 80))
+        gx, gy = f['agarre']
+        d.rectangle([x + gx * e2, y + 18 + gy * e2, x + gx * e2 + e2, y + 18 + gy * e2 + e2], outline=(80, 255, 120))
+    tira.save(os.path.join(gen, 'tira.png'))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('id')
+    ap.add_argument('--arma')
+    a = ap.parse_args()
+    producir(a.id, a.arma)
