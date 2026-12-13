@@ -55,6 +55,20 @@ def piezas(arma):
 def pieza_en(arma, u, v):
     """Pieza y tono en coordenadas locales (sin escorzo), o None."""
     L, w, g, gw, m, p, ug, uh = piezas(arma)
+    if arma.get('tipo') == 'hacha':
+        # hacha: asta larga y la cabeza en la punta, con el filo hacia +v (delante al alzarla)
+        ancho = arma['dimensiones_px']['hoja_ancho']
+        if ug - 1 <= u <= ug + L and -2.0 <= v <= ancho:
+            k = (u - (ug - 1)) / (L + 1)
+            # el filo se abre en abanico hacia fuera
+            if v > 1.0 and v > ancho * (0.55 + 0.45 * abs(2 * k - 1)) and abs(2 * k - 1) > 0.15:
+                return None
+            if v > ancho - 1.6 or (v > 1.0 and abs(2 * k - 1) > 0.75):
+                return 'hoja_luz'
+            return 'hoja_medio' if v < 1.0 else 'hoja_sombra'
+        if -m / 2.0 - p <= u <= ug + L - 1 and abs(v) <= 1.0:
+            return 'mango_luz' if int(math.floor(u)) % 2 == 0 else 'mango_sombra'
+        return None
     if uh <= u <= uh + L:
         punta = uh + L - u
         ancho = w if punta > 3.5 else w * max(punta, 0.0) / 3.5

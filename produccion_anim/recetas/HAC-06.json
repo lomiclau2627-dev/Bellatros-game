@@ -1,0 +1,292 @@
+{
+ "familia": "hacha",
+ "empunadura": "dos_manos",
+ "arma_piloto": "hacha_guerra",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Mismas poses por partes que ESP-06-2M (celdas de Lomi), con el hacha.",
+ "id": "HAC-06",
+ "base_id": "HAC-06",
+ "accion": "bloqueo",
+ "anim": "hac_bloqueo",
+ "nombre": "Bloqueo con el asta",
+ "bucle": false,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
+   "arma": {
+    "angulo": 44
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 95
+   },
+   "barrido_desde": {
+    "angulo": 44
+   },
+   "nota": "hoja vertical delante de la cara: para el golpe (tronco 85)"
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 95
+   },
+   "nota": "mantiene"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 10
+    }
+   },
+   "arma": {
+    "angulo": 70
+   }
+  },
+  {
+   "f": 10,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
+   "arma": {
+    "angulo": 44
+   }
+  }
+ ],
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cancelable_desde": 8,
+ "desplazamiento_real_px": {},
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "parada"
+  }
+ ],
+ "dano_mult": 0,
+ "empuje": 40,
+ "_impacto": "en el bloqueo la ventana de impacto es la de parada: no hace daño, desvía."
+}

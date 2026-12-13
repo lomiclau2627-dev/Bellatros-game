@@ -60,7 +60,7 @@
   ],
   "largo_max": {
    "una_mano": 26,
-   "dos_manos": 40
+   "dos_manos": 44
   },
   "comparte_con": {
    "espada": [
@@ -70,7 +70,32 @@
     "ESP-06"
    ]
   },
-  "animaciones": {}
+  "animaciones": {
+   "HAC-01": {
+    "id": "hac_guardia",
+    "nombre": "Guardia con hacha",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "HAC-03": {
+    "id": "hac_tajo_h",
+    "nombre": "Tajo horizontal con hacha",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "HAC-04": {
+    "id": "hac_golpe_v",
+    "nombre": "Hachazo de arriba abajo",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "HAC-06": {
+    "id": "hac_bloqueo",
+    "nombre": "Bloqueo con el asta",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
  },
  "lanza": {
   "nombre": "Lanzas",
