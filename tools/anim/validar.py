@@ -166,7 +166,7 @@ def validar_dir(gen):
         en_puno = orig[gy, gx, 3] > 0 or any(orig[min(H - 1, my), min(W - 1, mx), 3] > 0 for mx, my in manos)
         yy, xx = np.mgrid[0:H, 0:W]
         cerca = ((xx - gx) ** 2 + (yy - gy) ** 2 <= 5.5 ** 2) & (capa[..., 3] > 0)
-        p = punta(capa if not f['barrido'] else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))
+        p = punta(capa if not (f['barrido'] or f.get('arma2')) else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))
         largo = math.hypot(p[0] - gx, p[1] - gy) if p else 0
         if not en_puno or not cerca.any() or largo > largo_max:
             errores_agarre.append({'f': i, 'agarre_en_puno': bool(en_puno), 'arma_sale_del_puno': bool(cerca.any()),

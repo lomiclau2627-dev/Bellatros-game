@@ -138,6 +138,10 @@ def plan_fotogramas(r):
             k = 'plano' if 'plano' in a['arma'] else 'angulo'
             f['arma'] = dict(a['arma'])
             f['arma'][k] = a['arma'][k] + (b['arma'][k] - a['arma'][k]) * t
+            if a.get('arma2') and b.get('arma2') and set(a['arma2']) == set(b['arma2']):
+                k2 = 'plano' if 'plano' in a['arma2'] else 'angulo'
+                f['arma2'] = dict(a['arma2'])
+                f['arma2'][k2] = a['arma2'][k2] + (b['arma2'][k2] - a['arma2'][k2]) * t
             f['interpolado'] = [a['f'], b['f'], round(t, 3)]
         else:
             f['mantiene'] = a['f']
@@ -195,9 +199,23 @@ def producir(rid, arma_id=None, salida_extra=None):
             # la estela va bajo el arma
             m = (est[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m] = est[m]
-        # el puño tapa la empuñadura
         yy, xx = np.mgrid[0:H, 0:W]
-        if 'pose_def' in p and p['pose_def'].get('caja_manos'):
+        g2 = None
+        if p.get('arma2') and 'pose_def' in p and p['pose_def'].get('agarre2'):
+            # segunda arma (dagas: una en cada mano). Va en la misma capa; si es «detras», solo se ve
+            # donde no hay cuerpo, así queda detrás aunque la capa se pinte delante.
+            a2 = p['pose_def']['agarre2']
+            g2 = (a2[0] + DESP[0], a2[1] + DESP[1])
+            capa2 = A.dibujar(arma, g2, p['arma2'], (H, W))
+            capa2[((xx - g2[0]) ** 2 + (yy - g2[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)] = 0
+            if p.get('capa2', 'detras') == 'detras':
+                capa2[cuerpo[..., 3] > 0] = 0
+            m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
+            capa[m2] = capa2[m2]
+        # el puño tapa la empuñadura
+        if 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
+            puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
+        elif 'pose_def' in p and p['pose_def'].get('caja_manos'):
             # pose por partes: las manos de Lomi van delante del mango en toda su caja
             x0, y0, x1, y1 = p['pose_def']['caja_manos']
             puno = (xx >= x0 + DESP[0]) & (xx <= x1 + DESP[0]) & (yy >= y0 + DESP[1]) & (yy <= y1 + DESP[1]) & (cuerpo[..., 3] > 0)
@@ -247,6 +265,7 @@ def producir(rid, arma_id=None, salida_extra=None):
                       'agarre': list(f['agarre']),
                       'arma': {k: round(v, 2) for k, v in p['arma'].items()}, 'capa': p.get('capa', 'delante'),
                       'barrido': bool(p.get('barrido_desde') or p.get('estela_recta')), 'metodo': f['metodo'],
+                      'arma2': {k: round(v, 2) for k, v in p['arma2'].items()} if p.get('arma2') else None,
                       'manos': p['pose_def']['manos'] if 'pose_def' in p else [list(f['agarre_celda'])],
                       'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))

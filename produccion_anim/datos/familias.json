@@ -107,5 +107,47 @@
    "lanza": []
   },
   "animaciones": {}
+ },
+ "dagas": {
+  "nombre": "Dagas",
+  "empunaduras": [
+   "doble"
+  ],
+  "largo_max": {
+   "doble": 16
+  },
+  "_nota": "Una daga en cada mano (agarre invertido en guardia). Poses por partes de las celdas de Lomi (su norma del 13/12).",
+  "animaciones": {
+   "DAG-01": {
+    "id": "dag_guardia",
+    "nombre": "Guardia con dagas",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "DAG-03": {
+    "id": "dag_tajo_cruzado",
+    "nombre": "Tajo cruzado",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "DAG-04": {
+    "id": "dag_punalada",
+    "nombre": "Puñalada",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "DAG-05": {
+    "id": "dag_descendente",
+    "nombre": "Golpe descendente",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "DAG-06": {
+    "id": "dag_bloqueo",
+    "nombre": "Bloqueo cruzado",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
  }
 }

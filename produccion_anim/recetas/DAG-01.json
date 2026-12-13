@@ -1,0 +1,94 @@
+{
+ "familia": "dagas",
+ "empunadura": "doble",
+ "arma_piloto": "daga",
+ "fps": 8,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
+ "id": "DAG-01",
+ "base_id": "DAG-01",
+ "anim": "dag_guardia",
+ "nombre": "Guardia con dagas",
+ "accion": "guardia",
+ "bucle": true,
+ "impacto": [],
+ "cancelable_desde": 0,
+ "efectos": [],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": -55
+   },
+   "arma2": {
+    "angulo": -140
+   },
+   "nota": "guardia: tu celda 98, dagas invertidas"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "arma": {
+    "angulo": -50
+   },
+   "arma2": {
+    "angulo": -136
+   },
+   "nota": "respira"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": -55
+   },
+   "arma2": {
+    "angulo": -140
+   }
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "familia": "dagas",
+ "empunadura": "doble",
+ "arma_piloto": "daga",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
+ "id": "DAG-06",
+ "base_id": "DAG-06",
+ "anim": "dag_bloqueo",
+ "nombre": "Bloqueo cruzado",
+ "accion": "bloqueo",
+ "bucle": false,
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "cancelable_desde": 7,
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "parada"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 30,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": -55
+   },
+   "arma2": {
+    "angulo": -140
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 110,
+    "piernas": 98,
+    "agarre": [
+     46,
+     49
+    ],
+    "agarre2": [
+     25,
+     50
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 60
+   },
+   "nota": "cruza las dagas hacia arriba"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 110,
+    "piernas": 98,
+    "agarre": [
+     46,
+     49
+    ],
+    "agarre2": [
+     25,
+     50
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 60
+   }
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": -55
+   },
+   "arma2": {
+    "angulo": -140
+   }
+  }
+ ]
+}

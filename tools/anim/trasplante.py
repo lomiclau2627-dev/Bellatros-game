@@ -177,12 +177,16 @@ def pose_partes(hoja, spec):
         c = P.inclinar(c, inc, desde=desde)
     mv = lambda p: mover(p, br['pivote'], br['grados'], (dx, dy), inc)
     ag = mv(spec['agarre'])
-    x0, y0, x1, y1 = spec['manos']
-    esq = [mv((x, y)) for x in (x0, x1) for y in (y0, y1)]
-    caja = [min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq)]
+    caja = None
+    if spec.get('manos'):
+        x0, y0, x1, y1 = spec['manos']
+        esq = [mv((x, y)) for x in (x0, x1) for y in (y0, y1)]
+        caja = [min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq)]
+    ag2 = mv(spec['agarre2']) if spec.get('agarre2') else None
     defi = {'tipo': 'partes', 'base': spec['arriba'], 'arriba': spec['arriba'], 'piernas': spec['piernas'],
             'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
-            'brazos': spec.get('brazos'), 'borrar': [], 'segmentos': [], 'manos': [ag], 'caja_manos': caja}
+            'brazos': spec.get('brazos'), 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
+            'caja_manos': caja, 'agarre2': ag2}
     return c, tuple(ag), defi
 
 
