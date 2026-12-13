@@ -71,7 +71,7 @@ def pose_nueva(hoja, spec, orient=None):
         if not info['alcanza']:
             registrar('pose_no_alcanza', spec=spec, info=info)
         segs = [[list(P.BASES[b]['hombro']), info['codo'], info['mano']],
-                [list(spec.get('hombro_tras', P.BASES[b]['hombro_tras'])), info['codo_tras'], info['mano_tras']]]
+                [info['hombro_tras'], info['codo_tras'], info['mano_tras']]]
         manos = [info['mano'], info['mano_tras']]
         clave_extra = {'eje': [round(ex * esc, 2), round(ey * esc, 2)]}
     else:
@@ -164,7 +164,7 @@ def producir(rid, arma_id=None, salida_extra=None):
         cuerpo[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = c
         capa = A.dibujar(arma, g, p['arma'], (H, W))
         if p.get('estela_recta'):
-            est = A.estela_recta(arma, g, p['arma'], p['estela_recta'], (H, W))
+            est = A.estela_recta(arma, g, p['arma'], p['estela_recta'], (H, W), ancho=r.get('estela_recta_ancho', 0))
             # la estela de la estocada sale de detrás del cuerpo: no lo tapa
             m = (est[..., 3] > 0) & (capa[..., 3] == 0) & (cuerpo[..., 3] == 0)
             capa[m] = est[m]

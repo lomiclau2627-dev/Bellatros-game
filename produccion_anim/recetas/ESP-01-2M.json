@@ -2,7 +2,7 @@
  "familia": "espada",
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
- "_version": 2,
+ "_version": 3,
  "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
  "id": "ESP-01-2M",
  "base_id": "ESP-01",

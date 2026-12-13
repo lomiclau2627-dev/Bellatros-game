@@ -63,3 +63,31 @@
 {"t": "2026-12-13T19:17:24Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
 {"t": "2026-12-13T19:17:25Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T19:17:32Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T20:17:51Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T20:17:51Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:17:52Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:17:53Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": false, "fallos": ["el arma no salta sin estela que lo justifique"], "arreglos": []}
+{"t": "2026-12-13T20:17:54Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:17:55Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:17:56Z", "evento": "pose_no_alcanza", "spec": {"base": 98, "dos_manos": true, "agarre": [52, 44], "inclinar": 4}, "info": {"hombro_tras": [34, 46], "codo": [48, 48], "mano": [58, 44], "codo_tras": [42, 47], "mano_tras": [52, 44], "alcanza": false}}
+{"t": "2026-12-13T20:17:57Z", "evento": "pose_no_alcanza", "spec": {"base": 98, "dos_manos": true, "agarre": [52, 44], "inclinar": 4}, "info": {"hombro_tras": [34, 46], "codo": [48, 48], "mano": [58, 44], "codo_tras": [42, 47], "mano_tras": [52, 44], "alcanza": false}}
+{"t": "2026-12-13T20:17:58Z", "evento": "pose_no_alcanza", "spec": {"base": 98, "dos_manos": true, "agarre": [52, 44], "inclinar": 4}, "info": {"hombro_tras": [34, 46], "codo": [48, 48], "mano": [58, 44], "codo_tras": [42, 47], "mano_tras": [52, 44], "alcanza": false}}
+{"t": "2026-12-13T20:17:58Z", "evento": "pose_no_alcanza", "spec": {"base": 98, "dos_manos": true, "agarre": [52, 44], "inclinar": 4}, "info": {"hombro_tras": [34, 46], "codo": [48, 48], "mano": [58, 44], "codo_tras": [42, 47], "mano_tras": [52, 44], "alcanza": false}}
+{"t": "2026-12-13T20:17:58Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:17:59Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": false, "fallos": ["poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango"], "arreglos": []}
+{"t": "2026-12-13T20:18:00Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-13T20:18:00Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:16Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:18:17Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:20Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:18:21Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": false, "fallos": ["poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango"], "arreglos": []}
+{"t": "2026-12-13T20:18:29Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:30Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:30Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:31Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:31Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:32Z", "evento": "validar", "id": "ESP-03", "arma": "espada_corta", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:18:40Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-13T20:20:33Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-13T20:20:33Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-13T20:20:42Z", "evento": "exportar", "animaciones": ["ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "ESP-03/espada_corta (aprobada)"]}

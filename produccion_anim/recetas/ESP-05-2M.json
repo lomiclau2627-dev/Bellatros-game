@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 2,
+ "_version": 3,
  "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
  "id": "ESP-05-2M",
  "base_id": "ESP-05",
@@ -33,16 +33,16 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     36,
-     46
+     31,
+     49
     ],
-    "inclinar": -2
+    "inclinar": -3
    },
    "arma": {
     "angulo": 0
    },
    "capa": "detras",
-   "nota": "recoge la espada dentro del cuerpo, a la cadera"
+   "nota": "recoge la espada muy dentro del cuerpo, codos atrás"
   },
   {
    "f": 4,
@@ -50,10 +50,10 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     35,
-     46
+     30,
+     49
     ],
-    "inclinar": -2
+    "inclinar": -3
    },
    "arma": {
     "angulo": 0
@@ -67,14 +67,14 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     44,
-     45
+     42,
+     46
     ]
    },
    "arma": {
     "angulo": 0
    },
-   "estela_recta": 14,
+   "estela_recta": 16,
    "nota": "sale del cuerpo"
   },
   {
@@ -83,16 +83,16 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     50,
+     49,
      44
     ],
-    "inclinar": 3
+    "inclinar": 5
    },
    "arma": {
     "angulo": 0
    },
-   "estela_recta": 20,
-   "nota": "estocada: brazos estirados"
+   "estela_recta": 18,
+   "nota": "estocada: brazos y espada muy fuera del cuerpo"
   },
   {
    "f": 7,
@@ -100,15 +100,15 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     50,
+     49,
      44
     ],
-    "inclinar": 3
+    "inclinar": 5
    },
    "arma": {
     "angulo": 0
    },
-   "estela_recta": 8
+   "estela_recta": 10
   },
   {
    "f": 9,
@@ -116,10 +116,10 @@
     "base": 98,
     "dos_manos": true,
     "agarre": [
-     50,
+     49,
      44
     ],
-    "inclinar": 3
+    "inclinar": 5
    },
    "arma": {
     "angulo": 0
@@ -162,10 +162,11 @@
  ],
  "cancelable_desde": 10,
  "desplazamiento_real_px": {
-  "5": 5,
-  "6": 8,
-  "7": 3
+  "5": 6,
+  "6": 10,
+  "7": 4
  },
+ "estela_recta_ancho": 1,
  "efectos": [
   {
    "f": 5,

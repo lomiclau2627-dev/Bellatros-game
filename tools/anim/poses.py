@@ -18,7 +18,7 @@ BASES = {
     # guardia de combate (la de los combos). Brazo trasero: el hombro real queda tapado por el torso; se usa
     # uno algo más adelantado para que el brazo alcance la empuñadura por detrás del cuerpo.
     98: {'hombro': (43, 43), 'borrar': [45, 36, 27, 14],
-         'hombro_tras': (36, 44), 'borrar_tras': [14, 43, 12, 9]},
+         'hombro_tras': (29, 46), 'borrar_tras': [14, 43, 12, 9]},
 }
 LARGO_BRAZO = (7.0, 7.0)  # hombro-codo y codo-puño, medidos en los brazos extendidos de la hoja
 
@@ -188,12 +188,18 @@ def pose_dos_manos(hoja, base, agarre, eje, sep=4.5, inclinar=0, codo_delante_ab
     tras = (int(round(tras[0])), int(round(tras[1])))
     dela = (int(round(dela[0])), int(round(dela[1])))
     codo_t, tras_ok = codo_ik(st, tras, codo_tras_abajo)
-    # brazo lejano entero por delante del torso (cruza el pecho para coger el mango), un tono más oscuro y
-    # con su contorno, para que se lea bien (corrección de Lomi, 13/12)
-    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, oscuro=True, r_brazo=1.6, r_antebrazo=1.35)[0]
+    # brazos estirados: el tronco gira y el hombro lejano se adelanta (como mucho 5 px, siempre bajo la barbilla)
+    for adelanta in range(1, 6):
+        if tras_ok == tras:
+            break
+        st = (st[0] + 1, st[1])
+        codo_t, tras_ok = codo_ik(st, tras, codo_tras_abajo)
+    # brazo lejano: nace del hombro de atrás (borde del torso, bajo la barbilla) y cruza el pecho hasta el mango,
+    # con el mismo grosor que el brazo del personaje y un tono más oscuro (correcciones de Lomi, 13/12)
+    c = dibujar_brazo(b, codo_t, tras_ok, hombro=st, oscuro=False, r_brazo=1.4, r_antebrazo=1.25)[0]
     codo_d, dela_ok = codo_ik(d['hombro'], dela, codo_delante_abajo)
     c, _ = dibujar_brazo(c, codo_d, dela_ok, hombro=d['hombro'])
-    info = {'codo': list(codo_d), 'mano': list(dela_ok), 'codo_tras': list(codo_t), 'mano_tras': list(tras_ok),
+    info = {'hombro_tras': list(st), 'codo': list(codo_d), 'mano': list(dela_ok), 'codo_tras': list(codo_t), 'mano_tras': list(tras_ok),
             'alcanza': dela_ok == dela and tras_ok == tras}
     ag = (gx, gy)
     if inclinar:

@@ -219,7 +219,7 @@ def barrido(arma, agarre, desde, hasta, tam, pasos=14, grosor=0.55, extra=0.0):
     return contornear(out, (22, 20, 30))
 
 
-def estela_recta(arma, agarre, orient, retroceso, tam):
+def estela_recta(arma, agarre, orient, retroceso, tam, ancho=0):
     """Estela de una estocada: la silueta de la hoja arrastrada hacia atrás retroceso px a lo largo de su eje."""
     H, W = tam
     (ax, ay), esc = direccion(orient)
@@ -233,5 +233,16 @@ def estela_recta(arma, agarre, orient, retroceso, tam):
         c = (236, 244, 255) if k < n * 0.6 else (176, 196, 226)
         nuevo = m & (out[..., 3] == 0)
         out[nuevo, :3] = c
+        out[nuevo, 3] = 255
+    # más ancha: se engorda ancho px hacia los lados del eje (más rápida y visible)
+    for _ in range(int(ancho)):
+        m = out[..., 3] > 0
+        g = m.copy()
+        if abs(ax) >= abs(ay):
+            g[1:] |= m[:-1]; g[:-1] |= m[1:]
+        else:
+            g[:, 1:] |= m[:, :-1]; g[:, :-1] |= m[:, 1:]
+        nuevo = g & ~m
+        out[nuevo, :3] = (176, 196, 226)
         out[nuevo, 3] = 255
     return contornear(out, (22, 20, 30))

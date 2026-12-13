@@ -99,15 +99,16 @@ def validar_dir(gen):
             # fuera del brazo redibujado, la pose es la de Lomi píxel a píxel
             base = P.inclinar(celda(hoja_o, d['base']), d.get('inclinar', 0))
             m = np.ones((CELDA, CELDA), bool)
+            ai = abs(d.get('inclinar', 0))  # con inclinación, el hueco borrado se desplaza con el tronco
             for x, y, w, h in d['borrar']:
-                m[max(0, y - 2):y + h + 2, max(0, x - 3):x + w + 3] = False
+                m[max(0, y - 2):y + h + 2, max(0, x - 3 - ai):x + w + 3 + ai] = False
             yy, xx = np.mgrid[0:CELDA, 0:CELDA]
             inc = d.get('inclinar', 0)
             for seg in d['segmentos']:
                 for (ax, ay), (bx, by) in zip(seg[:-1], seg[1:]):
                     for t in np.linspace(0, 1, 24):
                         qy = ay + (by - ay) * t
-                        for off in {0, inc}:
+                        for off in range(min(0, inc), max(0, inc) + 1):  # la transición de la inclinación es gradual
                             qx = ax + (bx - ax) * t + off
                             m &= (xx - qx) ** 2 + (yy - qy) ** 2 > 4.2 ** 2
             dif = int((c[m] != base[m]).any(-1).sum())

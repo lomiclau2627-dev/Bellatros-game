@@ -1,6 +1,6 @@
 # Informe de validación — ESP-03 (espada_corta)
 
-Fecha: 2026-12-13T19:01:02Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T20:18:32Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
