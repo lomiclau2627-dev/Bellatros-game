@@ -101,3 +101,42 @@ def pose(c, poli, pivote, grados=0, mover=(0, 0), inclinar=0):
         arriba = int(np.where((out[..., 3] > 0).any(1))[0].min())
         out = P.inclinar(out, inclinar, desde=min(28, arriba))
     return out
+
+
+def cintura(c, desde=44, hasta=58):
+    """Fila más estrecha del cuerpo entre el pecho y la cadera, y su centro."""
+    a = c[..., 3] > 0
+    mejor = None
+    for y in range(desde, hasta):
+        xs = np.where(a[y])[0]
+        if len(xs) and (mejor is None or xs.max() - xs.min() < mejor[1]):
+            mejor = (y, xs.max() - xs.min(), (xs.min() + xs.max()) / 2)
+    return mejor[0], mejor[2]
+
+
+def desfase(arriba, abajo, cint_arriba=None, cint_abajo=None, ajuste=(0, 0)):
+    ya, xa = cint_arriba or cintura(arriba)
+    yb, xb = cint_abajo or cintura(abajo)
+    return (int(round(xb - xa)) + ajuste[0], yb - ya + ajuste[1]), ya, yb
+
+
+def empalmar(arriba, abajo, cint_arriba=None, cint_abajo=None, ajuste=(0, 0)):
+    """Pose nueva con dos celdas de Lomi: de la cintura para arriba una, de la cintura para abajo otra
+    (como en el ejemplo de Lomi del 13/12). Se alinean por la cintura; no se dibuja nada."""
+    (dx, dy), ya, yb = desfase(arriba, abajo, cint_arriba, cint_abajo, ajuste)
+    out = np.zeros_like(abajo)
+    out[yb + 1:] = abajo[yb + 1:]
+    sup = np.zeros_like(arriba)
+    h, w = arriba.shape[:2]
+    for y in range(0, ya + 1):
+        ty = y + dy
+        if 0 <= ty < h:
+            fila = np.zeros_like(arriba[y])
+            if dx >= 0:
+                fila[dx:] = arriba[y, :w - dx]
+            else:
+                fila[:dx] = arriba[y, -dx:]
+            sup[ty] = fila
+    m = sup[..., 3] > 0
+    out[m] = sup[m]
+    return out

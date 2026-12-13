@@ -14,27 +14,29 @@ import armas as A
 
 # nombre, celda original, agarre, ángulo del arma, caja de las manos, fotograma «antes»,
 # y la variación: polígono de los brazos, hombro (pivote), giro en grados (+ sube), inclinación del tronco
+# y piernas = celda de Lomi de la que salen las piernas (de la cintura para abajo, como en su ejemplo)
 POSES = [
     ('Guardia', 116, (48, 45), 38, (43, 41, 53, 48), ('ESP-01-2M', 0),
      dict(poli=[(25, 43), (31, 43), (33, 44), (41, 44), (42, 40), (47, 39), (54, 43), (54, 50), (44, 51), (25, 50)],
-          pivote=(29, 46), grados=8, inclinar=-1)),
+          pivote=(29, 46), grados=6, inclinar=0, piernas=98)),
     ('Ataque (corte abajo)', 113, (48, 47), -30, (43, 43, 53, 51), ('ESP-04-2M', None),
      dict(poli=[(30, 44), (35, 44), (37, 45), (42, 43), (45, 41), (51, 41), (52, 52), (44, 52), (36, 52), (30, 51)],
-          pivote=(33, 47), grados=-12, inclinar=2)),
+          pivote=(33, 47), grados=-10, inclinar=1, piernas=63)),
     ('Estocada', 107, (48, 40), 0, (42, 37, 53, 44), ('ESP-05-2M', None),
      dict(poli=[(24, 39), (29, 39), (32, 40), (37, 40), (40, 37), (54, 37), (54, 46), (40, 46), (30, 46), (24, 46)],
-          pivote=(28, 42), grados=-6, inclinar=3)),
+          pivote=(28, 42), grados=-4, inclinar=3, piernas=55)),
 ]
 SALIDA = os.path.join(PROD, 'pruebas', 'brazos_fieles')
 
 
-def mover_punto(p, v):
+def mover_punto(p, v, desf=(0, 0)):
     """Dónde acaba un punto de los brazos tras girarlos e inclinar el tronco (igual que trasplante.pose)."""
     import math
     th = math.radians(v['grados'])
     dx, dy = p[0] - v['pivote'][0], p[1] - v['pivote'][1]
     x = v['pivote'][0] + math.cos(th) * dx + math.sin(th) * dy
     y = v['pivote'][1] - math.sin(th) * dx + math.cos(th) * dy
+    x, y = x + desf[0], y + desf[1]
     if y <= 50:
         x += v['inclinar']
     return (int(round(x)), int(round(y)))
@@ -71,7 +73,7 @@ def fotograma_antes(rid, f):
 def caja(img, e):
     fondo = Image.new('RGBA', (img.shape[1], img.shape[0]), (214, 222, 234, 255))
     fondo.alpha_composite(Image.fromarray(img))
-    return fondo.crop((24, 30, 112, 96)).resize((88 * e, 66 * e), Image.NEAREST)
+    return fondo.crop((26, 26, 126, 96)).resize((100 * e, 70 * e), Image.NEAREST)
 
 
 def main():
@@ -84,28 +86,35 @@ def main():
         fuente = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
     except OSError:
         fuente = None
-    cols = ['Tu celda original', 'Antes (brazos dibujados)', 'Ahora (tus brazos, pose variada)']
-    img = Image.new('RGBA', (3 * 88 * e, len(POSES) * (66 * e + 26) + 26), (40, 46, 62, 255))
+    cols = ['Tu celda original', 'Antes (brazos dibujados)', 'Ahora (partes de tus celdas)']
+    img = Image.new('RGBA', (3 * 100 * e, len(POSES) * (70 * e + 26) + 26), (40, 46, 62, 255))
     d = ImageDraw.Draw(img)
     for k, t in enumerate(cols):
-        d.text((k * 88 * e + 8, 5), t, fill=(255, 220, 120), font=fuente)
+        d.text((k * 100 * e + 8, 5), t, fill=(255, 220, 120), font=fuente)
     ref = np.zeros((H, W, 4), np.uint8)
     ref[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = celda(hoja, 98)
     for n, (nombre, cel, ag, ang, manos, (rid, fa), v) in enumerate(POSES):
-        y = 26 + n * (66 * e + 26)
+        y = 26 + n * (70 * e + 26)
         import trasplante as T
-        c = T.pose(celda(hoja, cel), v['poli'], v['pivote'], v['grados'], inclinar=v['inclinar'])
-        esq = [mover_punto((x, y), v) for x in (manos[0], manos[2]) for y in (manos[1], manos[3])]
+        import poses as PS
+        a0 = celda(hoja, cel)
+        brazos = T.pose(a0, v['poli'], v['pivote'], v['grados'])
+        desf, ya, yb = T.desfase(a0, celda(hoja, v['piernas']))
+        c = T.empalmar(brazos, celda(hoja, v['piernas']), T.cintura(a0), T.cintura(celda(hoja, v['piernas'])))
+        if v['inclinar']:
+            arriba = int(np.where((c[..., 3] > 0).any(1))[0].min())
+            c = PS.inclinar(c, v['inclinar'], desde=min(28, arriba))
+        esq = [mover_punto((x, y), v, desf) for x in (manos[0], manos[2]) for y in (manos[1], manos[3])]
         manos2 = (min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq))
-        ahora = componer(c, mover_punto(ag, v), {'angulo': ang + v['grados']}, arma, manos2)
+        ahora = componer(c, mover_punto(ag, v, desf), {'angulo': ang + v['grados']}, arma, manos2)
         orig = np.zeros((H, W, 4), np.uint8)
         orig[DESP[1]:DESP[1] + CELDA, DESP[0]:DESP[0] + CELDA] = celda(hoja, cel)
         Image.fromarray(ahora).save(os.path.join(SALIDA, f'{n + 1}_{nombre.split()[0].lower()}.png'))
         antes = fotograma_antes(rid, fa)
         for k, im in enumerate([orig, antes, ahora]):
             if im is not None:
-                img.paste(caja(im, e), (k * 88 * e, y + 22))
-        d.text((8, y + 3), f"{nombre}: tu celda {cel}, brazos girados {v['grados']:+d}°, tronco {v['inclinar']:+d} px", fill=(225, 230, 240), font=fuente)
+                img.paste(caja(im, e), (k * 100 * e, y + 22))
+        d.text((8, y + 3), f"{nombre}: tronco y brazos de tu celda {cel} ({v['grados']:+d}°) + piernas de tu celda {v['piernas']}", fill=(225, 230, 240), font=fuente)
     out = os.path.join(SALIDA, 'comparacion.png')
     img.save(out)
     print(out)
