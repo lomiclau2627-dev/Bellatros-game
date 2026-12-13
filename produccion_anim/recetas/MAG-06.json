@@ -1,0 +1,96 @@
+{
+ "familia": "magia",
+ "empunadura": "foco",
+ "arma_piloto": "foco_arcano",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; foco junto al puño delantero.",
+ "id": "MAG-06",
+ "base_id": "MAG-06",
+ "anim": "mag_escudo",
+ "nombre": "Escudo mágico",
+ "accion": "bloqueo",
+ "bucle": false,
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "cancelable_desde": 7,
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "barrera_elemento"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 40,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 98,
+    "agarre": [
+     46,
+     41
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "se cubre con los puños delante de la cara (tronco 85)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 98,
+    "agarre": [
+     46,
+     41
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 10
+   }
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   }
+  }
+ ]
+}

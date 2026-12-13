@@ -244,5 +244,47 @@
     "bucle": false
    }
   }
+ },
+ "magia": {
+  "nombre": "Magia",
+  "empunaduras": [
+   "foco"
+  ],
+  "largo_max": {
+   "foco": 10
+  },
+  "_nota": "Combate mágico: el foco es una esfera junto al puño; el efecto del elemento lo pone el juego.",
+  "animaciones": {
+   "MAG-01": {
+    "id": "mag_guardia",
+    "nombre": "Guardia mágica",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "MAG-03": {
+    "id": "mag_lanzar_1",
+    "nombre": "Lanzar con una mano",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "MAG-04": {
+    "id": "mag_lanzar_2",
+    "nombre": "Lanzar con las dos manos",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "MAG-05": {
+    "id": "mag_invocar",
+    "nombre": "Invocar en alto",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "MAG-06": {
+    "id": "mag_escudo",
+    "nombre": "Escudo mágico",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
  }
 }

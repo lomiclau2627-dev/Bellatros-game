@@ -141,6 +141,8 @@ def colores_arma(arma):
 
 
 def largo_total(arma):
+    if arma.get('tipo') == 'orbe':
+        return arma['dimensiones_px']['radio'] + 6
     if arma.get('tipo') == 'arco':
         return arma['dimensiones_px']['radio'] + 6
     if 'sprite' in arma:
@@ -208,8 +210,26 @@ def dibujar_escudo(arma, agarre, orient, tam):
     return contornear(np.array(im), cols['contorno'])
 
 
+def dibujar_orbe(arma, agarre, orient, tam):
+    """Foco de magia: esfera de energía que flota junto al puño, en la dirección de orient."""
+    from PIL import Image, ImageDraw
+    H, W = tam
+    r = arma['dimensiones_px']['radio']
+    cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
+    (ax, ay), _ = direccion(orient)
+    cx, cy = agarre[0] + 0.5 + ax * (r + 0.5), agarre[1] + 0.5 + ay * (r + 0.5)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(cols['hoja_medio']) + (255,))
+    dr.ellipse([cx - r + 1, cy - r + 1, cx + r - 2, cy + r - 2], fill=tuple(cols['hoja_luz']) + (255,))
+    dr.point([(cx - 1, cy - 1)], fill=tuple(cols['guarda_luz']) + (255,))
+    return contornear(np.array(im), cols['hoja_sombra'])
+
+
 def dibujar(arma, agarre, orient, tam):
     """Capa RGBA (alto, ancho) con el arma; agarre = (x, y) en píxeles de la capa."""
+    if arma.get('tipo') == 'orbe':
+        return dibujar_orbe(arma, agarre, orient, tam)
     if arma.get('tipo') == 'escudo':
         return dibujar_escudo(arma, agarre, orient, tam)
     if arma.get('tipo') == 'arco':

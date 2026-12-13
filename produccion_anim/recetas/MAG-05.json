@@ -1,0 +1,93 @@
+{
+ "familia": "magia",
+ "empunadura": "foco",
+ "arma_piloto": "foco_arcano",
+ "fps": 24,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; foco junto al puño delantero.",
+ "id": "MAG-05",
+ "base_id": "MAG-05",
+ "anim": "mag_invocar",
+ "nombre": "Invocar en alto",
+ "accion": "ataque_3",
+ "bucle": false,
+ "impacto": [
+  4,
+  5
+ ],
+ "cancelable_desde": 8,
+ "efectos": [
+  {
+   "f": 4,
+   "tipo": "invocacion_elemento"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 1.6,
+ "empuje": 40,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 108,
+    "piernas": 98,
+    "agarre": [
+     47,
+     34
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 90
+   },
+   "nota": "alza el brazo con el foco (tronco 108)"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 108,
+    "piernas": 98,
+    "agarre": [
+     47,
+     34
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 90
+   }
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   }
+  }
+ ]
+}

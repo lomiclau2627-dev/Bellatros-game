@@ -1,0 +1,51 @@
+{
+ "id": "foco_arcano",
+ "nombre": "Foco arcano",
+ "familia": "magia",
+ "empunadura": "foco",
+ "manos": [
+  "delantera"
+ ],
+ "dimensiones_px": {
+  "radio": 3,
+  "hoja_largo": 0,
+  "hoja_ancho": 0,
+  "guarda_ancho": 0,
+  "guarda_grueso": 0,
+  "mango_largo": 0,
+  "pomo": 0
+ },
+ "punto_agarre": "centro del mango (origen local 0,0); la hoja apunta a +x",
+ "posicion": {
+  "en_mano": "flota junto al puño delantero",
+  "en_reposo": "oculto"
+ },
+ "alcance_px": 200,
+ "velocidad": 1.0,
+ "dano_base": 8,
+ "animaciones_compatibles": [
+  "MAG-01",
+  "MAG-03",
+  "MAG-04",
+  "MAG-05",
+  "MAG-06"
+ ],
+ "efectos": {
+  "impacto": "elemento activo",
+  "estela": "elemento activo",
+  "elemento": "el color se cambia por el del elemento en el juego"
+ },
+ "asimetrica": false,
+ "colores": {
+  "hoja_luz": "#f4f8ff",
+  "hoja_medio": "#9fd4ff",
+  "hoja_sombra": "#3d6fb0",
+  "guarda_luz": "#ffffff",
+  "guarda_sombra": "#3d6fb0",
+  "mango_luz": "#9fd4ff",
+  "mango_sombra": "#3d6fb0",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py (dibujar_orbe)",
+ "tipo": "orbe"
+}

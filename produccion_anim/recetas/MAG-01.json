@@ -1,0 +1,73 @@
+{
+ "familia": "magia",
+ "empunadura": "foco",
+ "arma_piloto": "foco_arcano",
+ "fps": 8,
+ "_version": 1,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; foco junto al puño delantero.",
+ "id": "MAG-01",
+ "base_id": "MAG-01",
+ "anim": "mag_guardia",
+ "nombre": "Guardia mágica",
+ "accion": "guardia",
+ "bucle": true,
+ "impacto": [],
+ "cancelable_desde": 0,
+ "efectos": [],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   },
+   "nota": "guardia: tu celda 98, el foco sobre el puño"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "arma": {
+    "angulo": 80
+   },
+   "nota": "respira; el foco sube"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ]
+   },
+   "arma": {
+    "angulo": 70
+   }
+  }
+ ]
+}

@@ -79,3 +79,9 @@ python3 tools/anim/biblioteca.py hoja --cat HAB --estado borrador
 python3 tools/anim/biblioteca.py aprobar HAB-021
 python3 tools/anim/lote_poses_nuevas.py          # lote 1 de poses nuevas (borrador)
 ```
+
+## Norma de Lomi (13/12): poses por partes de sus celdas
+
+Desde el 13/12 toda pose nueva sale de partes de las celdas de Lomi (filas 5+): tronco y brazos de una celda y piernas de otra, unidas por la cintura (`trasplante.py`, spec `{'partes': True, 'arriba', 'piernas', 'agarre', ...}`). Los brazos solo se giran desde el hombro (RotSprite) y no se dibuja ningún brazo. Dentro de una animación se usan siempre las mismas piernas para que los pies no salten.
+
+Recetas por familia: `recetas_partes.py` (espada a dos manos), `recetas_dagas.py`, `recetas_lanza.py`, `recetas_arco.py`, `recetas_hacha.py`, `recetas_escudo.py` y `recetas_magia.py`. Claves nuevas en las recetas: `arma2` (segunda arma), `capa2`, `arma2_id` (otra pieza, como el escudo), `tensa` (arco) y `cabeza_delante` (asta que cruza el cuerpo).
