@@ -39,6 +39,9 @@
    "arma": {
     "angulo": 95
    },
+   "barrido_desde": {
+    "angulo": 35
+   },
    "nota": "hoja vertical delante: para el golpe"
   },
   {

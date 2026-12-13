@@ -26,10 +26,11 @@ import armas as A
 
 ENTRADA = os.path.join(PROD, 'ENTRADA')
 ESTADO = os.path.join(PROD, 'registro', 'estado_pipeline.json')
-PALABRAS = {'espada': ['espada', 'sword', 'katana', 'sable', 'mandoble', 'florete'],
+PALABRAS = {'espada': ['espada', 'sword', 'katana', 'sable', 'mandoble', 'florete', 'claymore', 'montante', 'bastarda', 'estoque', 'tizona'],
             'hacha': ['hacha', 'axe'], 'lanza': ['lanza', 'spear', 'pica', 'alabarda'],
             'arco': ['arco', 'bow'], 'baston': ['baston', 'bastón', 'staff', 'vara']}
-HERRAMIENTAS = ['producir.py', 'armas.py', 'validar.py']
+HERRAMIENTAS = ['producir.py', 'armas.py', 'validar.py', 'poses.py']
+LARGAS = ['larga', 'mandoble', 'claymore', 'bastarda', 'katana', 'montante', 'greatsword', 'longsword', 'zweih']
 
 
 def huella_herramientas():
@@ -44,8 +45,9 @@ def familia_de(nombre, a):
     b = caja(a)
     largo = max(b[2] - b[0], b[3] - b[1])
     ancho = min(b[2] - b[0], b[3] - b[1])
-    if largo > 44:
-        return 'lanza', 'forma (muy larga)'
+    perfil = (a[..., 3] > 0).sum(1 if a.shape[0] > a.shape[1] else 0)
+    if largo > 44 and perfil.max() < 3 * np.median(perfil):
+        return 'lanza', 'forma (muy larga, sin guarda)'
     if ancho >= largo * 0.35:
         return 'hacha', 'forma (cabeza ancha)'
     return 'espada', 'forma (larga y estrecha)'
@@ -60,15 +62,24 @@ def clasificar_png(ruta):
         return None, 'imagen vacía'
     x0, y0, x1, y1 = b
     w, h = x1 - x0, y1 - y0
-    if max(w, h) < 3 * min(w, h) or max(w, h) > 80:
+    if max(w, h) < 2.4 * min(w, h) or max(w, h) > 80:
         return None, f'no parece un arma suelta ({w}x{h} px)'
     a = a[y0:y1, x0:x1]
     arriba = h > w
     perfil = (a[..., 3] > 0).sum(1 if arriba else 0)  # ancho a lo largo del eje largo
     n = len(perfil)
-    # la punta es el extremo más estrecho; el agarre, al 12 % del largo desde el otro extremo
-    punta_al_inicio = perfil[:3].mean() < perfil[-3:].mean()
-    pos = int(n * 0.12)
+    # la punta es el extremo más estrecho (si empatan, el más largo desde la parte más ancha = la guarda)
+    ini, fin = perfil[:3].mean(), perfil[-3:].mean()
+    if abs(ini - fin) < 0.5:
+        punta_al_inicio = int(np.argmax(perfil)) > n / 2
+    else:
+        punta_al_inicio = ini < fin
+    # agarre: centro del mango, entre el pomo y la guarda (la parte más ancha cerca del pomo)
+    p_pomo = perfil[::-1] if punta_al_inicio else perfil
+    zona = p_pomo[:max(3, int(n * 0.45))]
+    guarda = int(np.argmax(zona)) if zona.max() > np.median(p_pomo) else int(n * 0.24)
+    pos = max(1, guarda // 2)
+    mango = max(0, guarda - 2)  # sin contorno ni pomo
     eje = n - 1 - pos if punta_al_inicio else pos
     linea = a[eje, :, 3] if arriba else a[:, eje, 3]
     centro = int(np.nonzero(linea)[0].mean()) if linea.any() else (w // 2 if arriba else h // 2)
@@ -87,14 +98,18 @@ def clasificar_png(ruta):
     fam, motivo = familia_de(nombre, a)
     fams = leer_json(ruta_prod('datos', 'familias.json'))
     lm = fams[fam]['largo_max']
-    emp = 'una_mano' if 'una_mano' in lm and n <= lm['una_mano'] else 'dos_manos'
+    # espada larga (por nombre o por largo) = a dos manos; el resto de espadas, a una
+    larga = fam == 'espada' and (any(p in nombre.lower() for p in LARGAS) or n >= fams[fam].get('largo_min_dos_manos', 26))
+    emp = 'dos_manos' if larga or ('una_mano' in lm and n > lm['una_mano']) else 'una_mano'
     dest = ruta_prod('ORIGINAL', 'armas', ident + '.png')
     Image.fromarray(a).save(dest)
     meta = {'id': ident, 'nombre': nombre.replace('_', ' ').capitalize(), 'familia': fam, 'empunadura': emp,
             'manos': ['delantera'] if emp == 'una_mano' else ['delantera', 'trasera'],
             'dimensiones_px': {'largo': int(n), 'ancho': int(min(w, h))},
             'sprite': os.path.relpath(dest, PROD), 'sprite_orientacion': orient, 'sprite_agarre': agarre,
-            'punto_agarre': 'detectado: al 12 % del largo desde el pomo', 'posicion': {'en_mano': 'mano delantera'},
+            'punto_agarre': f'detectado: centro del mango ({mango} px desde el pomo hasta la guarda)',
+            'mango_px': int(mango),
+            'posicion': {'en_mano': 'las dos manos en el mango' if emp == 'dos_manos' else 'mano delantera'},
             'alcance_px': int(n - pos), 'velocidad': 1.0 if n <= 30 else 0.85, 'dano_base': 8 + n // 6,
             'animaciones_compatibles': [], 'efectos': {'impacto': 'chispas_acero'}, 'asimetrica': False,
             'origen': f'{os.path.relpath(ruta, RAIZ)} (clasificado por {motivo})'}

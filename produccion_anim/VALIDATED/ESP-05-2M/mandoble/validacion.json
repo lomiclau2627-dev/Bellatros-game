@@ -120,6 +120,18 @@
    "datos": []
   },
   {
+   "prueba": "el arma cabe entera en el lienzo (no se corta)",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "las dos manos caben en el mango (>= 6 px)",
+   "ok": true,
+   "detalle": "mango de 7 px",
+   "datos": null
+  },
+  {
    "prueba": "pies estables entre fotogramas (sin saltos injustificados)",
    "ok": true,
    "detalle": "",
@@ -188,5 +200,5 @@
    "datos": null
   }
  ],
- "fecha": "2026-12-13T20:24:15Z"
+ "fecha": "2026-12-13T20:32:28Z"
 }

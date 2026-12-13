@@ -1,6 +1,6 @@
 # Informe de validación — ESP-06-2M (mandoble)
 
-Fecha: 2026-12-13T20:24:16Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T20:32:29Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -23,9 +23,11 @@ Fecha: 2026-12-13T20:24:16Z · Estado: **validada** · Intentos: 1
 | colores dentro de la paleta (cuerpo y arma) | ✅ |  |
 | silueta y anatomía intactas (cuerpo = celda original) | ✅ |  |
 | arma en la mano y sin estirarse | ✅ |  |
+| el arma cabe entera en el lienzo (no se corta) | ✅ |  |
+| las dos manos caben en el mango (>= 6 px) | ✅ | mango de 7 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.675, media 0.909 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.551, media 0.876 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

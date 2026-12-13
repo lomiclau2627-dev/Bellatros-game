@@ -120,6 +120,12 @@
    "datos": []
   },
   {
+   "prueba": "el arma cabe entera en el lienzo (no se corta)",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
    "prueba": "pies estables entre fotogramas (sin saltos injustificados)",
    "ok": true,
    "detalle": "",
@@ -191,5 +197,5 @@
    "datos": null
   }
  ],
- "fecha": "2026-12-13T20:18:32Z"
+ "fecha": "2026-12-13T20:30:10Z"
 }

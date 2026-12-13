@@ -1,6 +1,6 @@
 # Informe de validación — ESP-03 (espada_corta)
 
-Fecha: 2026-12-13T20:18:32Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-13T20:30:10Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -23,6 +23,7 @@ Fecha: 2026-12-13T20:18:32Z · Estado: **validada** · Intentos: 1
 | colores dentro de la paleta (cuerpo y arma) | ✅ |  |
 | silueta y anatomía intactas (cuerpo = celda original) | ✅ |  |
 | arma en la mano y sin estirarse | ✅ |  |
+| el arma cabe entera en el lienzo (no se corta) | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
 | parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.59, media 0.831 |

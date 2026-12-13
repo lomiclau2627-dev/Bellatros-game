@@ -52,10 +52,11 @@ def buscar_agarre(c, zona, d):
 
 
 REGISTRO_POSES = None
+
 INDICE_POSE_NUEVA = 1000  # en Godot, las celdas >= 1000 son poses nuevas (assets/sprites/armas/cuerpo_armas.png)
 
 
-def pose_nueva(hoja, spec, orient=None):
+def pose_nueva(hoja, spec, orient=None, arma=None):
     """Pose editada por partes (tools/anim/poses.py). Devuelve (celda, agarre, índice para Godot, definición).
     Una mano: brazo delantero (hombro, codo, puño). Dos manos: los dos brazos, con las manos en el mango
     según la orientación del arma en ese fotograma."""
@@ -146,7 +147,7 @@ def producir(rid, arma_id=None, salida_extra=None):
     res = {}
     for p in orden:
         if isinstance(p['cuerpo'], dict):
-            c, ag, idx, defi = pose_nueva(hoja, p['cuerpo'], p['arma'])
+            c, ag, idx, defi = pose_nueva(hoja, p['cuerpo'], p['arma'], arma)
             p['indice'] = idx
             p['pose_nueva'] = c
             p['pose_def'] = defi

@@ -145,7 +145,8 @@ def validar_dir(gen):
         dif = (comp[sin_arma] != orig[sin_arma]).any(-1).sum()
         tapado = ((capa[..., 3] > 0) & (orig[..., 3] > 0)).sum()
         total = (orig[..., 3] > 0).sum()
-        if dif > 0 or tapado > total * 0.25:
+        # con estela delante (el tajo viene hacia la cámara) se permite tapar más cuerpo
+        if dif > 0 or tapado > total * (0.4 if meta['fotogramas'][i]['barrido'] else 0.25):
             errores_silueta.append({'f': i, 'px_distintos': int(dif), 'px_cuerpo_tapado': int(tapado), 'pct': round(tapado / max(1, total), 3)})
         # arma en la mano: el agarre cae sobre el puño y el arma sale de él
         gx, gy = f['agarre']
@@ -169,6 +170,17 @@ def validar_dir(gen):
     inf.ok('colores dentro de la paleta (cuerpo y arma)', not errores_color, datos=errores_color)
     inf.ok('silueta y anatomía intactas (cuerpo = celda original)', not errores_silueta, datos=errores_silueta)
     inf.ok('arma en la mano y sin estirarse', not errores_agarre, datos=errores_agarre)
+    # el arma no se sale del lienzo (si no, se vería cortada en el juego)
+    cortes = []
+    for i in range(n):
+        x, y = (i % meta['columnas']) * W, (i // meta['columnas']) * H
+        al = capa_h[y:y + H, x:x + W, 3] > 0
+        if al[0].any() or al[-1].any() or al[:, 0].any() or al[:, -1].any():
+            cortes.append(i)
+    inf.ok('el arma cabe entera en el lienzo (no se corta)', not cortes, f'fotogramas cortados: {cortes}' if cortes else '')
+    if meta.get('empunadura') == 'dos_manos':
+        mango = arma.get('mango_px') or arma.get('dimensiones_px', {}).get('mango_largo')
+        inf.ok('las dos manos caben en el mango (>= 6 px)', mango is None or mango >= 6, f'mango de {mango} px')
     # continuidad
     saltos_pie, saltos_punta = [], []
     rango = range(n) if meta['bucle'] else range(1, n)
@@ -181,7 +193,8 @@ def validar_dir(gen):
             saltos_pie.append({'de': j, 'a': i, 'dx': round(dx, 1), 'dy': dy})
         if puntas[i] and puntas[j]:
             d = math.hypot(puntas[i][0] - puntas[j][0], puntas[i][1] - puntas[j][1])
-            if d > SALTO_PUNTA and not meta['fotogramas'][i]['barrido']:
+            # el mismo giro mueve más la punta de un arma más larga: el límite crece con el largo
+            if d > SALTO_PUNTA * max(1.0, largo_max / 36.0) and not meta['fotogramas'][i]['barrido']:
                 saltos_punta.append({'de': j, 'a': i, 'px': round(d, 1)})
     inf.ok('pies estables entre fotogramas (sin saltos injustificados)', not saltos_pie, datos=saltos_pie)
     inf.ok('el arma no salta sin estela que lo justifique', not saltos_punta, datos=saltos_punta)

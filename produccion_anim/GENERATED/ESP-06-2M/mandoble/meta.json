@@ -326,8 +326,8 @@
     "angulo": 95
    },
    "capa": "delante",
-   "barrido": false,
-   "metodo": "B pose nueva por partes",
+   "barrido": true,
+   "metodo": "B pose nueva por partes + D estela",
    "manos": [
     [
      46,
@@ -341,7 +341,7 @@
    "hitbox": [
     4,
     -53,
-    12,
+    30,
     35
    ],
    "interpolado": null,
@@ -688,5 +688,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-13T20:24:16Z"
+ "generado": "2026-12-13T20:32:26Z"
 }
