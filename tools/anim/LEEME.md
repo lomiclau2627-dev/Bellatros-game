@@ -85,3 +85,13 @@ python3 tools/anim/lote_poses_nuevas.py          # lote 1 de poses nuevas (borra
 Desde el 13/12 toda pose nueva sale de partes de las celdas de Lomi (filas 5+): tronco y brazos de una celda y piernas de otra, unidas por la cintura (`trasplante.py`, spec `{'partes': True, 'arriba', 'piernas', 'agarre', ...}`). Los brazos solo se giran desde el hombro (RotSprite) y no se dibuja ningún brazo. Dentro de una animación se usan siempre las mismas piernas para que los pies no salten.
 
 Recetas por familia: `recetas_partes.py` (espada a dos manos), `recetas_dagas.py`, `recetas_lanza.py`, `recetas_arco.py`, `recetas_hacha.py`, `recetas_escudo.py` y `recetas_magia.py`. Claves nuevas en las recetas: `arma2` (segunda arma), `capa2`, `arma2_id` (otra pieza, como el escudo), `tensa` (arco) y `cabeza_delante` (asta que cruza el cuerpo).
+
+## Auditor independiente (14/12)
+
+Supervisa la calidad de las animaciones sin producirlas ni aprobarlas: `tools/anim/auditor/` (procedimiento en
+`PROCEDIMIENTO.md`) y agente `.claude/agents/auditor-animaciones.md`. Solo escribe en `produccion_anim/AUDITORIA/`.
+```
+python3 tools/anim/auditor/auditor.py            # medidas automáticas de todas las animaciones
+python3 tools/anim/auditor/informe.py            # informe por tipo de error + hoja_problemas.png + galerías
+python3 tools/anim/auditor/galeria.py --ids ESC-06 --unicos --escala 5 --por-anim --salida /tmp/aud
+```

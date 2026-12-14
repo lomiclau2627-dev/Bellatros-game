@@ -1,0 +1,843 @@
+{
+ "ARC-01": {
+  "nombre": "Guardia con arco",
+  "arma": "arco",
+  "accion": "guardia",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "ARC-03": {
+  "nombre": "Tensar y disparar",
+  "arma": "arco",
+  "accion": "ataque_1",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "ARC-04": {
+  "nombre": "Disparo rápido",
+  "arma": "arco",
+  "accion": "ataque_2",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "DAG-01": {
+  "nombre": "Guardia con dagas",
+  "arma": "daga",
+  "accion": "guardia",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "DAG-03": {
+  "nombre": "Tajo cruzado",
+  "arma": "daga",
+  "accion": "ataque_1",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "continuidad",
+    "gravedad": "media",
+    "fotogramas": [
+     1,
+     2
+    ],
+    "texto": "el arma gira 115° de golpe entre f1 y f2 sin estela (se teletransporta)",
+    "datos": null
+   }
+  ]
+ },
+ "DAG-04": {
+  "nombre": "Puñalada",
+  "arma": "daga",
+  "accion": "ataque_2",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     4
+    ],
+    "texto": "el arma o la estela tapan la cara en 1 fotogramas (máx. 11 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "DAG-05": {
+  "nombre": "Golpe descendente",
+  "arma": "daga",
+  "accion": "ataque_3",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "continuidad",
+    "gravedad": "aviso",
+    "fotogramas": [
+     3,
+     4
+    ],
+    "texto": "cambio brusco de silueta entre f3 y f4 (coinciden 42%); falta un intermedio o es un corte deliberado",
+    "datos": null
+   }
+  ]
+ },
+ "DAG-06": {
+  "nombre": "Bloqueo cruzado",
+  "arma": "daga",
+  "accion": "bloqueo",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "ESC-01": {
+  "nombre": "Guardia con espada y escudo",
+  "arma": "espada_escudo",
+  "accion": "guardia",
+  "estado_juego": "validada",
+  "estado_auto": "RECHAZADA",
+  "hallazgos": [
+   {
+    "categoria": "combate",
+    "gravedad": "grave",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el escudo queda a la espalda del personaje (no está entre él y la amenaza)",
+    "datos": null
+   }
+  ]
+ },
+ "ESC-03": {
+  "nombre": "Tajo con espada y escudo",
+  "arma": "espada_escudo",
+  "accion": "ataque_1",
+  "estado_juego": "validada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "aviso",
+    "fotogramas": null,
+    "texto": "pose 1150: brazo dibujado de cero (permitido por Lomi el 14/12); revisar a ojo grosor, largo, codo y puño frente a su hoja",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "aviso",
+    "fotogramas": null,
+    "texto": "pose 1151: brazo dibujado de cero (permitido por Lomi el 14/12); revisar a ojo grosor, largo, codo y puño frente a su hoja",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     9,
+     10
+    ],
+    "texto": "el arma pasa de delante a detras del cuerpo entre f9 y f10 girando solo 13°: comprobar que el cambio de plano está justificado",
+    "datos": null
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     2
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "texto": "el escudo queda a la espalda del personaje (no está entre él y la amenaza)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     4
+    ],
+    "texto": "el arma o la estela tapan la cara en 1 fotogramas (máx. 32 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESC-05": {
+  "nombre": "Estocada con escudo",
+  "arma": "espada_escudo",
+  "accion": "ataque_3",
+  "estado_juego": "validada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el escudo queda a la espalda del personaje (no está entre él y la amenaza)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "texto": "el arma o la estela tapan la cara en 4 fotogramas (máx. 18 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESC-06": {
+  "nombre": "Bloqueo con el escudo",
+  "arma": "espada_escudo",
+  "accion": "bloqueo",
+  "estado_juego": "validada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2
+    ],
+    "texto": "el arma pasa de detras a delante del cuerpo entre f1 y f2 girando solo 15°: comprobar que el cambio de plano está justificado",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     7,
+     8
+    ],
+    "texto": "el arma pasa de delante a detras del cuerpo entre f7 y f8 girando solo 15°: comprobar que el cambio de plano está justificado",
+    "datos": null
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     0,
+     1,
+     8
+    ],
+    "texto": "el escudo queda a la espalda del personaje (no está entre él y la amenaza)",
+    "datos": null
+   }
+  ]
+ },
+ "ESP-01-2M": {
+  "nombre": "Guardia a dos manos",
+  "arma": "mandoble",
+  "accion": "guardia",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1148: el cuerpo tiene -12% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 549,
+     "area_origen": 626
+    }
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1149: el cuerpo tiene -15% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 532,
+     "area_origen": 626
+    }
+   }
+  ]
+ },
+ "ESP-03-2M": {
+  "nombre": "Corte horizontal a dos manos",
+  "arma": "mandoble",
+  "accion": "ataque_1",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1148: el cuerpo tiene -12% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 549,
+     "area_origen": 626
+    }
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     1,
+     2,
+     9
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "texto": "el arma o la estela tapan la cara en 5 fotogramas (máx. 55 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESP-03": {
+  "nombre": "Corte horizontal",
+  "arma": "espada_corta",
+  "accion": null,
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1000: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1001: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1002: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1003: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1004: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1005: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1006: brazo redibujado con el método antiguo (poses.py), que Lomi rechazó el 13/12; rehacer por partes de sus celdas",
+    "datos": null
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     1,
+     10
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "texto": "el arma o la estela tapan la cara en 6 fotogramas (máx. 51 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESP-04-2M": {
+  "nombre": "Corte vertical a dos manos",
+  "arma": "mandoble",
+  "accion": "ataque_2",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1148: el cuerpo tiene -12% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 549,
+     "area_origen": 626
+    }
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     1
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "texto": "el arma o la estela tapan la cara en 4 fotogramas (máx. 19 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESP-05-2M": {
+  "nombre": "Estocada a dos manos",
+  "arma": "mandoble",
+  "accion": "ataque_3",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1148: el cuerpo tiene -12% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 549,
+     "area_origen": 626
+    }
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2
+    ],
+    "texto": "el arma pasa de delante a detras del cuerpo entre f1 y f2 girando solo 10°: comprobar que el cambio de plano está justificado",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     4,
+     5
+    ],
+    "texto": "el arma pasa de detras a delante del cuerpo entre f4 y f5 girando solo 0°: comprobar que el cambio de plano está justificado",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     5,
+     6,
+     7
+    ],
+    "texto": "el arma o la estela tapan la cara en 3 fotogramas (máx. 29 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "ESP-06-2M": {
+  "nombre": "Bloqueo a dos manos",
+  "arma": "mandoble",
+  "accion": "bloqueo",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "anatomia",
+    "gravedad": "media",
+    "fotogramas": null,
+    "texto": "pose 1148: el cuerpo tiene -12% de área frente a su celda 107 (miembros alargados, engordados o recortados)",
+    "datos": {
+     "area": 549,
+     "area_origen": 626
+    }
+   },
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     2
+    ],
+    "texto": "el bloqueo dibuja estela de golpe: un bloqueo no barre, frena",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "texto": "el arma o la estela tapan la cara en 6 fotogramas (máx. 32 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "HAC-01": {
+  "nombre": "Guardia con hacha",
+  "arma": "hacha_guerra",
+  "accion": "guardia",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "HAC-03": {
+  "nombre": "Tajo horizontal con hacha",
+  "arma": "hacha_guerra",
+  "accion": "ataque_1",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     1,
+     2,
+     9
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el arma o la estela tapan la cara en 8 fotogramas (máx. 41 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "HAC-04": {
+  "nombre": "Hachazo de arriba abajo",
+  "arma": "hacha_guerra",
+  "accion": "ataque_2",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     1
+    ],
+    "texto": "estela de golpe fuera de la ventana de impacto (en la anticipación o la recuperación se lee como un ataque)",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "texto": "el arma o la estela tapan la cara en 7 fotogramas (máx. 9 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "HAC-06": {
+  "nombre": "Bloqueo con el asta",
+  "arma": "hacha_guerra",
+  "accion": "bloqueo",
+  "estado_juego": "aprobada",
+  "estado_auto": "CORREGIBLE",
+  "hallazgos": [
+   {
+    "categoria": "combate",
+    "gravedad": "media",
+    "fotogramas": [
+     2
+    ],
+    "texto": "el bloqueo dibuja estela de golpe: un bloqueo no barre, frena",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "texto": "el arma o la estela tapan la cara en 6 fotogramas (máx. 29 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "LAN-01": {
+  "nombre": "Guardia con lanza",
+  "arma": "lanza",
+  "accion": "guardia",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el arma o la estela tapan la cara en 9 fotogramas (máx. 47 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "LAN-03": {
+  "nombre": "Estocada larga",
+  "arma": "lanza",
+  "accion": "ataque_1",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el arma o la estela tapan la cara en 9 fotogramas (máx. 84 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "LAN-04": {
+  "nombre": "Golpe alto con la lanza",
+  "arma": "lanza",
+  "accion": "ataque_2",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "continuidad",
+    "gravedad": "aviso",
+    "fotogramas": [
+     4,
+     5
+    ],
+    "texto": "cambio brusco de silueta entre f4 y f5 (coinciden 31%); falta un intermedio o es un corte deliberado",
+    "datos": null
+   },
+   {
+    "categoria": "continuidad",
+    "gravedad": "aviso",
+    "fotogramas": [
+     8,
+     9
+    ],
+    "texto": "cambio brusco de silueta entre f8 y f9 (coinciden 42%); falta un intermedio o es un corte deliberado",
+    "datos": null
+   },
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     9
+    ],
+    "texto": "el arma o la estela tapan la cara en 6 fotogramas (máx. 57 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "LAN-06": {
+  "nombre": "Bloqueo con el asta",
+  "arma": "lanza",
+  "accion": "bloqueo",
+  "estado_juego": "aprobada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "texto": "el arma o la estela tapan la cara en 9 fotogramas (máx. 57 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "MAG-01": {
+  "nombre": "Guardia mágica",
+  "arma": "foco_arcano",
+  "accion": "guardia",
+  "estado_juego": "validada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "MAG-03": {
+  "nombre": "Lanzar con una mano",
+  "arma": "foco_arcano",
+  "accion": "ataque_1",
+  "estado_juego": "validada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "MAG-04": {
+  "nombre": "Lanzar con las dos manos",
+  "arma": "foco_arcano",
+  "accion": "ataque_2",
+  "estado_juego": "validada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ },
+ "MAG-05": {
+  "nombre": "Invocar en alto",
+  "arma": "foco_arcano",
+  "accion": "ataque_3",
+  "estado_juego": "validada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": [
+   {
+    "categoria": "perspectiva",
+    "gravedad": "aviso",
+    "fotogramas": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "texto": "el arma o la estela tapan la cara en 6 fotogramas (máx. 7 px): confirmar que la profundidad lo justifica y que no hay cara por delante del arma en otro fotograma",
+    "datos": null
+   }
+  ]
+ },
+ "MAG-06": {
+  "nombre": "Escudo mágico",
+  "arma": "foco_arcano",
+  "accion": "bloqueo",
+  "estado_juego": "validada",
+  "estado_auto": "APROBABLE (falta revisión visual)",
+  "hallazgos": []
+ }
+}
