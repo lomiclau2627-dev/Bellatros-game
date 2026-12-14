@@ -1,6 +1,6 @@
 # Informe de validación — DAG-01 (daga)
 
-Fecha: 2026-12-14T21:45:35Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T21:54:18Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -24,7 +24,7 @@ Fecha: 2026-12-14T21:45:35Z · Estado: **validada** · Intentos: 1
 | el arma cabe entera en el lienzo (no se corta) | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.91, media 0.978 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.921, media 0.98 |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |
 
 Las métricas no sustituyen la revisión visual: la animación pasa a APPROVED solo cuando Lomi la aprueba.

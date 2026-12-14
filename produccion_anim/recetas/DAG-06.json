@@ -155,10 +155,10 @@
     ]
    },
    "arma": {
-    "angulo": -65
+    "angulo": -115
    },
    "arma2": {
-    "angulo": -120
+    "angulo": -65
    },
    "capa2": "delante"
   },
@@ -555,10 +555,10 @@
     ]
    },
    "arma": {
-    "angulo": -65
+    "angulo": -115
    },
    "arma2": {
-    "angulo": -120
+    "angulo": -65
    },
    "capa2": "delante"
   }
