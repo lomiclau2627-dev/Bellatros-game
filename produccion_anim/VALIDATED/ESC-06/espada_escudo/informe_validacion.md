@@ -1,6 +1,6 @@
 # Informe de validación — ESC-06 (espada_escudo)
 
-Fecha: 2026-12-13T22:26:59Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T18:37:19Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|

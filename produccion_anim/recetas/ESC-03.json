@@ -4,7 +4,7 @@
  "arma_piloto": "espada_escudo",
  "arma2_id": "piezas/escudo_redondo",
  "fps": 24,
- "_version": 1,
+ "_version": 2,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
  "id": "ESC-03",
  "base_id": "ESC-03",
@@ -55,7 +55,9 @@
    },
    "arma2": {
     "angulo": 0
-   }
+   },
+   "capa": "detras",
+   "capa2": "delante"
   },
   {
    "f": 2,
@@ -98,10 +100,52 @@
      19,
      51
     ],
-    "inclinar": 2
+    "brazo_nuevo": {
+     "quitar": [
+      [
+       44,
+       41
+      ],
+      [
+       62,
+       38
+      ],
+      [
+       62,
+       51
+      ],
+      [
+       44,
+       51
+      ]
+     ],
+     "hombro": [
+      42,
+      46
+     ],
+     "grados": -45,
+     "largo": 6,
+     "ancho": [
+      5,
+      4
+     ],
+     "puno": [
+      60,
+      [
+       46,
+       37,
+       54,
+       46
+      ],
+      [
+       50,
+       41
+      ]
+     ]
+    }
    },
    "arma": {
-    "angulo": -25
+    "angulo": -32
    },
    "arma2": {
     "angulo": 0
@@ -109,7 +153,7 @@
    "barrido_desde": {
     "angulo": 120
    },
-   "nota": "tajo hacia delante y abajo (tronco 87)"
+   "nota": "tajo: el brazo baja estirado a 45° (tronco 87, brazo nuevo con tu puño)"
   },
   {
    "f": 6,
@@ -125,14 +169,57 @@
      19,
      51
     ],
-    "inclinar": 2
+    "brazo_nuevo": {
+     "quitar": [
+      [
+       44,
+       41
+      ],
+      [
+       62,
+       38
+      ],
+      [
+       62,
+       51
+      ],
+      [
+       44,
+       51
+      ]
+     ],
+     "hombro": [
+      42,
+      46
+     ],
+     "grados": -55,
+     "largo": 7,
+     "ancho": [
+      5,
+      4
+     ],
+     "puno": [
+      60,
+      [
+       46,
+       37,
+       54,
+       46
+      ],
+      [
+       50,
+       41
+      ]
+     ]
+    }
    },
    "arma": {
-    "angulo": -30
+    "angulo": -38
    },
    "arma2": {
     "angulo": 0
-   }
+   },
+   "nota": "más recorrido: termina a 55°"
   },
   {
    "f": 7,
@@ -177,7 +264,9 @@
    },
    "arma2": {
     "angulo": 0
-   }
+   },
+   "capa": "detras",
+   "capa2": "delante"
   }
  ]
 }

@@ -161,6 +161,47 @@ def mover(p, pivote, grados, desf, inclinar):
     return [int(round(x)), int(round(y))]
 
 
+def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None):
+    """Brazo recto nuevo (Lomi 14/12: «haz el brazo siguiendo los píxeles»): se barre el perfil de sus brazos
+    (contorno, luz f5, medio c8, sombra 96, contorno) desde el hombro con el grosor de sus celdas, y al final va
+    SU puño (de otra celda), girado con RotSprite. Devuelve (celda, agarre)."""
+    import math
+    from producir import celda as _celda
+    out = c.copy()
+    th = math.radians(grados)
+    ux, uy = math.cos(th), -math.sin(th)
+    nx, ny = -uy, ux
+    tono = {k: np.array(list(bytes.fromhex(v)) + [255], np.uint8) for k, v in
+            (('l', 'f5f5fb'), ('m', 'c8c8ce'), ('s', '96969c'))}
+    for y in range(c.shape[0]):
+        for x in range(c.shape[1]):
+            px, py = x + 0.5 - hombro[0], y + 0.5 - hombro[1]
+            t, d = px * ux + py * uy, px * nx + py * ny
+            if t < -0.5 or t > largo + 0.5:
+                continue
+            w = ancho[0] + (ancho[1] - ancho[0]) * max(0.0, min(1.0, t / largo))
+            half = w / 2 + 1
+            if abs(d) > half:
+                continue
+            if abs(d) > half - 1:
+                out[y, x] = CONTORNO
+                continue
+            k = (d + w / 2) / w
+            out[y, x] = tono['l'] if k < 0.4 else (tono['m'] if k < 0.75 else tono['s'])
+    ag = (int(round(hombro[0] + ux * (largo + 3))), int(round(hombro[1] + uy * (largo + 3))))
+    if puno:
+        hoja, n, (x0, y0, x1, y1), (fx, fy) = puno
+        src = _celda(hoja, n)
+        f = np.zeros_like(src)
+        f[y0:y1 + 1, x0:x1 + 1] = src[y0:y1 + 1, x0:x1 + 1]
+        f = rotar(f, (fx, fy), grados)
+        ys, xs = np.where(f[..., 3] > 0)
+        ty, tx = ys + ag[1] - fy, xs + ag[0] - fx
+        ok = (ty >= 0) & (ty < c.shape[0]) & (tx >= 0) & (tx < c.shape[1])
+        out[ty[ok], tx[ok]] = f[ys[ok], xs[ok]]
+    return out, ag
+
+
 def pose_partes(hoja, spec):
     """Pose por partes de las celdas de Lomi (su método del 13/12).
     spec = {'partes': True, 'arriba': celda, 'piernas': celda, 'agarre': [x, y] (en la celda de arriba),
@@ -173,9 +214,17 @@ def pose_partes(hoja, spec):
     br = spec.get('brazos') or {'poli': [[0, 0]], 'pivote': [0, 0], 'grados': 0}
     ca, cb = cintura(A), cintura(B)
     sup = pose(A, br['poli'], br['pivote'], br['grados']) if spec.get('brazos') else A
+    bn = spec.get('brazo_nuevo')
+    if bn:
+        sup, _ = separar(A, bn['quitar'])
     aj = tuple(spec.get('ajuste', (0, 0)))
     (dx, dy), ya, yb = desfase(A, B, ca, cb, aj)
     c = empalmar(sup, B, ca, cb, aj)
+    ag_nuevo = None
+    if bn:
+        hb = (bn['hombro'][0] + dx, bn['hombro'][1] + dy)
+        c, ag_nuevo = dibujar_brazo(c, hb, bn['grados'], bn['largo'], tuple(bn.get('ancho', (5, 4))),
+                                    (hoja, bn['puno'][0], bn['puno'][1], bn['puno'][2]))
     if spec.get('brazos'):
         # los brazos girados hacia abajo pueden pasar de la cintura: van encima de las piernas
         _, capa = separar(A, br['poli'])
@@ -194,7 +243,7 @@ def pose_partes(hoja, spec):
         desde = min(28, int(np.where((c[..., 3] > 0).any(1))[0].min()))
         c = P.inclinar(c, inc, desde=desde)
     mv = lambda p: mover(p, br['pivote'], br['grados'], (dx, dy), inc)
-    ag = mv(spec['agarre'])
+    ag = mv(spec['agarre']) if not ag_nuevo else ([ag_nuevo[0] + inc, ag_nuevo[1]] if ag_nuevo[1] <= 50 else list(ag_nuevo))
     caja = None
     if spec.get('manos'):
         x0, y0, x1, y1 = spec['manos']
@@ -203,7 +252,8 @@ def pose_partes(hoja, spec):
     ag2 = mv(spec['agarre2']) if spec.get('agarre2') else None
     defi = {'tipo': 'partes', 'base': spec['arriba'], 'arriba': spec['arriba'], 'piernas': spec['piernas'],
             'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
-            'brazos': spec.get('brazos'), 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
+            'brazos': spec.get('brazos') or ({'poli': bn['quitar'], 'pivote': bn['hombro'], 'grados': bn['grados']} if bn else None),
+            'brazo_nuevo': bn, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
             'caja_manos': caja, 'agarre2': ag2}
     if spec.get('punos'):
         # puños que tapan el arma (lanza: el asta pasa por delante del cuerpo salvo por las manos)
@@ -234,6 +284,15 @@ def mascara_brazos(d, tam=72):
     for g in (0, br['grados']):
         pol = [mover(p, br['pivote'], g, d['desfase'], d.get('inclinar', 0)) for p in br['poli']]
         m |= mascara_poligono(pol, tam)
+    bn = d.get('brazo_nuevo')
+    if bn and d.get('manos'):
+        # brazo dibujado: cápsula del hombro al puño (radio 7, cabe el puño entero)
+        hx, hy = bn['hombro'][0] + d['desfase'][0], bn['hombro'][1] + d['desfase'][1]
+        gx, gy = d['manos'][0]
+        yy, xx = np.mgrid[0:tam, 0:tam]
+        vx, vy = gx - hx, gy - hy
+        t = np.clip(((xx - hx) * vx + (yy - hy) * vy) / max(1e-6, vx * vx + vy * vy), 0, 1)
+        m |= (xx - hx - t * vx) ** 2 + (yy - hy - t * vy) ** 2 <= 7 ** 2
     # margen de 2 px por el muestreo de RotSprite y la transición gradual de la inclinación
     for _ in range(2):
         p = np.pad(m, 1)

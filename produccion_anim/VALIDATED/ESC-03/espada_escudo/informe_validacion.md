@@ -1,6 +1,6 @@
 # Informe de validación — ESC-03 (espada_escudo)
 
-Fecha: 2026-12-13T22:27:07Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T18:37:30Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -26,7 +26,7 @@ Fecha: 2026-12-13T22:27:07Z · Estado: **validada** · Intentos: 1
 | el arma cabe entera en el lienzo (no se corta) | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.261, media 0.723 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.296, media 0.716 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |
