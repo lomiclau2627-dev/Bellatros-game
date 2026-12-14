@@ -1,6 +1,6 @@
 # Informe de validación — ESP-04-2M (mandoble)
 
-Fecha: 2026-12-13T22:09:06Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T14:47:50Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -27,7 +27,7 @@ Fecha: 2026-12-13T22:09:06Z · Estado: **validada** · Intentos: 1
 | las dos manos caben en el mango (>= 6 px) | ✅ | mango de 7 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.289, media 0.683 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.288, media 0.652 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

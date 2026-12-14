@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 5,
+ "_version": 6,
  "_poses": "Método de Lomi (13/12): cada pose sale de partes de sus celdas (tronco y brazos de una, piernas de otra, unidas por la cintura); los brazos solo se giran desde el hombro con RotSprite. No se dibuja ningún brazo. Versión anterior en recetas/historial/ESP-04-2M_v3.json. Las piernas son siempre las de la celda 116 (como en el ejemplo de Lomi), así los pies no saltan.",
  "id": "ESP-04-2M",
  "base_id": "ESP-04",
@@ -18,72 +18,72 @@
    "f": 0,
    "cuerpo": {
     "partes": true,
-    "arriba": 116,
+    "arriba": 107,
     "piernas": 116,
     "agarre": [
      48,
-     45
+     41
     ],
     "manos": [
-     43,
-     41,
+     42,
+     37,
      53,
-     48
+     44
     ],
     "brazos": {
      "poli": [
       [
-       25,
-       43
-      ],
-      [
-       31,
-       43
-      ],
-      [
-       33,
-       44
-      ],
-      [
-       41,
-       44
-      ],
-      [
-       42,
-       40
-      ],
-      [
-       47,
+       24,
        39
       ],
       [
-       54,
-       43
+       29,
+       39
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
       ],
       [
        54,
-       50
+       37
       ],
       [
-       44,
-       51
+       54,
+       46
       ],
       [
-       25,
-       50
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       24,
+       46
       ]
      ],
      "pivote": [
-      29,
-      46
+      28,
+      42
      ],
-     "grados": 6
+     "grados": -40
     }
    },
    "arma": {
-    "angulo": 44
+    "angulo": 10
    },
-   "nota": "guardia (tronco 116 + piernas 116)"
+   "nota": "guardia baja (Lomi 14/12: brazos 45° abajo)"
   },
   {
    "f": 1,
@@ -106,7 +106,7 @@
     "angulo": 82
    },
    "barrido_desde": {
-    "angulo": 44
+    "angulo": 10
    },
    "nota": "alza la espada (tronco 85 + piernas 116)"
   },
@@ -574,71 +574,72 @@
    "f": 13,
    "cuerpo": {
     "partes": true,
-    "arriba": 116,
+    "arriba": 107,
     "piernas": 116,
     "agarre": [
      48,
-     45
+     41
     ],
     "manos": [
-     43,
-     41,
+     42,
+     37,
      53,
-     48
+     44
     ],
     "brazos": {
      "poli": [
       [
-       25,
-       43
-      ],
-      [
-       31,
-       43
-      ],
-      [
-       33,
-       44
-      ],
-      [
-       41,
-       44
-      ],
-      [
-       42,
-       40
-      ],
-      [
-       47,
+       24,
        39
       ],
       [
-       54,
-       43
+       29,
+       39
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
       ],
       [
        54,
-       50
+       37
       ],
       [
-       44,
-       51
+       54,
+       46
       ],
       [
-       25,
-       50
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       24,
+       46
       ]
      ],
      "pivote": [
-      29,
-      46
+      28,
+      42
      ],
-     "grados": 6
+     "grados": -40
     }
    },
    "arma": {
-    "angulo": 44
-   }
+    "angulo": 10
+   },
+   "nota": "guardia baja (Lomi 14/12: brazos 45° abajo)"
   }
  ],
  "impacto": [

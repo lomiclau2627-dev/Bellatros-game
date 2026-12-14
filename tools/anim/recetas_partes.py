@@ -61,19 +61,20 @@ def t85(g=0, inc=0, aj=(0, 0)):
     return d
 
 
-GUARDIA = t116(6)
+GUARDIA = dict(t107(-40), agarre=[48, 41])  # Lomi 14/12: brazos rectos 45° hacia abajo (brazos de 107 girados -40°)
+AG = 10  # la hoja apunta al frente: más abajo se sale del lienzo
 NOTA = ('Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); '
         'los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.')
 
 CLAVES = {
     'ESP-01-2M': [
-        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}, 'nota': 'guardia: tronco 116, brazos +6°'},
-        {'f': 4, 'cuerpo': t116(2, 0, (0, 1)), 'arma': {'angulo': 40}, 'nota': 'respira: el tronco baja 1 px'},
-        {'f': 8, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}, 'nota': 'vuelve'},
+        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'guardia baja: tronco 107, brazos -40°'},
+        {'f': 4, 'cuerpo': dict(t107(-38, 0, (0, 1)), agarre=[48, 41]), 'arma': {'angulo': AG + 2}, 'nota': 'respira: el tronco baja 1 px'},
+        {'f': 8, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'vuelve'},
     ],
     'ESP-03-2M': [
-        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}, 'nota': 'guardia'},
-        {'f': 1, 'cuerpo': t85(), 'arma': {'angulo': 110}, 'barrido_desde': {'angulo': 44}, 'nota': 'sube la espada (tronco 85)'},
+        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'guardia'},
+        {'f': 1, 'cuerpo': t85(), 'arma': {'angulo': 110}, 'barrido_desde': {'angulo': AG}, 'nota': 'sube la espada (tronco 85)'},
         {'f': 2, 'cuerpo': t85(15, -2), 'arma': {'angulo': 160}, 'capa': 'detras', 'barrido_desde': {'angulo': 110},
          'nota': 'armado: espada atrás por encima del hombro (85, brazos +15°, tronco atrás)'},
         {'f': 4, 'cuerpo': t85(15, -2), 'arma': {'angulo': 166}, 'capa': 'detras', 'nota': 'carga'},
@@ -85,10 +86,10 @@ CLAVES = {
          'nota': 'seguimiento: la hoja se va atrás (113)'},
         {'f': 11, 'cuerpo': t113(0, 1), 'arma': {'plano': -70}, 'capa': 'detras'},
         {'f': 12, 'cuerpo': t113(), 'arma': {'angulo': 10}, 'nota': 'recupera'},
-        {'f': 14, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}, 'nota': 'guardia'},
+        {'f': 14, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'guardia'},
     ],
     'ESP-05-2M': [
-        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}, 'nota': 'guardia'},
+        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'guardia'},
         {'f': 2, 'cuerpo': t116(-12, -2), 'arma': {'angulo': 0}, 'capa': 'detras',
          'nota': 'recoge la espada hacia la cadera, tronco atrás (116, brazos -12°)'},
         {'f': 4, 'cuerpo': t116(-14, -3), 'arma': {'angulo': 0}, 'capa': 'detras', 'nota': 'carga'},
@@ -98,15 +99,15 @@ CLAVES = {
         {'f': 7, 'cuerpo': t107(-4, 4), 'arma': {'angulo': 0}, 'estela_recta': 10},
         {'f': 9, 'cuerpo': t107(-4, 3), 'arma': {'angulo': 0}},
         {'f': 10, 'cuerpo': t113(), 'arma': {'angulo': 15}, 'nota': 'recupera'},
-        {'f': 12, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}},
+        {'f': 12, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}},
     ],
     'ESP-06-2M': [
-        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}},
-        {'f': 2, 'cuerpo': t85(), 'arma': {'angulo': 95}, 'barrido_desde': {'angulo': 44},
+        {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}},
+        {'f': 2, 'cuerpo': t85(), 'arma': {'angulo': 95}, 'barrido_desde': {'angulo': AG},
          'nota': 'hoja vertical delante de la cara: para el golpe (tronco 85)'},
         {'f': 7, 'cuerpo': t85(), 'arma': {'angulo': 95}, 'nota': 'mantiene'},
-        {'f': 8, 'cuerpo': t116(10), 'arma': {'angulo': 70}},
-        {'f': 10, 'cuerpo': GUARDIA, 'arma': {'angulo': 44}},
+        {'f': 8, 'cuerpo': t116(0), 'arma': {'angulo': 50}},
+        {'f': 10, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}},
     ],
 }
 

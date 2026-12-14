@@ -474,3 +474,44 @@
 {"t": "2026-12-13T22:31:14Z", "evento": "producir", "id": "MAG-06", "arma": "foco_arcano", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
 {"t": "2026-12-13T22:31:14Z", "evento": "validar", "id": "MAG-06", "arma": "foco_arcano", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-13T22:31:25Z", "evento": "exportar", "animaciones": ["ARC-01/arco (validada)", "ARC-03/arco (validada)", "ARC-04/arco (validada)", "DAG-01/daga (validada)", "DAG-03/daga (validada)", "DAG-04/daga (validada)", "DAG-05/daga (validada)", "DAG-06/daga (validada)", "ESC-01/espada_escudo (validada)", "ESC-03/espada_escudo (validada)", "ESC-05/espada_escudo (validada)", "ESC-06/espada_escudo (validada)", "ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "HAC-01/hacha_guerra (validada)", "HAC-03/hacha_guerra (validada)", "HAC-04/hacha_guerra (validada)", "HAC-06/hacha_guerra (validada)", "LAN-01/lanza (validada)", "LAN-03/lanza (validada)", "LAN-04/lanza (validada)", "LAN-06/lanza (validada)", "MAG-01/foco_arcano (validada)", "MAG-03/foco_arcano (validada)", "MAG-04/foco_arcano (validada)", "MAG-05/foco_arcano (validada)", "MAG-06/foco_arcano (validada)", "ESP-03/espada_corta (aprobada)"]}
+{"t": "2026-12-14T14:47:17Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:17Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-14T14:47:18Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:19Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-14T14:47:21Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:22Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-14T14:47:25Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:26Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-14T14:47:27Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:28Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-14T14:47:46Z", "evento": "producir", "id": "ESP-01-2M", "arma": "mandoble", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:46Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:47:48Z", "evento": "producir", "id": "ESP-03-2M", "arma": "mandoble", "fotogramas": 15, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:48Z", "evento": "validar", "id": "ESP-03-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:47:50Z", "evento": "producir", "id": "ESP-04-2M", "arma": "mandoble", "fotogramas": 14, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:50Z", "evento": "validar", "id": "ESP-04-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:47:54Z", "evento": "producir", "id": "ESP-05-2M", "arma": "mandoble", "fotogramas": 13, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:54Z", "evento": "validar", "id": "ESP-05-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:47:55Z", "evento": "producir", "id": "ESP-06-2M", "arma": "mandoble", "fotogramas": 11, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:47:56Z", "evento": "validar", "id": "ESP-06-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:29Z", "evento": "producir", "id": "DAG-01", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:30Z", "evento": "validar", "id": "DAG-01", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:31Z", "evento": "producir", "id": "DAG-03", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:31Z", "evento": "validar", "id": "DAG-03", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:32Z", "evento": "producir", "id": "DAG-04", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:33Z", "evento": "validar", "id": "DAG-04", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:33Z", "evento": "producir", "id": "DAG-05", "arma": "daga", "fotogramas": 10, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:34Z", "evento": "validar", "id": "DAG-05", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:35Z", "evento": "producir", "id": "DAG-06", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:35Z", "evento": "validar", "id": "DAG-06", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:57Z", "evento": "producir", "id": "LAN-01", "arma": "lanza", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:48:58Z", "evento": "validar", "id": "LAN-01", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:48:59Z", "evento": "producir", "id": "LAN-03", "arma": "lanza", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:49:00Z", "evento": "validar", "id": "LAN-03", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:49:01Z", "evento": "producir", "id": "LAN-04", "arma": "lanza", "fotogramas": 10, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T14:49:01Z", "evento": "validar", "id": "LAN-04", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:49:02Z", "evento": "producir", "id": "LAN-06", "arma": "lanza", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:49:02Z", "evento": "validar", "id": "LAN-06", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:49:17Z", "evento": "producir", "id": "ARC-04", "arma": "arco", "fotogramas": 8, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T14:49:17Z", "evento": "validar", "id": "ARC-04", "arma": "arco", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T14:49:20Z", "evento": "exportar", "animaciones": ["ARC-01/arco (validada)", "ARC-03/arco (validada)", "ARC-04/arco (validada)", "DAG-01/daga (validada)", "DAG-03/daga (validada)", "DAG-04/daga (validada)", "DAG-05/daga (validada)", "DAG-06/daga (validada)", "ESC-01/espada_escudo (validada)", "ESC-03/espada_escudo (validada)", "ESC-05/espada_escudo (validada)", "ESC-06/espada_escudo (validada)", "ESP-01-2M/mandoble (validada)", "ESP-03-2M/mandoble (validada)", "ESP-03/espada_corta (validada)", "ESP-04-2M/mandoble (validada)", "ESP-05-2M/mandoble (validada)", "ESP-06-2M/mandoble (validada)", "HAC-01/hacha_guerra (validada)", "HAC-03/hacha_guerra (validada)", "HAC-04/hacha_guerra (validada)", "HAC-06/hacha_guerra (validada)", "LAN-01/lanza (validada)", "LAN-03/lanza (validada)", "LAN-04/lanza (validada)", "LAN-06/lanza (validada)", "MAG-01/foco_arcano (validada)", "MAG-03/foco_arcano (validada)", "MAG-04/foco_arcano (validada)", "MAG-05/foco_arcano (validada)", "MAG-06/foco_arcano (validada)", "ESP-03/espada_corta (aprobada)"]}

@@ -236,13 +236,13 @@
     70
    ],
    "arma": {
-    "angulo": 120
+    "angulo": -110
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60
+    "angulo": -70
    },
    "manos": [
     [
@@ -255,10 +255,10 @@
     ]
    ],
    "hitbox": [
-    -16,
-    -36,
-    27,
-    17
+    -17,
+    -26,
+    28,
+    19
    ],
    "interpolado": null,
    "mantiene": null
@@ -286,13 +286,13 @@
     70
    ],
    "arma": {
-    "angulo": 120.0
+    "angulo": -110.0
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60.0
+    "angulo": -70.0
    },
    "manos": [
     [
@@ -305,10 +305,10 @@
     ]
    ],
    "hitbox": [
-    -16,
-    -36,
-    27,
-    17
+    -17,
+    -26,
+    28,
+    19
    ],
    "interpolado": [
     2,
@@ -340,13 +340,13 @@
     70
    ],
    "arma": {
-    "angulo": 120.0
+    "angulo": -110.0
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60.0
+    "angulo": -70.0
    },
    "manos": [
     [
@@ -359,10 +359,10 @@
     ]
    ],
    "hitbox": [
-    -16,
-    -36,
-    27,
-    17
+    -17,
+    -26,
+    28,
+    19
    ],
    "interpolado": [
     2,
@@ -394,13 +394,13 @@
     70
    ],
    "arma": {
-    "angulo": 120.0
+    "angulo": -110.0
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60.0
+    "angulo": -70.0
    },
    "manos": [
     [
@@ -413,10 +413,10 @@
     ]
    ],
    "hitbox": [
-    -16,
-    -36,
-    27,
-    17
+    -17,
+    -26,
+    28,
+    19
    ],
    "interpolado": [
     2,
@@ -448,13 +448,13 @@
     70
    ],
    "arma": {
-    "angulo": 120
+    "angulo": -110
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60
+    "angulo": -70
    },
    "manos": [
     [
@@ -467,10 +467,10 @@
     ]
    ],
    "hitbox": [
-    -16,
-    -36,
-    27,
-    17
+    -17,
+    -26,
+    28,
+    19
    ],
    "interpolado": null,
    "mantiene": null
@@ -498,13 +498,13 @@
     70
    ],
    "arma": {
-    "angulo": 120
+    "angulo": -110
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": 60
+    "angulo": -70
    },
    "manos": [
     [
@@ -576,5 +576,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-13T22:13:18Z"
+ "generado": "2026-12-14T14:48:35Z"
 }

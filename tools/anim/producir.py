@@ -236,6 +236,9 @@ def producir(rid, arma_id=None, salida_extra=None):
             puno = ((xx - mx) ** 2 + (yy - my) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         else:
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
+        if 'pose_def' in p and p['pose_def'].get('punos'):
+            for qx, qy in p['pose_def']['punos']:
+                puno |= ((xx - qx - DESP[0]) ** 2 + (yy - qy - DESP[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
         if p.get('cabeza_delante'):
             # armas largas que cruzan el cuerpo (lanza): van delante del torso pero la cabeza las tapa

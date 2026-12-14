@@ -48,44 +48,83 @@
    "f": 2,
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 87,
     "piernas": 98,
     "agarre": [
-     50,
-     40
+     51,
+     44
     ],
     "agarre2": [
-     45,
-     41
-    ],
-    "inclinar": 1
+     19,
+     51
+    ]
    },
    "arma": {
     "angulo": 0
    },
    "tensa": true,
-   "nota": "tensa corto a la altura del pecho (tronco 107)"
+   "nota": "Lomi 14/12: el disparo rápido es la primera parte del tensado (tronco 87, como ARC-03)"
+  },
+  {
+   "f": 3,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     51,
+     44
+    ],
+    "agarre2": [
+     19,
+     51
+    ]
+   },
+   "arma": {
+    "angulo": 0
+   },
+   "tensa": true
   },
   {
    "f": 4,
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 87,
     "piernas": 98,
     "agarre": [
-     50,
-     40
+     51,
+     44
     ],
     "agarre2": [
-     45,
-     41
+     19,
+     51
     ],
-    "inclinar": 2
+    "inclinar": 1
    },
    "arma": {
     "angulo": 2
    },
-   "nota": "suelta"
+   "nota": "suelta sin llegar a tensar del todo"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     51,
+     44
+    ],
+    "agarre2": [
+     19,
+     51
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "angulo": 4
+   }
   },
   {
    "f": 7,

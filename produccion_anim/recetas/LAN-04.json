@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "lanza",
  "fps": 24,
- "_version": 1,
+ "_version": 2,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; el asta pasa por sus dos puños.",
  "id": "LAN-04",
  "base_id": "LAN-04",
@@ -39,12 +39,21 @@
     "agarre": [
      35,
      44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
     ]
    },
    "arma": {
     "angulo": 12.1
    },
-   "cabeza_delante": true,
    "nota": "guardia"
   },
   {
@@ -57,12 +66,21 @@
      35,
      42
     ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
+    ],
     "inclinar": -2
    },
    "arma": {
     "angulo": 22.1
    },
-   "cabeza_delante": true,
    "nota": "alza la lanza (tronco 89)"
   },
   {
@@ -75,12 +93,21 @@
      35,
      42
     ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
+    ],
     "inclinar": -2
    },
    "arma": {
     "angulo": 22.1
-   },
-   "cabeza_delante": true
+   }
   },
   {
    "f": 5,
@@ -92,12 +119,21 @@
      35,
      48
     ],
+    "punos": [
+     [
+      51,
+      44
+     ],
+     [
+      19,
+      51
+     ]
+    ],
     "inclinar": 3
    },
    "arma": {
     "angulo": 4.3
    },
-   "cabeza_delante": true,
    "barrido_desde": {
     "angulo": 22
    },
@@ -113,12 +149,21 @@
      35,
      48
     ],
+    "punos": [
+     [
+      51,
+      44
+     ],
+     [
+      19,
+      51
+     ]
+    ],
     "inclinar": 3
    },
    "arma": {
     "angulo": 4.3
-   },
-   "cabeza_delante": true
+   }
   },
   {
    "f": 9,
@@ -129,12 +174,21 @@
     "agarre": [
      35,
      44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
     ]
    },
    "arma": {
     "angulo": 12.1
-   },
-   "cabeza_delante": true
+   }
   }
  ]
 }

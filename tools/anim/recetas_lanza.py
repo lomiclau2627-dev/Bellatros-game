@@ -15,7 +15,8 @@ PUNOS = {98: ((49, 41), (21, 47)), 60: ((51, 42), (20, 37)), 87: ((51, 44), (19,
 def t(celda, inc=0, aj=(0, 0), giro=0):
     """Pose y orientación del asta que pasa por los dos puños (+ giro opcional en grados)."""
     (fx, fy), (bx, by) = PUNOS[celda]
-    s = {'partes': True, 'arriba': celda, 'piernas': PIERNAS, 'agarre': [round((fx + bx) / 2), round((fy + by) / 2)]}
+    s = {'partes': True, 'arriba': celda, 'piernas': PIERNAS, 'agarre': [round((fx + bx) / 2), round((fy + by) / 2)],
+         'punos': [[fx, fy], [bx, by]]}
     if inc:
         s['inclinar'] = inc
     if aj != (0, 0):
@@ -27,14 +28,14 @@ def t(celda, inc=0, aj=(0, 0), giro=0):
 def k(f, celda, nota=None, **kw):
     extra = {x: kw.pop(x) for x in list(kw) if x in ('barrido_desde', 'estela_recta', 'capa')}
     s, o = t(celda, **kw)
-    d = {'f': f, 'cuerpo': s, 'arma': o, 'cabeza_delante': True}  # el asta cruza el torso por delante; la cabeza la tapa
+    d = {'f': f, 'cuerpo': s, 'arma': o}  # Lomi 14/12: el asta va delante de todo el cuerpo salvo de las dos manos
     d.update(extra)
     if nota:
         d['nota'] = nota
     return d
 
 
-BASE = {'familia': 'lanza', 'empunadura': 'dos_manos', 'arma_piloto': 'lanza', 'fps': 24, '_version': 1,
+BASE = {'familia': 'lanza', 'empunadura': 'dos_manos', 'arma_piloto': 'lanza', 'fps': 24, '_version': 2,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98; el asta pasa por sus dos puños.'}
 RECETAS = {
     'LAN-01': dict(anim='lan_guardia', nombre='Guardia con lanza', accion='guardia', bucle=True, fps=8, impacto=[],

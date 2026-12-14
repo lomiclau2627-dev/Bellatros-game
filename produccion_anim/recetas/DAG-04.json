@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 1,
+ "_version": 2,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-04",
  "base_id": "DAG-04",
@@ -71,23 +71,23 @@
     "angulo": 0
    },
    "arma2": {
-    "angulo": -110
+    "angulo": 0
    },
-   "nota": "gira la daga al frente y carga atrás"
+   "nota": "gira las dos dagas al frente y carga atrás"
   },
   {
    "f": 4,
    "cuerpo": {
     "partes": true,
-    "arriba": 60,
+    "arriba": 107,
     "piernas": 98,
     "agarre": [
-     51,
-     42
+     50,
+     40
     ],
     "agarre2": [
-     20,
-     37
+     45,
+     41
     ],
     "inclinar": 2
    },
@@ -95,24 +95,25 @@
     "angulo": 0
    },
    "arma2": {
-    "angulo": -120
+    "angulo": 0
    },
+   "capa2": "delante",
    "estela_recta": 10,
-   "nota": "puñalada: brazo estirado (tronco 60)"
+   "nota": "puñalada doble: los dos brazos estirados (tronco 107)"
   },
   {
    "f": 6,
    "cuerpo": {
     "partes": true,
-    "arriba": 60,
+    "arriba": 107,
     "piernas": 98,
     "agarre": [
-     51,
-     42
+     50,
+     40
     ],
     "agarre2": [
-     20,
-     37
+     45,
+     41
     ],
     "inclinar": 2
    },
@@ -120,8 +121,9 @@
     "angulo": 0
    },
    "arma2": {
-    "angulo": -120
-   }
+    "angulo": 0
+   },
+   "capa2": "delante"
   },
   {
    "f": 8,

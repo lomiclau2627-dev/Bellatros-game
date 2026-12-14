@@ -22,15 +22,15 @@
  "columnas": 8,
  "filas": 2,
  "cuerpo_celdas": [
-  1112,
-  1112,
-  1118,
-  1118,
-  1118,
-  1118,
-  1118,
-  1118,
-  1112
+  1142,
+  1142,
+  1146,
+  1146,
+  1146,
+  1146,
+  1146,
+  1146,
+  1142
  ],
  "impacto": [
   2,
@@ -40,7 +40,7 @@
   6
  ],
  "poses_nuevas": {
-  "1112": {
+  "1142": {
    "tipo": "partes",
    "base": 98,
    "arriba": 98,
@@ -65,9 +65,19 @@
     ]
    ],
    "caja_manos": null,
-   "agarre2": null
+   "agarre2": null,
+   "punos": [
+    [
+     49,
+     41
+    ],
+    [
+     21,
+     47
+    ]
+   ]
   },
-  "1118": {
+  "1146": {
    "tipo": "partes",
    "base": 89,
    "arriba": 89,
@@ -92,7 +102,17 @@
     ]
    ],
    "caja_manos": null,
-   "agarre2": null
+   "agarre2": null,
+   "punos": [
+    [
+     49,
+     34
+    ],
+    [
+     17,
+     47
+    ]
+   ]
   }
  },
  "cancelable_desde": 7,
@@ -114,7 +134,7 @@
   {
    "i": 0,
    "tipo": "clave",
-   "cuerpo": 1112,
+   "cuerpo": 1142,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -122,6 +142,16 @@
     "agarre": [
      35,
      44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
     ]
    },
    "agarre": [
@@ -148,7 +178,7 @@
   {
    "i": 1,
    "tipo": "intermedio",
-   "cuerpo": 1112,
+   "cuerpo": 1142,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -156,6 +186,16 @@
     "agarre": [
      35,
      44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
     ]
    },
    "agarre": [
@@ -182,7 +222,7 @@
   {
    "i": 2,
    "tipo": "clave",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -190,6 +230,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -211,9 +261,9 @@
     ]
    ],
    "hitbox": [
-    -21,
+    -19,
     -38,
-    43,
+    41,
     20
    ],
    "interpolado": null,
@@ -222,7 +272,7 @@
   {
    "i": 3,
    "tipo": "intermedio",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -230,6 +280,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -251,9 +311,9 @@
     ]
    ],
    "hitbox": [
-    -21,
+    -19,
     -38,
-    43,
+    41,
     20
    ],
    "interpolado": [
@@ -266,7 +326,7 @@
   {
    "i": 4,
    "tipo": "intermedio",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -274,6 +334,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -295,9 +365,9 @@
     ]
    ],
    "hitbox": [
-    -21,
+    -19,
     -38,
-    43,
+    41,
     20
    ],
    "interpolado": [
@@ -310,7 +380,7 @@
   {
    "i": 5,
    "tipo": "intermedio",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -318,6 +388,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -339,9 +419,9 @@
     ]
    ],
    "hitbox": [
-    -21,
+    -19,
     -38,
-    43,
+    41,
     20
    ],
    "interpolado": [
@@ -354,7 +434,7 @@
   {
    "i": 6,
    "tipo": "clave",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -362,6 +442,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -383,9 +473,9 @@
     ]
    ],
    "hitbox": [
-    -21,
+    -19,
     -38,
-    43,
+    41,
     20
    ],
    "interpolado": null,
@@ -394,7 +484,7 @@
   {
    "i": 7,
    "tipo": "intermedio",
-   "cuerpo": 1118,
+   "cuerpo": 1146,
    "pose": {
     "partes": true,
     "arriba": 89,
@@ -402,6 +492,16 @@
     "agarre": [
      35,
      42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
     ],
     "inclinar": -2
    },
@@ -429,7 +529,7 @@
   {
    "i": 8,
    "tipo": "clave",
-   "cuerpo": 1112,
+   "cuerpo": 1142,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -437,6 +537,16 @@
     "agarre": [
      35,
      44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
     ]
    },
    "agarre": [
@@ -472,5 +582,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-13T22:16:59Z"
+ "generado": "2026-12-14T14:49:02Z"
 }

@@ -3,7 +3,7 @@
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
  "fps": 24,
- "_version": 4,
+ "_version": 6,
  "_poses": "Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.",
  "id": "ESP-03-2M",
  "base_id": "ESP-03",
@@ -18,70 +18,70 @@
    "f": 0,
    "cuerpo": {
     "partes": true,
-    "arriba": 116,
+    "arriba": 107,
     "piernas": 116,
     "agarre": [
      48,
-     45
+     41
     ],
     "manos": [
-     43,
-     41,
+     42,
+     37,
      53,
-     48
+     44
     ],
     "brazos": {
      "poli": [
       [
-       25,
-       43
-      ],
-      [
-       31,
-       43
-      ],
-      [
-       33,
-       44
-      ],
-      [
-       41,
-       44
-      ],
-      [
-       42,
-       40
-      ],
-      [
-       47,
+       24,
        39
       ],
       [
-       54,
-       43
+       29,
+       39
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
       ],
       [
        54,
-       50
+       37
       ],
       [
-       44,
-       51
+       54,
+       46
       ],
       [
-       25,
-       50
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       24,
+       46
       ]
      ],
      "pivote": [
-      29,
-      46
+      28,
+      42
      ],
-     "grados": 6
+     "grados": -40
     }
    },
    "arma": {
-    "angulo": 44
+    "angulo": 10
    },
    "nota": "guardia"
   },
@@ -106,7 +106,7 @@
     "angulo": 110
    },
    "barrido_desde": {
-    "angulo": 44
+    "angulo": 10
    },
    "nota": "sube la espada (tronco 85)"
   },
@@ -470,70 +470,70 @@
    "f": 14,
    "cuerpo": {
     "partes": true,
-    "arriba": 116,
+    "arriba": 107,
     "piernas": 116,
     "agarre": [
      48,
-     45
+     41
     ],
     "manos": [
-     43,
-     41,
+     42,
+     37,
      53,
-     48
+     44
     ],
     "brazos": {
      "poli": [
       [
-       25,
-       43
-      ],
-      [
-       31,
-       43
-      ],
-      [
-       33,
-       44
-      ],
-      [
-       41,
-       44
-      ],
-      [
-       42,
-       40
-      ],
-      [
-       47,
+       24,
        39
       ],
       [
-       54,
-       43
+       29,
+       39
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
       ],
       [
        54,
-       50
+       37
       ],
       [
-       44,
-       51
+       54,
+       46
       ],
       [
-       25,
-       50
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       24,
+       46
       ]
      ],
      "pivote": [
-      29,
-      46
+      28,
+      42
      ],
-     "grados": 6
+     "grados": -40
     }
    },
    "arma": {
-    "angulo": 44
+    "angulo": 10
    },
    "nota": "guardia"
   }

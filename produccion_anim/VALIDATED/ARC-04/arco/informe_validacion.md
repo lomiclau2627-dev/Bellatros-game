@@ -1,6 +1,6 @@
 # Informe de validación — ARC-04 (arco)
 
-Fecha: 2026-12-13T22:20:13Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T14:49:17Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -27,7 +27,7 @@ Fecha: 2026-12-13T22:20:13Z · Estado: **validada** · Intentos: 1
 | las dos manos caben en el mango (>= 6 px) | ✅ | mango de 6 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.618, media 0.873 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.523, media 0.839 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma asimétrica: necesita hoja propia para la izquierda |

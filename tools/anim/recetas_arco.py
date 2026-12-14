@@ -45,9 +45,11 @@ RECETAS = {
                    cancelable_desde=6, efectos=[{'f': 4, 'tipo': 'flecha'}], desplazamiento_real_px={}, dano_mult=0.7,
                    empuje=20, claves=[
         {'f': 0, 'cuerpo': t(98), 'arma': {'angulo': 10}},
-        {'f': 2, 'cuerpo': t(107, inc=1), 'arma': {'angulo': 0}, 'tensa': True,
-         'nota': 'tensa corto a la altura del pecho (tronco 107)'},
-        {'f': 4, 'cuerpo': t(107, inc=2), 'arma': {'angulo': 2}, 'nota': 'suelta'},
+        {'f': 2, 'cuerpo': t(87), 'arma': {'angulo': 0}, 'tensa': True,
+         'nota': 'Lomi 14/12: el disparo rápido es la primera parte del tensado (tronco 87, como ARC-03)'},
+        {'f': 3, 'cuerpo': t(87), 'arma': {'angulo': 0}, 'tensa': True},
+        {'f': 4, 'cuerpo': t(87, inc=1), 'arma': {'angulo': 2}, 'nota': 'suelta sin llegar a tensar del todo'},
+        {'f': 5, 'cuerpo': t(87, inc=1), 'arma': {'angulo': 4}},
         {'f': 7, 'cuerpo': t(98), 'arma': {'angulo': 10}}]),
 }
 

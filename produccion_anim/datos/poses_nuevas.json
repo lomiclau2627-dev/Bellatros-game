@@ -135,5 +135,16 @@
  "{\"agarre\": [48, 45], \"arriba\": 116, \"inclinar\": -2, \"partes\": true, \"piernas\": 98}": 133,
  "{\"agarre\": [50, 40], \"arriba\": 107, \"inclinar\": 3, \"partes\": true, \"piernas\": 98}": 134,
  "{\"agarre\": [47, 34], \"arriba\": 108, \"inclinar\": -1, \"partes\": true, \"piernas\": 98}": 135,
- "{\"agarre\": [46, 41], \"arriba\": 85, \"inclinar\": -1, \"partes\": true, \"piernas\": 98}": 136
+ "{\"agarre\": [46, 41], \"arriba\": 85, \"inclinar\": -1, \"partes\": true, \"piernas\": 98}": 136,
+ "{\"agarre\": [48, 40], \"arriba\": 107, \"brazos\": {\"grados\": -40, \"pivote\": [28, 42], \"poli\": [[24, 39], [29, 39], [32, 40], [37, 40], [40, 37], [54, 37], [54, 46], [40, 46], [30, 46], [24, 46]]}, \"manos\": [42, 37, 53, 44], \"partes\": true, \"piernas\": 116}": 137,
+ "{\"agarre\": [48, 40], \"ajuste\": [0, 1], \"arriba\": 107, \"brazos\": {\"grados\": -38, \"pivote\": [28, 42], \"poli\": [[24, 39], [29, 39], [32, 40], [37, 40], [40, 37], [54, 37], [54, 46], [40, 46], [30, 46], [24, 46]]}, \"manos\": [42, 37, 53, 44], \"partes\": true, \"piernas\": 116}": 138,
+ "{\"agarre\": [48, 41], \"arriba\": 107, \"brazos\": {\"grados\": -40, \"pivote\": [28, 42], \"poli\": [[24, 39], [29, 39], [32, 40], [37, 40], [40, 37], [54, 37], [54, 46], [40, 46], [30, 46], [24, 46]]}, \"manos\": [42, 37, 53, 44], \"partes\": true, \"piernas\": 116}": 139,
+ "{\"agarre\": [48, 41], \"ajuste\": [0, 1], \"arriba\": 107, \"brazos\": {\"grados\": -38, \"pivote\": [28, 42], \"poli\": [[24, 39], [29, 39], [32, 40], [37, 40], [40, 37], [54, 37], [54, 46], [40, 46], [30, 46], [24, 46]]}, \"manos\": [42, 37, 53, 44], \"partes\": true, \"piernas\": 116}": 140,
+ "{\"agarre\": [51, 44], \"agarre2\": [19, 51], \"arriba\": 87, \"inclinar\": 1, \"partes\": true, \"piernas\": 98}": 141,
+ "{\"agarre\": [35, 44], \"arriba\": 98, \"partes\": true, \"piernas\": 98, \"punos\": [[49, 41], [21, 47]]}": 142,
+ "{\"agarre\": [35, 44], \"ajuste\": [0, 1], \"arriba\": 98, \"partes\": true, \"piernas\": 98, \"punos\": [[49, 41], [21, 47]]}": 143,
+ "{\"agarre\": [35, 44], \"arriba\": 98, \"inclinar\": -3, \"partes\": true, \"piernas\": 98, \"punos\": [[49, 41], [21, 47]]}": 144,
+ "{\"agarre\": [36, 40], \"arriba\": 60, \"inclinar\": 3, \"partes\": true, \"piernas\": 98, \"punos\": [[51, 42], [20, 37]]}": 145,
+ "{\"agarre\": [35, 42], \"arriba\": 89, \"inclinar\": -2, \"partes\": true, \"piernas\": 98, \"punos\": [[51, 35], [19, 48]]}": 146,
+ "{\"agarre\": [35, 48], \"arriba\": 87, \"inclinar\": 3, \"partes\": true, \"piernas\": 98, \"punos\": [[51, 44], [19, 51]]}": 147
 }

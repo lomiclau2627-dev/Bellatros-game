@@ -170,6 +170,18 @@ def pose_partes(hoja, spec):
     aj = tuple(spec.get('ajuste', (0, 0)))
     (dx, dy), ya, yb = desfase(A, B, ca, cb, aj)
     c = empalmar(sup, B, ca, cb, aj)
+    if spec.get('brazos'):
+        # los brazos girados hacia abajo pueden pasar de la cintura: van encima de las piernas
+        _, capa = separar(A, br['poli'])
+        capa = rotar(capa, br['pivote'], br['grados'])
+        h, w = capa.shape[:2]
+        mov = np.zeros_like(capa)
+        ys, xs = np.where(capa[..., 3] > 0)
+        ty, tx = ys + dy, xs + dx
+        ok = (ty >= 0) & (ty < h) & (tx >= 0) & (tx < w)
+        mov[ty[ok], tx[ok]] = capa[ys[ok], xs[ok]]
+        m = mov[..., 3] > 0
+        c[m] = mov[m]
     inc = spec.get('inclinar', 0)
     desde = 28
     if inc:
@@ -187,6 +199,9 @@ def pose_partes(hoja, spec):
             'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
             'brazos': spec.get('brazos'), 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
             'caja_manos': caja, 'agarre2': ag2}
+    if spec.get('punos'):
+        # puños que tapan el arma (lanza: el asta pasa por delante del cuerpo salvo por las manos)
+        defi['punos'] = [mv(q) for q in spec['punos']]
     return c, tuple(ag), defi
 
 

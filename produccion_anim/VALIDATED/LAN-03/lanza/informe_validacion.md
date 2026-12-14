@@ -1,6 +1,6 @@
 # Informe de validación — LAN-03 (lanza)
 
-Fecha: 2026-12-13T22:16:58Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T14:49:00Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
