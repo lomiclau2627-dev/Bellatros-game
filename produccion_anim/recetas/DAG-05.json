@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 5,
+ "_version": 6,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-05",
  "base_id": "DAG-05",
@@ -67,11 +67,11 @@
       ],
       "codo": [
        37,
-       51
+       52
       ],
       "mano": [
-       42,
-       52
+       44,
+       54
       ],
       "puno": [
        60,
@@ -127,12 +127,12 @@
        44
       ],
       "codo": [
-       43,
-       49
+       41,
+       51
       ],
       "mano": [
        47,
-       48
+       49
       ],
       "puno": [
        60,
@@ -276,11 +276,11 @@
       ],
       "codo": [
        37,
-       51
+       52
       ],
       "mano": [
-       42,
-       52
+       44,
+       54
       ],
       "puno": [
        60,
@@ -336,12 +336,12 @@
        44
       ],
       "codo": [
-       43,
-       49
+       41,
+       51
       ],
       "mano": [
        47,
-       48
+       49
       ],
       "puno": [
        60,

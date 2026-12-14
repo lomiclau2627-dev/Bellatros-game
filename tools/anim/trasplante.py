@@ -227,6 +227,13 @@ def dibujar_brazo_codo(c, hombro, codo, mano, ancho=(5, 4), puno=None, base_puno
                     half = w / 2
                     if paso == 'contorno':
                         if abs(d) <= half + 1:
+                            if abs(d) > half:
+                                # no dobles la línea: si justo por fuera ya hay contorno del cuerpo, este sobra
+                                sg = 1 if d > 0 else -1
+                                qx, qy = int(round(x + nx * sg)), int(round(y + ny * sg))
+                                if (0 <= qx < c.shape[1] and 0 <= qy < c.shape[0] and c[qy, qx, 3] > 0
+                                        and (c[qy, qx, :3] == CONTORNO[:3]).all()):
+                                    continue
                             out[y, x] = CONTORNO
                     elif abs(d) <= half and -0.6 <= t <= L + 0.6:
                         k = (half - d) / w if True else 0

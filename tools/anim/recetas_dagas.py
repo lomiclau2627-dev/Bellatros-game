@@ -32,24 +32,28 @@ LEJOS_Q = [[15, 42], [25, 40], [25, 52], [15, 52]]  # brazo lejano de la 98 (se 
 PUNO_D = [60, [46, 37, 54, 46], [50, 41], 0]  # tu puño de la 60
 
 
-def guardia(aj=(0, 0)):
-    """Guardia de Lomi (su imagen del 14/12): tronco, cabeza y piernas de su celda 98; los dos brazos se
-    redibujan doblados (perfil y grosor de los suyos, sus puños de la 60): el cercano con el puño delante de la
-    cintura y la daga hacia abajo y al frente; el lejano por detrás del torso, con la mano asomando por debajo
-    de la cercana y la daga hacia abajo y atrás: las dos casi en cruz."""
+def brazos(cerca=((43, 49), (47, 48)), lejos=((37, 51), (42, 52)), aj=(0, 0)):
+    """Tronco, cabeza y piernas de su celda 98; los dos brazos se redibujan doblados (hombro, codo, muñeca) con el
+    perfil y el grosor de los suyos y sus puños de la 60. El lejano va por detrás del torso pero su mano asoma."""
     s = {'partes': True, 'arriba': 98, 'piernas': PIERNAS, 'agarre': [49, 41], 'brazos_nuevos': [
-        {'quitar': LEJOS_Q, 'hombro': [30, 44], 'codo': [37, 51], 'mano': [42, 52], 'puno': PUNO_D,
+        {'quitar': LEJOS_Q, 'hombro': [30, 44], 'codo': list(lejos[0]), 'mano': list(lejos[1]), 'puno': PUNO_D,
          'detras': True, 'mano_delante': True, 'sujeta': 'arma2', 'ancho': [5, 4]},
-        {'quitar': CERCA_Q, 'hombro': [38, 44], 'codo': [43, 49], 'mano': [47, 48], 'puno': PUNO_D,
+        {'quitar': CERCA_Q, 'hombro': [38, 44], 'codo': list(cerca[0]), 'mano': list(cerca[1]), 'puno': PUNO_D,
          'sujeta': 'arma', 'ancho': [5, 4]}]}
     if aj != (0, 0):
         s['ajuste'] = list(aj)
     return s
 
 
+def guardia(aj=(0, 0)):
+    """Guardia de Lomi (su imagen del 14/12, revisada por el auditor): el brazo cercano baja, dobla el codo y el
+    antebrazo sube un poco hasta el puño delante del vientre; la mano lejana asoma entera debajo; dagas en X."""
+    return brazos(((41, 51), (47, 49)), ((37, 52), (44, 54)), aj)
+
+
 G = guardia()
 GD = {'arma': {'angulo': -115}, 'arma2': {'angulo': -65}, 'capa2': 'delante'}
-BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 5,
+BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 6,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
 RECETAS = {
@@ -62,7 +66,9 @@ RECETAS = {
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia'},
-        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150}, 'barrido_desde': {'angulo': -115},
+        {'f': 1, 'cuerpo': brazos(((43, 47), (48, 41)), ((37, 52), (44, 54))), 'arma': {'angulo': 10},
+         'arma2': {'angulo': -65}, 'capa2': 'delante', 'nota': 'anticipación: el brazo cercano empieza a subir'},
+        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150},
          'nota': 'arma el brazo arriba (tronco 89)'},
         {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -15}, 'arma2': {'angulo': -165}, 'capa2': 'delante',
          'barrido_desde': {'angulo': 60}, 'nota': 'Lomi 14/12: al acabar los brazos quedan cruzados y las puntas hacia fuera'},
@@ -91,9 +97,11 @@ RECETAS = {
                    cancelable_desde=7, efectos=[{'f': 2, 'tipo': 'parada'}], desplazamiento_real_px={}, dano_mult=0,
                    empuje=30, claves=[
         {'f': 0, 'cuerpo': G, **GD},
-        {'f': 2, 'cuerpo': t(110, inc=-1), 'arma': {'angulo': -110}, 'arma2': {'angulo': -70}, 'capa2': 'delante',
-         'nota': 'cruza las dagas con las hojas hacia abajo (Lomi 14/12)'},
-        {'f': 6, 'cuerpo': t(110, inc=-1), 'arma': {'angulo': -110}, 'arma2': {'angulo': -70}, 'capa2': 'delante'},
+        {'f': 2, 'cuerpo': brazos(((42, 49), (46, 44)), ((36, 49), (42, 47))), 'arma': {'angulo': -100},
+         'arma2': {'angulo': -80}, 'capa2': 'delante',
+         'nota': 'bloqueo: piernas de la guardia, solo suben y se cruzan los brazos; hojas hacia abajo (Lomi 14/12)'},
+        {'f': 6, 'cuerpo': brazos(((42, 49), (46, 44)), ((36, 49), (42, 47))), 'arma': {'angulo': -100},
+         'arma2': {'angulo': -80}, 'capa2': 'delante'},
         {'f': 8, 'cuerpo': G, **GD}]),
 }
 

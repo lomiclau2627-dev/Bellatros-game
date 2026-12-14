@@ -710,3 +710,15 @@
 {"t": "2026-12-14T21:34:51Z", "evento": "validar", "id": "DAG-05", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-14T21:34:52Z", "evento": "producir", "id": "DAG-06", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
 {"t": "2026-12-14T21:34:53Z", "evento": "validar", "id": "DAG-06", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:40:25Z", "evento": "producir", "id": "DAG-01", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:25Z", "evento": "validar", "id": "DAG-01", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:40:27Z", "evento": "producir", "id": "DAG-03", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:27Z", "evento": "validar", "id": "DAG-03", "arma": "daga", "ok": false, "fallos": ["el arma no salta sin estela que lo justifique"], "arreglos": []}
+{"t": "2026-12-14T21:40:29Z", "evento": "producir", "id": "DAG-04", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:29Z", "evento": "validar", "id": "DAG-04", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:40:30Z", "evento": "producir", "id": "DAG-05", "arma": "daga", "fotogramas": 10, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:31Z", "evento": "validar", "id": "DAG-05", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:40:32Z", "evento": "producir", "id": "DAG-06", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:33Z", "evento": "validar", "id": "DAG-06", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:40:41Z", "evento": "producir", "id": "DAG-03", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:40:42Z", "evento": "validar", "id": "DAG-03", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}

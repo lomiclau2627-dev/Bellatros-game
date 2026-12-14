@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 5,
+ "_version": 6,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-03",
  "base_id": "DAG-03",
@@ -66,11 +66,145 @@
       ],
       "codo": [
        37,
+       52
+      ],
+      "mano": [
+       44,
+       54
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "mano_delante": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       44
+      ],
+      "codo": [
+       41,
        51
       ],
       "mano": [
-       42,
+       47,
+       49
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
+    ]
+   },
+   "arma": {
+    "angulo": -115
+   },
+   "arma2": {
+    "angulo": -65
+   },
+   "capa2": "delante",
+   "nota": "guardia"
+  },
+  {
+   "f": 1,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "codo": [
+       37,
        52
+      ],
+      "mano": [
+       44,
+       54
       ],
       "puno": [
        60,
@@ -127,11 +261,11 @@
       ],
       "codo": [
        43,
-       49
+       47
       ],
       "mano": [
-       47,
-       48
+       48,
+       41
       ],
       "puno": [
        60,
@@ -156,13 +290,13 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": 10
    },
    "arma2": {
     "angulo": -65
    },
    "capa2": "delante",
-   "nota": "guardia"
+   "nota": "anticipación: el brazo cercano empieza a subir"
   },
   {
    "f": 2,
@@ -185,9 +319,6 @@
    },
    "arma2": {
     "angulo": -150
-   },
-   "barrido_desde": {
-    "angulo": -115
    },
    "nota": "arma el brazo arriba (tronco 89)"
   },
@@ -279,11 +410,11 @@
       ],
       "codo": [
        37,
-       51
+       52
       ],
       "mano": [
-       42,
-       52
+       44,
+       54
       ],
       "puno": [
        60,
@@ -339,12 +470,12 @@
        44
       ],
       "codo": [
-       43,
-       49
+       41,
+       51
       ],
       "mano": [
        47,
-       48
+       49
       ],
       "puno": [
        60,

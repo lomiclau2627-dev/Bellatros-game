@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 5,
+ "_version": 6,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-06",
  "base_id": "DAG-06",
@@ -65,11 +65,11 @@
       ],
       "codo": [
        37,
-       51
+       52
       ],
       "mano": [
-       42,
-       52
+       44,
+       54
       ],
       "puno": [
        60,
@@ -125,12 +125,12 @@
        44
       ],
       "codo": [
-       43,
-       49
+       41,
+       51
       ],
       "mano": [
        47,
-       48
+       49
       ],
       "puno": [
        60,
@@ -166,48 +166,266 @@
    "f": 2,
    "cuerpo": {
     "partes": true,
-    "arriba": 110,
+    "arriba": 98,
     "piernas": 98,
     "agarre": [
-     46,
-     49
+     49,
+     41
     ],
-    "agarre2": [
-     25,
-     50
-    ],
-    "inclinar": -1
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "codo": [
+       36,
+       49
+      ],
+      "mano": [
+       42,
+       47
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "mano_delante": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       44
+      ],
+      "codo": [
+       42,
+       49
+      ],
+      "mano": [
+       46,
+       44
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
+    ]
    },
    "arma": {
-    "angulo": -110
+    "angulo": -100
    },
    "arma2": {
-    "angulo": -70
+    "angulo": -80
    },
    "capa2": "delante",
-   "nota": "cruza las dagas con las hojas hacia abajo (Lomi 14/12)"
+   "nota": "bloqueo: piernas de la guardia, solo suben y se cruzan los brazos; hojas hacia abajo (Lomi 14/12)"
   },
   {
    "f": 6,
    "cuerpo": {
     "partes": true,
-    "arriba": 110,
+    "arriba": 98,
     "piernas": 98,
     "agarre": [
-     46,
-     49
+     49,
+     41
     ],
-    "agarre2": [
-     25,
-     50
-    ],
-    "inclinar": -1
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "codo": [
+       36,
+       49
+      ],
+      "mano": [
+       42,
+       47
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "mano_delante": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       44
+      ],
+      "codo": [
+       42,
+       49
+      ],
+      "mano": [
+       46,
+       44
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
+    ]
    },
    "arma": {
-    "angulo": -110
+    "angulo": -100
    },
    "arma2": {
-    "angulo": -70
+    "angulo": -80
    },
    "capa2": "delante"
   },
@@ -247,11 +465,11 @@
       ],
       "codo": [
        37,
-       51
+       52
       ],
       "mano": [
-       42,
-       52
+       44,
+       54
       ],
       "puno": [
        60,
@@ -307,12 +525,12 @@
        44
       ],
       "codo": [
-       43,
-       49
+       41,
+       51
       ],
       "mano": [
        47,
-       48
+       49
       ],
       "puno": [
        60,
