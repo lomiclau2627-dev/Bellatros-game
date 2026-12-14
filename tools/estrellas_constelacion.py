@@ -9,7 +9,7 @@ Salida (assets/meditar/constelacion/):
   estrellas_constelacion.png    hoja: celdas de CELDA px; una fila por animación, una columna por fotograma
   hilos_constelacion.png        tira para unir estrellas (2 filas: apagado, encendido), repetible en horizontal
   estrellas_constelacion.json   id, celdas, animaciones (fila, fotogramas, fps, bucle), ancla
-  vista_previa_x4.png           muestra ampliada sobre fondo oscuro (solo para revisar; no la usa el juego)
+  produccion_meditar/vista_previa_x4.png  muestra ampliada sobre fondo oscuro (solo para revisar; no la usa el juego)
 Uso: python3 tools/estrellas_constelacion.py
 """
 import json
@@ -239,7 +239,7 @@ def vista_previa(hoja, hil, filas):
         d2.text((830, y0 + 220), "arbol (x4)", fill=(200, 210, 230, 255))
         s = hoja.crop((2 * CELDA, 2 * CELDA, 3 * CELDA, 3 * CELDA)).resize((128, 128), Image.NEAREST)
         im2.alpha_composite(s, (846, y0 + 240))
-    im2.convert("RGB").save(os.path.join(OUT, "vista_previa_x4.png"))
+    im2.convert("RGB").save(os.path.join(RAIZ, "produccion_meditar", "vista_previa_x4.png"))
 
 
 if __name__ == "__main__":

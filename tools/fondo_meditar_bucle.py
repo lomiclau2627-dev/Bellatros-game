@@ -6,7 +6,8 @@ de DURACION segundos: cada oscilación da un número entero de vueltas, la niebl
 la estrella fugaz y las luciérnagas tienen horario fijo. El fotograma N es exactamente el 0 => sin salto.
 
 Entrada: assets/ui/meditacion_hd.png, assets/ui/meditacion_aura.png, assets/ui/meditacion_capas.json
-Salida (assets/meditar/fondo_bucle/):
+Salida: el .ogv y el .json en assets/meditar/fondo_bucle/ (lo que usa el juego); GIF, WebM y primer
+fotograma en produccion_meditar/ (con .gdignore, no se exportan). Con --fotogramas, además PNG numerados:
   fondo_meditar_bucle.gif     GIF permanente en bucle (ancho GIF_ANCHO)
   fondo_meditar_bucle.ogv     vídeo Theora a resolución completa (1376x768) para Godot (VideoStreamPlayer, loop)
   fondo_meditar_bucle.webm    el mismo bucle en VP9 (web/otros usos)
@@ -26,6 +27,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROD = os.path.join(RAIZ, "produccion_meditar")  # con .gdignore: revisión, no entra en el juego
 UI = os.path.join(RAIZ, "assets", "ui")
 OUT = os.path.join(RAIZ, "assets", "meditar", "fondo_bucle")
 ID = "UI-MED-FONDO-01"
@@ -335,33 +337,35 @@ def main():
     dif = np.abs(fotograma(N).astype(int) - np.asarray(Image.open(os.path.join(tmp, "f000.png"))).astype(int))
     print("diferencia fotograma N vs 0: max", dif.max(), "media", round(float(dif.mean()), 4))
     patron = os.path.join(tmp, "f%03d.png")
-    gif = os.path.join(OUT, "fondo_meditar_bucle.gif")
+    gif = os.path.join(PROD, "fondo_meditar_bucle.gif")
     alto_gif = int(round(GIF_ANCHO * H / W / 2)) * 2
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-vf",
                     f"scale={GIF_ANCHO}:{alto_gif}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];"
                     "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
                     "-loop", "0", gif], check=True)
-    marcos = os.path.join(UI, "meditacion_bucle")
-    os.makedirs(marcos, exist_ok=True)
-    for f in os.listdir(marcos):
-        if f.endswith(".png"):
-            os.remove(os.path.join(marcos, f))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-vf",
-                    f"scale={W // 2}:{H // 2}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];"
-                    "[b][p]paletteuse=dither=bayer:bayer_scale=4", "-start_number", "0",
-                    os.path.join(marcos, "f%03d.png")], check=True)
-    archivos = {"fotogramas": "res://assets/ui/meditacion_bucle/f000.png ... f%03d.png" % (N - 1)}
-    archivos["gif"] = "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.gif"
+    archivos = {}
+    if "--fotogramas" in sys.argv:  # opcional: el juego usa el .ogv; los PNG pesan ~20 MB en el pck
+        marcos = os.path.join(UI, "meditacion_bucle")
+        os.makedirs(marcos, exist_ok=True)
+        for f in os.listdir(marcos):
+          if f.endswith(".png"):
+              os.remove(os.path.join(marcos, f))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-vf",
+                      f"scale={W // 2}:{H // 2}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];"
+                      "[b][p]paletteuse=dither=bayer:bayer_scale=4", "-start_number", "0",
+                      os.path.join(marcos, "f%03d.png")], check=True)
+        archivos["fotogramas"] = "res://assets/ui/meditacion_bucle/f000.png ... f%03d.png" % (N - 1)
+    archivos["gif"] = "produccion_meditar/fondo_meditar_bucle.gif (fuera del juego)"
     if not rapido:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-c:v", "libtheora",
                         "-q:v", "8", "-pix_fmt", "yuv420p", os.path.join(OUT, "fondo_meditar_bucle.ogv")], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-c:v", "libvpx-vp9",
                         "-b:v", "0", "-crf", "28", "-pix_fmt", "yuv420p", "-row-mt", "1",
-                        os.path.join(OUT, "fondo_meditar_bucle.webm")], check=True)
+                        os.path.join(PROD, "fondo_meditar_bucle.webm")], check=True)
         archivos["ogv"] = "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.ogv"
-        archivos["webm"] = "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.webm"
-        Image.open(os.path.join(tmp, "f000.png")).save(os.path.join(OUT, "fondo_meditar_bucle_f000.png"))
-        archivos["primer_fotograma"] = "res://assets/meditar/fondo_bucle/fondo_meditar_bucle_f000.png"
+        archivos["webm"] = "produccion_meditar/fondo_meditar_bucle.webm (fuera del juego)"
+        Image.open(os.path.join(tmp, "f000.png")).save(os.path.join(PROD, "fondo_meditar_bucle_f000.png"))
+        archivos["primer_fotograma"] = "produccion_meditar/fondo_meditar_bucle_f000.png (fuera del juego)"
     meta = {
         "id": ID,
         "nombre": "Fondo vivo de Meditar en bucle",
