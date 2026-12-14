@@ -38,6 +38,7 @@ U = {
     'giro_max': 100,          # grados que puede girar el arma entre dos fotogramas sin estela
     'cara_px': 6,             # px del arma/estela delante de la cara para avisar
     'escudo_detras_x': 32,    # x (celda) por debajo de la cual el escudo queda a la espalda
+    'cabeza_px': 4,           # px de brazo que pueden cambiar dentro de la cabeza
 }
 
 CATEGORIAS = ['integridad', 'anatomia', 'estilo', 'biomecanica', 'combate', 'perspectiva', 'continuidad']
@@ -182,6 +183,32 @@ def auditar(gen, hoja, nuevas, estados):
             pi = info.get('piernas')
             if pi is not None and origen is not None and pi != origen:
                 pass  # empalme por la cintura: normal según la norma de Lomi
+
+    # ---------------- anatomía: brazos dentro de la zona de la cabeza (Lomi 14/12: «los brazos nacen del
+    # hombro, no de la cara»). Se compara cada pose por partes con sus celdas sin tocar.
+    pn_ruta = os.path.join(gen, 'poses_nuevas.png')
+    if os.path.exists(pn_ruta) and poses_nuevas:
+        try:
+            sys.path.insert(0, os.path.join(RAIZ, 'tools', 'anim'))
+            import trasplante as T
+            pn = rgba(pn_ruta)
+            for i, k in enumerate(sorted(poses_nuevas, key=int)):
+                v = poses_nuevas[k]
+                if v.get('tipo') != 'partes' or pn.shape[1] < (i + 1) * CELDA:
+                    continue
+                c = pn[:, i * CELDA:(i + 1) * CELDA]
+                ref = T.referencia_partes(hoja, v)
+                hb = caja_cabeza(ref[..., 3] > 0, ref[..., 3] > 0)
+                if hb is None:
+                    continue
+                x0, y0, x1, y1 = hb
+                z = (slice(y0, y0 + 17), slice(max(0, x0 - 1), x1 + 2))
+                dif = (c[z] != ref[z]).any(-1) & ((c[z][..., 3] > 0) | (ref[z][..., 3] > 0))
+                if int(dif.sum()) > U['cabeza_px']:
+                    H.add('anatomia', 'media', f'pose {k}: {int(dif.sum())} px cambiados dentro de la cabeza: '
+                          'brazo por delante de la cara o naciendo de ella (debe nacer del hombro)')
+        except Exception as e:  # la comprobación no debe tumbar el resto
+            H.add('integridad', 'aviso', f'no pude comparar las poses con la cabeza original: {e}')
 
     # ---------------- continuidad
     pies = []

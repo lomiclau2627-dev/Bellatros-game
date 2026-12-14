@@ -31,11 +31,11 @@ solo le llega lo APROBADO por el auditor, con su veredicto.
 | categoría | qué se mira | automático | a ojo |
 |---|---|---|---|
 | Integridad | tamaño 128×96, nº de fotogramas, alfa 0/255, fotogramas vacíos | sí | — |
-| Anatomía | celdas de la fila 5+, área del cuerpo frente a su celda (±12 %), brazos del grosor/largo de Lomi, codo y puño, hombro de origen | parcial | sí |
+| Anatomía | celdas de la fila 5+ (sin auras 9.4, 9.11, 10.2, 10.5, 10.8 ni rayas 7.3, 7.5; fila 11 no es de Lomi), área del cuerpo frente a su celda (±12 %), brazos del grosor/largo de Lomi, codo y puño, hombro de origen | parcial | sí |
 | Estilo | solo los 6 tonos de Lomi en el cuerpo, contorno de 1 px, sin costuras en la cintura | parcial | sí |
-| Biomecánica | brazos que nacen del hombro, codos posibles, manos que agarran de verdad, equilibrio, piernas que sostienen | — | sí |
+| Biomecánica | brazos que nacen del HOMBRO, nunca de la cara ni por delante de ella (Lomi 14/12); brazos cerca del cuerpo salvo en golpes; codos posibles, manos que agarran de verdad, equilibrio, piernas que sostienen | — | sí |
 | Combate | escudo delante del cuerpo, arma lista para contraatacar, estela solo en el impacto, nada de estela en un bloqueo, peso del arma, cuerda y flecha del arco | parcial | sí |
-| Perspectiva | qué va delante/detrás en cada fotograma, arma o estela sobre la cara, cambios de plano justificados | parcial | sí |
+| Perspectiva | el brazo lejano va por encima del cercano o no se ve; nunca asoma por debajo (Lomi 14/12); qué va delante/detrás en cada fotograma, arma o estela sobre la cara, cambios de plano justificados | parcial | sí |
 | Continuidad | pies que no saltan, silueta sin cortes bruscos, arma que no gira >100° sin estela, anticipación-impacto-recuperación | sí | sí |
 
 ## Estados
