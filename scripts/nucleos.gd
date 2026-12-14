@@ -224,6 +224,28 @@ func motivo_no_evolucion(n: String) -> String:
 	return ""
 
 
+## Lo que va a pasar al evolucionar (para la ventana previa): etapa nueva, coste, bonos que suben,
+## mejoras que se abren, mejoras que pedirá el ciclo siguiente y si da tirada de ruleta.
+func vista_evolucion(n: String) -> Dictionary:
+	var v := {"nucleo": n, "posible": motivo_no_evolucion(n) == "", "motivo": motivo_no_evolucion(n),
+		"desde": nombre_etapa(n), "hasta": "", "coste": coste_evolucion(n), "puntos": puntos[n],
+		"bonos": [], "mejoras_nuevas": [], "mejoras_siguiente_ciclo": 0, "tirada": n == "magico"}
+	if etapa[n] >= etapa_max(n):
+		return v
+	var sig: int = etapa[n] + 1
+	v["hasta"] = nombre_etapa(n, sig)
+	var cfg: Dictionary = D.BONO_EVOLUCION[n]
+	for a in cfg["atributos"]:
+		var antes := bono(a)
+		v["bonos"].append({"atributo": a, "nombre": D.ATRIBUTOS[a]["nombre"], "antes": antes, "despues": antes + float(cfg["pct"])})
+	for m in mejoras_de(n):
+		if int(m["etapa"]) == sig:
+			v["mejoras_nuevas"].append(m["nombre"])
+	var t: Array = D.MEJORAS_POR_CICLO[n]
+	v["mejoras_siguiente_ciclo"] = int(t[mini(ciclo[n] + 1, t.size() - 1)])
+	return v
+
+
 func evolucionar(n: String) -> bool:
 	if motivo_no_evolucion(n) != "":
 		return false

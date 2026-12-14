@@ -32,7 +32,14 @@ const ANILLOS := [
 	[1.25, 1.36, -0.75, 0.28, 0.3],
 ]
 const COLOR_ANILLO := Color(0.36, 0.62, 0.9)
-const COLOR_FONDO := Color(0.008, 0.01, 0.025, 0.93)
+const COLOR_FONDO := Color(0.008, 0.01, 0.025, 0.93)  # (antiguo velo opaco; ahora se usa VELO_FONDO)
+## Cuánto se vela el fondo vivo del árbol en cada pestaña de Meditar (0 = imagen a plena luz, 1 = negro).
+const VELO_FONDO := {"inicio": 0.6, "magico": 0.66, "fisico": 0.66, "elementos": 0.0}
+## Giro de la energía del núcleo mágico (shader): vueltas por segundo del remolino interior y torsión
+## (el centro gira más que el borde, como la espiral de la referencia).
+const GIRO_NUCLEO := {"velocidad": 0.035, "torsion": 0.9}
+## Conexiones de energía entre las estrellas del núcleo físico (constelación). Pulsos que viajan por ellas.
+const CONEXIONES := {"activas": true, "color": Color(0.55, 0.8, 1.0), "opacidad": 0.42, "pulsos_por_seg": 0.45, "ancho": 1.1}
 const PARTICULAS := 28
 const OPACIDAD_ANILLO_FISICO := 0.2  # en la rama física solo se insinúa la órbita
 

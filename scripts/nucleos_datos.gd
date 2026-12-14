@@ -81,6 +81,18 @@ const MEJORAS := [
 	{"id": "zancada", "nucleo": "fisico", "nombre": "Zancada", "atributo": "velocidad", "valor": 0.04, "max": 30, "coste": 2, "etapa": 1},
 	{"id": "reflejos", "nucleo": "fisico", "nombre": "Reflejos", "atributo": "agilidad", "valor": 0.05, "max": 30, "coste": 2, "etapa": 1},
 	{"id": "aguante", "nucleo": "fisico", "nombre": "Aguante", "atributo": "estamina", "valor": 0.08, "max": 30, "coste": 2, "etapa": 1},
+	# PROVISIONALES (Claude, 14/12): cada color del núcleo mágico y cada estrella abre una mejora más fuerte y más
+	# cara. Nombres y cifras pendientes de Lomi; se añaden más con otra línea igual.
+	{"id": "flujo_sereno", "nucleo": "magico", "nombre": "Flujo sereno", "atributo": "regen_mana", "valor": 0.14, "max": 20, "coste": 4, "etapa": 3},
+	{"id": "corazon_mana", "nucleo": "magico", "nombre": "Corazón del maná", "atributo": "mana_max", "valor": 0.14, "max": 20, "coste": 5, "etapa": 6},
+	{"id": "voluntad", "nucleo": "magico", "nombre": "Voluntad afilada", "atributo": "dano_magico", "valor": 0.10, "max": 20, "coste": 6, "etapa": 9},
+	{"id": "ahorro_sabio", "nucleo": "magico", "nombre": "Ahorro del sabio", "atributo": "coste_magico", "valor": 0.04, "max": 10, "coste": 7, "etapa": 12},
+	{"id": "mente_clara", "nucleo": "magico", "nombre": "Mente clara", "atributo": "exp_magica", "valor": 0.12, "max": 20, "coste": 7, "etapa": 15},
+	{"id": "piel_curtida", "nucleo": "fisico", "nombre": "Piel curtida", "atributo": "vida_max", "valor": 0.14, "max": 20, "coste": 5, "etapa": 2},
+	{"id": "brazo_hierro", "nucleo": "fisico", "nombre": "Brazo de hierro", "atributo": "fuerza", "valor": 0.09, "max": 20, "coste": 6, "etapa": 3},
+	{"id": "paso_viento", "nucleo": "fisico", "nombre": "Paso del viento", "atributo": "velocidad", "valor": 0.06, "max": 20, "coste": 6, "etapa": 4},
+	{"id": "instinto", "nucleo": "fisico", "nombre": "Instinto de cazador", "atributo": "agilidad", "valor": 0.09, "max": 20, "coste": 7, "etapa": 5},
+	{"id": "fondo_inagotable", "nucleo": "fisico", "nombre": "Fondo inagotable", "atributo": "estamina", "valor": 0.14, "max": 20, "coste": 7, "etapa": 6},
 ]
 
 ## --- Recompensas especiales (misiones, objetos, NPC, rituales) -----------------

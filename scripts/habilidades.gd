@@ -238,12 +238,23 @@ static func aceptar(r: Dictionary) -> bool:
 		r["modificaciones"] = int(a.get("modificaciones", 0)) + 1
 	_poner(r)
 	var que := "Modificada" if a != null else "Creada"
+	# historial completo: la versión aceptada y, si es una modificación, la versión anterior (para comparar)
 	Datos.creadas.append({"nombre": r["nombre"], "naturaleza": nat, "elemento": r["elemento"], "ranura": r["ranura"],
-		"forma": r["forma"], "coste": coste, "accion": que.to_lower(), "antes": a["nombre"] if a != null else "",
-		"descripcion": r.get("descripcion", "")})
+		"forma": r["forma"], "coste": coste, "punto": punto_de(nat), "accion": que.to_lower(), "antes": a["nombre"] if a != null else "",
+		"descripcion": r.get("descripcion", ""), "fecha": Time.get_datetime_string_from_system(false, true),
+		"modificaciones": int(r.get("modificaciones", 0)), "version": _resumen(r), "anterior": _resumen(a) if a != null else {}})
 	Datos.nucleos.historial.append("%s %s (%s, -%d %s)" % [que, r["nombre"], D.NOMBRE_NATURALEZA[nat], coste, punto_de(nat)])
 	Datos.nucleos.cambiado.emit()
 	return true
+
+
+## Copia ligera de una habilidad para el historial (solo sus piezas y números).
+static func _resumen(r: Dictionary) -> Dictionary:
+	var res := {}
+	for k in ["nombre", "forma", "arma", "efecto", "elemento", "potencia", "cantidad", "tamano", "velocidad", "duracion"]:
+		if r.has(k):
+			res[k] = r[k]
+	return res
 
 
 static func _poner(r: Dictionary) -> void:

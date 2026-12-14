@@ -390,46 +390,20 @@ func _meditar() -> void:
 	_raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_raiz.theme = UI.tema()
 	add_child(_raiz)
-	var img := TextureRect.new()
-	img.texture = load("res://assets/ui/meditacion.png")
-	img.set_anchors_preset(Control.PRESET_FULL_RECT)
-	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	var sh := ShaderMaterial.new()
-	sh.shader = load("res://assets/ui/meditacion.gdshader")
-	img.material = sh
-	_raiz.add_child(img)
-	if _tab_med != "elementos":  # núcleos: fondo oscuro para que destaquen
-		var oscuro := ColorRect.new()
-		oscuro.color = NucleoVisualDatos.COLOR_FONDO
-		oscuro.set_anchors_preset(Control.PRESET_FULL_RECT)
-		oscuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_raiz.add_child(oscuro)
+	# fondo vivo: la imagen de Lomi en capas (cielo, niebla, aura de la silueta, estrellas, hierba)
+	var fondo := FondoMeditar.new()
+	fondo.name = "fondo_meditar"
+	fondo.velo = NucleoVisualDatos.VELO_FONDO.get(_tab_med, 0.0)
+	if _tab_med == "magico":
+		fondo.tinte_aura = Datos.nucleos.tono_magico().lerp(Color.WHITE, 0.35)
+	_raiz.add_child(fondo)
+	if _tab_med != "elementos":  # núcleos: el fondo se vela para que destaquen
 		if _tab_med == "inicio":
 			_presentacion_meditar()
 		else:
 			_pestanas_meditar()
 			_panel_nucleo(_tab_med)
 		return
-	_aura_meditacion()
-	var estrellas := CPUParticles2D.new()
-	estrellas.amount = 24
-	estrellas.lifetime = 3.0
-	estrellas.preprocess = 3.0
-	estrellas.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	estrellas.emission_rect_extents = Vector2(220, 60)
-	estrellas.position = Vector2(210, 60)
-	estrellas.gravity = Vector2.ZERO
-	estrellas.initial_velocity_max = 0.0
-	estrellas.texture = VFX.brillo()
-	estrellas.scale_amount_min = 0.04
-	estrellas.scale_amount_max = 0.09
-	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(1, 0.95, 0.8, 0), Color(1, 0.95, 0.8, 1), Color(1, 0.95, 0.8, 0)])
-	g.offsets = PackedFloat32Array([0, 0.5, 1])
-	estrellas.color_ramp = g
-	estrellas.material = VFX.aditivo()
-	_raiz.add_child(estrellas)
 	_pestanas_meditar()
 
 	# panel izquierdo: elemento, experiencia y detalle del nodo elegido
@@ -668,57 +642,6 @@ func _nueva_partida(b: Button) -> void:
 
 var _tab_med := "inicio"  # inicio (presentación), magico, fisico o elementos
 var _animar_evo := ""
-const SILUETA := Vector2(236, 132)  # centro de la figura que medita en assets/ui/meditacion.png
-
-
-## Aura de la silueta (halo que respira y chispas que la rodean) y luciérnagas que dan profundidad.
-func _aura_meditacion() -> void:
-	var col := Datos.nucleos.tono_magico() if _tab_med != "fisico" else Color(0.75, 0.85, 1.0)
-	var halo := VFX.halo(_raiz, Color(col, 0.55), 0.55)
-	halo.position = SILUETA
-	var tw := halo.create_tween().set_loops()
-	tw.tween_property(halo, "modulate:a", 0.35, 1.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(halo, "modulate:a", 1.0, 1.6).set_trans(Tween.TRANS_SINE)
-	var orbita := CPUParticles2D.new()
-	orbita.position = SILUETA
-	orbita.amount = 14
-	orbita.lifetime = 2.4
-	orbita.preprocess = 2.4
-	orbita.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
-	orbita.emission_sphere_radius = 22.0
-	orbita.gravity = Vector2(0, -6)
-	orbita.orbit_velocity_min = 0.12
-	orbita.orbit_velocity_max = 0.2
-	orbita.initial_velocity_max = 0.0
-	orbita.texture = VFX.brillo()
-	orbita.scale_amount_min = 0.03
-	orbita.scale_amount_max = 0.06
-	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(col, 0), Color(col.lightened(0.4), 1), Color(col, 0)])
-	g.offsets = PackedFloat32Array([0, 0.5, 1])
-	orbita.color_ramp = g
-	orbita.material = VFX.aditivo()
-	_raiz.add_child(orbita)
-	var luciernagas := CPUParticles2D.new()
-	luciernagas.position = Vector2(210, 200)
-	luciernagas.amount = 10
-	luciernagas.lifetime = 5.0
-	luciernagas.preprocess = 5.0
-	luciernagas.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	luciernagas.emission_rect_extents = Vector2(210, 25)
-	luciernagas.gravity = Vector2(0, -3)
-	luciernagas.initial_velocity_min = 2.0
-	luciernagas.initial_velocity_max = 6.0
-	luciernagas.spread = 180.0
-	luciernagas.texture = VFX.brillo()
-	luciernagas.scale_amount_min = 0.02
-	luciernagas.scale_amount_max = 0.04
-	var g2 := Gradient.new()
-	g2.colors = PackedColorArray([Color(0.8, 1, 0.6, 0), Color(0.8, 1, 0.6, 0.9), Color(0.8, 1, 0.6, 0)])
-	g2.offsets = PackedFloat32Array([0, 0.5, 1])
-	luciernagas.color_ramp = g2
-	luciernagas.material = VFX.aditivo()
-	_raiz.add_child(luciernagas)
 
 
 ## Presentación al entrar en Meditar: la composición completa (núcleo, estrellas, órbitas y destellos)
@@ -751,6 +674,11 @@ func _presentacion_meditar() -> void:
 		et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		et.custom_minimum_size.x = 92
 		b.add_child(et)
+	var diario := UI.boton("Diario", _diario_meditar)
+	diario.add_theme_font_size_override("font_size", 8)
+	diario.position = Vector2(364, 182)
+	diario.name = "diario"
+	_raiz.add_child(diario)
 	var volver := UI.boton("Volver", _mostrar.bind("principal"))
 	volver.add_theme_font_size_override("font_size", 8)
 	volver.position = Vector2(364, 206)
@@ -831,7 +759,7 @@ func _panel_nucleo(n: String) -> void:
 	var motivo_evo := nu.motivo_no_evolucion(n)
 	var evo: Button
 	if nu.etapa[n] < nu.etapa_max(n):
-		evo = UI.boton("Evolucionar a %s (-%d %s)" % [nu.nombre_etapa(n, nu.etapa[n] + 1), nu.coste_evolucion(n), pt], _evolucionar.bind(n))
+		evo = UI.boton("Evolucionar a %s (-%d %s)" % [nu.nombre_etapa(n, nu.etapa[n] + 1), nu.coste_evolucion(n), pt], _vista_evolucion.bind(n))
 	else:
 		evo = UI.boton(motivo_evo, func(): pass)
 	evo.add_theme_font_size_override("font_size", 7)
@@ -881,6 +809,99 @@ func _convertir(n: String, cuantos: int) -> void:
 func _comprar_mejora(id: String) -> void:
 	if Datos.nucleos.comprar_mejora(id):
 		_mostrar("meditar")
+
+
+## Ventana previa a evolucionar: qué etapa viene, cuánto cuesta, qué bonos suben, qué mejoras se abren
+## y qué pedirá el ciclo siguiente. Solo «Evolucionar» de esta ventana gasta los puntos.
+func _vista_evolucion(n: String) -> void:
+	var v: Dictionary = Datos.nucleos.vista_evolucion(n)
+	var pt := Nucleos.nombre_punto(n)
+	var capa := ColorRect.new()
+	capa.color = Color(0.01, 0.01, 0.04, 0.88)
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.name = "capa_evolucion"
+	_raiz.add_child(capa)
+	var panel := PanelContainer.new()
+	var estilo := StyleBoxFlat.new()
+	var col := Datos.nucleos.tono_magico(Datos.nucleos.etapa["magico"] + 1).lerp(Color.WHITE, 0.55) if n == "magico" else Color(0.72, 0.84, 1.0)
+	estilo.bg_color = Color(0.03, 0.03, 0.09, 0.95)
+	estilo.border_color = col
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(4)
+	estilo.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", estilo)
+	panel.position = Vector2(90, 24)
+	panel.custom_minimum_size = Vector2(240, 0)
+	capa.add_child(panel)
+	var col_v := VBoxContainer.new()
+	col_v.add_theme_constant_override("separation", 3)
+	panel.add_child(col_v)
+	col_v.add_child(UI.etiqueta("Evolución", 11, col))
+	col_v.add_child(UI.etiqueta("%s  →  %s" % [v["desde"], v["hasta"]], 9, UI.TINTA))
+	col_v.add_child(UI.etiqueta("Coste: %d %s (tienes %d)" % [v["coste"], pt, v["puntos"]], 8, UI.AMBAR if v["puntos"] >= v["coste"] else Color(1, 0.5, 0.45)))
+	for b in v["bonos"]:
+		col_v.add_child(UI.etiqueta("%s: %+d%% → %+d%%" % [b["nombre"], int(round((b["antes"] - 1.0) * 100)), int(round((b["despues"] - 1.0) * 100))], 7))
+	if v["mejoras_nuevas"]:
+		col_v.add_child(UI.etiqueta("Se abren: " + ", ".join(v["mejoras_nuevas"]), 7, Color(0.75, 1, 0.8)))
+	col_v.add_child(UI.etiqueta("El ciclo siguiente pedirá %d mejoras." % v["mejoras_siguiente_ciclo"], 7, UI.SUAVE))
+	if v["tirada"]:
+		col_v.add_child(UI.etiqueta("Ganas una tirada de la ruleta de afinidad.", 7, Color(1, 0.92, 0.7)))
+	if not v["posible"]:
+		col_v.add_child(UI.etiqueta(v["motivo"], 7, Color(1, 0.5, 0.45)))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	col_v.add_child(fila)
+	var si := UI.boton("Evolucionar", func(): capa.queue_free(); _evolucionar(n))
+	si.disabled = not v["posible"]
+	si.name = "confirmar_evolucion"
+	fila.add_child(si)
+	var no := UI.boton("Cancelar", capa.queue_free)
+	no.name = "cancelar_evolucion"
+	fila.add_child(no)
+
+
+## Diario de meditación: habilidades creadas, modificadas y exclusivas (Datos.creadas) y sucesos de los núcleos.
+func _diario_meditar() -> void:
+	var capa := ColorRect.new()
+	capa.color = Color(0.01, 0.01, 0.04, 0.9)
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.name = "capa_diario"
+	_raiz.add_child(capa)
+	var v := VBoxContainer.new()
+	v.position = Vector2(10, 6)
+	v.custom_minimum_size = Vector2(400, 0)
+	capa.add_child(v)
+	v.add_child(UI.etiqueta("Diario de meditación", 11, Color(0.8, 0.86, 1.0)))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(400, 176)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var lista := VBoxContainer.new()
+	lista.add_theme_constant_override("separation", 1)
+	scroll.add_child(lista)
+	lista.add_child(UI.etiqueta("Habilidades", 8, UI.AMBAR))
+	if Datos.creadas.is_empty():
+		lista.add_child(UI.etiqueta("Aún no has creado ninguna (Elementos › Iluminación).", 7, UI.SUAVE))
+	for i in range(Datos.creadas.size() - 1, -1, -1):
+		var c: Dictionary = Datos.creadas[i]
+		var t := "%s · %s" % [str(c.get("accion", "")).capitalize(), c.get("nombre", "")]
+		if str(c.get("antes", "")) != "":
+			t += " (antes %s)" % c["antes"]
+		if int(c.get("coste", 0)) > 0:
+			t += " · -%d %s" % [int(c["coste"]), c.get("punto", "PM" if c.get("naturaleza") == "magica" else "PF")]
+		var et := UI.etiqueta(t, 7)
+		et.autowrap_mode = TextServer.AUTOWRAP_WORD
+		et.custom_minimum_size.x = 390
+		lista.add_child(et)
+	lista.add_child(UI.etiqueta("Núcleos", 8, UI.AMBAR))
+	for i in range(Datos.nucleos.historial.size() - 1, -1, -1):
+		var et := UI.etiqueta(Datos.nucleos.historial[i], 7, UI.SUAVE)
+		et.autowrap_mode = TextServer.AUTOWRAP_WORD
+		et.custom_minimum_size.x = 390
+		lista.add_child(et)
+	var cerrar := UI.boton("Cerrar", capa.queue_free)
+	cerrar.name = "cerrar_diario"
+	v.add_child(cerrar)
 
 
 func _evolucionar(n: String) -> void:

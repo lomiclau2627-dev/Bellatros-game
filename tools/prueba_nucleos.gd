@@ -101,6 +101,16 @@ func _probar() -> void:
 	_ok(nunca_baja, "las mejoras por ciclo nunca bajan (30 ciclos)")
 	_ok(nu.motivo_no_mejora("economia") == "", "la evolución desbloquea mejoras nuevas")
 	_ok(nu.tiradas == 1, "evolucionar el mágico da una tirada de ruleta")
+	var vista := nu.vista_evolucion("fisico")
+	_ok(vista["hasta"] == nu.nombre_etapa("fisico", nu.etapa["fisico"] + 1) and vista["bonos"].size() == 3 and vista["mejoras_siguiente_ciclo"] >= nu.mejoras_necesarias("fisico"), "la vista previa dice la etapa siguiente, sus bonos y el ciclo que viene")
+	var abre_algo := true
+	for nn in ["magico", "fisico"]:
+		var hay := 0
+		for m in nu.mejoras_de(nn):
+			if int(m["etapa"]) >= 2:
+				hay += 1
+		abre_algo = abre_algo and hay >= 5
+	_ok(abre_algo, "etapas posteriores abren mejoras nuevas en los dos núcleos")
 
 	# físico: tope en la 7ª estrella (8ª y 9ª no existen)
 	nu.etapa["fisico"] = 6
@@ -191,7 +201,17 @@ func _probar() -> void:
 	nu.mejoras_ciclo["magico"] = nu.mejoras_necesarias("magico")
 	juego.menu._mostrar("meditar")
 	await _esperar(0.2)
+	var pm_previa: int = nu.puntos["magico"]
 	juego.menu.find_child("evolucionar", true, false).pressed.emit()
+	await _esperar(0.3)
+	_capturar("evolucion_previa")
+	_ok(juego.menu.find_child("capa_evolucion", true, false) != null and nu.etapa["magico"] == 1 and nu.puntos["magico"] == pm_previa, "evolucionar abre la ventana previa sin gastar nada")
+	juego.menu.find_child("cancelar_evolucion", true, false).pressed.emit()
+	await _esperar(0.2)
+	_ok(nu.etapa["magico"] == 1 and nu.puntos["magico"] == pm_previa, "cancelar la ventana previa no evoluciona")
+	juego.menu.find_child("evolucionar", true, false).pressed.emit()
+	await _esperar(0.2)
+	juego.menu.find_child("confirmar_evolucion", true, false).pressed.emit()
 	await _esperar(0.35)
 	_capturar("evolucion")
 	_ok(nu.etapa["magico"] == 2, "evolución desde el botón: " + nu.nombre_etapa("magico"))

@@ -164,6 +164,8 @@ func _probar() -> void:
 	f._pulsar_aprender()
 	_ok(nu.puntos["magico"] == pm0 - cm, "modificar cobra lo calculado")
 	_ok(int(Datos.tecnica("fuego", "neutro").get("modificaciones", 0)) == 1, "se anota la modificación")
+	var ult: Dictionary = Datos.creadas[-1]
+	_ok(ult["accion"] == "modificada" and not ult["anterior"].is_empty() and ult["version"]["nombre"] == Datos.tecnica("fuego", "neutro")["nombre"] and ult.has("fecha"), "el historial guarda la versión nueva y la anterior")
 	var igual = Datos.tecnica("fuego", "neutro").duplicate()
 	_ok(Habilidades.coste_modificar(igual, igual) >= 1, "ninguna modificación es gratis")
 

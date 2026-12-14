@@ -35,6 +35,7 @@ var _evo := 0.0  # 1 -> 0 tras evolucionar
 var _evo_pos := Vector2.ZERO  # dónde nace el destello (centro o estrella nueva), relativo al centro / R
 var _estrellas: Array[Dictionary] = []
 var _polvo := []
+var _giro := 0.0  # ángulo acumulado del remolino del núcleo mágico
 
 
 func _ready() -> void:
@@ -179,6 +180,7 @@ func _radio() -> float:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_giro += delta * TAU * float(D.GIRO_NUCLEO["velocidad"]) * (1.0 + 4.0 * _evo)
 	_evo = maxf(0.0, _evo - delta * 0.7)
 	if _mezcla < 1.0:
 		_mezcla = minf(1.0, _mezcla + delta / 1.3)
@@ -217,10 +219,13 @@ func _dibujar_nucleo() -> void:
 	_mat.set_shader_parameter("fuerza", t["fuerza"])
 	_mat.set_shader_parameter("brillo", t["brillo"])
 	_mat.set_shader_parameter("destello", _evo * 0.6 if modo == "magico" else 0.0)
+	# la energía gira (más deprisa justo después de evolucionar)
+	_mat.set_shader_parameter("giro", _giro)
+	_mat.set_shader_parameter("torsion", float(D.GIRO_NUCLEO["torsion"]))
 	var r := _radio()
 	var resp := 1.0 + 0.012 * sin(_t * 1.3)  # respiración suave, sin deformar
 	var lado := 2.0 * r * 171.0 / 166.0 * resp  # el cuerpo del orbe ocupa 166 px de radio en la textura
-	_nucleo.draw_set_transform(size / 2.0, 0.035 * sin(_t * 0.45), Vector2.ONE)
+	_nucleo.draw_set_transform(size / 2.0, 0.0, Vector2.ONE)
 	_nucleo.draw_texture_rect(_tex_nucleo, Rect2(-Vector2(lado, lado) / 2.0, Vector2(lado, lado)), false)
 
 
@@ -238,6 +243,8 @@ func _dibujar_capa(detras: bool) -> void:
 		capa.draw_texture_rect(VFX.brillo(), Rect2(c - Vector2(h, h) / 2.0, Vector2(h, h)), false, Color(col, t["halo"] * (0.55 + _evo * 0.6)))
 	if modo != "magico":
 		_dibujar_anillos(capa, c, r, detras)
+		if modo == "fisico" and not detras:
+			_dibujar_conexiones(capa, c, r)
 		_dibujar_estrellas(capa, c, r, detras)
 	if not detras and _evo > 0.0:
 		var e := 1.0 - _evo
@@ -290,6 +297,49 @@ func _dibujar_anillos(capa: Control, c: Vector2, r: float, detras: bool) -> void
 			var p: Vector2 = c + Vector2(cos(phi) * an[0], sin(phi) * an[1]).rotated(an[2]) * r * m[2]
 			var b: float = m[3] * (0.5 + 0.5 * sin(_t * 3.0 + m[4])) * atenuar * (0.5 if atras else 1.0)
 			capa.draw_rect(Rect2(p, Vector2.ONE * 0.8), Color(0.75, 0.88, 1.0, b))
+
+
+## Posición en pantalla de una estrella (misma fórmula que _dibujar_estrellas).
+func _pos_estrella(e: Dictionary, c: Vector2, r: float) -> Vector2:
+	var o: Dictionary = D.ORBITA
+	var ang: float = e["ang"] + o["vaiven"] * sin(_t * 0.7 * e["frec"] + e["fase"])
+	return c + Vector2(cos(ang) * o["radio_x"], sin(ang) * o["radio_y"]).rotated(o["inclinacion"]) * r
+
+
+## Núcleo físico: las estrellas se unen en constelación con hilos de energía; por cada hilo viaja un pulso
+## de luz de una estrella a la siguiente, y una estrella nueva se conecta al aparecer. Con 1 estrella no hay hilos.
+func _dibujar_conexiones(capa: Control, c: Vector2, r: float) -> void:
+	var cfg: Dictionary = D.CONEXIONES
+	var n := _estrellas.size()
+	if not cfg["activas"] or n < 2:
+		return
+	var col: Color = cfg["color"]
+	var orden := _estrellas.duplicate()
+	orden.sort_custom(func(a, b): return fposmod(a["ang"], TAU) < fposmod(b["ang"], TAU))
+	var pares := []
+	for i in n:
+		if n == 2 and i == 1:
+			break  # con dos estrellas, un solo hilo
+		pares.append([orden[i], orden[(i + 1) % n]])
+	if n >= 5:  # a partir de 5 estrellas, hilos interiores (estrella de varias puntas)
+		for i in n:
+			pares.append([orden[i], orden[(i + 2) % n]])
+	for k in pares.size():
+		var a: Dictionary = pares[k][0]
+		var b: Dictionary = pares[k][1]
+		var vis: float = minf(a["aparicion"], b["aparicion"])
+		if vis <= 0.0:
+			continue
+		var pa := _pos_estrella(a, c, r)
+		var pb := _pos_estrella(b, c, r)
+		var interior := k >= n
+		var alfa: float = cfg["opacidad"] * vis * (0.45 if interior else 1.0) * (0.8 + 0.2 * sin(_t * 1.9 + k))
+		capa.draw_line(pa, pb, Color(col, alfa * 0.35), cfg["ancho"] * 3.0, true)
+		capa.draw_line(pa, pb, Color(col.lightened(0.3), alfa), cfg["ancho"], true)
+		var f := fposmod(_t * float(cfg["pulsos_por_seg"]) + k * 0.37, 1.0)
+		var p := pa.lerp(pb, f)
+		var g := r * 0.22
+		capa.draw_texture_rect(VFX.brillo(), Rect2(p - Vector2(g, g) / 2.0, Vector2(g, g)), false, Color(col.lightened(0.4), alfa * 1.6 * sin(f * PI)))
 
 
 func _dibujar_estrellas(capa: Control, c: Vector2, r: float, detras: bool) -> void:

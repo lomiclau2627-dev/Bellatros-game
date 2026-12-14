@@ -95,6 +95,9 @@ func _probar() -> void:
 	await _esperar(0.8)
 	v = _vis(juego)
 	_ok(v.modo == "magico" and v.num_estrellas() == 0 and v._estrellas.is_empty() and v._nucleo.visible, "rama mágica: solo el núcleo, sin estrellas")
+	var g0: float = v._giro
+	await _esperar(0.5)
+	_ok(v._giro > g0 and v._mat.get_shader_parameter("giro") > g0, "rama mágica: la energía del núcleo gira")
 	_ok(v.etapa_magica == nu.etapa["magico"], "rama mágica: lee el grado real (%s)" % nu.nombre_etapa("magico"))
 	await _capturar("2_rama_magica")
 
@@ -105,6 +108,28 @@ func _probar() -> void:
 	_ok(v.modo == "fisico" and not v._nucleo.visible, "rama física: sin núcleo")
 	_ok(v._estrellas.size() == nu.etapa["fisico"] + 1, "rama física: %d estrellas en la %s" % [v._estrellas.size(), nu.nombre_etapa("fisico")])
 	await _capturar("3_rama_fisica")
+	# conexiones de energía entre estrellas (constelación)
+	_ok(v._estrellas.size() >= 2 and NucleoVisualDatos.CONEXIONES["activas"], "rama física: las estrellas se unen con hilos de energía")
+
+	# 3b. fondo vivo del árbol, en capas, en todas las pestañas
+	var fondo = juego.menu.find_child("fondo_meditar", true, false)
+	_ok(fondo != null and fondo.size.x > 0 and fondo._lienzo.scale.x > 0.0, "el fondo del árbol cubre la pantalla")
+	var capas_ok := true
+	for nombre in ["base", "niebla", "aura", "destellos", "fugaz", "luciernagas", "hierba"]:
+		capas_ok = capas_ok and fondo._lienzo.get_node_or_null(nombre) != null
+	_ok(capas_ok, "fondo en capas independientes (cielo, niebla, aura, destellos, fugaz, luciérnagas, hierba)")
+	_ok(fondo._estrellas.size() >= 30, "destellos propios para %d estrellas del cielo" % fondo._estrellas.size())
+	_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
+	var hierba0: float = fondo._t
+	await _esperar(0.5)
+	_ok(fondo._t > hierba0, "el fondo se anima solo")
+	var vio_fugaz := false
+	for i in 900:  # hasta 15 s: debe cruzar al menos una estrella fugaz
+		fondo._process(1.0 / 60.0)
+		if fondo._fugaz_t >= 0.0:
+			vio_fugaz = true
+			break
+	_ok(vio_fugaz, "cruza una estrella fugaz de vez en cuando")
 	await _serie("gif_fisica", 30, 0.1)
 
 	# 4. evolución mágica: cambia el color, no la forma
@@ -116,7 +141,9 @@ func _probar() -> void:
 	await _esperar(0.3)
 	var antes: Color = NucleoVisualDatos.tinte_magico(nu.etapa["magico"])["color"]
 	await _capturar("4a_magico_antes")
-	juego.menu.find_child("evolucionar", true, false).pressed.emit()
+	juego.menu.find_child("evolucionar", true, false).pressed.emit()  # abre la ventana previa
+	await _esperar(0.1)
+	juego.menu.find_child("confirmar_evolucion", true, false).pressed.emit()
 	await _esperar(0.5)
 	v = _vis(juego)
 	await _capturar("4b_magico_evolucionando")
@@ -136,7 +163,9 @@ func _probar() -> void:
 	await _esperar(0.5)
 	var n0 := _vis(juego)._estrellas.size()
 	await _capturar("5a_fisico_antes")
-	juego.menu.find_child("evolucionar", true, false).pressed.emit()
+	juego.menu.find_child("evolucionar", true, false).pressed.emit()  # abre la ventana previa
+	await _esperar(0.1)
+	juego.menu.find_child("confirmar_evolucion", true, false).pressed.emit()
 	await _esperar(0.35)
 	v = _vis(juego)
 	await _capturar("5b_fisico_estrella_nueva")
