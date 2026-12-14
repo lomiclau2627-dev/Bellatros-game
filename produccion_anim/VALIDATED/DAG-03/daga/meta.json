@@ -558,13 +558,13 @@
     72
    ],
    "arma": {
-    "angulo": -115
+    "angulo": -65
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -719,7 +719,7 @@
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -1158,13 +1158,13 @@
     72
    ],
    "arma": {
-    "angulo": -115
+    "angulo": -65
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -1193,5 +1193,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-14T21:40:41Z"
+ "generado": "2026-12-14T21:45:36Z"
 }

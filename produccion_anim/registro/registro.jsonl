@@ -722,3 +722,13 @@
 {"t": "2026-12-14T21:40:33Z", "evento": "validar", "id": "DAG-06", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-14T21:40:41Z", "evento": "producir", "id": "DAG-03", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
 {"t": "2026-12-14T21:40:42Z", "evento": "validar", "id": "DAG-03", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:45:34Z", "evento": "producir", "id": "DAG-01", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T21:45:35Z", "evento": "validar", "id": "DAG-01", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:45:36Z", "evento": "producir", "id": "DAG-03", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:45:37Z", "evento": "validar", "id": "DAG-03", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:45:38Z", "evento": "producir", "id": "DAG-04", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:45:39Z", "evento": "validar", "id": "DAG-04", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:45:40Z", "evento": "producir", "id": "DAG-05", "arma": "daga", "fotogramas": 10, "metodos": ["B pose nueva por partes", "B pose nueva por partes + D estela"], "modelos_ia": []}
+{"t": "2026-12-14T21:45:41Z", "evento": "validar", "id": "DAG-05", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-14T21:45:42Z", "evento": "producir", "id": "DAG-06", "arma": "daga", "fotogramas": 9, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-14T21:45:43Z", "evento": "validar", "id": "DAG-06", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}

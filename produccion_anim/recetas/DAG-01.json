@@ -144,10 +144,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -65
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante",
    "nota": "guardia como tu imagen: la mano lejana asoma bajo la cercana, dagas casi en cruz"
@@ -282,10 +282,10 @@
     ]
    },
    "arma": {
-    "angulo": -111
+    "angulo": -61
    },
    "arma2": {
-    "angulo": -69
+    "angulo": -116
    },
    "capa2": "delante",
    "nota": "respira"
@@ -416,10 +416,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -65
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante"
   }
