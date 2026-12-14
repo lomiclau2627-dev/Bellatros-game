@@ -223,7 +223,10 @@ def producir(rid, arma_id=None, salida_extra=None):
             m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m2] = capa2[m2]
         # el puño tapa la empuñadura
-        if 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
+        if 'pose_def' in p and p['pose_def'].get('punos'):
+            # el agarre está entre los dos puños (lanza): solo tapan los puños, el asta va delante de lo demás
+            puno = np.zeros((H, W), bool)
+        elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         elif 'pose_def' in p and p['pose_def'].get('caja_manos'):
             # pose por partes: las manos de Lomi van delante del mango en toda su caja

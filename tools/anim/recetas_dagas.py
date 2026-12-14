@@ -28,7 +28,7 @@ def t(celda, aj=(0, 0), inc=0):
 
 
 G = t(98)
-BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 2,
+BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 3,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
 RECETAS = {
@@ -42,9 +42,9 @@ RECETAS = {
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
         {'f': 0, 'cuerpo': G, 'arma': {'angulo': -55}, 'arma2': {'angulo': -140}, 'nota': 'guardia'},
         {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150}, 'nota': 'arma el brazo arriba (tronco 89)'},
-        {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -150}, 'arma2': {'angulo': -20}, 'capa2': 'delante',
-         'barrido_desde': {'angulo': 60}, 'nota': 'cruza las dos dagas por delante (tronco 110); se ven las dos'},
-        {'f': 6, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -155}, 'arma2': {'angulo': -25}, 'capa2': 'delante'},
+        {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -15}, 'arma2': {'angulo': -165}, 'capa2': 'delante',
+         'barrido_desde': {'angulo': 60}, 'nota': 'Lomi 14/12: al acabar los brazos quedan cruzados y las puntas hacia fuera'},
+        {'f': 6, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -20}, 'arma2': {'angulo': -160}, 'capa2': 'delante'},
         {'f': 8, 'cuerpo': G, 'arma': {'angulo': -55}, 'arma2': {'angulo': -140}}]),
     'DAG-04': dict(anim='dag_punalada', nombre='Puñalada', accion='ataque_2', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 5},

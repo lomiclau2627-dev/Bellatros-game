@@ -1,6 +1,6 @@
 # Informe de validación — ESP-01-2M (mandoble)
 
-Fecha: 2026-12-14T14:47:46Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T15:15:49Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -25,7 +25,7 @@ Fecha: 2026-12-14T14:47:46Z · Estado: **validada** · Intentos: 1
 | las dos manos caben en el mango (>= 6 px) | ✅ | mango de 7 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.922, media 0.98 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.904, media 0.976 |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |
 
 Las métricas no sustituyen la revisión visual: la animación pasa a APPROVED solo cuando Lomi la aprueba.

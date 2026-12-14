@@ -61,7 +61,18 @@ def t85(g=0, inc=0, aj=(0, 0)):
     return d
 
 
-GUARDIA = dict(t107(-40), agarre=[48, 41])  # Lomi 14/12: brazos rectos 45° hacia abajo (brazos de 107 girados -40°)
+P107G = [[29, 41], [33, 40], [37, 40], [40, 37], [54, 37], [54, 46], [40, 46], [30, 46], [29, 46]]
+
+
+def guardia(g=-42, aj=(0, 0)):
+    """Guardia baja (Lomi 14/12): brazos de 107 girados desde el hombro delantero; el polígono deja fuera
+    la cabeza y el hombro de atrás, que se quedan como en tu celda."""
+    d = dict(t107(0, 0, aj), agarre=[48, 41])
+    d['brazos'] = {'poli': P107G, 'pivote': [31, 43], 'grados': g}
+    return d
+
+
+GUARDIA = guardia()  # Lomi 14/12: brazos rectos 45° hacia abajo (brazos de 107 girados -40°)
 AG = 10  # la hoja apunta al frente: más abajo se sale del lienzo
 NOTA = ('Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); '
         'los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.')
@@ -69,7 +80,7 @@ NOTA = ('Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazo
 CLAVES = {
     'ESP-01-2M': [
         {'f': 0, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'guardia baja: tronco 107, brazos -40°'},
-        {'f': 4, 'cuerpo': dict(t107(-38, 0, (0, 1)), agarre=[48, 41]), 'arma': {'angulo': AG + 2}, 'nota': 'respira: el tronco baja 1 px'},
+        {'f': 4, 'cuerpo': guardia(-40, (0, 1)), 'arma': {'angulo': AG + 2}, 'nota': 'respira: el tronco baja 1 px'},
         {'f': 8, 'cuerpo': GUARDIA, 'arma': {'angulo': AG}, 'nota': 'vuelve'},
     ],
     'ESP-03-2M': [

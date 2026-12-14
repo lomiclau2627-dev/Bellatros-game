@@ -1,6 +1,6 @@
 # Informe de validación — DAG-06 (daga)
 
-Fecha: 2026-12-14T14:48:35Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-14T15:16:13Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|

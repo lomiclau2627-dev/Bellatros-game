@@ -359,13 +359,13 @@
     70
    ],
    "arma": {
-    "angulo": -150
+    "angulo": -15
    },
    "capa": "delante",
    "barrido": true,
    "metodo": "B pose nueva por partes + D estela",
    "arma2": {
-    "angulo": -20
+    "angulo": -165
    },
    "manos": [
     [
@@ -378,10 +378,10 @@
     ]
    ],
    "hitbox": [
-    -15,
+    -26,
     -38,
-    42,
-    33
+    53,
+    22
    ],
    "interpolado": null,
    "mantiene": null
@@ -409,13 +409,13 @@
     70
    ],
    "arma": {
-    "angulo": -152.5
+    "angulo": -17.5
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -22.5
+    "angulo": -162.5
    },
    "manos": [
     [
@@ -428,10 +428,10 @@
     ]
    ],
    "hitbox": [
-    -15,
     -26,
-    28,
-    11
+    -25,
+    50,
+    9
    ],
    "interpolado": [
     4,
@@ -463,13 +463,13 @@
     70
    ],
    "arma": {
-    "angulo": -155
+    "angulo": -20
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -25
+    "angulo": -160
    },
    "manos": [
     [
@@ -508,13 +508,13 @@
     70
    ],
    "arma": {
-    "angulo": -155
+    "angulo": -20
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -25
+    "angulo": -160
    },
    "manos": [
     [
@@ -586,5 +586,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-14T14:48:30Z"
+ "generado": "2026-12-14T15:16:09Z"
 }

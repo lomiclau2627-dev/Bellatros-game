@@ -63,9 +63,15 @@ def separar(c, poli):
     cuerpo[m] = 0
     h, w = m.shape
     relleno = np.zeros((h, w), bool)
+    # solo se rellena el torso (las columnas de la cintura): fuera de él no hay cuerpo que inventar
+    yc = cintura(cuerpo)[0]
+    xs_t = np.where(cuerpo[yc, :, 3] > 0)[0]
+    x_t0, x_t1 = (xs_t.min(), xs_t.max()) if len(xs_t) else (0, w - 1)
     for x in range(w):
         ys = np.where(m[:, x])[0]
         if not len(ys):
+            continue
+        if x < x_t0 or x > x_t1:
             continue
         # el torso sigue por debajo del brazo: copio la primera fila de torso que hay debajo
         abajo = next((y for y in range(ys.max() + 1, min(h, ys.max() + 5)) if cuerpo[y, x, 3] > 0 and

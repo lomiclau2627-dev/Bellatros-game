@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-14T15:01:34Z",
+ "generado": "2026-12-14T15:16:23Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -429,16 +429,16 @@
    },
    "hitbox": {
     "4": [
-     -15,
+     -26,
      -38,
-     42,
-     33
+     53,
+     22
     ],
     "5": [
-     -15,
      -26,
-     28,
-     11
+     -25,
+     50,
+     9
     ]
    },
    "efectos": [
@@ -1030,15 +1030,15 @@
    "fps": 8,
    "bucle": true,
    "cuerpo": [
-    1139,
-    1139,
-    1139,
-    1139,
-    1140,
-    1140,
-    1140,
-    1140,
-    1139
+    1148,
+    1148,
+    1148,
+    1148,
+    1149,
+    1149,
+    1149,
+    1149,
+    1148
    ],
    "capas": [
     "delante",
@@ -1082,7 +1082,7 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1139,
+    1148,
     1085,
     1091,
     1091,
@@ -1096,7 +1096,7 @@
     1095,
     1096,
     1096,
-    1139
+    1148
    ],
    "capas": [
     "delante",
@@ -1284,7 +1284,7 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1139,
+    1148,
     1085,
     1086,
     1086,
@@ -1297,7 +1297,7 @@
     1089,
     1087,
     1087,
-    1139
+    1148
    ],
    "capas": [
     "delante",
@@ -1374,8 +1374,8 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1139,
-    1139,
+    1148,
+    1148,
     1097,
     1097,
     1098,
@@ -1386,7 +1386,7 @@
     1101,
     1096,
     1096,
-    1139
+    1148
    ],
    "capas": [
     "delante",
@@ -1470,8 +1470,8 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1139,
-    1139,
+    1148,
+    1148,
     1085,
     1085,
     1085,
@@ -1480,7 +1480,7 @@
     1085,
     1081,
     1081,
-    1139
+    1148
    ],
    "capas": [
     "delante",
@@ -3542,40 +3542,6 @@
     ],
     "inclinar_desde": 28
    },
-   "1139": {
-    "base": 107,
-    "borrar": [],
-    "inclinar": 0,
-    "tipo": "partes",
-    "arriba": 107,
-    "piernas": 116,
-    "cintura": [
-     48,
-     51
-    ],
-    "desfase": [
-     2,
-     3
-    ],
-    "inclinar_desde": 28
-   },
-   "1140": {
-    "base": 107,
-    "borrar": [],
-    "inclinar": 0,
-    "tipo": "partes",
-    "arriba": 107,
-    "piernas": 116,
-    "cintura": [
-     48,
-     51
-    ],
-    "desfase": [
-     2,
-     4
-    ],
-    "inclinar_desde": 28
-   },
    "1141": {
     "base": 87,
     "borrar": [],
@@ -3692,6 +3658,40 @@
     "desfase": [
      6,
      2
+    ],
+    "inclinar_desde": 28
+   },
+   "1148": {
+    "base": 107,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 107,
+    "piernas": 116,
+    "cintura": [
+     48,
+     51
+    ],
+    "desfase": [
+     2,
+     3
+    ],
+    "inclinar_desde": 28
+   },
+   "1149": {
+    "base": 107,
+    "borrar": [],
+    "inclinar": 0,
+    "tipo": "partes",
+    "arriba": 107,
+    "piernas": 116,
+    "cintura": [
+     48,
+     51
+    ],
+    "desfase": [
+     2,
+     4
     ],
     "inclinar_desde": 28
    }

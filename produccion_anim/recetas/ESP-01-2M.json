@@ -2,7 +2,7 @@
  "familia": "espada",
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
- "_version": 6,
+ "_version": 7,
  "_poses": "Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.",
  "id": "ESP-01-2M",
  "base_id": "ESP-01",
@@ -30,15 +30,11 @@
     "brazos": {
      "poli": [
       [
-       24,
-       39
-      ],
-      [
        29,
-       39
+       41
       ],
       [
-       32,
+       33,
        40
       ],
       [
@@ -66,15 +62,15 @@
        46
       ],
       [
-       24,
+       29,
        46
       ]
      ],
      "pivote": [
-      28,
-      42
+      31,
+      43
      ],
-     "grados": -40
+     "grados": -42
     }
    },
    "arma": {
@@ -98,18 +94,18 @@
      53,
      44
     ],
+    "ajuste": [
+     0,
+     1
+    ],
     "brazos": {
      "poli": [
       [
-       24,
-       39
-      ],
-      [
        29,
-       39
+       41
       ],
       [
-       32,
+       33,
        40
       ],
       [
@@ -137,20 +133,16 @@
        46
       ],
       [
-       24,
+       29,
        46
       ]
      ],
      "pivote": [
-      28,
-      42
+      31,
+      43
      ],
-     "grados": -38
-    },
-    "ajuste": [
-     0,
-     1
-    ]
+     "grados": -40
+    }
    },
    "arma": {
     "angulo": 12
@@ -176,15 +168,11 @@
     "brazos": {
      "poli": [
       [
-       24,
-       39
-      ],
-      [
        29,
-       39
+       41
       ],
       [
-       32,
+       33,
        40
       ],
       [
@@ -212,15 +200,15 @@
        46
       ],
       [
-       24,
+       29,
        46
       ]
      ],
      "pivote": [
-      28,
-      42
+      31,
+      43
      ],
-     "grados": -40
+     "grados": -42
     }
    },
    "arma": {

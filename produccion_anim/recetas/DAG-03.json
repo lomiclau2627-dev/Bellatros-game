@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 2,
+ "_version": 3,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-03",
  "base_id": "DAG-03",
@@ -94,16 +94,16 @@
     "inclinar": 1
    },
    "arma": {
-    "angulo": -150
+    "angulo": -15
    },
    "arma2": {
-    "angulo": -20
+    "angulo": -165
    },
    "capa2": "delante",
    "barrido_desde": {
     "angulo": 60
    },
-   "nota": "cruza las dos dagas por delante (tronco 110); se ven las dos"
+   "nota": "Lomi 14/12: al acabar los brazos quedan cruzados y las puntas hacia fuera"
   },
   {
    "f": 6,
@@ -122,10 +122,10 @@
     "inclinar": 1
    },
    "arma": {
-    "angulo": -155
+    "angulo": -20
    },
    "arma2": {
-    "angulo": -25
+    "angulo": -160
    },
    "capa2": "delante"
   },
