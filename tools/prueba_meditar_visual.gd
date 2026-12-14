@@ -111,26 +111,34 @@ func _probar() -> void:
 	await _capturar("3_rama_fisica")
 	# conexiones de energía entre estrellas (constelación)
 	_ok(v._estrellas.size() >= 2 and NucleoVisualDatos.CONEXIONES["activas"], "rama física: las estrellas se unen con hilos de energía")
+	if ResourceLoader.exists(NucleoVisualDatos.TEXTURA_ESTRELLA_CONSTELACION):
+		_ok(NucleoMeditar._tex_constelacion != null, "la constelación usa su propia estrella, distinta de la del núcleo")
 
 	# 3b. fondo vivo del árbol, en capas, en todas las pestañas
 	var fondo = juego.menu.find_child("fondo_meditar", true, false)
 	_ok(fondo != null and fondo.size.x > 0 and fondo._lienzo.scale.x > 0.0, "el fondo del árbol cubre la pantalla")
-	var capas_ok := true
-	for nombre in ["base", "niebla", "aura", "destellos", "fugaz", "luciernagas", "hierba"]:
-		capas_ok = capas_ok and fondo._lienzo.get_node_or_null(nombre) != null
-	_ok(capas_ok, "fondo en capas independientes (cielo, niebla, aura, destellos, fugaz, luciérnagas, hierba)")
-	_ok(fondo._estrellas.size() >= 30, "destellos propios para %d estrellas del cielo" % fondo._estrellas.size())
-	_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
-	var hierba0: float = fondo._t
-	await _esperar(0.5)
-	_ok(fondo._t > hierba0, "el fondo se anima solo")
-	var vio_fugaz := false
-	for i in 900:  # hasta 15 s: debe cruzar al menos una estrella fugaz
-		fondo._process(1.0 / 60.0)
-		if fondo._fugaz_t >= 0.0:
-			vio_fugaz = true
-			break
-	_ok(vio_fugaz, "cruza una estrella fugaz de vez en cuando")
+	var bucle = fondo._lienzo.get_node_or_null("bucle")
+	if bucle != null:  # el área visual entregó el bucle perfecto (vídeo o fotogramas)
+		var en_marcha: bool = (bucle is VideoStreamPlayer and bucle.is_playing() and bucle.loop) or (bucle is AnimatedSprite2D and bucle.is_playing())
+		_ok(en_marcha, "fondo en bucle perfecto del área visual, reproduciéndose en bucle (%s)" % bucle.get_class())
+		_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
+	else:  # provisional: capas animadas por código
+		var capas_ok := true
+		for nombre in ["base", "niebla", "aura", "destellos", "fugaz", "luciernagas", "hierba"]:
+			capas_ok = capas_ok and fondo._lienzo.get_node_or_null(nombre) != null
+		_ok(capas_ok, "fondo en capas independientes (cielo, niebla, aura, destellos, fugaz, luciérnagas, hierba)")
+		_ok(fondo._estrellas.size() >= 30, "destellos propios para %d estrellas del cielo" % fondo._estrellas.size())
+		_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
+		var hierba0: float = fondo._t
+		await _esperar(0.5)
+		_ok(fondo._t > hierba0, "el fondo se anima solo")
+		var vio_fugaz := false
+		for i in 900:  # hasta 15 s: debe cruzar al menos una estrella fugaz
+			fondo._process(1.0 / 60.0)
+			if fondo._fugaz_t >= 0.0:
+				vio_fugaz = true
+				break
+		_ok(vio_fugaz, "cruza una estrella fugaz de vez en cuando")
 	await _serie("gif_fisica", 30, 0.1)
 
 	# 4. evolución mágica: cambia el color, no la forma
