@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-14T14:49:20Z",
+ "generado": "2026-12-14T15:01:34Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -325,130 +325,6 @@
   }
  },
  "animaciones": {
-  "arc_guardia": {
-   "id": "ARC-01",
-   "nombre": "Guardia con arco",
-   "familia": "arco",
-   "empunadura": "dos_manos",
-   "accion": "guardia",
-   "fps": 8,
-   "bucle": true,
-   "cuerpo": [
-    1103,
-    1103,
-    1103,
-    1103,
-    1104,
-    1104,
-    1104,
-    1104,
-    1103
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [],
-   "cancelable_desde": 0,
-   "desplazamiento_real_px": {},
-   "hitbox": {},
-   "efectos": [],
-   "empuje": 0,
-   "dano_mult": 0,
-   "volteable": false,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "arco": "res://assets/sprites/armas/arc_guardia__arco.png"
-   }
-  },
-  "arc_disparo": {
-   "id": "ARC-03",
-   "nombre": "Tensar y disparar",
-   "familia": "arco",
-   "empunadura": "dos_manos",
-   "accion": "ataque_1",
-   "fps": 24,
-   "bucle": false,
-   "cuerpo": [
-    1103,
-    1103,
-    1120,
-    1120,
-    1121,
-    1121,
-    1121,
-    1122,
-    1122,
-    1123,
-    1123,
-    1103
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [
-    7
-   ],
-   "cancelable_desde": 9,
-   "desplazamiento_real_px": {},
-   "hitbox": {
-    "7": [
-     13,
-     -38,
-     8,
-     27
-    ]
-   },
-   "efectos": [
-    {
-     "f": 7,
-     "tipo": "flecha"
-    }
-   ],
-   "empuje": 30,
-   "dano_mult": 1.0,
-   "volteable": false,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "arco": "res://assets/sprites/armas/arc_disparo__arco.png"
-   }
-  },
   "arc_disparo_rapido": {
    "id": "ARC-04",
    "nombre": "Disparo rápido",
@@ -511,58 +387,6 @@
    "estado": "validada",
    "hojas_arma": {
     "arco": "res://assets/sprites/armas/arc_disparo_rapido__arco.png"
-   }
-  },
-  "dag_guardia": {
-   "id": "DAG-01",
-   "nombre": "Guardia con dagas",
-   "familia": "dagas",
-   "empunadura": "doble",
-   "accion": "guardia",
-   "fps": 8,
-   "bucle": true,
-   "cuerpo": [
-    1103,
-    1103,
-    1103,
-    1103,
-    1104,
-    1104,
-    1104,
-    1104,
-    1103
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [],
-   "cancelable_desde": 0,
-   "desplazamiento_real_px": {},
-   "hitbox": {},
-   "efectos": [],
-   "empuje": 0,
-   "dano_mult": 0,
-   "volteable": true,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "daga": "res://assets/sprites/armas/dag_guardia__daga.png"
    }
   },
   "dag_tajo_cruzado": {
@@ -1742,353 +1566,6 @@
     "mandoble": "res://assets/sprites/armas/esp2m_bloqueo__mandoble.png"
    }
   },
-  "hac_guardia": {
-   "id": "HAC-01",
-   "nombre": "Guardia con hacha",
-   "familia": "hacha",
-   "empunadura": "dos_manos",
-   "accion": "guardia",
-   "fps": 8,
-   "bucle": true,
-   "cuerpo": [
-    1084,
-    1084,
-    1084,
-    1084,
-    1090,
-    1090,
-    1090,
-    1090,
-    1084
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [],
-   "cancelable_desde": 0,
-   "desplazamiento_real_px": {},
-   "hitbox": {},
-   "efectos": [],
-   "empuje": 0,
-   "dano_mult": 0,
-   "volteable": true,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "hacha_guerra": "res://assets/sprites/armas/hac_guardia__hacha_guerra.png"
-   }
-  },
-  "hac_tajo_h": {
-   "id": "HAC-03",
-   "nombre": "Tajo horizontal con hacha",
-   "familia": "hacha",
-   "empunadura": "dos_manos",
-   "accion": "ataque_1",
-   "fps": 24,
-   "bucle": false,
-   "cuerpo": [
-    1084,
-    1085,
-    1091,
-    1091,
-    1091,
-    1092,
-    1093,
-    1094,
-    1094,
-    1095,
-    1095,
-    1095,
-    1096,
-    1096,
-    1084
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "detras",
-    "detras",
-    "detras",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "detras",
-    "detras",
-    "detras",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [
-    6,
-    7,
-    8
-   ],
-   "cancelable_desde": 12,
-   "desplazamiento_real_px": {
-    "5": 3,
-    "6": 5,
-    "7": 3
-   },
-   "hitbox": {
-    "6": [
-     -3,
-     -28,
-     32,
-     18
-    ],
-    "7": [
-     2,
-     -29,
-     40,
-     12
-    ],
-    "8": [
-     3,
-     -31,
-     39,
-     12
-    ]
-   },
-   "efectos": [
-    {
-     "f": 5,
-     "tipo": "sonido_corte"
-    },
-    {
-     "f": 7,
-     "tipo": "chispas_acero"
-    }
-   ],
-   "empuje": 90,
-   "dano_mult": 1.44,
-   "volteable": true,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "hacha_guerra": "res://assets/sprites/armas/hac_tajo_h__hacha_guerra.png"
-   }
-  },
-  "hac_golpe_v": {
-   "id": "HAC-04",
-   "nombre": "Hachazo de arriba abajo",
-   "familia": "hacha",
-   "empunadura": "dos_manos",
-   "accion": "ataque_2",
-   "fps": 24,
-   "bucle": false,
-   "cuerpo": [
-    1084,
-    1085,
-    1086,
-    1086,
-    1086,
-    1081,
-    1088,
-    1089,
-    1089,
-    1089,
-    1089,
-    1087,
-    1087,
-    1084
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "detras",
-    "detras",
-    "detras",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [
-    6,
-    7
-   ],
-   "cancelable_desde": 11,
-   "desplazamiento_real_px": {
-    "5": 2,
-    "6": 4
-   },
-   "hitbox": {
-    "6": [
-     0,
-     -33,
-     39,
-     26
-    ],
-    "7": [
-     -1,
-     -25,
-     37,
-     26
-    ]
-   },
-   "efectos": [
-    {
-     "f": 5,
-     "tipo": "sonido_corte"
-    },
-    {
-     "f": 7,
-     "tipo": "chispas_acero"
-    }
-   ],
-   "empuje": 60,
-   "dano_mult": 1.61,
-   "volteable": true,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "hacha_guerra": "res://assets/sprites/armas/hac_golpe_v__hacha_guerra.png"
-   }
-  },
-  "hac_bloqueo": {
-   "id": "HAC-06",
-   "nombre": "Bloqueo con el asta",
-   "familia": "hacha",
-   "empunadura": "dos_manos",
-   "accion": "bloqueo",
-   "fps": 24,
-   "bucle": false,
-   "cuerpo": [
-    1084,
-    1084,
-    1085,
-    1085,
-    1085,
-    1085,
-    1085,
-    1085,
-    1102,
-    1102,
-    1084
-   ],
-   "capas": [
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante",
-    "delante"
-   ],
-   "impacto": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-   ],
-   "cancelable_desde": 8,
-   "desplazamiento_real_px": {},
-   "hitbox": {
-    "2": [
-     0,
-     -45,
-     25,
-     36
-    ],
-    "3": [
-     0,
-     -45,
-     13,
-     36
-    ],
-    "4": [
-     0,
-     -45,
-     13,
-     36
-    ],
-    "5": [
-     0,
-     -45,
-     13,
-     36
-    ],
-    "6": [
-     0,
-     -45,
-     13,
-     36
-    ],
-    "7": [
-     0,
-     -45,
-     13,
-     36
-    ]
-   },
-   "efectos": [
-    {
-     "f": 2,
-     "tipo": "parada"
-    }
-   ],
-   "empuje": 40,
-   "dano_mult": 0,
-   "volteable": true,
-   "lienzo": [
-    128,
-    96
-   ],
-   "pie": [
-    64,
-    93
-   ],
-   "columnas": 8,
-   "estado": "validada",
-   "hojas_arma": {
-    "hacha_guerra": "res://assets/sprites/armas/hac_bloqueo__hacha_guerra.png"
-   }
-  },
   "lan_guardia": {
    "id": "LAN-01",
    "nombre": "Guardia con lanza",
@@ -2750,6 +2227,529 @@
    "estado": "validada",
    "hojas_arma": {
     "foco_arcano": "res://assets/sprites/armas/mag_escudo__foco_arcano.png"
+   }
+  },
+  "arc_guardia": {
+   "id": "ARC-01",
+   "nombre": "Guardia con arco",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1103,
+    1103,
+    1103,
+    1103,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": false,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "arco": "res://assets/sprites/armas/arc_guardia__arco.png"
+   }
+  },
+  "arc_disparo": {
+   "id": "ARC-03",
+   "nombre": "Tensar y disparar",
+   "familia": "arco",
+   "empunadura": "dos_manos",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1103,
+    1103,
+    1120,
+    1120,
+    1121,
+    1121,
+    1121,
+    1122,
+    1122,
+    1123,
+    1123,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    7
+   ],
+   "cancelable_desde": 9,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "7": [
+     13,
+     -38,
+     8,
+     27
+    ]
+   },
+   "efectos": [
+    {
+     "f": 7,
+     "tipo": "flecha"
+    }
+   ],
+   "empuje": 30,
+   "dano_mult": 1.0,
+   "volteable": false,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "arco": "res://assets/sprites/armas/arc_disparo__arco.png"
+   }
+  },
+  "dag_guardia": {
+   "id": "DAG-01",
+   "nombre": "Guardia con dagas",
+   "familia": "dagas",
+   "empunadura": "doble",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1103,
+    1103,
+    1103,
+    1103,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "daga": "res://assets/sprites/armas/dag_guardia__daga.png"
+   }
+  },
+  "hac_guardia": {
+   "id": "HAC-01",
+   "nombre": "Guardia con hacha",
+   "familia": "hacha",
+   "empunadura": "dos_manos",
+   "accion": "guardia",
+   "fps": 8,
+   "bucle": true,
+   "cuerpo": [
+    1084,
+    1084,
+    1084,
+    1084,
+    1090,
+    1090,
+    1090,
+    1090,
+    1084
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [],
+   "cancelable_desde": 0,
+   "desplazamiento_real_px": {},
+   "hitbox": {},
+   "efectos": [],
+   "empuje": 0,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "hacha_guerra": "res://assets/sprites/armas/hac_guardia__hacha_guerra.png"
+   }
+  },
+  "hac_tajo_h": {
+   "id": "HAC-03",
+   "nombre": "Tajo horizontal con hacha",
+   "familia": "hacha",
+   "empunadura": "dos_manos",
+   "accion": "ataque_1",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1084,
+    1085,
+    1091,
+    1091,
+    1091,
+    1092,
+    1093,
+    1094,
+    1094,
+    1095,
+    1095,
+    1095,
+    1096,
+    1096,
+    1084
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "detras",
+    "detras",
+    "detras",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "detras",
+    "detras",
+    "detras",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    6,
+    7,
+    8
+   ],
+   "cancelable_desde": 12,
+   "desplazamiento_real_px": {
+    "5": 3,
+    "6": 5,
+    "7": 3
+   },
+   "hitbox": {
+    "6": [
+     -3,
+     -28,
+     32,
+     18
+    ],
+    "7": [
+     2,
+     -29,
+     40,
+     12
+    ],
+    "8": [
+     3,
+     -31,
+     39,
+     12
+    ]
+   },
+   "efectos": [
+    {
+     "f": 5,
+     "tipo": "sonido_corte"
+    },
+    {
+     "f": 7,
+     "tipo": "chispas_acero"
+    }
+   ],
+   "empuje": 90,
+   "dano_mult": 1.44,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "hacha_guerra": "res://assets/sprites/armas/hac_tajo_h__hacha_guerra.png"
+   }
+  },
+  "hac_golpe_v": {
+   "id": "HAC-04",
+   "nombre": "Hachazo de arriba abajo",
+   "familia": "hacha",
+   "empunadura": "dos_manos",
+   "accion": "ataque_2",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1084,
+    1085,
+    1086,
+    1086,
+    1086,
+    1081,
+    1088,
+    1089,
+    1089,
+    1089,
+    1089,
+    1087,
+    1087,
+    1084
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "detras",
+    "detras",
+    "detras",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    6,
+    7
+   ],
+   "cancelable_desde": 11,
+   "desplazamiento_real_px": {
+    "5": 2,
+    "6": 4
+   },
+   "hitbox": {
+    "6": [
+     0,
+     -33,
+     39,
+     26
+    ],
+    "7": [
+     -1,
+     -25,
+     37,
+     26
+    ]
+   },
+   "efectos": [
+    {
+     "f": 5,
+     "tipo": "sonido_corte"
+    },
+    {
+     "f": 7,
+     "tipo": "chispas_acero"
+    }
+   ],
+   "empuje": 60,
+   "dano_mult": 1.61,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "hacha_guerra": "res://assets/sprites/armas/hac_golpe_v__hacha_guerra.png"
+   }
+  },
+  "hac_bloqueo": {
+   "id": "HAC-06",
+   "nombre": "Bloqueo con el asta",
+   "familia": "hacha",
+   "empunadura": "dos_manos",
+   "accion": "bloqueo",
+   "fps": 24,
+   "bucle": false,
+   "cuerpo": [
+    1084,
+    1084,
+    1085,
+    1085,
+    1085,
+    1085,
+    1085,
+    1085,
+    1102,
+    1102,
+    1084
+   ],
+   "capas": [
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
+   ],
+   "impacto": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cancelable_desde": 8,
+   "desplazamiento_real_px": {},
+   "hitbox": {
+    "2": [
+     0,
+     -45,
+     25,
+     36
+    ],
+    "3": [
+     0,
+     -45,
+     13,
+     36
+    ],
+    "4": [
+     0,
+     -45,
+     13,
+     36
+    ],
+    "5": [
+     0,
+     -45,
+     13,
+     36
+    ],
+    "6": [
+     0,
+     -45,
+     13,
+     36
+    ],
+    "7": [
+     0,
+     -45,
+     13,
+     36
+    ]
+   },
+   "efectos": [
+    {
+     "f": 2,
+     "tipo": "parada"
+    }
+   ],
+   "empuje": 40,
+   "dano_mult": 0,
+   "volteable": true,
+   "lienzo": [
+    128,
+    96
+   ],
+   "pie": [
+    64,
+    93
+   ],
+   "columnas": 8,
+   "estado": "aprobada",
+   "hojas_arma": {
+    "hacha_guerra": "res://assets/sprites/armas/hac_bloqueo__hacha_guerra.png"
    }
   }
  },
