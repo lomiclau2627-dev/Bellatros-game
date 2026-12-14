@@ -1,0 +1,42 @@
+{
+ "id": "UI-MED-FONDO-01",
+ "nombre": "Fondo vivo de Meditar en bucle",
+ "tipo": "fondo_animado",
+ "uso": "fondo de la pantalla de Meditar (árbol de habilidades y núcleos)",
+ "fotogramas": 120,
+ "fps": 12,
+ "duracion_s": 10.0,
+ "bucle": true,
+ "bucle_perfecto": "el fotograma siguiente al último es el primero; todos los movimientos cierran el ciclo",
+ "tamano": [
+  1376,
+  768
+ ],
+ "tamano_gif": [
+  640,
+  358
+ ],
+ "capas_incluidas": [
+  "base (luz que respira, hierba que se mece, estrellas que titilan)",
+  "niebla",
+  "aura",
+  "destellos",
+  "2 estrellas fugaces (s 2.2 y 7.4)",
+  "luciernagas",
+  "hierba delantera"
+ ],
+ "tinte_aura": [
+  0.55,
+  0.8,
+  1.0
+ ],
+ "velo": "no incluido: el sistema lo pone encima (ColorRect) como ahora",
+ "archivos": {
+  "gif": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.gif",
+  "ogv": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.ogv",
+  "webm": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.webm",
+  "primer_fotograma": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle_f000.png"
+ },
+ "origen": "tools/fondo_meditar_bucle.py a partir de assets/ui/meditacion_hd.png (imagen de Lomi, sin modificar)",
+ "estado": "validada"
+}
