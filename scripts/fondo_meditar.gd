@@ -18,6 +18,8 @@ const CAPAS := "res://assets/ui/meditacion_capas.json"
 ## área visual como fotogramas PNG numerados en esta carpeta (docs/REGISTRO_RECURSOS.md, «fondo_meditar_bucle»).
 ## Si hay fotogramas, se reproducen en bucle en lugar de las capas animadas por código, que son PROVISIONALES.
 const BUCLE_DIR := "res://assets/ui/meditacion_bucle/"
+## El mismo bucle en vídeo (Theora): pesa mucho menos en memoria que 120 texturas, así que se prefiere.
+const BUCLE_VIDEO := "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.ogv"
 const BUCLE_FPS := 12.0
 
 ## 0 = fondo a plena luz; 1 = negro. En las pestañas de los núcleos se oscurece para que destaquen.
@@ -176,6 +178,17 @@ func _ready() -> void:
 
 ## Fotogramas del fondo en bucle, si el área visual ya los entregó. Devuelve true si se usan.
 func _poner_bucle() -> bool:
+	if ResourceLoader.exists(BUCLE_VIDEO):
+		var video := VideoStreamPlayer.new()
+		video.name = "bucle"
+		video.stream = load(BUCLE_VIDEO)
+		video.loop = true
+		video.expand = true
+		video.autoplay = true
+		video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		video.size = tamano_imagen()
+		_lienzo.add_child(video)
+		return _terminar_bucle()
 	var marcos := SpriteFrames.new()
 	marcos.set_animation_loop("default", true)
 	marcos.set_animation_speed("default", BUCLE_FPS)
@@ -192,6 +205,10 @@ func _poner_bucle() -> bool:
 	anim.scale = tamano_imagen() / t.get_size()
 	_lienzo.add_child(anim)
 	anim.play()
+	return _terminar_bucle()
+
+
+func _terminar_bucle() -> bool:
 	_oscuro = ColorRect.new()
 	_oscuro.name = "velo"
 	_oscuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
