@@ -169,7 +169,7 @@ def main():
             "repetible": "horizontal (texture_repeat); estirar a lo largo entre dos estrellas, centro en y=4",
         },
         "origen": "tools/estrellas_constelacion.py (diseño nuevo, no deriva de ninguna hoja)",
-        "estado": "validada",
+        "estado": "aprobada",  # Lomi 14/12
     }
     with open(os.path.join(OUT, "estrellas_constelacion.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

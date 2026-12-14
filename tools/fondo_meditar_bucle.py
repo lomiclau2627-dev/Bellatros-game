@@ -380,7 +380,7 @@ def main():
         "velo": "no incluido: el sistema lo pone encima (ColorRect) como ahora",
         "archivos": archivos,
         "origen": "tools/fondo_meditar_bucle.py a partir de assets/ui/meditacion_hd.png (imagen de Lomi, sin modificar)",
-        "estado": "validada",
+        "estado": "aprobada",  # Lomi 14/12
     }
     with open(os.path.join(OUT, "fondo_meditar_bucle.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

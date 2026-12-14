@@ -42,5 +42,5 @@
   "primer_fotograma": "produccion_meditar/fondo_meditar_bucle_f000.png (fuera del juego)"
  },
  "origen": "tools/fondo_meditar_bucle.py a partir de assets/ui/meditacion_hd.png (imagen de Lomi, sin modificar)",
- "estado": "validada"
+ "estado": "aprobada"
 }
