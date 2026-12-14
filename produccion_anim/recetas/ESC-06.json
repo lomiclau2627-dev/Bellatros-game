@@ -4,7 +4,7 @@
  "arma_piloto": "espada_escudo",
  "arma2_id": "piezas/escudo_redondo",
  "fps": 24,
- "_version": 2,
+ "_version": 3,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
  "id": "ESC-06",
  "base_id": "ESC-06",
@@ -40,13 +40,110 @@
      49,
      41
     ],
-    "agarre2": [
-     21,
-     47
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": -140,
+      "largo": 6,
+      "puno": [
+       98,
+       [
+        17,
+        43,
+        24,
+        51
+       ],
+       [
+        21,
+        47
+       ],
+       180
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
     ]
    },
    "arma": {
-    "angulo": 55
+    "angulo": 120
    },
    "arma2": {
     "angulo": 0
@@ -58,49 +155,245 @@
    "f": 2,
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 98,
     "piernas": 98,
     "agarre": [
-     50,
-     40
-    ],
-    "agarre2": [
-     45,
+     49,
      41
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": 5,
+      "largo": 15,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": -135,
+      "largo": 6,
+      "puno": [
+       98,
+       [
+        17,
+        43,
+        24,
+        51
+       ],
+       [
+        21,
+        47
+       ],
+       180
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
     ],
     "inclinar": -1
    },
    "arma": {
-    "angulo": 70
+    "angulo": 135
    },
    "arma2": {
     "angulo": 0
    },
+   "capa": "detras",
    "capa2": "delante",
-   "nota": "adelanta el escudo y se cubre (tronco 107)"
+   "nota": "Lomi 14/12: escudo estirado delante, entre el cuerpo y la amenaza; espada recogida atrás (tronco 60)"
   },
   {
    "f": 6,
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 98,
     "piernas": 98,
     "agarre": [
-     50,
-     40
-    ],
-    "agarre2": [
-     45,
+     49,
      41
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": 5,
+      "largo": 15,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": -135,
+      "largo": 6,
+      "puno": [
+       98,
+       [
+        17,
+        43,
+        24,
+        51
+       ],
+       [
+        21,
+        47
+       ],
+       180
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
     ],
     "inclinar": -1
    },
    "arma": {
-    "angulo": 70
+    "angulo": 135
    },
    "arma2": {
     "angulo": 0
    },
+   "capa": "detras",
    "capa2": "delante"
   },
   {
@@ -113,13 +406,110 @@
      49,
      41
     ],
-    "agarre2": [
-     21,
-     47
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": -140,
+      "largo": 6,
+      "puno": [
+       98,
+       [
+        17,
+        43,
+        24,
+        51
+       ],
+       [
+        21,
+        47
+       ],
+       180
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
     ]
    },
    "arma": {
-    "angulo": 55
+    "angulo": 120
    },
    "arma2": {
     "angulo": 0

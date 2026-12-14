@@ -161,7 +161,7 @@ def mover(p, pivote, grados, desf, inclinar):
     return [int(round(x)), int(round(y))]
 
 
-def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None):
+def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None, base_puno=0):
     """Brazo recto nuevo (Lomi 14/12: «haz el brazo siguiendo los píxeles»): se barre el perfil de sus brazos
     (contorno, luz f5, medio c8, sombra 96, contorno) desde el hombro con el grosor de sus celdas, y al final va
     SU puño (de otra celda), girado con RotSprite. Devuelve (celda, agarre)."""
@@ -194,7 +194,7 @@ def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None):
         src = _celda(hoja, n)
         f = np.zeros_like(src)
         f[y0:y1 + 1, x0:x1 + 1] = src[y0:y1 + 1, x0:x1 + 1]
-        f = rotar(f, (fx, fy), grados)
+        f = rotar(f, (fx, fy), grados - base_puno)
         ys, xs = np.where(f[..., 3] > 0)
         ty, tx = ys + ag[1] - fy, xs + ag[0] - fx
         ok = (ty >= 0) & (ty < c.shape[0]) & (tx >= 0) & (tx < c.shape[1])
@@ -217,10 +217,29 @@ def pose_partes(hoja, spec):
     bn = spec.get('brazo_nuevo')
     if bn:
         sup, _ = separar(A, bn['quitar'])
+    bns = spec.get('brazos_nuevos') or []
+    for b in bns:
+        sup, _ = separar(sup, b['quitar'])
     aj = tuple(spec.get('ajuste', (0, 0)))
     (dx, dy), ya, yb = desfase(A, B, ca, cb, aj)
     c = empalmar(sup, B, ca, cb, aj)
     ag_nuevo = None
+    ags = {}
+    for b in bns:
+        hb = (b['hombro'][0] + dx, b['hombro'][1] + dy)
+        p = b['puno']
+        if b.get('detras'):
+            vacio = np.zeros_like(c)
+            capa, agb = dibujar_brazo(vacio, hb, b['grados'], b['largo'], tuple(b.get('ancho', (5, 4))),
+                                      (hoja, p[0], p[1], p[2]), p[3] if len(p) > 3 else 0)
+            m = (capa[..., 3] > 0) & (c[..., 3] == 0)
+            c[m] = capa[m]
+        else:
+            c, agb = dibujar_brazo(c, hb, b['grados'], b['largo'], tuple(b.get('ancho', (5, 4))),
+                                   (hoja, p[0], p[1], p[2]), p[3] if len(p) > 3 else 0)
+        ags[b.get('sujeta', 'arma')] = list(agb)
+    if 'arma' in ags:
+        ag_nuevo = tuple(ags['arma'])
     if bn:
         hb = (bn['hombro'][0] + dx, bn['hombro'][1] + dy)
         c, ag_nuevo = dibujar_brazo(c, hb, bn['grados'], bn['largo'], tuple(bn.get('ancho', (5, 4))),
@@ -250,10 +269,12 @@ def pose_partes(hoja, spec):
         esq = [mv((x, y)) for x in (x0, x1) for y in (y0, y1)]
         caja = [min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq)]
     ag2 = mv(spec['agarre2']) if spec.get('agarre2') else None
+    if 'arma2' in ags:
+        ag2 = ags['arma2']
     defi = {'tipo': 'partes', 'base': spec['arriba'], 'arriba': spec['arriba'], 'piernas': spec['piernas'],
             'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
             'brazos': spec.get('brazos') or ({'poli': bn['quitar'], 'pivote': bn['hombro'], 'grados': bn['grados']} if bn else None),
-            'brazo_nuevo': bn, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
+            'brazo_nuevo': bn, 'brazos_nuevos': bns or None, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
             'caja_manos': caja, 'agarre2': ag2}
     if spec.get('punos'):
         # puños que tapan el arma (lanza: el asta pasa por delante del cuerpo salvo por las manos)
@@ -279,11 +300,22 @@ def mascara_brazos(d, tam=72):
     """Zona de los brazos (antes y después de girarlos) en la pose final."""
     m = np.zeros((tam, tam), bool)
     br = d.get('brazos')
-    if not br:
+    if not br and not d.get('brazos_nuevos'):
         return m
-    for g in (0, br['grados']):
+    for g in ((0, br['grados']) if br else ()):
         pol = [mover(p, br['pivote'], g, d['desfase'], d.get('inclinar', 0)) for p in br['poli']]
         m |= mascara_poligono(pol, tam)
+    for b in d.get('brazos_nuevos') or []:
+        dx, dy = d['desfase']
+        m |= mascara_poligono([[x + dx, y + dy] for x, y in b['quitar']], tam)
+        hx, hy = b['hombro'][0] + dx, b['hombro'][1] + dy
+        import math
+        th = math.radians(b['grados'])
+        gx, gy = hx + math.cos(th) * (b['largo'] + 3), hy - math.sin(th) * (b['largo'] + 3)
+        yy, xx = np.mgrid[0:tam, 0:tam]
+        vx, vy = gx - hx, gy - hy
+        t = np.clip(((xx - hx) * vx + (yy - hy) * vy) / max(1e-6, vx * vx + vy * vy), 0, 1)
+        m |= (xx - hx - t * vx) ** 2 + (yy - hy - t * vy) ** 2 <= 7 ** 2
     bn = d.get('brazo_nuevo')
     if bn and d.get('manos'):
         # brazo dibujado: cápsula del hombro al puño (radio 7, cabe el puño entero)

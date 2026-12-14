@@ -26,6 +26,29 @@ def t(celda, inc=0, aj=(0, 0)):
 ESC = {'angulo': 0}
 # Lomi 14/12: en guardia el escudo delante y la espada detrás
 GUA = {'capa': 'detras', 'capa2': 'delante'}
+ESP_ATRAS = {'angulo': 120}  # la espada recogida atrás y arriba, lista para contraatacar
+
+
+CERCA_Q = [[43, 36], [57, 36], [57, 50], [39, 50], [39, 44], [43, 41]]  # brazo cercano de la 98
+LEJOS_Q = [[15, 42], [25, 40], [25, 52], [15, 52]]  # brazo lejano de la 98
+PUNO_D = [60, [46, 37, 54, 46], [50, 41], 0]  # tu puño de la 60 (mira al frente)
+PUNO_I = [98, [17, 43, 24, 51], [21, 47], 180]  # tu puño lejano de la 98 (mira atrás)
+
+
+def cubre(gl=-5, ll=13, gc=-140, lc=6, inc=0, aj=(0, 0)):
+    """Lomi 14/12: el escudo delante, entre el cuerpo y la amenaza (brazo lejano estirado al frente, por detrás
+    del torso) y la espada recogida atrás en la mano cercana, lista para contraatacar. Tronco y piernas de tu
+    celda 98; los dos brazos se dibujan con el perfil y el grosor de los tuyos y llevan tus puños."""
+    s = {'partes': True, 'arriba': 98, 'piernas': PIERNAS, 'agarre': [49, 41], 'brazos_nuevos': [
+        {'quitar': LEJOS_Q, 'hombro': [30, 44], 'grados': gl, 'largo': ll, 'puno': PUNO_D, 'detras': True,
+         'sujeta': 'arma2', 'ancho': [5, 4]},
+        {'quitar': CERCA_Q, 'hombro': [38, 45], 'grados': gc, 'largo': lc, 'puno': PUNO_I, 'sujeta': 'arma',
+         'ancho': [5, 4]}]}
+    if inc:
+        s['inclinar'] = inc
+    if aj != (0, 0):
+        s['ajuste'] = list(aj)
+    return s
 
 
 def tajo(grados, largo):
@@ -36,42 +59,42 @@ def tajo(grados, largo):
                         'largo': largo, 'ancho': [5, 4], 'puno': [60, [46, 37, 54, 46], [50, 41]]}
     return s
 BASE = {'familia': 'espada', 'empunadura': 'con_escudo', 'arma_piloto': 'espada_escudo', 'arma2_id': 'piezas/escudo_redondo',
-        'fps': 24, '_version': 2,
+        'fps': 24, '_version': 3,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.'}
 RECETAS = {
     'ESC-01': dict(anim='esc_guardia', nombre='Guardia con espada y escudo', accion='guardia', bucle=True, fps=8, impacto=[],
                    cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0, claves=[
-        {'f': 0, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA, 'nota': 'guardia: tu celda 98, escudo delante'},
-        {'f': 4, 'cuerpo': t(98, aj=(0, 1)), 'arma': {'angulo': 51}, 'arma2': ESC, **GUA, 'nota': 'respira'},
-        {'f': 8, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA}]),
+        {'f': 0, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA, 'nota': 'guardia: tu celda 98, escudo delante'},
+        {'f': 4, 'cuerpo': cubre(aj=(0, 1)), 'arma': {'angulo': 116}, 'arma2': ESC, **GUA, 'nota': 'respira'},
+        {'f': 8, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA}]),
     'ESC-03': dict(anim='esc_tajo', nombre='Tajo con espada y escudo', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}, {'f': 5, 'tipo': 'chispas_acero'}],
                    desplazamiento_real_px={'4': 3}, dano_mult=1.0, empuje=50, estela_ancho=0.8, estela_extra=2.0, claves=[
-        {'f': 0, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA},
-        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 120}, 'arma2': ESC, 'barrido_desde': {'angulo': 55},
+        {'f': 0, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA},
+        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 120}, 'arma2': ESC, 'barrido_desde': {'angulo': 120},
          'nota': 'alza la espada (tronco 89)'},
         {'f': 4, 'cuerpo': tajo(-45, 6), 'arma': {'angulo': -32}, 'arma2': ESC, 'barrido_desde': {'angulo': 120},
          'nota': 'tajo: el brazo baja estirado a 45° (tronco 87, brazo nuevo con tu puño)'},
         {'f': 6, 'cuerpo': tajo(-55, 7), 'arma': {'angulo': -38}, 'arma2': ESC, 'nota': 'más recorrido: termina a 55°'},
         {'f': 7, 'cuerpo': t(98), 'arma': {'angulo': 5}, 'arma2': ESC, 'nota': 'recupera'},
-        {'f': 10, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA}]),
+        {'f': 10, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA, 'barrido_desde': {'angulo': 95}}]),
     'ESC-05': dict(anim='esc_estocada', nombre='Estocada con escudo', accion='ataque_3', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 6},
                    dano_mult=1.1, empuje=60, estela_recta_ancho=0, claves=[
-        {'f': 0, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA},
-        {'f': 2, 'cuerpo': t(98, inc=-2), 'arma': {'angulo': 0}, 'arma2': ESC, 'nota': 'apunta y carga atrás'},
+        {'f': 0, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA},
+        {'f': 2, 'cuerpo': t(98, inc=-2), 'arma': {'angulo': 0}, 'arma2': ESC, 'barrido_desde': {'angulo': 120}, 'nota': 'apunta y carga atrás'},
         {'f': 4, 'cuerpo': t(60, inc=3), 'arma': {'angulo': 0}, 'arma2': ESC, 'estela_recta': 12,
          'nota': 'estocada: brazo estirado (tronco 60)'},
         {'f': 6, 'cuerpo': t(60, inc=3), 'arma': {'angulo': 0}, 'arma2': ESC},
-        {'f': 8, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA}]),
+        {'f': 8, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA, 'barrido_desde': {'angulo': 95}}]),
     'ESC-06': dict(anim='esc_bloqueo', nombre='Bloqueo con el escudo', accion='bloqueo', bucle=False, impacto=[2, 3, 4, 5, 6],
                    cancelable_desde=7, efectos=[{'f': 2, 'tipo': 'parada'}], desplazamiento_real_px={}, dano_mult=0, empuje=50,
                    claves=[
-        {'f': 0, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA},
-        {'f': 2, 'cuerpo': t(107, inc=-1), 'arma': {'angulo': 70}, 'arma2': ESC, 'capa2': 'delante',
-         'nota': 'adelanta el escudo y se cubre (tronco 107)'},
-        {'f': 6, 'cuerpo': t(107, inc=-1), 'arma': {'angulo': 70}, 'arma2': ESC, 'capa2': 'delante'},
-        {'f': 8, 'cuerpo': t(98), 'arma': {'angulo': 55}, 'arma2': ESC, **GUA}]),
+        {'f': 0, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA},
+        {'f': 2, 'cuerpo': cubre(5, 15, -135, 6, inc=-1), 'arma': {'angulo': 135}, 'arma2': ESC, 'capa': 'detras', 'capa2': 'delante',
+         'nota': 'Lomi 14/12: escudo estirado delante, entre el cuerpo y la amenaza; espada recogida atrás (tronco 60)'},
+        {'f': 6, 'cuerpo': cubre(5, 15, -135, 6, inc=-1), 'arma': {'angulo': 135}, 'arma2': ESC, 'capa': 'detras', 'capa2': 'delante'},
+        {'f': 8, 'cuerpo': cubre(), 'arma': ESP_ATRAS, 'arma2': ESC, **GUA}]),
 }
 
 
