@@ -1,0 +1,552 @@
+{
+ "id": "DAG-01",
+ "base_id": "DAG-01",
+ "accion": "guardia",
+ "anim": "dag_guardia",
+ "nombre": "Guardia con dagas",
+ "familia": "dagas",
+ "empunadura": "doble",
+ "arma": "daga",
+ "fps": 8,
+ "bucle": true,
+ "n": 9,
+ "duracion_s": 1.125,
+ "lienzo": [
+  128,
+  96
+ ],
+ "pie": [
+  64,
+  93
+ ],
+ "columnas": 8,
+ "filas": 2,
+ "cuerpo_celdas": [
+  1164,
+  1164,
+  1164,
+  1164,
+  1165,
+  1165,
+  1165,
+  1165,
+  1164
+ ],
+ "impacto": [],
+ "poses_nuevas": {
+  "1164": {
+   "tipo": "partes",
+   "base": 107,
+   "arriba": 107,
+   "piernas": 98,
+   "cintura": [
+    48,
+    51
+   ],
+   "desfase": [
+    2,
+    3
+   ],
+   "inclinar": 0,
+   "inclinar_desde": 28,
+   "brazos": null,
+   "brazo_nuevo": null,
+   "brazos_nuevos": null,
+   "borrar": [],
+   "segmentos": [],
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "caja_manos": null,
+   "agarre2": [
+    47,
+    44
+   ]
+  },
+  "1165": {
+   "tipo": "partes",
+   "base": 107,
+   "arriba": 107,
+   "piernas": 98,
+   "cintura": [
+    48,
+    51
+   ],
+   "desfase": [
+    2,
+    4
+   ],
+   "inclinar": 0,
+   "inclinar_desde": 28,
+   "brazos": null,
+   "brazo_nuevo": null,
+   "brazos_nuevos": null,
+   "borrar": [],
+   "segmentos": [],
+   "manos": [
+    [
+     52,
+     44
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "caja_manos": null,
+   "agarre2": [
+    47,
+    45
+   ]
+  }
+ },
+ "cancelable_desde": 0,
+ "recuperacion": [],
+ "desplazamiento_real_px": {},
+ "efectos": [],
+ "empuje": 0,
+ "dano_mult": 0,
+ "volteable": true,
+ "fotogramas": [
+  {
+   "i": 0,
+   "tipo": "clave",
+   "cuerpo": 1164,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ]
+   },
+   "agarre": [
+    80,
+    67
+   ],
+   "arma": {
+    "angulo": -120
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -60
+   },
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": null,
+   "mano_oculta": false
+  },
+  {
+   "i": 1,
+   "tipo": "intermedio",
+   "cuerpo": 1164,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ]
+   },
+   "agarre": [
+    80,
+    67
+   ],
+   "arma": {
+    "angulo": -120
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -60
+   },
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 0,
+   "mano_oculta": false
+  },
+  {
+   "i": 2,
+   "tipo": "intermedio",
+   "cuerpo": 1164,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ]
+   },
+   "agarre": [
+    80,
+    67
+   ],
+   "arma": {
+    "angulo": -120
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -60
+   },
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 0,
+   "mano_oculta": false
+  },
+  {
+   "i": 3,
+   "tipo": "intermedio",
+   "cuerpo": 1164,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ]
+   },
+   "agarre": [
+    80,
+    67
+   ],
+   "arma": {
+    "angulo": -120
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -60
+   },
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 0,
+   "mano_oculta": false
+  },
+  {
+   "i": 4,
+   "tipo": "clave",
+   "cuerpo": 1165,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "agarre": [
+    80,
+    68
+   ],
+   "arma": {
+    "angulo": -116
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -64
+   },
+   "manos": [
+    [
+     52,
+     44
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": null,
+   "mano_oculta": false
+  },
+  {
+   "i": 5,
+   "tipo": "intermedio",
+   "cuerpo": 1165,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "agarre": [
+    80,
+    68
+   ],
+   "arma": {
+    "angulo": -116
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -64
+   },
+   "manos": [
+    [
+     52,
+     44
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 4,
+   "mano_oculta": false
+  },
+  {
+   "i": 6,
+   "tipo": "intermedio",
+   "cuerpo": 1165,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "agarre": [
+    80,
+    68
+   ],
+   "arma": {
+    "angulo": -116
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -64
+   },
+   "manos": [
+    [
+     52,
+     44
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 4,
+   "mano_oculta": false
+  },
+  {
+   "i": 7,
+   "tipo": "intermedio",
+   "cuerpo": 1165,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ],
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "agarre": [
+    80,
+    68
+   ],
+   "arma": {
+    "angulo": -116
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -64
+   },
+   "manos": [
+    [
+     52,
+     44
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": 4,
+   "mano_oculta": false
+  },
+  {
+   "i": 8,
+   "tipo": "clave",
+   "cuerpo": 1164,
+   "pose": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 98,
+    "agarre": [
+     50,
+     40
+    ],
+    "agarre2": [
+     45,
+     41
+    ]
+   },
+   "agarre": [
+    80,
+    67
+   ],
+   "arma": {
+    "angulo": -120
+   },
+   "capa": "delante",
+   "barrido": false,
+   "metodo": "B pose nueva por partes",
+   "arma2": {
+    "angulo": -60
+   },
+   "manos": [
+    [
+     52,
+     43
+    ],
+    [
+     47,
+     44
+    ]
+   ],
+   "hitbox": null,
+   "interpolado": null,
+   "mantiene": null,
+   "mano_oculta": false
+  }
+ ],
+ "origen": {
+  "hoja_maestra": "produccion_anim/ORIGINAL/heroe_poses.png",
+  "sha256_hoja": "fa48855002756c281897ceec34166741c5a5402effd8f620d36e5c1cb6ec1e0c",
+  "arma": "produccion_anim/datos/armas/daga.json",
+  "receta": "produccion_anim/recetas/DAG-01.json",
+  "herramientas": [
+   "tools/anim/producir.py",
+   "tools/anim/armas.py"
+  ],
+  "modelos_ia": []
+ },
+ "generado": "2026-12-14T21:05:22Z"
+}
