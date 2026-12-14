@@ -6,6 +6,9 @@ Definición del agente: `.claude/agents/auditor-animaciones.md`.
 
 ## Flujo para cada animación nueva o corregida
 
+Norma de Lomi (14/12): el productor envía al auditor cada pose o animación ANTES de enseñársela a Lomi;
+solo le llega lo APROBADO por el auditor, con su veredicto.
+
 1. **Recibir**: `produccion_anim/GENERATED/<ID>/<arma>/` (fotogramas, `capa_arma.png`, `meta.json`).
 2. **Medir**: `python3 tools/anim/auditor/auditor.py --ids <ID>`.
 3. **Mirar**: `python3 tools/anim/auditor/galeria.py --ids <ID> --unicos --escala 5 --por-anim --salida /tmp/aud`
@@ -16,7 +19,8 @@ Definición del agente: `.claude/agents/auditor-animaciones.md`.
    `galeria/`, `estados.json`.
 6. **Pedir correcciones concretas** al productor (qué fotograma, qué parte, por qué).
 7. **Volver a revisar** la versión corregida desde el paso 2.
-8. **Autorizar** solo si queda APROBADA. La aprobación final para el juego sigue siendo de Lomi
+8. **Registrar** cada ronda en `produccion_anim/AUDITORIA/registro_revisiones.json` (versión, commit, estado, motivos).
+9. **Autorizar** solo si queda APROBADA. La aprobación final para el juego sigue siendo de Lomi
    (`aprobar.py`); el auditor no la da ni la quita por su cuenta.
 
 ## Checklist (las 7 comprobaciones)

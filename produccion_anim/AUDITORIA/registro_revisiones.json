@@ -1,0 +1,59 @@
+[
+ {
+  "fecha": "2026-12-14T22:05",
+  "animaciones": [
+   "DAG-01",
+   "DAG-03",
+   "DAG-04",
+   "DAG-05",
+   "DAG-06"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v5",
+    "commit": "9767291",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "brazo cercano recto sin codo",
+     "mano lejana ilegible",
+     "contorno doble en el vientre",
+     "DAG-03 estela en anticipación",
+     "DAG-06 salto de piernas (celda 1111)"
+    ]
+   },
+   {
+    "version": "v6",
+    "commit": "3cd83b3",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "hojas paralelas, no en cruz"
+    ]
+   },
+   {
+    "version": "v7",
+    "commit": "75b9401",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "hojas divergentes en Λ (ángulos indicados al revés por el auditor)"
+    ]
+   },
+   {
+    "version": "v8",
+    "commit": "7d00e45",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "cruce sobre el puño lejano; se adelanta la mano lejana (opción a)"
+    ]
+   },
+   {
+    "version": "v9",
+    "commit": "5789423",
+    "estado": "APROBADA",
+    "nota": "mano lejana solo 2 px por debajo de la cercana (menor)"
+   }
+  ],
+  "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
+ }
+]
