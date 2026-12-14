@@ -65,9 +65,10 @@ func _probar() -> void:
 	get_tree().paused = false
 	await _esperar(0.3)
 	var nu: Nucleos = Datos.nucleos
-	nu.etapa["magico"] = 2  # negro claro: la siguiente evolución pasa a azul
+	nu.etapa["magico"] = 0  # negro; con 2 de 3 mejoras del ciclo = negro claro (la evolución pasa a azul)
+	nu.mejoras_ciclo["magico"] = 2
 	nu.etapa["fisico"] = 2  # tercera estrella
-	nu.ciclo["magico"] = 2
+	nu.ciclo["magico"] = 0
 	nu.ciclo["fisico"] = 2
 
 	# 1. presentación al entrar en Meditar desde el menú
@@ -98,7 +99,7 @@ func _probar() -> void:
 	var g0: float = v._giro
 	await _esperar(0.5)
 	_ok(v._giro > g0 and v._mat.get_shader_parameter("giro") > g0, "rama mágica: la energía del núcleo gira")
-	_ok(v.etapa_magica == nu.etapa["magico"], "rama mágica: lee el grado real (%s)" % nu.nombre_etapa("magico"))
+	_ok(v.etapa_magica == nu.grado_magico() and nu.nombre_etapa("magico") == "Núcleo negro claro", "rama mágica: lee el grado real (%s)" % nu.nombre_etapa("magico"))
 	await _capturar("2_rama_magica")
 
 	# 3. rama física: solo las estrellas, una por grado
@@ -110,26 +111,34 @@ func _probar() -> void:
 	await _capturar("3_rama_fisica")
 	# conexiones de energía entre estrellas (constelación)
 	_ok(v._estrellas.size() >= 2 and NucleoVisualDatos.CONEXIONES["activas"], "rama física: las estrellas se unen con hilos de energía")
+	if ResourceLoader.exists(NucleoVisualDatos.TEXTURA_ESTRELLA_CONSTELACION):
+		_ok(NucleoMeditar._tex_constelacion != null, "la constelación usa su propia estrella, distinta de la del núcleo")
 
 	# 3b. fondo vivo del árbol, en capas, en todas las pestañas
 	var fondo = juego.menu.find_child("fondo_meditar", true, false)
 	_ok(fondo != null and fondo.size.x > 0 and fondo._lienzo.scale.x > 0.0, "el fondo del árbol cubre la pantalla")
-	var capas_ok := true
-	for nombre in ["base", "niebla", "aura", "destellos", "fugaz", "luciernagas", "hierba"]:
-		capas_ok = capas_ok and fondo._lienzo.get_node_or_null(nombre) != null
-	_ok(capas_ok, "fondo en capas independientes (cielo, niebla, aura, destellos, fugaz, luciérnagas, hierba)")
-	_ok(fondo._estrellas.size() >= 30, "destellos propios para %d estrellas del cielo" % fondo._estrellas.size())
-	_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
-	var hierba0: float = fondo._t
-	await _esperar(0.5)
-	_ok(fondo._t > hierba0, "el fondo se anima solo")
-	var vio_fugaz := false
-	for i in 900:  # hasta 15 s: debe cruzar al menos una estrella fugaz
-		fondo._process(1.0 / 60.0)
-		if fondo._fugaz_t >= 0.0:
-			vio_fugaz = true
-			break
-	_ok(vio_fugaz, "cruza una estrella fugaz de vez en cuando")
+	var bucle = fondo._lienzo.get_node_or_null("bucle")
+	if bucle != null:  # el área visual entregó el bucle perfecto (vídeo o fotogramas)
+		var en_marcha: bool = (bucle is VideoStreamPlayer and bucle.is_playing() and bucle.loop) or (bucle is AnimatedSprite2D and bucle.is_playing())
+		_ok(en_marcha, "fondo en bucle perfecto del área visual, reproduciéndose en bucle (%s)" % bucle.get_class())
+		_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
+	else:  # provisional: capas animadas por código
+		var capas_ok := true
+		for nombre in ["base", "niebla", "aura", "destellos", "fugaz", "luciernagas", "hierba"]:
+			capas_ok = capas_ok and fondo._lienzo.get_node_or_null(nombre) != null
+		_ok(capas_ok, "fondo en capas independientes (cielo, niebla, aura, destellos, fugaz, luciérnagas, hierba)")
+		_ok(fondo._estrellas.size() >= 30, "destellos propios para %d estrellas del cielo" % fondo._estrellas.size())
+		_ok(fondo.velo > 0.3 and fondo.velo < 0.9, "en los núcleos el fondo se vela pero se sigue viendo (velo %.2f)" % fondo.velo)
+		var hierba0: float = fondo._t
+		await _esperar(0.5)
+		_ok(fondo._t > hierba0, "el fondo se anima solo")
+		var vio_fugaz := false
+		for i in 900:  # hasta 15 s: debe cruzar al menos una estrella fugaz
+			fondo._process(1.0 / 60.0)
+			if fondo._fugaz_t >= 0.0:
+				vio_fugaz = true
+				break
+		_ok(vio_fugaz, "cruza una estrella fugaz de vez en cuando")
 	await _serie("gif_fisica", 30, 0.1)
 
 	# 4. evolución mágica: cambia el color, no la forma
@@ -139,18 +148,21 @@ func _probar() -> void:
 	nu.mejoras_ciclo["magico"] = nu.mejoras_necesarias("magico")
 	juego.menu._mostrar("meditar")
 	await _esperar(0.3)
-	var antes: Color = NucleoVisualDatos.tinte_magico(nu.etapa["magico"])["color"]
+	var antes: Color = NucleoVisualDatos.tinte_magico(nu.grado_magico())["color"]
 	await _capturar("4a_magico_antes")
 	juego.menu.find_child("evolucionar", true, false).pressed.emit()  # abre la ventana previa
 	await _esperar(0.1)
 	juego.menu.find_child("confirmar_evolucion", true, false).pressed.emit()
-	await _esperar(0.5)
+	await _esperar(0.1)
 	v = _vis(juego)
+	var al_momento: Color = v._mat.get_shader_parameter("tinte")
+	_ok(al_momento.is_equal_approx(NucleoVisualDatos.tinte_magico(3)["color"]), "la evolución pasa directamente al color nuevo, sin fundido")
+	await _esperar(0.4)
 	await _capturar("4b_magico_evolucionando")
 	await _serie("gif_evolucion_magica", 20, 0.08)
 	await _esperar(1.5)
 	var ahora: Color = v._mat.get_shader_parameter("tinte")
-	_ok(nu.etapa["magico"] == 3 and ahora.is_equal_approx(NucleoVisualDatos.tinte_magico(3)["color"]) and not ahora.is_equal_approx(antes), "evolución mágica: %s con su color" % nu.nombre_etapa("magico"))
+	_ok(nu.etapa["magico"] == 1 and nu.grado_magico() == 3 and ahora.is_equal_approx(NucleoVisualDatos.tinte_magico(3)["color"]) and not ahora.is_equal_approx(antes), "evolución mágica: %s con su color" % nu.nombre_etapa("magico"))
 	_ok(v._tex_nucleo == NucleoMeditar._tex_nucleo, "la forma es la misma textura base en todos los grados")
 	await _capturar("4c_magico_despues")
 

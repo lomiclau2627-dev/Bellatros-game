@@ -67,7 +67,7 @@ static func validar(d, nat: String, con_tope := true) -> Variant:
 static func tope(r: Dictionary) -> int:
 	if naturaleza(r) == "fisica":
 		return D.TOPE["base"] + D.TOPE["por_estrella"] * (1 + Datos.nucleos.etapa["fisico"])
-	return D.TOPE["base"] + D.TOPE["por_nivel"] * Datos.nivel(r["elemento"]) + D.TOPE["por_etapa_magica"] * Datos.nucleos.etapa["magico"]
+	return D.TOPE["base"] + D.TOPE["por_nivel"] * Datos.nivel(r["elemento"]) + D.TOPE["por_etapa_magica"] * Datos.nucleos.grado_magico()
 
 
 static func ajustar(r: Dictionary) -> Dictionary:

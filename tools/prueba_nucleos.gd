@@ -73,11 +73,15 @@ func _probar() -> void:
 	_ok(nu.puntos["fisico"] == 4, "maestro = +2 PF directos")
 
 	# 6-8. mejoras y primer ciclo de 3
-	nu.puntos["magico"] = 40
+	nu.puntos["magico"] = 80
 	_ok(nu.mejoras_necesarias("magico") == 3, "el primer ciclo pide 3 mejoras")
 	_ok(nu.motivo_no_evolucion("magico") != "" and not nu.evolucionar("magico"), "no se puede evolucionar sin las mejoras")
 	var mana_antes := h.mana_max
-	_ok(nu.comprar_mejora("caudal") and nu.comprar_mejora("caudal") and nu.comprar_mejora("canalizar"), "comprar 3 mejoras mágicas")
+	# Lomi (14/12): las subetapas se pasan solas al desbloquear un % de las mejoras del ciclo
+	_ok(nu.nombre_etapa("magico") == "Núcleo negro oscuro" and nu.grado_magico() == 0, "empieza en núcleo negro oscuro")
+	_ok(nu.comprar_mejora("caudal") and nu.nombre_etapa("magico") == "Núcleo negro medio" and nu.etapa["magico"] == 0, "1 de 3 mejoras (33%): pasa sola a negro medio, sin evolucionar")
+	_ok(nu.comprar_mejora("caudal") and nu.nombre_etapa("magico") == "Núcleo negro claro" and nu.grado_magico() == 2, "2 de 3 mejoras (67%): negro claro")
+	_ok(nu.comprar_mejora("canalizar") and nu.subetapa() == 2, "3 de 3: sigue en claro, listo para evolucionar")
 	await _esperar(0.05)
 	_ok(h.mana_max > mana_antes, "Caudal sube el maná del héroe (%d -> %d)" % [mana_antes, h.mana_max])
 	_ok(not nu.comprar_mejora("respiracion"), "con el ciclo completo no se compran más: toca evolucionar")
@@ -87,7 +91,8 @@ func _probar() -> void:
 	var poder_antes := Datos.mult_poder()
 	var pm_antes: int = nu.puntos["magico"]
 	var coste := nu.coste_evolucion("magico")
-	_ok(nu.evolucionar("magico"), "evoluciona a " + nu.nombre_etapa("magico"))
+	_ok(nu.evolucionar("magico") and nu.nombre_etapa("magico") == "Núcleo azul oscuro", "evolucionar pasa directo al color siguiente: " + nu.nombre_etapa("magico"))
+	_ok(nu.ciclo["magico"] == 1 and nu.mejoras_necesarias("magico") >= 3 and nu.subetapa() == 0, "el color nuevo empieza en oscuro con su propio ciclo")
 	_ok(nu.etapa["magico"] == 1 and nu.puntos["magico"] == pm_antes - coste, "cobra el coste de evolución (%d PM)" % coste)
 	_ok(Datos.mult_poder() > poder_antes, "la evolución da bono de daño mágico")
 	_ok(nu.mejoras_necesarias("magico") >= 3, "el ciclo 2 no pide menos mejoras")
@@ -121,8 +126,8 @@ func _probar() -> void:
 	nu.mejoras_ciclo["fisico"] = 0
 	nu.puntos["fisico"] = 4
 
-	# equilibrio: 7ª estrella tan difícil como el núcleo blanco (etapa 18 = blanco oscuro)
-	var ex_m := nu.exp_hasta("magico", 18)
+	# equilibrio: 7ª estrella tan difícil como el núcleo blanco (6 evoluciones cada uno)
+	var ex_m := nu.exp_hasta("magico", nu.etapa_max("magico"))
 	var ex_f := nu.exp_hasta("fisico", nu.etapa_max("fisico"))
 	print("EXP hasta núcleo blanco: %d · hasta 7ª estrella: %d" % [ex_m, ex_f])
 	_ok(ex_m > 0 and ex_f > 0 and absf(float(ex_f) / ex_m - 1.0) < 0.1, "7ª estrella y núcleo blanco cuestan lo mismo (±10%)")
@@ -142,7 +147,7 @@ func _probar() -> void:
 		for x in nu.probabilidades(e):
 			s += x
 		ok_suma = ok_suma and absf(s - 100.0) < 0.01
-	_ok(ok_suma, "las probabilidades suman 100 en las 21 etapas")
+	_ok(ok_suma, "las probabilidades suman 100 en los 7 colores")
 	_ok(Nucleos.categoria_por_azar(p0, 10.0) == 0 and Nucleos.categoria_por_azar(p0, 80.0) == 1 and Nucleos.categoria_por_azar(p0, 99.5) == 3, "el azar cae en la categoría correcta")
 	Datos.guardar()
 	_ok("fuego" in nu.afinidades, "la afinidad de nacimiento (Fuego) está en el núcleo")
@@ -215,6 +220,10 @@ func _probar() -> void:
 	await _esperar(0.35)
 	_capturar("evolucion")
 	_ok(nu.etapa["magico"] == 2, "evolución desde el botón: " + nu.nombre_etapa("magico"))
+	# guardado antiguo (antes del 14/12, etapa mágica 0..20): se pasa a colores
+	var viejo := Nucleos.new()
+	viejo.desde_dict({"etapa": {"magico": 7, "fisico": 2}, "ciclo": {"magico": 7, "fisico": 2}})
+	_ok(viejo.etapa["magico"] == 2 and viejo.ciclo["magico"] == 2 and viejo.etapa["fisico"] == 2, "una partida guardada antes del cambio carga con su color (verde medio -> verde)")
 	juego.menu.find_child("tab_elementos", true, false).pressed.emit()
 	await _esperar(0.4)
 	_capturar("meditar_elementos")

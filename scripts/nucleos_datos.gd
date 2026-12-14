@@ -4,7 +4,10 @@ class_name NucleosDatos
 ## Las cifras de equilibrio son PROVISIONALES (pendientes de que Lomi las ajuste).
 
 ## --- Etapas (lore) ------------------------------------------------------------
-## Núcleo mágico: 7 colores con 3 subetapas cada uno (oscuro, medio, claro) = 21 etapas.
+## Núcleo mágico: 7 colores con 3 subetapas cada uno (oscuro, medio, claro).
+## Lomi (14/12): EVOLUCIONAR es pasar de un color al siguiente (6 evoluciones, cada una con su coste y su
+## tirada de ruleta). Las subetapas NO se compran: se pasan solas al desbloquear un porcentaje de las mejoras
+## que pide el ciclo del color actual (SUBETAPA_UMBRAL).
 const COLORES_MAGICO := [
 	["negro", "Negro", Color(0.16, 0.12, 0.22)],
 	["azul", "Azul", Color(0.3, 0.5, 1.0)],
@@ -15,6 +18,9 @@ const COLORES_MAGICO := [
 	["blanco", "Blanco", Color(0.97, 0.97, 1.0)],
 ]
 const SUBETAPAS := ["oscuro", "medio", "claro"]
+## Fracción de las mejoras del ciclo a partir de la cual se está en cada subetapa (oscuro, medio, claro).
+## PROVISIONAL (Lomi dijo «desbloqueas X%»): con 3 mejoras, 1 = medio y 2 = claro; con 10, 4 = medio y 7 = claro.
+const SUBETAPA_UMBRAL := [0.0, 1.0 / 3.0, 2.0 / 3.0]
 ## Núcleo físico: estrellas. El lore define de la 1ª a la 7ª y la 10ª (legendaria); la 8ª y la 9ª no están
 ## desarrolladas, así que el juego solo deja evolucionar hasta la 7ª. La 10ª queda como dato de lore.
 const ESTRELLAS := ["Primera", "Segunda", "Tercera", "Cuarta", "Quinta", "Sexta", "Séptima"]
@@ -27,27 +33,27 @@ const LORE := {
 
 ## --- Economía -----------------------------------------------------------------
 ## EXP necesaria para 1 punto = base + por_etapa * etapa (etapa empieza en 0). Independiente por núcleo.
-## Lomi (10/12): llegar a la 7ª estrella debe costar lo mismo que llegar al núcleo blanco. El físico tiene
-## 6 evoluciones y el mágico 18 hasta el blanco, así que cada ciclo físico pesa unas tres veces más.
+## Lomi (10/12): llegar a la 7ª estrella debe costar lo mismo que llegar al núcleo blanco. Desde el 14/12 los
+## dos tienen 6 evoluciones (colores y estrellas), así que sus ciclos pesan lo mismo.
 ## tools/prueba_nucleos.gd comprueba que la EXP total de los dos caminos sea equivalente.
 const CONVERSION := {
-	"magico": {"base": 50, "por_etapa": 15},
+	"magico": {"base": 50, "por_etapa": 55},  # más caro por color: la mejora Comprensión abarata los PM
 	"fisico": {"base": 50, "por_etapa": 30},
 }
 ## Mejoras necesarias por ciclo, por núcleo. Nunca baja; pasado el final se repite el último valor.
 ## El primer ciclo pide 3 en los dos.
 const MEJORAS_POR_CICLO := {
-	"magico": [3, 3, 4, 4, 5, 5, 6],
+	"magico": [3, 10, 13, 16, 18, 20],
 	"fisico": [3, 10, 13, 16, 18, 20],
 }
 ## Coste de evolucionar (en PM o PF) = base + por_etapa * etapa.
 const COSTE_EVOLUCION := {
-	"magico": {"base": 5, "por_etapa": 2},
+	"magico": {"base": 36, "por_etapa": 12},
 	"fisico": {"base": 36, "por_etapa": 12},
 }
 ## Bonificación porcentual de cada evolución a los atributos principales del núcleo.
 const BONO_EVOLUCION := {
-	"magico": {"pct": 0.05, "atributos": ["mana_max", "regen_mana", "dano_magico"]},
+	"magico": {"pct": 0.06, "atributos": ["mana_max", "regen_mana", "dano_magico"]},
 	"fisico": {"pct": 0.06, "atributos": ["vida_max", "dano_fisico", "velocidad"]},
 }
 
@@ -81,13 +87,13 @@ const MEJORAS := [
 	{"id": "zancada", "nucleo": "fisico", "nombre": "Zancada", "atributo": "velocidad", "valor": 0.04, "max": 30, "coste": 2, "etapa": 1},
 	{"id": "reflejos", "nucleo": "fisico", "nombre": "Reflejos", "atributo": "agilidad", "valor": 0.05, "max": 30, "coste": 2, "etapa": 1},
 	{"id": "aguante", "nucleo": "fisico", "nombre": "Aguante", "atributo": "estamina", "valor": 0.08, "max": 30, "coste": 2, "etapa": 1},
-	# PROVISIONALES (Claude, 14/12): cada color del núcleo mágico y cada estrella abre una mejora más fuerte y más
+	# PROVISIONALES (Claude, 14/12): cada color del núcleo mágico (etapa = colores alcanzados) y cada estrella abre una mejora más fuerte y más
 	# cara. Nombres y cifras pendientes de Lomi; se añaden más con otra línea igual.
-	{"id": "flujo_sereno", "nucleo": "magico", "nombre": "Flujo sereno", "atributo": "regen_mana", "valor": 0.14, "max": 20, "coste": 4, "etapa": 3},
-	{"id": "corazon_mana", "nucleo": "magico", "nombre": "Corazón del maná", "atributo": "mana_max", "valor": 0.14, "max": 20, "coste": 5, "etapa": 6},
-	{"id": "voluntad", "nucleo": "magico", "nombre": "Voluntad afilada", "atributo": "dano_magico", "valor": 0.10, "max": 20, "coste": 6, "etapa": 9},
-	{"id": "ahorro_sabio", "nucleo": "magico", "nombre": "Ahorro del sabio", "atributo": "coste_magico", "valor": 0.04, "max": 10, "coste": 7, "etapa": 12},
-	{"id": "mente_clara", "nucleo": "magico", "nombre": "Mente clara", "atributo": "exp_magica", "valor": 0.12, "max": 20, "coste": 7, "etapa": 15},
+	{"id": "flujo_sereno", "nucleo": "magico", "nombre": "Flujo sereno", "atributo": "regen_mana", "valor": 0.14, "max": 20, "coste": 4, "etapa": 2},
+	{"id": "corazon_mana", "nucleo": "magico", "nombre": "Corazón del maná", "atributo": "mana_max", "valor": 0.14, "max": 20, "coste": 5, "etapa": 3},
+	{"id": "voluntad", "nucleo": "magico", "nombre": "Voluntad afilada", "atributo": "dano_magico", "valor": 0.10, "max": 20, "coste": 6, "etapa": 4},
+	{"id": "ahorro_sabio", "nucleo": "magico", "nombre": "Ahorro del sabio", "atributo": "coste_magico", "valor": 0.04, "max": 10, "coste": 7, "etapa": 5},
+	{"id": "mente_clara", "nucleo": "magico", "nombre": "Mente clara", "atributo": "exp_magica", "valor": 0.12, "max": 20, "coste": 7, "etapa": 6},
 	{"id": "piel_curtida", "nucleo": "fisico", "nombre": "Piel curtida", "atributo": "vida_max", "valor": 0.14, "max": 20, "coste": 5, "etapa": 2},
 	{"id": "brazo_hierro", "nucleo": "fisico", "nombre": "Brazo de hierro", "atributo": "fuerza", "valor": 0.09, "max": 20, "coste": 6, "etapa": 3},
 	{"id": "paso_viento", "nucleo": "fisico", "nombre": "Paso del viento", "atributo": "velocidad", "valor": 0.06, "max": 20, "coste": 6, "etapa": 4},

@@ -12,7 +12,7 @@ const D := preload("res://scripts/nucleo_visual_datos.gd")
 
 var modo := "presentacion"
 ## Grados que se muestran. -1 = leer el grado real de Datos.nucleos al entrar en el árbol.
-var etapa_magica := -1
+var etapa_magica := -1  # grado visual: color * 3 + subetapa (Nucleos.grado_magico)
 var etapa_fisica := -1
 var tipo: String:  # compatibilidad con el nombre antiguo
 	get:
@@ -21,6 +21,7 @@ var tipo: String:  # compatibilidad con el nombre antiguo
 static var _tex_nucleo: Texture2D
 static var _tex_estrella: Texture2D
 static var _shader: Shader
+static var _tex_constelacion: Texture2D  # null = provisional (se usan las estrellas de la presentación)
 
 var _t := 0.0
 var _detras: Control
@@ -43,7 +44,7 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_cargar_recursos()
 	if etapa_magica < 0:
-		etapa_magica = Datos.nucleos.etapa["magico"]
+		etapa_magica = Datos.nucleos.grado_magico()
 	if etapa_fisica < 0:
 		etapa_fisica = Datos.nucleos.etapa["fisico"]
 	for nombre in ["detras", "nucleo", "delante"]:
@@ -75,6 +76,8 @@ static func _cargar_recursos() -> void:
 	_tex_nucleo = _con_mipmaps(D.TEXTURA_NUCLEO)
 	_tex_estrella = _con_mipmaps(D.TEXTURA_ESTRELLA)
 	_shader = load(D.SHADER_TINTE)
+	if ResourceLoader.exists(D.TEXTURA_ESTRELLA_CONSTELACION):
+		_tex_constelacion = _con_mipmaps(D.TEXTURA_ESTRELLA_CONSTELACION)
 
 
 ## El proyecto usa filtro "nearest" (pixel art); estas texturas se reducen mucho, así que llevan mipmaps.
@@ -117,8 +120,10 @@ func animar_evolucion() -> void:
 	_evo = 1.0
 	_evo_pos = Vector2.ZERO
 	if modo == "magico":
-		_tinte_desde = D.tinte_magico(maxi(etapa_magica - 1, 0))
-		_mezcla = 0.0
+		# Lomi (14/12): el núcleo pasa directamente al color nuevo, sin fundido; solo queda el destello
+		_tinte = D.tinte_magico(etapa_magica)
+		_tinte_desde = {}
+		_mezcla = 1.0
 	elif modo == "fisico":
 		var antes := D.estrellas_fisico(maxi(etapa_fisica - 1, 0))
 		var n := num_estrellas()
@@ -299,6 +304,18 @@ func _dibujar_anillos(capa: Control, c: Vector2, r: float, detras: bool) -> void
 			capa.draw_rect(Rect2(p, Vector2.ONE * 0.8), Color(0.75, 0.88, 1.0, b))
 
 
+## Estrella propia de la constelación física (sprite del área visual): una sola imagen, que titila y aparece.
+func _dibujar_estrellas_constelacion(capa: Control, c: Vector2, r: float, orden: Array) -> void:
+	for e in orden:
+		var pos := _pos_estrella(e, c, r)
+		var ap: float = e["aparicion"]
+		var tam: float = D.TAM_ESTRELLA_CONSTELACION * r * (1.0 + 0.08 * sin(_t * 2.3 * e["frec"] + e["fase"])) * ease(ap, 0.4)
+		var luz := 0.85 + 0.2 * sin(_t * 3.1 * e["frec"] + e["fase"] * 2.0)
+		capa.draw_texture_rect(_tex_constelacion, Rect2(pos - Vector2(tam, tam) / 2.0, Vector2(tam, tam)), false, Color(luz, luz, luz, minf(1.0, ap * 2.0)))
+		if ap < 1.0:
+			_evo_pos = (pos - c) / r
+
+
 ## Posición en pantalla de una estrella (misma fórmula que _dibujar_estrellas).
 func _pos_estrella(e: Dictionary, c: Vector2, r: float) -> Vector2:
 	var o: Dictionary = D.ORBITA
@@ -347,6 +364,9 @@ func _dibujar_estrellas(capa: Control, c: Vector2, r: float, detras: bool) -> vo
 	var celda := float(_tex_estrella.get_height())
 	var orden := _estrellas.duplicate()
 	orden.sort_custom(func(a, b): return sin(a["ang"]) < sin(b["ang"]))  # las de detrás primero
+	if modo == "fisico" and _tex_constelacion != null:
+		_dibujar_estrellas_constelacion(capa, c, r, orden)
+		return
 	for e in orden:
 		# cada estrella titila y se adelanta/atrasa a su ritmo: ninguna es copia exacta de otra
 		var ang: float = e["ang"] + o["vaiven"] * sin(_t * 0.7 * e["frec"] + e["fase"])
