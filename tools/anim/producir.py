@@ -220,6 +220,12 @@ def producir(rid, arma_id=None, salida_extra=None):
                 capa2[((xx - g2[0]) ** 2 + (yy - g2[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)] = 0
             if p.get('capa2', 'detras') == 'detras':
                 capa2[cuerpo[..., 3] > 0] = 0
+            elif p.get('capa') == 'detras':
+                # espada detrás y escudo delante (Lomi 14/12: el escudo tapa la mano): la espada se recorta con el
+                # cuerpo aquí y la capa entera va delante, así el escudo queda por encima de la mano
+                capa[cuerpo[..., 3] > 0] = 0
+                p['capa'] = 'delante'
+                p['espada_detras'] = True
             m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m2] = capa2[m2]
         # el puño tapa la empuñadura
@@ -289,7 +295,8 @@ def producir(rid, arma_id=None, salida_extra=None):
                       'barrido': bool(p.get('barrido_desde') or p.get('estela_recta')), 'metodo': f['metodo'],
                       'arma2': {k: round(v, 2) for k, v in p['arma2'].items()} if p.get('arma2') else None,
                       'manos': p['pose_def']['manos'] if 'pose_def' in p else [list(f['agarre_celda'])],
-                      'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
+                      'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene'),
+                      'mano_oculta': bool(p.get('espada_detras'))})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
     nuevas = {}
     for i in range(n):

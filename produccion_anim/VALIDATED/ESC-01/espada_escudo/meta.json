@@ -22,19 +22,19 @@
  "columnas": 8,
  "filas": 2,
  "cuerpo_celdas": [
-  1155,
-  1155,
-  1155,
-  1155,
-  1156,
-  1156,
-  1156,
-  1156,
-  1155
+  1161,
+  1161,
+  1161,
+  1161,
+  1162,
+  1162,
+  1162,
+  1162,
+  1161
  ],
  "impacto": [],
  "poses_nuevas": {
-  "1155": {
+  "1161": {
    "tipo": "partes",
    "base": 98,
    "arriba": 98,
@@ -96,6 +96,10 @@
      "ancho": [
       5,
       4
+     ],
+     "desplaza_agarre": [
+      -3,
+      0
      ]
     },
     {
@@ -129,27 +133,9 @@
       38,
       45
      ],
-     "grados": -140,
-     "largo": 6,
-     "puno": [
-      98,
-      [
-       17,
-       43,
-       24,
-       51
-      ],
-      [
-       21,
-       47
-      ],
-      180
-     ],
-     "sujeta": "arma",
-     "ancho": [
-      5,
-      4
-     ]
+     "grados": 0,
+     "largo": 0,
+     "solo_quitar": true
     }
    ],
    "borrar": [],
@@ -157,20 +143,20 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "caja_manos": null,
    "agarre2": [
-    46,
+    43,
     45
    ]
   },
-  "1156": {
+  "1162": {
    "tipo": "partes",
    "base": 98,
    "arriba": 98,
@@ -232,6 +218,10 @@
      "ancho": [
       5,
       4
+     ],
+     "desplaza_agarre": [
+      -3,
+      0
      ]
     },
     {
@@ -265,27 +255,9 @@
       38,
       45
      ],
-     "grados": -140,
-     "largo": 6,
-     "puno": [
-      98,
-      [
-       17,
-       43,
-       24,
-       51
-      ],
-      [
-       21,
-       47
-      ],
-      180
-     ],
-     "sujeta": "arma",
-     "ancho": [
-      5,
-      4
-     ]
+     "grados": 0,
+     "largo": 0,
+     "solo_quitar": true
     }
    ],
    "borrar": [],
@@ -293,16 +265,16 @@
    "manos": [
     [
      31,
-     52
+     49
     ],
     [
-     46,
+     43,
      46
     ]
    ],
    "caja_manos": null,
    "agarre2": [
-    46,
+    43,
     46
    ]
   }
@@ -318,14 +290,14 @@
   {
    "i": 0,
    "tipo": "clave",
-   "cuerpo": 1155,
+   "cuerpo": 1161,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -372,6 +344,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -405,38 +381,20 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
    "agarre": [
     59,
-    75
+    72
    ],
    "arma": {
     "angulo": 120
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -445,28 +403,29 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": null
+   "mantiene": null,
+   "mano_oculta": true
   },
   {
    "i": 1,
    "tipo": "intermedio",
-   "cuerpo": 1155,
+   "cuerpo": 1161,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -513,6 +472,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -546,38 +509,20 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
    "agarre": [
     59,
-    75
+    72
    ],
    "arma": {
     "angulo": 120
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -586,28 +531,29 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 0
+   "mantiene": 0,
+   "mano_oculta": true
   },
   {
    "i": 2,
    "tipo": "intermedio",
-   "cuerpo": 1155,
+   "cuerpo": 1161,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -654,6 +600,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -687,38 +637,20 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
    "agarre": [
     59,
-    75
+    72
    ],
    "arma": {
     "angulo": 120
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -727,28 +659,29 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 0
+   "mantiene": 0,
+   "mano_oculta": true
   },
   {
    "i": 3,
    "tipo": "intermedio",
-   "cuerpo": 1155,
+   "cuerpo": 1161,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -795,6 +728,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -828,38 +765,20 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
    "agarre": [
     59,
-    75
+    72
    ],
    "arma": {
     "angulo": 120
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -868,28 +787,29 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 0
+   "mantiene": 0,
+   "mano_oculta": true
   },
   {
    "i": 4,
    "tipo": "clave",
-   "cuerpo": 1156,
+   "cuerpo": 1162,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -936,6 +856,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -969,27 +893,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ],
     "ajuste": [
@@ -999,12 +905,12 @@
    },
    "agarre": [
     59,
-    76
+    73
    ],
    "arma": {
     "angulo": 116
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -1013,28 +919,29 @@
    "manos": [
     [
      31,
-     52
+     49
     ],
     [
-     46,
+     43,
      46
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": null
+   "mantiene": null,
+   "mano_oculta": true
   },
   {
    "i": 5,
    "tipo": "intermedio",
-   "cuerpo": 1156,
+   "cuerpo": 1162,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -1081,6 +988,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -1114,27 +1025,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ],
     "ajuste": [
@@ -1144,12 +1037,12 @@
    },
    "agarre": [
     59,
-    76
+    73
    ],
    "arma": {
     "angulo": 116
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -1158,28 +1051,29 @@
    "manos": [
     [
      31,
-     52
+     49
     ],
     [
-     46,
+     43,
      46
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 4
+   "mantiene": 4,
+   "mano_oculta": true
   },
   {
    "i": 6,
    "tipo": "intermedio",
-   "cuerpo": 1156,
+   "cuerpo": 1162,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -1226,6 +1120,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -1259,27 +1157,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ],
     "ajuste": [
@@ -1289,12 +1169,12 @@
    },
    "agarre": [
     59,
-    76
+    73
    ],
    "arma": {
     "angulo": 116
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -1303,28 +1183,29 @@
    "manos": [
     [
      31,
-     52
+     49
     ],
     [
-     46,
+     43,
      46
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 4
+   "mantiene": 4,
+   "mano_oculta": true
   },
   {
    "i": 7,
    "tipo": "intermedio",
-   "cuerpo": 1156,
+   "cuerpo": 1162,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -1371,6 +1252,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -1404,27 +1289,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ],
     "ajuste": [
@@ -1434,12 +1301,12 @@
    },
    "agarre": [
     59,
-    76
+    73
    ],
    "arma": {
     "angulo": 116
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -1448,28 +1315,29 @@
    "manos": [
     [
      31,
-     52
+     49
     ],
     [
-     46,
+     43,
      46
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": 4
+   "mantiene": 4,
+   "mano_oculta": true
   },
   {
    "i": 8,
    "tipo": "clave",
-   "cuerpo": 1155,
+   "cuerpo": 1161,
    "pose": {
     "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -1516,6 +1384,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -1549,38 +1421,20 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
    "agarre": [
     59,
-    75
+    72
    ],
    "arma": {
     "angulo": 120
    },
-   "capa": "detras",
+   "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
@@ -1589,16 +1443,17 @@
    "manos": [
     [
      31,
-     51
+     48
     ],
     [
-     46,
+     43,
      45
     ]
    ],
    "hitbox": null,
    "interpolado": null,
-   "mantiene": null
+   "mantiene": null,
+   "mano_oculta": true
   }
  ],
  "origen": {
@@ -1612,5 +1467,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-14T18:46:51Z"
+ "generado": "2026-12-14T19:01:56Z"
 }

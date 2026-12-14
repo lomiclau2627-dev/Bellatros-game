@@ -226,6 +226,8 @@ def pose_partes(hoja, spec):
     ag_nuevo = None
     ags = {}
     for b in bns:
+        if b.get('solo_quitar'):
+            continue  # brazo que no se ve (queda al otro lado del cuerpo)
         hb = (b['hombro'][0] + dx, b['hombro'][1] + dy)
         p = b['puno']
         if b.get('detras'):
@@ -237,7 +239,8 @@ def pose_partes(hoja, spec):
         else:
             c, agb = dibujar_brazo(c, hb, b['grados'], b['largo'], tuple(b.get('ancho', (5, 4))),
                                    (hoja, p[0], p[1], p[2]), p[3] if len(p) > 3 else 0)
-        ags[b.get('sujeta', 'arma')] = list(agb)
+        off = b.get('desplaza_agarre', (0, 0))  # p. ej. el escudo un poco hacia el cuerpo para tapar el puño entero
+        ags[b.get('sujeta', 'arma')] = [agb[0] + off[0], agb[1] + off[1]]
     if 'arma' in ags:
         ag_nuevo = tuple(ags['arma'])
     if bn:

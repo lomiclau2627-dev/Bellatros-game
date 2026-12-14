@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-14T18:47:27Z",
+ "generado": "2026-12-14T19:02:16Z",
  "familias": {
   "espada": {
    "nombre": "Espadas",
@@ -334,26 +334,26 @@
    "fps": 8,
    "bucle": true,
    "cuerpo": [
-    1155,
-    1155,
-    1155,
-    1155,
-    1156,
-    1156,
-    1156,
-    1156,
-    1155
+    1161,
+    1161,
+    1161,
+    1161,
+    1162,
+    1162,
+    1162,
+    1162,
+    1161
    ],
    "capas": [
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras"
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
    ],
    "impacto": [],
    "cancelable_desde": 0,
@@ -386,8 +386,8 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1155,
-    1155,
+    1161,
+    1161,
     1109,
     1109,
     1150,
@@ -396,11 +396,9 @@
     1103,
     1103,
     1103,
-    1155
+    1161
    ],
    "capas": [
-    "detras",
-    "detras",
     "delante",
     "delante",
     "delante",
@@ -409,7 +407,9 @@
     "delante",
     "delante",
     "delante",
-    "detras"
+    "delante",
+    "delante",
+    "delante"
    ],
    "impacto": [
     4,
@@ -469,26 +469,26 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1155,
-    1155,
+    1161,
+    1161,
     1107,
     1107,
     1127,
     1127,
     1127,
     1127,
-    1155
+    1161
    ],
    "capas": [
-    "detras",
-    "detras",
     "delante",
     "delante",
     "delante",
     "delante",
     "delante",
     "delante",
-    "detras"
+    "delante",
+    "delante",
+    "delante"
    ],
    "impacto": [
     4,
@@ -544,26 +544,26 @@
    "fps": 24,
    "bucle": false,
    "cuerpo": [
-    1155,
-    1155,
-    1157,
-    1157,
-    1157,
-    1157,
-    1157,
-    1157,
-    1155
+    1161,
+    1161,
+    1163,
+    1163,
+    1163,
+    1163,
+    1163,
+    1163,
+    1161
    ],
    "capas": [
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras",
-    "detras"
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante",
+    "delante"
    ],
    "impacto": [
     2,
@@ -576,34 +576,34 @@
    "desplazamiento_real_px": {},
    "hitbox": {
     "2": [
-     -19,
+     -21,
      -36,
-     38,
-     23
+     37,
+     19
     ],
     "3": [
-     -19,
+     -21,
      -36,
-     38,
-     23
+     37,
+     19
     ],
     "4": [
-     -19,
+     -21,
      -36,
-     38,
-     23
+     37,
+     19
     ],
     "5": [
-     -19,
+     -21,
      -36,
-     38,
-     23
+     37,
+     19
     ],
     "6": [
-     -19,
+     -21,
      -36,
-     38,
-     23
+     37,
+     19
     ]
    },
    "efectos": [
@@ -3695,7 +3695,7 @@
     ],
     "inclinar_desde": 28
    },
-   "1155": {
+   "1161": {
     "base": 98,
     "borrar": [],
     "inclinar": 0,
@@ -3712,7 +3712,7 @@
     ],
     "inclinar_desde": 28
    },
-   "1156": {
+   "1162": {
     "base": 98,
     "borrar": [],
     "inclinar": 0,
@@ -3729,7 +3729,7 @@
     ],
     "inclinar_desde": 28
    },
-   "1157": {
+   "1163": {
     "base": 98,
     "borrar": [],
     "inclinar": -1,

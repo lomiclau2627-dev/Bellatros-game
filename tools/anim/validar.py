@@ -168,8 +168,10 @@ def validar_dir(gen):
         cerca = ((xx - gx) ** 2 + (yy - gy) ** 2 <= 5.5 ** 2) & (capa[..., 3] > 0)
         p = punta(capa if not (f['barrido'] or f.get('arma2') or arma.get('tipo') == 'arco') else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))
         largo = math.hypot(p[0] - gx, p[1] - gy) if p else 0
-        if not en_puno or not cerca.any() or largo > largo_max:
-            errores_agarre.append({'f': i, 'agarre_en_puno': bool(en_puno), 'arma_sale_del_puno': bool(cerca.any()),
+        # mano al otro lado del cuerpo (espada y escudo, Lomi 14/12): la empuñadura no se ve, solo la hoja
+        sale = cerca.any() or (f.get('mano_oculta') and (capa[..., 3] > 0).any())
+        if not en_puno or not sale or largo > largo_max:
+            errores_agarre.append({'f': i, 'agarre_en_puno': bool(en_puno), 'arma_sale_del_puno': bool(sale),
                                    'largo': round(largo, 1), 'largo_max': largo_max})
         # pies (para saltos de posición)
         op = orig[..., 3] > 0

@@ -4,7 +4,7 @@
  "arma_piloto": "espada_escudo",
  "arma2_id": "piezas/escudo_redondo",
  "fps": 24,
- "_version": 3,
+ "_version": 4,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
  "id": "ESC-03",
  "base_id": "ESC-03",
@@ -42,8 +42,8 @@
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -90,6 +90,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -123,27 +127,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
@@ -178,6 +164,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "barrido_desde": {
     "angulo": 120
    },
@@ -247,6 +234,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "barrido_desde": {
     "angulo": 120
    },
@@ -316,6 +304,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "nota": "más recorrido: termina a 55°"
   },
   {
@@ -339,6 +328,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "nota": "recupera"
   },
   {
@@ -348,8 +338,8 @@
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
     "brazos_nuevos": [
      {
@@ -396,6 +386,10 @@
       "ancho": [
        5,
        4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
       ]
      },
      {
@@ -429,27 +423,9 @@
        38,
        45
       ],
-      "grados": -140,
-      "largo": 6,
-      "puno": [
-       98,
-       [
-        17,
-        43,
-        24,
-        51
-       ],
-       [
-        21,
-        47
-       ],
-       180
-      ],
-      "sujeta": "arma",
-      "ancho": [
-       5,
-       4
-      ]
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
      }
     ]
    },
