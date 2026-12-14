@@ -14,6 +14,11 @@ extends Control
 const IMAGEN := "res://assets/ui/meditacion_hd.png"
 const AURA := "res://assets/ui/meditacion_aura.png"
 const CAPAS := "res://assets/ui/meditacion_capas.json"
+## Fondo en bucle perfecto (Lomi 14/12: «un GIF permanente» cuyo final empalma con el inicio). Lo entrega el
+## área visual como fotogramas PNG numerados en esta carpeta (docs/REGISTRO_RECURSOS.md, «fondo_meditar_bucle»).
+## Si hay fotogramas, se reproducen en bucle en lugar de las capas animadas por código, que son PROVISIONALES.
+const BUCLE_DIR := "res://assets/ui/meditacion_bucle/"
+const BUCLE_FPS := 12.0
 
 ## 0 = fondo a plena luz; 1 = negro. En las pestañas de los núcleos se oscurece para que destaquen.
 var velo := 0.0
@@ -62,6 +67,8 @@ func _ready() -> void:
 	_lienzo.name = "lienzo"
 	_lienzo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_lienzo)
+	if _poner_bucle():
+		return
 
 	var base := Sprite2D.new()
 	base.name = "base"
@@ -165,6 +172,36 @@ func _ready() -> void:
 	add_child(_oscuro)
 	resized.connect(_colocar)
 	_colocar()
+
+
+## Fotogramas del fondo en bucle, si el área visual ya los entregó. Devuelve true si se usan.
+func _poner_bucle() -> bool:
+	var marcos := SpriteFrames.new()
+	marcos.set_animation_loop("default", true)
+	marcos.set_animation_speed("default", BUCLE_FPS)
+	for f in ResourceLoader.list_directory(BUCLE_DIR) if DirAccess.dir_exists_absolute(BUCLE_DIR) else PackedStringArray():
+		if f.get_extension() == "png":
+			marcos.add_frame("default", load(BUCLE_DIR + f))
+	if marcos.get_frame_count("default") == 0:
+		return false
+	var anim := AnimatedSprite2D.new()
+	anim.name = "bucle"
+	anim.centered = false
+	anim.sprite_frames = marcos
+	var t := marcos.get_frame_texture("default", 0)
+	anim.scale = tamano_imagen() / t.get_size()
+	_lienzo.add_child(anim)
+	anim.play()
+	_oscuro = ColorRect.new()
+	_oscuro.name = "velo"
+	_oscuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_oscuro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_oscuro.color = Color(0.005, 0.008, 0.02, velo)
+	add_child(_oscuro)
+	resized.connect(_colocar)
+	_colocar()
+	set_process(false)
+	return true
 
 
 ## Cubre el control conservando la proporción de la imagen (como STRETCH_KEEP_ASPECT_COVERED).

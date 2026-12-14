@@ -68,6 +68,11 @@ const SUBETAPAS := [
 ]
 
 ## --- Núcleo físico ---------------------------------------------------------------------------
+## Estrella de la constelación física (Lomi 14/12: más pequeña y con menos detalle que la del núcleo).
+## La dibuja el área visual (docs/REGISTRO_RECURSOS.md, «estrella_constelacion»). Mientras la ruta no exista,
+## se usa PROVISIONALMENTE la estrella de la presentación (estrella_poses.png).
+const TEXTURA_ESTRELLA_CONSTELACION := "res://assets/meditar/estrella_constelacion.png"
+const TAM_ESTRELLA_CONSTELACION := 0.55  # lado respecto al radio del núcleo
 ## Estrellas visibles por grado (etapa 0 = Primera estrella). Pasado el final, +1 por grado.
 const ESTRELLAS_POR_GRADO := [1, 2, 3, 4, 5, 6, 7]
 

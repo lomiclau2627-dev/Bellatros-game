@@ -733,6 +733,11 @@ func _panel_nucleo(n: String) -> void:
 		conv.add_child(b)
 	v.add_child(conv)
 	v.add_child(UI.etiqueta("Ciclo %d · mejoras %d/%d" % [nu.ciclo[n] + 1, nu.mejoras_ciclo[n], nu.mejoras_necesarias(n)], 8, UI.AMBAR))
+	if magico and nu.subetapa() < NucleosDatos.SUBETAPAS.size() - 1:
+		var sig := nu.subetapa() + 1
+		var nota := UI.etiqueta("Pasa a %s con %d mejoras" % [NucleosDatos.SUBETAPAS[sig], nu.mejoras_para_subetapa(sig)], 7, UI.SUAVE)
+		nota.name = "nota_subetapa"
+		v.add_child(nota)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(176, 72 if magico and nu.tiradas > 0 else 88)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -807,8 +812,13 @@ func _convertir(n: String, cuantos: int) -> void:
 
 
 func _comprar_mejora(id: String) -> void:
+	var grado := Datos.nucleos.grado_magico()
 	if Datos.nucleos.comprar_mejora(id):
 		_mostrar("meditar")
+		if Datos.nucleos.grado_magico() != grado:  # oscuro -> medio -> claro: cambio de tono directo
+			var hud = get_tree().get_first_node_in_group("hud")
+			if hud:
+				hud.aviso("¡%s!" % Datos.nucleos.nombre_etapa("magico"))
 
 
 ## Ventana previa a evolucionar: qué etapa viene, cuánto cuesta, qué bonos suben, qué mejoras se abren
@@ -823,7 +833,7 @@ func _vista_evolucion(n: String) -> void:
 	_raiz.add_child(capa)
 	var panel := PanelContainer.new()
 	var estilo := StyleBoxFlat.new()
-	var col := Datos.nucleos.tono_magico(Datos.nucleos.etapa["magico"] + 1).lerp(Color.WHITE, 0.55) if n == "magico" else Color(0.72, 0.84, 1.0)
+	var col := Datos.nucleos.tono_magico((Datos.nucleos.etapa["magico"] + 1) * NucleosDatos.SUBETAPAS.size()).lerp(Color.WHITE, 0.55) if n == "magico" else Color(0.72, 0.84, 1.0)
 	estilo.bg_color = Color(0.03, 0.03, 0.09, 0.95)
 	estilo.border_color = col
 	estilo.set_border_width_all(1)
