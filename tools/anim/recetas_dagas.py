@@ -27,22 +27,42 @@ def t(celda, aj=(0, 0), inc=0):
     return s
 
 
-G = t(107)  # Lomi 14/12: guardia con la mano lejana asomando bajo la cercana, al frente, dagas en cruz
-GD = {'arma': {'angulo': -120}, 'arma2': {'angulo': -60}, 'capa2': 'delante'}
-BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 4,
+CERCA_Q = [[43, 36], [57, 36], [57, 50], [39, 50], [39, 44], [43, 41]]  # brazo cercano de la 98 (se quita)
+LEJOS_Q = [[15, 42], [25, 40], [25, 52], [15, 52]]  # brazo lejano de la 98 (se quita)
+PUNO_D = [60, [46, 37, 54, 46], [50, 41], 0]  # tu puño de la 60
+
+
+def guardia(aj=(0, 0)):
+    """Guardia de Lomi (su imagen del 14/12): tronco, cabeza y piernas de su celda 98; los dos brazos se
+    redibujan doblados (perfil y grosor de los suyos, sus puños de la 60): el cercano con el puño delante de la
+    cintura y la daga hacia abajo y al frente; el lejano por detrás del torso, con la mano asomando por debajo
+    de la cercana y la daga hacia abajo y atrás: las dos casi en cruz."""
+    s = {'partes': True, 'arriba': 98, 'piernas': PIERNAS, 'agarre': [49, 41], 'brazos_nuevos': [
+        {'quitar': LEJOS_Q, 'hombro': [30, 44], 'codo': [37, 51], 'mano': [42, 52], 'puno': PUNO_D,
+         'detras': True, 'mano_delante': True, 'sujeta': 'arma2', 'ancho': [5, 4]},
+        {'quitar': CERCA_Q, 'hombro': [38, 44], 'codo': [43, 49], 'mano': [47, 48], 'puno': PUNO_D,
+         'sujeta': 'arma', 'ancho': [5, 4]}]}
+    if aj != (0, 0):
+        s['ajuste'] = list(aj)
+    return s
+
+
+G = guardia()
+GD = {'arma': {'angulo': -115}, 'arma2': {'angulo': -65}, 'capa2': 'delante'}
+BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 5,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
 RECETAS = {
     'DAG-01': dict(anim='dag_guardia', nombre='Guardia con dagas', accion='guardia', bucle=True, fps=8, impacto=[],
                    cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0, claves=[
-        {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia: tu celda 107, la mano lejana asoma bajo la cercana y las dagas en cruz'},
-        {'f': 4, 'cuerpo': t(107, (0, 1)), 'arma': {'angulo': -116}, 'arma2': {'angulo': -64}, 'capa2': 'delante', 'nota': 'respira'},
+        {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia como tu imagen: la mano lejana asoma bajo la cercana, dagas casi en cruz'},
+        {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -111}, 'arma2': {'angulo': -69}, 'capa2': 'delante', 'nota': 'respira'},
         {'f': 8, 'cuerpo': G, **GD}]),
     'DAG-03': dict(anim='dag_tajo_cruzado', nombre='Tajo cruzado', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia'},
-        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150}, 'barrido_desde': {'angulo': -120},
+        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150}, 'barrido_desde': {'angulo': -115},
          'nota': 'arma el brazo arriba (tronco 89)'},
         {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -15}, 'arma2': {'angulo': -165}, 'capa2': 'delante',
          'barrido_desde': {'angulo': 60}, 'nota': 'Lomi 14/12: al acabar los brazos quedan cruzados y las puntas hacia fuera'},
