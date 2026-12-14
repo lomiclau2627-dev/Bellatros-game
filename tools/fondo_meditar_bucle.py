@@ -10,6 +10,8 @@ Salida (assets/meditar/fondo_bucle/):
   fondo_meditar_bucle.gif     GIF permanente en bucle (ancho GIF_ANCHO)
   fondo_meditar_bucle.ogv     vídeo Theora a resolución completa (1376x768) para Godot (VideoStreamPlayer, loop)
   fondo_meditar_bucle.webm    el mismo bucle en VP9 (web/otros usos)
+  assets/ui/meditacion_bucle/f000.png...  fotogramas PNG (688x384, 256 colores) que reproduce FondoMeditar
+                              (escalados a 1376x768); mitad de resolución para no disparar memoria ni tamaño
   fondo_meditar_bucle.json    metadatos (id, fotogramas, fps, duración, tamaño, archivos)
 Uso: python3 tools/fondo_meditar_bucle.py [--rapido]   (--rapido: solo GIF, para probar)
 """
@@ -339,7 +341,17 @@ def main():
                     f"scale={GIF_ANCHO}:{alto_gif}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];"
                     "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
                     "-loop", "0", gif], check=True)
-    archivos = {"gif": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.gif"}
+    marcos = os.path.join(UI, "meditacion_bucle")
+    os.makedirs(marcos, exist_ok=True)
+    for f in os.listdir(marcos):
+        if f.endswith(".png"):
+            os.remove(os.path.join(marcos, f))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-vf",
+                    f"scale={W // 2}:{H // 2}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];"
+                    "[b][p]paletteuse=dither=bayer:bayer_scale=4", "-start_number", "0",
+                    os.path.join(marcos, "f%03d.png")], check=True)
+    archivos = {"fotogramas": "res://assets/ui/meditacion_bucle/f000.png ... f%03d.png" % (N - 1)}
+    archivos["gif"] = "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.gif"
     if not rapido:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", patron, "-c:v", "libtheora",
                         "-q:v", "8", "-pix_fmt", "yuv420p", os.path.join(OUT, "fondo_meditar_bucle.ogv")], check=True)
@@ -357,7 +369,7 @@ def main():
         "uso": "fondo de la pantalla de Meditar (árbol de habilidades y núcleos)",
         "fotogramas": N, "fps": FPS, "duracion_s": DURACION, "bucle": True,
         "bucle_perfecto": "el fotograma siguiente al último es el primero; todos los movimientos cierran el ciclo",
-        "tamano": [W, H], "tamano_gif": [GIF_ANCHO, alto_gif],
+        "tamano": [W, H], "tamano_fotogramas": [W // 2, H // 2], "tamano_gif": [GIF_ANCHO, alto_gif],
         "capas_incluidas": ["base (luz que respira, hierba que se mece, estrellas que titilan)", "niebla", "aura",
                             "destellos", "2 estrellas fugaces (s 2.2 y 7.4)", "luciernagas", "hierba delantera"],
         "tinte_aura": [0.55, 0.8, 1.0],

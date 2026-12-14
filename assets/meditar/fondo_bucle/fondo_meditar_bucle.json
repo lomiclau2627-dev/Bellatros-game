@@ -12,6 +12,10 @@
   1376,
   768
  ],
+ "tamano_fotogramas": [
+  688,
+  384
+ ],
  "tamano_gif": [
   640,
   358
@@ -32,6 +36,7 @@
  ],
  "velo": "no incluido: el sistema lo pone encima (ColorRect) como ahora",
  "archivos": {
+  "fotogramas": "res://assets/ui/meditacion_bucle/f000.png ... f119.png",
   "gif": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.gif",
   "ogv": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.ogv",
   "webm": "res://assets/meditar/fondo_bucle/fondo_meditar_bucle.webm",

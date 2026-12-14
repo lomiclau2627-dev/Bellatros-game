@@ -65,9 +65,9 @@ def celda(capas):
     return im.resize((CELDA, CELDA), Image.BOX)
 
 
-def estado(nombre, f, mayor):
+def estado(nombre, f, mayor, escala=1.0):
     """Un fotograma (f de 0..FOTOGRAMAS-1) de un estado. mayor = nodo importante (raíz/hito): algo más grande."""
-    s = 1.35 if mayor else 1.0
+    s = (1.35 if mayor else 1.0) * escala
     u = f / FOTOGRAMAS
     ciclo = 0.5 - 0.5 * math.cos(2 * math.pi * u)  # 0 -> 1 -> 0, cierra el bucle
     if nombre == "bloqueada":  # apagada: punto gris tenue y anillo hueco
@@ -174,7 +174,20 @@ def main():
     with open(os.path.join(OUT, "estrellas_constelacion.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     vista_previa(hoja, hil, filas)
+    estrella_suelta()
     print("hoja", hoja.size, "filas", len(filas))
+
+
+def estrella_suelta(lado=128):
+    """PNG cuadrado y centrado de la estrella encendida, a más resolución, para dibujarla grande
+    (ruta que lee el sistema: res://assets/meditar/estrella_constelacion.png)."""
+    global D, CELDA
+    guarda = (D, CELDA)
+    CELDA = lado
+    D = lienzo() * (32 / lado)  # misma forma que la celda de 32 px, con más píxeles
+    im = celda(estado("desbloqueada", 0, False))
+    D, CELDA = guarda
+    im.save(os.path.join(RAIZ, "assets", "meditar", "estrella_constelacion.png"))
 
 
 def vista_previa(hoja, hil, filas):
