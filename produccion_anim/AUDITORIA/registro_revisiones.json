@@ -52,6 +52,18 @@
     "commit": "5789423",
     "estado": "APROBADA",
     "nota": "mano lejana solo 2 px por debajo de la cercana (menor)"
+   },
+   {
+    "version": "v9",
+    "commit": "5789423",
+    "estado": "CORREGIBLE (aprobación retirada 14/12 23:10)",
+    "motivos": [
+     "comparada la silueta completa: brazos estirados lejos del cuerpo (ref: recogidos, puños en el vientre)",
+     "la cruz de la ref son los antebrazos, no las hojas; hojas cortas pegadas al antebrazo",
+     "mano izquierda claramente más baja en la ref",
+     "error del auditor: aprobó revisando solo los puntos pedidos, sin superponer la silueta"
+    ],
+    "propuesta": "tronco+brazos de la celda 6.6 (#65) con piernas de la 98"
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"

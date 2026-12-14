@@ -13,14 +13,17 @@ solo le llega lo APROBADO por el auditor, con su veredicto.
 2. **Medir**: `python3 tools/anim/auditor/auditor.py --ids <ID>`.
 3. **Mirar**: `python3 tools/anim/auditor/galeria.py --ids <ID> --unicos --escala 5 --por-anim --salida /tmp/aud`
    y revisar cada fotograma con las celdas de Lomi al lado (98, 107, 87, 116, 113, 60…).
-4. **Anotar** en `produccion_anim/AUDITORIA/revision_manual.json`: estado, errores (categoría, gravedad,
+4. **Si hay imagen de referencia de Lomi**: compararla a la misma escala y con la silueta superpuesta
+   (brazos, altura de manos, distancia al cuerpo, inclinación del tronco), no solo los puntos corregidos.
+   Nunca aprobar por haber cumplido la lista de correcciones.
+5. **Anotar** en `produccion_anim/AUDITORIA/revision_manual.json`: estado, errores (categoría, gravedad,
    fotogramas, texto) y cómo corregir.
-5. **Informe**: `python3 tools/anim/auditor/informe.py` → `informe_auditoria.md`, `hoja_problemas.png`,
+6. **Informe**: `python3 tools/anim/auditor/informe.py` → `informe_auditoria.md`, `hoja_problemas.png`,
    `galeria/`, `estados.json`.
-6. **Pedir correcciones concretas** al productor (qué fotograma, qué parte, por qué).
-7. **Volver a revisar** la versión corregida desde el paso 2.
-8. **Registrar** cada ronda en `produccion_anim/AUDITORIA/registro_revisiones.json` (versión, commit, estado, motivos).
-9. **Autorizar** solo si queda APROBADA. La aprobación final para el juego sigue siendo de Lomi
+7. **Pedir correcciones concretas** al productor (qué fotograma, qué parte, por qué).
+8. **Volver a revisar** la versión corregida desde el paso 2.
+9. **Registrar** cada ronda en `produccion_anim/AUDITORIA/registro_revisiones.json` (versión, commit, estado, motivos).
+10. **Autorizar** solo si queda APROBADA. La aprobación final para el juego sigue siendo de Lomi
    (`aprobar.py`); el auditor no la da ni la quita por su cuenta.
 
 ## Checklist (las 7 comprobaciones)
