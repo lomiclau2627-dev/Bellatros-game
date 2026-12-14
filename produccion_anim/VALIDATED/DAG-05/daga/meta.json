@@ -22,8 +22,8 @@
  "columnas": 8,
  "filas": 2,
  "cuerpo_celdas": [
-  1187,
-  1187,
+  1195,
+  1195,
   1109,
   1109,
   1141,
@@ -31,7 +31,7 @@
   1141,
   1141,
   1141,
-  1187
+  1195
  ],
  "impacto": [
   4,
@@ -111,7 +111,7 @@
     53
    ]
   },
-  "1187": {
+  "1195": {
    "tipo": "partes",
    "base": 98,
    "arriba": 98,
@@ -153,12 +153,12 @@
       44
      ],
      "codo": [
-      37,
-      52
+      41,
+      54
      ],
      "mano": [
-      44,
-      54
+      53,
+      51
      ],
      "puno": [
       60,
@@ -250,14 +250,14 @@
      48
     ],
     [
-     47,
-     55
+     56,
+     50
     ]
    ],
    "caja_manos": null,
    "agarre2": [
-    47,
-    55
+    56,
+    50
    ]
   }
  },
@@ -282,7 +282,7 @@
   {
    "i": 0,
    "tipo": "clave",
-   "cuerpo": 1187,
+   "cuerpo": 1195,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -316,12 +316,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -411,13 +411,13 @@
     72
    ],
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -425,8 +425,8 @@
      48
     ],
     [
-     47,
-     55
+     56,
+     50
     ]
    ],
    "hitbox": null,
@@ -437,7 +437,7 @@
   {
    "i": 1,
    "tipo": "intermedio",
-   "cuerpo": 1187,
+   "cuerpo": 1195,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -471,12 +471,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -566,13 +566,13 @@
     72
    ],
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -580,8 +580,8 @@
      48
     ],
     [
-     47,
-     55
+     56,
+     50
     ]
    ],
    "hitbox": null,
@@ -933,7 +933,7 @@
   {
    "i": 9,
    "tipo": "clave",
-   "cuerpo": 1187,
+   "cuerpo": 1195,
    "pose": {
     "partes": true,
     "arriba": 98,
@@ -967,12 +967,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -1062,13 +1062,13 @@
     72
    ],
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "capa": "delante",
    "barrido": false,
    "metodo": "B pose nueva por partes",
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "manos": [
     [
@@ -1076,8 +1076,8 @@
      48
     ],
     [
-     47,
-     55
+     56,
+     50
     ]
    ],
    "hitbox": null,
@@ -1097,5 +1097,5 @@
   ],
   "modelos_ia": []
  },
- "generado": "2026-12-14T21:54:23Z"
+ "generado": "2026-12-14T21:59:24Z"
 }

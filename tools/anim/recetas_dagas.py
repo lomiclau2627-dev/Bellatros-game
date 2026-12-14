@@ -48,11 +48,11 @@ def brazos(cerca=((43, 49), (47, 48)), lejos=((37, 51), (42, 52)), aj=(0, 0)):
 def guardia(aj=(0, 0)):
     """Guardia de Lomi (su imagen del 14/12, revisada por el auditor): el brazo cercano baja, dobla el codo y el
     antebrazo sube un poco hasta el puño delante del vientre; la mano lejana asoma entera debajo; dagas en X."""
-    return brazos(((41, 51), (47, 49)), ((37, 52), (44, 54)), aj)
+    return brazos(((41, 51), (47, 49)), ((41, 54), (53, 51)), aj)
 
 
 G = guardia()
-GD = {'arma': {'angulo': -115}, 'arma2': {'angulo': -65}, 'capa2': 'delante'}
+GD = {'arma': {'angulo': -60}, 'arma2': {'angulo': -120}, 'capa2': 'delante'}
 BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 6,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
@@ -60,14 +60,14 @@ RECETAS = {
     'DAG-01': dict(anim='dag_guardia', nombre='Guardia con dagas', accion='guardia', bucle=True, fps=8, impacto=[],
                    cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia como tu imagen: la mano lejana asoma bajo la cercana, dagas casi en cruz'},
-        {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -111}, 'arma2': {'angulo': -61}, 'capa2': 'delante', 'nota': 'respira'},
+        {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -57}, 'arma2': {'angulo': -116}, 'capa2': 'delante', 'nota': 'respira'},
         {'f': 8, 'cuerpo': G, **GD}]),
     'DAG-03': dict(anim='dag_tajo_cruzado', nombre='Tajo cruzado', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia'},
         {'f': 1, 'cuerpo': brazos(((43, 47), (48, 41)), ((37, 52), (44, 54))), 'arma': {'angulo': 10},
-         'arma2': {'angulo': -65}, 'capa2': 'delante', 'nota': 'anticipación: el brazo cercano empieza a subir'},
+         'arma2': {'angulo': -120}, 'capa2': 'delante', 'nota': 'anticipación: el brazo cercano empieza a subir'},
         {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150},
          'nota': 'arma el brazo arriba (tronco 89)'},
         {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -15}, 'arma2': {'angulo': -165}, 'capa2': 'delante',

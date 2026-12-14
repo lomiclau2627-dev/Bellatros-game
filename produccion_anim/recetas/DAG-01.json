@@ -53,12 +53,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -144,10 +144,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante",
    "nota": "guardia como tu imagen: la mano lejana asoma bajo la cercana, dagas casi en cruz"
@@ -187,12 +187,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -282,10 +282,10 @@
     ]
    },
    "arma": {
-    "angulo": -111
+    "angulo": -57
    },
    "arma2": {
-    "angulo": -61
+    "angulo": -116
    },
    "capa2": "delante",
    "nota": "respira"
@@ -325,12 +325,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -416,10 +416,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante"
   }

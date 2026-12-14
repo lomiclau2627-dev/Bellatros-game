@@ -65,12 +65,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -156,10 +156,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante",
    "nota": "guardia"
@@ -293,7 +293,7 @@
     "angulo": 10
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante",
    "nota": "anticipación: el brazo cercano empieza a subir"
@@ -409,12 +409,12 @@
        44
       ],
       "codo": [
-       37,
-       52
+       41,
+       54
       ],
       "mano": [
-       44,
-       54
+       53,
+       51
       ],
       "puno": [
        60,
@@ -500,10 +500,10 @@
     ]
    },
    "arma": {
-    "angulo": -115
+    "angulo": -60
    },
    "arma2": {
-    "angulo": -65
+    "angulo": -120
    },
    "capa2": "delante"
   }
