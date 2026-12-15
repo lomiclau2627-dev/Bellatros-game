@@ -195,5 +195,33 @@
    }
   ],
   "referencia": "celdas 54-59 (ciclo de carrera) y guardia DAG v13"
+ },
+ {
+  "fecha": "2026-12-15T11:3x",
+  "animaciones": [
+   "ESP-07-2M",
+   "ESC-07",
+   "LAN-07",
+   "HAC-07",
+   "ARC-07"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "8d48eec",
+    "estados": {
+     "LAN-07": "APROBADA (aviso: asta a la altura de la barbilla, igual que la guardia LAN-01 aprobada por Lomi)",
+     "ARC-07": "APROBADA",
+     "ESP-07-2M": "PENDIENTE: hereda la guardia 2M (1148/1149) que falla «brazo nace del hombro» en la revisión del 14/12; espera la decisión de Lomi",
+     "ESC-07": "PENDIENTE: hereda la guardia ESC (1161) marcada en la revisión del 14/12; espera la decisión de Lomi",
+     "HAC-07": "PENDIENTE: hereda la guardia HAC (1084) marcada el 14/12; además el hacha no tiene peso al correr (la cabeza no se retrasa ni rebota)"
+    },
+    "pide_hacha": [
+     "al rehacer: hacha apoyada o más baja/atrás, y que la cabeza del arma vaya 1 fotograma por detrás de la oscilación del cuerpo (1-2 px)"
+    ]
+   }
+  ]
  }
 ]
