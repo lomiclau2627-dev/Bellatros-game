@@ -328,5 +328,36 @@
     "nota": "Aclaración de Lomi 19:18: el 2.º pisotón = la pierna de atrás pasa delante y pisa (paso). 12 fotogramas; pie de apoyo fijo en cada cambio (medido). f5 = paso con piernas de 69 (estrechas, casi de frente): aceptado como posición de paso de 1 fotograma (aviso). Avance 14 px: lo resta sistemas con desplazamiento real."
    }
   ]
+ },
+ {
+  "fecha": "2026-12-15T23:0x",
+  "animaciones": [
+   "pisada_punetazos (Mezclador, poses clave de Lomi)"
+  ],
+  "productor": "Lomi (Mezclador de poses)",
+  "rondas": [
+   {
+    "version": "v1",
+    "estado": "CORREGIBLE (opinión pedida por Lomi)",
+    "bien": [
+     "estructura clara: guardia, sube rodilla, pisa, serie de golpes",
+     "pisada2 (rodilla arriba) y pisada4 (pisotón abierto) se leen bien",
+     "método poses clave de Lomi + intermedios del productor = correcto"
+    ],
+    "motivos": [
+     "pisada3 y puñetazo2 = misma pose (61), con la mano de atrás junto a la cara",
+     "las piernas cambian de celda en cada puñetazo (62→59→61→67): los pies saltan",
+     "vistas mezcladas: perfil, de frente (pisada4) y de espaldas (puñetazo3, celda 59 de carrera): el cuerpo gira adelante y atrás",
+     "solo puñetazo4 estira el brazo; 1 y 3 no se leen como golpes",
+     "cabeza baja ~4 px en puñetazo3"
+    ],
+    "propuesta": [
+     "tras pisar, piernas fijas (las de pisada4) en todos los puñetazos",
+     "golpes alternando brazos con brazo estirado (107/116/87) en el impacto",
+     "cabeza ±2 px",
+     "1-2 intermedios entre claves: giros ≤15°, desplazamientos ≤2 px"
+    ]
+   }
+  ]
  }
 ]
