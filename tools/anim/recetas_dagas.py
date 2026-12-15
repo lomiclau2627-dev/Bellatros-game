@@ -15,9 +15,18 @@ PUNOS = {98: ((49, 41), (21, 47)), 60: ((51, 42), (20, 37)),
          87: ((51, 44), (19, 51)), 107: ((50, 40), (45, 41))}
 
 
-def t(celda, aj=(0, 0), inc=0):
+# Cabeza de la guardia (celda 113, inclinada hacia el rival) pegada en otros troncos: la mirada no cambia
+# durante el ataque (Lomi 15/12: «coger la cabeza, los brazos, las piernas de distintas poses»).
+H113 = [[27, 28], [47, 28], [47, 39], [45, 43], [38, 45], [30, 45], [26, 40]]
+CABEZA_113_EN_107 = [{'celda': 113, 'poli': H113, 'origen': [37, 30], 'destino': [33, 26], 'nombre': 'cabeza 113',
+                      'quitar': [[20.5, 23], [42.5, 23], [42.5, 36], [38.5, 39], [24.5, 39], [20.5, 37]]}]
+
+
+def t(celda, aj=(0, 0), inc=0, piernas=PIERNAS, piezas=None):
     d, b = PUNOS[celda]
-    s = {'partes': True, 'arriba': celda, 'piernas': PIERNAS, 'agarre': list(d)}
+    s = {'partes': True, 'arriba': celda, 'piernas': piernas, 'agarre': list(d)}
+    if piezas:
+        s['piezas'] = piezas
     if b:
         s['agarre2'] = list(b)
     if aj != (0, 0):
@@ -85,15 +94,15 @@ RECETAS = {
          'nota': 'vuelve a la guardia: la daga cercana gira hacia abajo'},
         {'f': 8, 'cuerpo': G, **GD}]),
     'DAG-04': dict(anim='dag_punalada', nombre='Puñalada', accion='ataque_2', bucle=False, impacto=[4, 5],
-                   cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 5},
+                   cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 5, '7': -5},
                    dano_mult=1.1, empuje=50, estela_recta_ancho=0, claves=[
         {'f': 0, 'cuerpo': G, **GD},
         {'f': 1, 'cuerpo': G, 'arma': {'angulo': -60, 'escorzo': 1.0}, 'arma2': {'angulo': -30, 'escorzo': 1.0}, 'capa2': 'delante',
          'nota': 'puente: las dagas empiezan a girar al frente'},
         {'f': 2, 'cuerpo': t(98, inc=-2), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'nota': 'gira las dos dagas al frente y carga atrás'},
-        {'f': 4, 'cuerpo': t(107, inc=2), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante', 'estela_recta': 10,
+        {'f': 4, 'cuerpo': t(107, inc=2, piernas=107, piezas=CABEZA_113_EN_107), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante', 'estela_recta': 10,
          'nota': 'puñalada doble: los dos brazos estirados (tronco 107)'},
-        {'f': 6, 'cuerpo': t(107, inc=2), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante'},
+        {'f': 6, 'cuerpo': t(107, inc=2, piernas=107, piezas=CABEZA_113_EN_107), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante'},
         {'f': 7, 'cuerpo': G, 'arma': {'angulo': -75, 'escorzo': 1.0}, 'arma2': {'angulo': -50, 'escorzo': 1.0}, 'capa2': 'delante',
          'nota': 'vuelve a la guardia: la daga cercana gira hacia abajo'},
         {'f': 8, 'cuerpo': G, **GD}]),

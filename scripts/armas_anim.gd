@@ -182,6 +182,33 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 					if px.a > 0.0:
 						nueva.set_pixel(x, ty, px)
 		cel = nueva
+		# piezas de otras celdas (cabeza, brazos...; tools/anim/trasplante.py, Lomi 15/12): la capa copia
+		# los mismos tramos de su propia celda, así el pelo y los ojos siguen a la cabeza que se pega.
+		for pz in d.get("piezas", []):
+			for t in pz["quitar"]:
+				for x in range(int(t[1]), int(t[2]) + 1):
+					cel.set_pixel(x, int(t[0]), Color(0, 0, 0, 0))
+			var pc := int(pz["celda"])
+			var src := img.get_region(Rect2i((pc % 12) * C, (pc / 12) * C, C, C))
+			src.convert(Image.FORMAT_RGBA8)
+			var mx := int(pz["mover"][0])
+			var my := int(pz["mover"][1])
+			var debajo: bool = pz.get("debajo", false)
+			for t in pz["copiar"]:
+				var y := int(t[0])
+				var ty := y + my
+				if ty < 0 or ty >= C:
+					continue
+				for x in range(int(t[1]), int(t[2]) + 1):
+					var tx := x + mx
+					if tx < 0 or tx >= C:
+						continue
+					var px := src.get_pixel(x, y)
+					if px.a <= 0.0:
+						continue
+					if debajo and cel.get_pixel(tx, ty).a > 0.0:
+						continue
+					cel.set_pixel(tx, ty, px)
 	var bo: Array = d["borrar"]
 	if not bo.is_empty() and typeof(bo[0]) != TYPE_ARRAY:
 		bo = [bo]  # formato antiguo: una sola caja

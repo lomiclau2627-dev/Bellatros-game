@@ -17,6 +17,24 @@ def mascara_poligono(poli, tam=72):
     return np.array(m, bool)
 
 
+def _tramos(m):
+    """Máscara -> lista de tramos [y, x0, x1] (x1 incluido), para guardarla en el catálogo y repetirla en Godot."""
+    out = []
+    for y in range(m.shape[0]):
+        xs = np.where(m[y])[0]
+        if not len(xs):
+            continue
+        x0 = p = int(xs[0])
+        for x in xs[1:]:
+            x = int(x)
+            if x != p + 1:
+                out.append([y, x0, p])
+                x0 = x
+            p = x
+        out.append([y, x0, p])
+    return out
+
+
 def scale2x(a):
     h, w = a.shape[:2]
     p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode='edge')
@@ -331,6 +349,31 @@ def pose_partes(hoja, spec):
         mov[ty[ok], tx[ok]] = capa[ys[ok], xs[ok]]
         m = mov[..., 3] > 0
         c[m] = mov[m]
+    piezas = []
+    for pz in spec.get('piezas') or []:
+        # pieza de OTRA celda de Lomi (cabeza, brazo, tronco...): se copia tal cual dentro de su polígono y se
+        # pega con el punto «origen» sobre «destino» (coordenadas de la celda de arriba, como los hombros).
+        # «quitar» borra antes lo que tapa (p. ej. la cabeza de la celda de arriba). Lomi 15/12.
+        src = celda(hoja, pz['celda'])
+        ox, oy = pz['destino'][0] - pz['origen'][0] + dx, pz['destino'][1] - pz['origen'][1] + dy
+        h, w = c.shape[:2]
+        rq = []
+        if pz.get('quitar'):
+            mq = mascara_poligono([[x + dx, y + dy] for x, y in pz['quitar']], h)
+            c[mq] = 0
+            rq = _tramos(mq)
+        ms = mascara_poligono(pz['poli'], h) & (src[..., 3] > 0)
+        ys, xs = np.where(ms)
+        ty, tx = ys + oy, xs + ox
+        ok = (ty >= 0) & (ty < h) & (tx >= 0) & (tx < w)
+        ys, xs, ty, tx = ys[ok], xs[ok], ty[ok], tx[ok]
+        if pz.get('debajo'):
+            libre = c[ty, tx, 3] == 0
+            ys, xs, ty, tx = ys[libre], xs[libre], ty[libre], tx[libre]
+        c[ty, tx] = src[ys, xs]
+        mo = mascara_poligono(pz['poli'], h)  # el polígono entero: la capa de pelo puede sobresalir del cuerpo
+        piezas.append({'celda': pz['celda'], 'mover': [int(ox), int(oy)], 'quitar': rq, 'copiar': _tramos(mo),
+                       'debajo': bool(pz.get('debajo')), 'nombre': pz.get('nombre', '')})
     inc = spec.get('inclinar', 0)
     desde = 28
     if inc:
@@ -351,6 +394,8 @@ def pose_partes(hoja, spec):
             'brazos': spec.get('brazos') or ({'poli': bn['quitar'], 'pivote': bn['hombro'], 'grados': bn['grados']} if bn else None),
             'brazo_nuevo': bn, 'brazos_nuevos': bns or None, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
             'caja_manos': caja, 'agarre2': ag2}
+    if piezas:
+        defi['piezas'] = piezas
     if spec.get('punos'):
         # puños que tapan el arma (lanza: el asta pasa por delante del cuerpo salvo por las manos)
         defi['punos'] = [mv(q) for q in spec['punos']]
@@ -374,6 +419,19 @@ def referencia_partes(hoja, d):
 def mascara_brazos(d, tam=72):
     """Zona de los brazos (antes y después de girarlos) en la pose final."""
     m = np.zeros((tam, tam), bool)
+    for pz in d.get('piezas') or []:
+        # zona tocada por las piezas de otras celdas (antes de inclinar): lo que se quitó y lo que se pegó
+        for y, x0, x1 in pz['quitar']:
+            m[y, x0:x1 + 1] = True
+        ox, oy = pz['mover']
+        for y, x0, x1 in pz['copiar']:
+            if 0 <= y + oy < tam:
+                m[y + oy, max(0, x0 + ox):max(0, min(tam, x1 + ox + 1))] = True
+    if d.get('piezas') and d.get('inclinar'):
+        import poses as P
+        mm = np.zeros((tam, tam, 4), np.uint8)
+        mm[m] = 255
+        m = m | (P.inclinar(mm, d['inclinar'], desde=d.get('inclinar_desde', 28))[..., 3] > 0)
     br = d.get('brazos')
     if not br and not d.get('brazos_nuevos'):
         return m
