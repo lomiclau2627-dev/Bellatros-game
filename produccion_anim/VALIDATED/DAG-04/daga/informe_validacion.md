@@ -1,6 +1,6 @@
 # Informe de validación — DAG-04 (daga)
 
-Fecha: 2026-12-15T01:02:57Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-15T01:09:40Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -26,7 +26,7 @@ Fecha: 2026-12-15T01:02:57Z · Estado: **validada** · Intentos: 1
 | el arma cabe entera en el lienzo (no se corta) | ✅ |  |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.543, media 0.848 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.517, media 0.84 |
 | hitbox en todos los fotogramas de impacto | ✅ |  |
 | el impacto llega hacia delante | ✅ |  |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |

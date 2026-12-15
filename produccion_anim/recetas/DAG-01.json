@@ -30,9 +30,48 @@
     ],
     "agarre2": [
      47,
-     47
+     50
     ],
     "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      47,
+      50
+     ]
+    ],
     "brazos_nuevos": [
      {
       "quitar": [
@@ -46,19 +85,11 @@
        ],
        [
         54,
-        46
-       ],
-       [
-        51,
-        46
-       ],
-       [
-        48,
-        47
+        45.6
        ],
        [
         45,
-        46
+        45.6
        ]
       ],
       "hombro": [
@@ -72,12 +103,14 @@
     ]
    },
    "arma": {
-    "angulo": -60
+    "angulo": -110,
+    "escorzo": 0.85
    },
    "arma2": {
-    "angulo": -110
+    "angulo": -60,
+    "escorzo": 0.85
    },
-   "capa2": "detras",
+   "capa2": "delante",
    "nota": "guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano"
   },
   {
@@ -92,9 +125,48 @@
     ],
     "agarre2": [
      47,
-     47
+     50
     ],
     "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      47,
+      50
+     ]
+    ],
     "brazos_nuevos": [
      {
       "quitar": [
@@ -108,19 +180,11 @@
        ],
        [
         54,
-        46
-       ],
-       [
-        51,
-        46
-       ],
-       [
-        48,
-        47
+        45.6
        ],
        [
         45,
-        46
+        45.6
        ]
       ],
       "hombro": [
@@ -138,12 +202,14 @@
     ]
    },
    "arma": {
-    "angulo": -57
+    "angulo": -107,
+    "escorzo": 0.85
    },
    "arma2": {
-    "angulo": -107
+    "angulo": -57,
+    "escorzo": 0.85
    },
-   "capa2": "detras",
+   "capa2": "delante",
    "nota": "respira"
   },
   {
@@ -158,9 +224,48 @@
     ],
     "agarre2": [
      47,
-     47
+     50
     ],
     "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      47,
+      50
+     ]
+    ],
     "brazos_nuevos": [
      {
       "quitar": [
@@ -174,19 +279,11 @@
        ],
        [
         54,
-        46
-       ],
-       [
-        51,
-        46
-       ],
-       [
-        48,
-        47
+        45.6
        ],
        [
         45,
-        46
+        45.6
        ]
       ],
       "hombro": [
@@ -200,12 +297,14 @@
     ]
    },
    "arma": {
-    "angulo": -60
+    "angulo": -110,
+    "escorzo": 0.85
    },
    "arma2": {
-    "angulo": -110
+    "angulo": -60,
+    "escorzo": 0.85
    },
-   "capa2": "detras"
+   "capa2": "delante"
   }
  ]
 }

@@ -39,7 +39,8 @@ def direccion(orient):
             dx, dy, largo = 0.0, 1.0, 1e-3
         return (dx / largo, dy / largo), max(largo, 0.18)
     th = math.radians(orient.get('angulo', 0.0))
-    return (math.cos(th), -math.sin(th)), 1.0
+    # 'escorzo' opcional: la hoja apunta en parte hacia la cámara y se ve más corta (dagas, Lomi 15/12)
+    return (math.cos(th), -math.sin(th)), float(orient.get('escorzo', 1.0))
 
 
 def piezas(arma):
