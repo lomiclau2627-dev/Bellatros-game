@@ -161,7 +161,8 @@
  {
   "fecha": "2026-12-15T11:2x",
   "animaciones": [
-   "DAG-02"
+   "DAG-02",
+   "DAG-07"
   ],
   "productor": "hilo Recursos visuales y animaciones",
   "rama": "claude/project-thread-yoy6l3",
@@ -185,6 +186,12 @@
      "inclinar el tronco en cada fotograma como la celda de piernas (2-4 px en el hombro)",
      "desfase vertical constante respecto a cada celda de Lomi: misma oscilación que su ciclo"
     ]
+   },
+   {
+    "version": "v2 (DAG-07 correr)",
+    "commit": "8d48eec",
+    "estado": "APROBADA",
+    "nota": "renombrada a correr (15 fps); tronco +2 px de inclinación; coronilla = oscilación de las celdas 54-59 desplazada -2 (sin sacudida extra). f0 punto y f4 piernas difusas = celdas 54/58 de Lomi. Las otras 5 familias -07 pendientes de revisar por separado."
    }
   ],
   "referencia": "celdas 54-59 (ciclo de carrera) y guardia DAG v13"
