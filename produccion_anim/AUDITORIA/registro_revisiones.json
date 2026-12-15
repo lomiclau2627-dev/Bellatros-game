@@ -107,6 +107,29 @@
      "abrir los ángulos (cercana ~-130°, lejana ~-50°) para que el cruce y las dos puntas hacia fuera se lean a 1x",
      "limpiar el rombo oscuro entre hojas (contorno doble); comprobar a 1x y x2"
     ]
+   },
+   {
+    "version": "v12",
+    "commit": "f4fadfa",
+    "estado": "CORREGIBLE (guardia APROBADA como pose)",
+    "fecha": "2026-12-15T01:3x",
+    "cumple": [
+     "silueta superpuesta coincide con la ref: puño a la altura de la ref, hojas en X bajo el puño con puntas hacia fuera",
+     "puño visible",
+     "brazo desde el hombro, lejano oculto; los px que marca cabeza_px son el brazo lejano borrado y el hombro girado bajo la barbilla (revisado a mano)"
+    ],
+    "motivos": [
+     "DAG-04 f1→f2: la daga gira 130° de golpe (guardia -130° a estocada) sin intermedio",
+     "DAG-03 f7→f8: gira 110° de golpe al volver a la guardia"
+    ],
+    "pide": [
+     "clave puente en DAG-04 entre f1 y f2 (hoja ~-60°, brazo recogiéndose)",
+     "clave puente en DAG-03 antes de volver a la guardia (o recuperar en 2 pasos)"
+    ],
+    "avisos_aceptados": [
+     "DAG-05 f3→f4 cambio de silueta 42% = impacto deliberado",
+     "DAG-04 f4 la hoja roza la cara 11 px en la estocada (profundidad correcta)"
+    ]
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"

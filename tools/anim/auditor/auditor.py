@@ -204,6 +204,15 @@ def auditar(gen, hoja, nuevas, estados):
                 x0, y0, x1, y1 = hb
                 z = (slice(y0, y0 + 17), slice(max(0, x0 - 1), x1 + 2))
                 dif = (c[z] != ref[z]).any(-1) & ((c[z][..., 3] > 0) | (ref[z][..., 3] > 0))
+                # Quitar un brazo (entrada 'solo_quitar' o polígono 'quitar') no es «brazo en la cara»:
+                # se descuentan los píxeles dentro de los polígonos de borrado.
+                quitar = [b.get('quitar') for b in (v.get('brazos_nuevos') or []) if b and b.get('quitar')]
+                if quitar:
+                    from PIL import Image as _I, ImageDraw as _D
+                    mk = _I.new('L', (CELDA, CELDA), 0)
+                    for pol in quitar:
+                        _D.Draw(mk).polygon([tuple(q) for q in pol], fill=1)
+                    dif &= ~(np.array(mk, bool)[z])
                 if int(dif.sum()) > U['cabeza_px']:
                     H.add('anatomia', 'media', f'pose {k}: {int(dif.sum())} px cambiados dentro de la cabeza: '
                           'brazo por delante de la cara o naciendo de ella (debe nacer del hombro)')
