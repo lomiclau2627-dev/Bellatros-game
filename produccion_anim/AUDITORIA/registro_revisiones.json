@@ -295,6 +295,25 @@
      "f10: cabeza de 98 sobre el tronco de 107 (piezas) o coronilla ≤2 px de diferencia",
      "f6: variar algo respecto a f3 (brazos o peso)"
     ]
+   },
+   {
+    "version": "v2",
+    "commit": "6702f81",
+    "estado": "CORREGIBLE (solo f5; resto aprobado)",
+    "cumple": [
+     "sin espejo",
+     "pie de apoyo fijo (medido)",
+     "f8 brazo de 107 + tronco +2",
+     "f10 cabeza 98 sobre 107, coronilla 2 px",
+     "f6 distinto de f3"
+    ],
+    "motivos": [
+     "f5 piernas de 92: vistas de frente sobre tronco de 3/4 y el pie izq. solo cuelga 3-4 px: no se lee como levantar la rodilla para pisar",
+     "revisadas 50,64,69,87,89,90,92,97,105: ninguna levanta la rodilla de atrás de perfil"
+    ],
+    "pide": [
+     "preguntar a Lomi: (a) aceptar la 92, (b) permitir redibujar/girar el muslo de atrás siguiendo sus píxeles (como el brazo dibujado de ESC), (c) segundo pisotón con el mismo pie (91)"
+    ]
    }
   ]
  }
