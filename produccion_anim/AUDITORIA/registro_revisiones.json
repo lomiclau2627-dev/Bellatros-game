@@ -64,6 +64,28 @@
      "error del auditor: aprobó revisando solo los puntos pedidos, sin superponer la silueta"
     ],
     "propuesta": "tronco+brazos de la celda 6.6 (#65) con piernas de la 98"
+   },
+   {
+    "version": "v10",
+    "commit": "3052778",
+    "estado": "CORREGIBLE",
+    "fecha": "2026-12-15",
+    "cumple": [
+     "brazo cercano original de Lomi, nace del hombro y pegado al cuerpo (regla 1)",
+     "brazo lejano no visible por el ángulo, nunca asoma por debajo (regla 2)",
+     "0 píxeles de brazo en la cabeza"
+    ],
+    "motivos": [
+     "silueta superpuesta: en la ref los dos puños están bajos, a la altura del vientre; en v10 el puño queda a la altura del pecho",
+     "en la ref la X la forman los antebrazos/manos juntas; en v10 las dos hojas salen del mismo punto y divergen (Λ), no se cruzan",
+     "hoja cercana demasiado larga (llega a la rodilla); en la ref las hojas son cortas y pegadas al antebrazo"
+    ],
+    "pide": [
+     "bajar el puño cercano 4-6 px hasta el vientre (girar el brazo de 113 en el hombro ≤12° o usar el brazo de una celda con el puño bajo)",
+     "que las hojas se crucen por debajo/delante del puño: cercana hacia atrás-abajo, lejana hacia delante-abajo, el cruce a 3-5 px del puño",
+     "acortar la hoja cercana o inclinarla para que no pase de medio muslo",
+     "mantener: brazo lejano oculto, nada en la cabeza; enviar comparación + silueta superpuesta a la misma escala"
+    ]
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
