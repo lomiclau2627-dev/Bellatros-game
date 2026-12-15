@@ -33,11 +33,12 @@ POSES = [
     ('PMTA3', 98, con({'piernas': {'celda': 81, 'mover': [-4, 0]}}, ABAJO),
      'pisotón 1 (piernas abiertas y bajas de 81): el pie der. cae en x40; el izq. sigue en x23; brazos empujan abajo'),
     ('PMTA4', 98, {'piernas': {'celda': 86, 'mover': [-2, 0]}}, 'se levanta (piernas de 86); izq. x23, der. x43'),
-    ('PMTA5', 98, con({'piernas': {'celda': 92, 'mover': [2, 0]}}, ARRIBA),
-     'sube la rodilla del otro pie (piernas de 92, sin espejo); apoya el der. en x43; brazos arriba'),
-    ('PMTA6', 98, {'piernas': {'celda': 81, 'mover': [-1, 0]}, 'tronco': {'mover': [1, 1]}, 'brazo_der': {'girar': -15}},
-     'pisotón 2 (piernas de 81): el izq. cae en x26, el der. sigue en x43; el peso va adelante y abajo (tronco +1,+1) y '
-     'solo baja el brazo cercano, distinto del pisotón 1'),
+    ('PMTA5', 98, con({'piernas': {'celda': 91, 'mover': [-6, 0]}}, ARRIBA),
+     'vuelve a subir la rodilla del mismo pie (Lomi 15/12: los dos pisotones con el mismo pie; piernas de 91); '
+     'apoya el izq. en x23; brazos arriba'),
+    ('PMTA6', 98, {'piernas': {'celda': 81, 'mover': [-4, 0]}, 'tronco': {'mover': [1, 1]}, 'brazo_der': {'girar': -15}},
+     'pisotón 2 (piernas de 81): el der. cae otra vez en x40, el izq. sigue en x23; el peso va adelante y abajo '
+     '(tronco +1,+1) y solo baja el brazo cercano, distinto del pisotón 1'),
     ('PMTA7', 98, {'brazo_der': {'girar': 15}}, 'carga el brazo cercano (guardia 98)'),
     ('PMTA8', 98, {'brazo_der': {'celda': 107}, 'tronco': {'mover': [2, 0]}},
      'puñetazo 1: brazo cercano estirado de 107 y el tronco 2 px adelante'),
