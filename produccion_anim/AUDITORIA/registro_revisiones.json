@@ -130,6 +130,13 @@
      "DAG-05 f3→f4 cambio de silueta 42% = impacto deliberado",
      "DAG-04 f4 la hoja roza la cara 11 px en la estocada (profundidad correcta)"
     ]
+   },
+   {
+    "version": "v13",
+    "commit": "f64e95c",
+    "estado": "APROBADA",
+    "fecha": "2026-12-15T01:3x",
+    "nota": "guardia igual que v12 (silueta superpuesta coincide con la ref, reglas hombro/brazo lejano cumplidas); claves puente DAG-04 f1 y DAG-03 f7 eliminan los giros de 130°/110°; chequeo automático sin saltos. Avisos aceptados: DAG-05 f3→f4 impacto, DAG-04 f4 hoja roza la cara en la estocada."
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
