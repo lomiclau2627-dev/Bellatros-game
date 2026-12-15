@@ -229,7 +229,10 @@ def producir(rid, arma_id=None, salida_extra=None):
             m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m2] = capa2[m2]
         # el puño tapa la empuñadura
-        if 'pose_def' in p and p['pose_def'].get('punos'):
+        if p.get('guardada'):
+            # arma guardada (Lomi 15/12): no hay puño; la capa ya decide si va delante o detrás del cuerpo
+            puno = np.zeros((H, W), bool)
+        elif 'pose_def' in p and p['pose_def'].get('punos'):
             # el agarre está entre los dos puños (lanza): solo tapan los puños, el asta va delante de lo demás
             puno = np.zeros((H, W), bool)
         elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
@@ -245,7 +248,7 @@ def producir(rid, arma_id=None, salida_extra=None):
             puno = ((xx - mx) ** 2 + (yy - my) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         else:
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
-        if 'pose_def' in p and p['pose_def'].get('punos'):
+        if 'pose_def' in p and p['pose_def'].get('punos') and not p.get('guardada'):
             for qx, qy in p['pose_def']['punos']:
                 puno |= ((xx - qx - DESP[0]) ** 2 + (yy - qy - DESP[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
@@ -296,7 +299,8 @@ def producir(rid, arma_id=None, salida_extra=None):
                       'arma2': {k: round(v, 2) for k, v in p['arma2'].items()} if p.get('arma2') else None,
                       'manos': p['pose_def']['manos'] if 'pose_def' in p else [list(f['agarre_celda'])],
                       'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene'),
-                      'mano_oculta': bool(p.get('espada_detras'))})
+                      'mano_oculta': bool(p.get('espada_detras') or p.get('guardada')),
+                      'guardada': bool(p.get('guardada'))})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
     nuevas = {}
     for i in range(n):

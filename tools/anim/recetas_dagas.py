@@ -71,7 +71,6 @@ GD = {'arma': {'angulo': -130, 'escorzo': 1.0}, 'arma2': {'angulo': -50, 'escorz
 BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 6,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
-import recetas_correr as RC  # noqa: E402
 
 RECETAS = {
     'DAG-01': dict(anim='dag_guardia', nombre='Guardia con dagas', accion='guardia', bucle=True, fps=8, impacto=[],
@@ -79,11 +78,6 @@ RECETAS = {
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano'},
         {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -127, 'escorzo': 1.0}, 'arma2': {'angulo': -53, 'escorzo': 1.0}, 'capa2': 'delante', 'nota': 'respira'},
         {'f': 8, 'cuerpo': G, **GD}]),
-    'DAG-07': dict(anim='dag_correr', nombre='Correr con dagas', accion='correr', bucle=True, fps=15, impacto=[],
-                   cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0,
-                   _poses='Lomi 15/12: de cintura para arriba la guardia (celda 113), algo más inclinada, y piernas de su ciclo de carrera (54-59).',
-                   claves=[dict({'f': i, 'cuerpo': cu, **GD}, nota='piernas de la celda %d' % cn)
-                           for i, (cn, cu) in enumerate(zip(RC.PIERNAS, RC.cuerpos_correr(G)))]),
     'DAG-03': dict(anim='dag_tajo_cruzado', nombre='Tajo cruzado', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[

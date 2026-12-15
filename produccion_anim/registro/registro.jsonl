@@ -912,3 +912,42 @@
 {"t": "2026-12-15T11:17:22Z", "evento": "validar", "id": "HAC-07", "arma": "hacha_guerra", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-15T11:17:23Z", "evento": "producir", "id": "ARC-07", "arma": "arco", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
 {"t": "2026-12-15T11:17:23Z", "evento": "validar", "id": "ARC-07", "arma": "arco", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:39:51Z", "evento": "producir", "id": "DAG-07", "arma": "daga", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:52Z", "evento": "validar", "id": "DAG-07", "arma": "daga", "ok": false, "fallos": ["el arma cabe entera en el lienzo (no se corta)"], "arreglos": []}
+{"t": "2026-12-15T15:39:53Z", "evento": "producir", "id": "ESP-07-2M", "arma": "mandoble", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:53Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": false, "fallos": ["arma en la mano y sin estirarse"], "arreglos": []}
+{"t": "2026-12-15T15:39:54Z", "evento": "producir", "id": "ESC-07", "arma": "espada_escudo", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:55Z", "evento": "validar", "id": "ESC-07", "arma": "espada_escudo", "ok": false, "fallos": ["el arma cabe entera en el lienzo (no se corta)"], "arreglos": []}
+{"t": "2026-12-15T15:39:55Z", "evento": "producir", "id": "LAN-07", "arma": "lanza", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:56Z", "evento": "validar", "id": "LAN-07", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:39:56Z", "evento": "producir", "id": "HAC-07", "arma": "hacha_guerra", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:57Z", "evento": "validar", "id": "HAC-07", "arma": "hacha_guerra", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:39:57Z", "evento": "producir", "id": "ARC-07", "arma": "arco", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:39:58Z", "evento": "validar", "id": "ARC-07", "arma": "arco", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:10Z", "evento": "producir", "id": "DAG-07", "arma": "daga", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:11Z", "evento": "validar", "id": "DAG-07", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:11Z", "evento": "producir", "id": "ESP-07-2M", "arma": "mandoble", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:12Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": false, "fallos": ["el arma cabe entera en el lienzo (no se corta)"], "arreglos": []}
+{"t": "2026-12-15T15:40:12Z", "evento": "producir", "id": "ESC-07", "arma": "espada_escudo", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:13Z", "evento": "validar", "id": "ESC-07", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:27Z", "evento": "producir", "id": "ESP-07-2M", "arma": "mandoble", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:27Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:28Z", "evento": "producir", "id": "ESC-07", "arma": "espada_escudo", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:29Z", "evento": "validar", "id": "ESC-07", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:54Z", "evento": "producir", "id": "DAG-07", "arma": "daga", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:55Z", "evento": "validar", "id": "DAG-07", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:56Z", "evento": "producir", "id": "ESP-07-2M", "arma": "mandoble", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:56Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": false, "fallos": ["silueta y anatomía intactas (cuerpo = celda original)"], "arreglos": []}
+{"t": "2026-12-15T15:40:57Z", "evento": "producir", "id": "ESC-07", "arma": "espada_escudo", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:57Z", "evento": "validar", "id": "ESC-07", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:58Z", "evento": "producir", "id": "LAN-07", "arma": "lanza", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:40:59Z", "evento": "validar", "id": "LAN-07", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:40:59Z", "evento": "producir", "id": "HAC-07", "arma": "hacha_guerra", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:41:00Z", "evento": "validar", "id": "HAC-07", "arma": "hacha_guerra", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:41:00Z", "evento": "producir", "id": "ARC-07", "arma": "arco", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:41:01Z", "evento": "validar", "id": "ARC-07", "arma": "arco", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:41:10Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": false, "fallos": ["silueta y anatomía intactas (cuerpo = celda original)"], "arreglos": []}
+{"t": "2026-12-15T15:41:15Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:41:16Z", "evento": "validar", "id": "ESC-01", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:41:16Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:41:17Z", "evento": "validar", "id": "DAG-01", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}

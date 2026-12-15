@@ -2,8 +2,8 @@
  "familia": "espada",
  "empunadura": "dos_manos",
  "arma_piloto": "mandoble",
- "_version": 1,
- "_poses": "Lomi 15/12: guardia aprobada ESP-01-2M de cintura arriba + piernas del ciclo de carrera 54-59.",
+ "_version": 3,
+ "_poses": "Lomi 15/12: sus celdas de carrera 54-59 enteras (brazos en movimiento) y el arma guardada.",
  "id": "ESP-07-2M",
  "base_id": "ESP-07",
  "accion": "correr",
@@ -13,419 +13,111 @@
  "claves": [
   {
    "f": 0,
+   "guardada": true,
+   "arma": {
+    "angulo": -114.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 54,
     "piernas": 54,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
-     37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2
+     38,
+     36
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 54"
+   "nota": "tu celda 54 entera; arma guardada"
   },
   {
    "f": 1,
+   "guardada": true,
+   "arma": {
+    "angulo": -128.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 55,
     "piernas": 55,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
-     37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2
+     36,
+     39
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 55"
+   "nota": "tu celda 55 entera; arma guardada"
   },
   {
    "f": 2,
+   "guardada": true,
+   "arma": {
+    "angulo": -128.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 56,
     "piernas": 56,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
-     37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2
+     38,
+     42
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 56"
+   "nota": "tu celda 56 entera; arma guardada"
   },
   {
    "f": 3,
+   "guardada": true,
+   "arma": {
+    "angulo": -120.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 57,
     "piernas": 57,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
      37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2
+     41
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 57"
+   "nota": "tu celda 57 entera; arma guardada"
   },
   {
    "f": 4,
+   "guardada": true,
+   "arma": {
+    "angulo": -126.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 58,
     "piernas": 58,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
-     37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     -3
+     34,
+     43
     ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 58"
+   "nota": "tu celda 58 entera; arma guardada"
   },
   {
    "f": 5,
+   "guardada": true,
+   "arma": {
+    "angulo": -116.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 107,
+    "arriba": 59,
     "piernas": 59,
     "agarre": [
-     48,
-     41
-    ],
-    "manos": [
-     42,
-     37,
-     53,
-     44
-    ],
-    "brazos": {
-     "poli": [
-      [
-       29,
-       41
-      ],
-      [
-       33,
-       40
-      ],
-      [
-       37,
-       40
-      ],
-      [
-       40,
-       37
-      ],
-      [
-       54,
-       37
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       40,
-       46
-      ],
-      [
-       30,
-       46
-      ],
-      [
-       29,
-       46
-      ]
-     ],
-     "pivote": [
-      31,
-      43
-     ],
-     "grados": -42
-    },
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     2
+     33,
+     40
     ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ESP-01-2M de cintura arriba, piernas de la celda 59"
+   "nota": "tu celda 59 entera; arma guardada"
   }
  ],
  "fps": 15,

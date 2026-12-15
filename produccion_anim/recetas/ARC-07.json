@@ -3,8 +3,8 @@
  "empunadura": "dos_manos",
  "arma_piloto": "arco",
  "fps": 15,
- "_version": 1,
- "_poses": "Lomi 15/12: guardia aprobada ARC-01 de cintura arriba + piernas del ciclo de carrera 54-59.",
+ "_version": 3,
+ "_poses": "Lomi 15/12: sus celdas de carrera 54-59 enteras (brazos en movimiento) y el arma guardada.",
  "id": "ARC-07",
  "base_id": "ARC-07",
  "anim": "arc_correr",
@@ -20,137 +20,111 @@
  "claves": [
   {
    "f": 0,
+   "guardada": true,
+   "arma": {
+    "angulo": 28.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 54,
     "piernas": 54,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
-     47
-    ],
-    "inclinar": 2
+     35,
+     44
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 54"
+   "nota": "tu celda 54 entera; arma guardada"
   },
   {
    "f": 1,
+   "guardada": true,
+   "arma": {
+    "angulo": 14.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 55,
     "piernas": 55,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
+     33,
      47
-    ],
-    "inclinar": 2
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 55"
+   "nota": "tu celda 55 entera; arma guardada"
   },
   {
    "f": 2,
+   "guardada": true,
+   "arma": {
+    "angulo": 14.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 56,
     "piernas": 56,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
-     47
-    ],
-    "inclinar": 2
+     35,
+     50
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 56"
+   "nota": "tu celda 56 entera; arma guardada"
   },
   {
    "f": 3,
+   "guardada": true,
+   "arma": {
+    "angulo": 22.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 57,
     "piernas": 57,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
-     47
-    ],
-    "inclinar": 2
+     34,
+     49
+    ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 57"
+   "nota": "tu celda 57 entera; arma guardada"
   },
   {
    "f": 4,
+   "guardada": true,
+   "arma": {
+    "angulo": 16.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 58,
     "piernas": 58,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
-     47
-    ],
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     -3
+     31,
+     51
     ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 58"
+   "nota": "tu celda 58 entera; arma guardada"
   },
   {
    "f": 5,
+   "guardada": true,
+   "arma": {
+    "angulo": 26.0
+   },
+   "capa": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 59,
     "piernas": 59,
     "agarre": [
-     49,
-     41
-    ],
-    "agarre2": [
-     21,
-     47
-    ],
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     2
+     30,
+     48
     ]
    },
-   "arma": {
-    "angulo": 10
-   },
-   "nota": "guardia de ARC-01 de cintura arriba, piernas de la celda 59"
+   "nota": "tu celda 59 entera; arma guardada"
   }
  ]
 }

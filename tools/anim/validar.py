@@ -155,7 +155,8 @@ def validar_dir(gen):
                                   'cuerpo': ['#%02x%02x%02x' % c for c in list(fuera_c)[:4]]})
         # silueta y anatomía: donde no hay arma, el cuerpo tiene que ser la celda original píxel a píxel
         dif = (comp[sin_arma] != orig[sin_arma]).any(-1).sum()
-        tapado = ((capa[..., 3] > 0) & (orig[..., 3] > 0)).sum()
+        # un arma en la capa de atrás no tapa el cuerpo: el cuerpo se pinta encima
+        tapado = 0 if f.get('capa') == 'detras' and (not f.get('mano_oculta') or f.get('guardada')) else ((capa[..., 3] > 0) & (orig[..., 3] > 0)).sum()
         total = (orig[..., 3] > 0).sum()
         # con estela delante (el tajo viene hacia la cámara) se permite tapar más cuerpo
         if dif > 0 or tapado > total * (0.4 if meta['fotogramas'][i]['barrido'] else 0.25):
@@ -164,6 +165,8 @@ def validar_dir(gen):
         gx, gy = f['agarre']
         manos = [(mx + DESP[0], my + DESP[1]) for mx, my in f.get('manos', [])]
         en_puno = orig[gy, gx, 3] > 0 or any(orig[min(H - 1, my), min(W - 1, mx), 3] > 0 for mx, my in manos)
+        # arma guardada (espalda, cinto; Lomi 15/12 al correr): no va en la mano, va sujeta al cuerpo en ese punto
+        en_puno = en_puno or bool(f.get('guardada'))
         yy, xx = np.mgrid[0:H, 0:W]
         cerca = ((xx - gx) ** 2 + (yy - gy) ** 2 <= 5.5 ** 2) & (capa[..., 3] > 0)
         p = punta(capa if not (f['barrido'] or f.get('arma2') or arma.get('tipo') == 'arco') else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))

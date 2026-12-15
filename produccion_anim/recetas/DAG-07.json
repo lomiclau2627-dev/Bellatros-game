@@ -3,8 +3,8 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 15,
- "_version": 6,
- "_poses": "Lomi 15/12: de cintura para arriba la guardia (celda 113), algo más inclinada, y piernas de su ciclo de carrera (54-59).",
+ "_version": 3,
+ "_poses": "Lomi 15/12: sus celdas de carrera 54-59 enteras (brazos en movimiento) y el arma guardada.",
  "id": "DAG-07",
  "base_id": "DAG-07",
  "anim": "dag_correr",
@@ -20,605 +20,159 @@
  "claves": [
   {
    "f": 0,
+   "guardada": true,
+   "arma": {
+    "angulo": -152.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -157.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 54,
     "piernas": 54,
     "agarre": [
-     50,
-     50
+     39,
+     47
     ],
     "agarre2": [
-     42,
-     50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
+     37,
+     47
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 54"
+   "nota": "tu celda 54 entera; arma guardada"
   },
   {
    "f": 1,
+   "guardada": true,
+   "arma": {
+    "angulo": -166.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -171.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 55,
     "piernas": 55,
     "agarre": [
-     50,
+     37,
      50
     ],
     "agarre2": [
-     42,
+     36,
      50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 55"
+   "nota": "tu celda 55 entera; arma guardada"
   },
   {
    "f": 2,
+   "guardada": true,
+   "arma": {
+    "angulo": -166.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -171.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 56,
     "piernas": 56,
     "agarre": [
-     50,
-     50
+     39,
+     53
     ],
     "agarre2": [
-     42,
-     50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
+     37,
+     53
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 56"
+   "nota": "tu celda 56 entera; arma guardada"
   },
   {
    "f": 3,
+   "guardada": true,
+   "arma": {
+    "angulo": -158.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -163.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 57,
     "piernas": 57,
     "agarre": [
-     50,
-     50
+     39,
+     52
     ],
     "agarre2": [
-     42,
-     50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
+     37,
+     52
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 57"
+   "nota": "tu celda 57 entera; arma guardada"
   },
   {
    "f": 4,
+   "guardada": true,
+   "arma": {
+    "angulo": -164.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -169.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 58,
     "piernas": 58,
     "agarre": [
-     50,
-     50
+     35,
+     57
     ],
     "agarre2": [
-     42,
-     50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "ajuste": [
-     0,
-     -3
+     31,
+     57
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 58"
+   "nota": "tu celda 58 entera; arma guardada"
   },
   {
    "f": 5,
+   "guardada": true,
+   "arma": {
+    "angulo": -154.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -159.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 113,
+    "arriba": 59,
     "piernas": 59,
     "agarre": [
-     50,
-     50
+     35,
+     49
     ],
     "agarre2": [
-     42,
-     50
-    ],
-    "inclinar": 3,
-    "brazos": {
-     "poli": [
-      [
-       38,
-       46
-      ],
-      [
-       54,
-       46
-      ],
-      [
-       54,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       38,
-       51
-      ]
-     ],
-     "pivote": [
-      38,
-      48
-     ],
-     "grados": -12
-    },
-    "punos": [
-     [
-      50,
-      48
-     ],
-     [
-      50,
-      50
-     ],
-     [
-      42,
-      50
-     ]
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        45,
-        41
-       ],
-       [
-        54,
-        41
-       ],
-       [
-        54,
-        45.6
-       ],
-       [
-        45,
-        45.6
-       ]
-      ],
-      "hombro": [
-       40,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "ajuste": [
-     0,
-     2
+     32,
+     49
     ]
    },
-   "arma": {
-    "angulo": -130,
-    "escorzo": 1.0
-   },
-   "arma2": {
-    "angulo": -50,
-    "escorzo": 1.0
-   },
-   "capa2": "delante",
-   "nota": "piernas de la celda 59"
+   "nota": "tu celda 59 entera; arma guardada"
   }
  ]
 }

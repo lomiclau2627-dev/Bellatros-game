@@ -4,8 +4,8 @@
  "arma_piloto": "espada_escudo",
  "arma2_id": "piezas/escudo_redondo",
  "fps": 15,
- "_version": 1,
- "_poses": "Lomi 15/12: guardia aprobada ESC-01 de cintura arriba + piernas del ciclo de carrera 54-59.",
+ "_version": 3,
+ "_poses": "Lomi 15/12: sus celdas de carrera 54-59 enteras (brazos en movimiento) y el arma guardada.",
  "id": "ESC-07",
  "base_id": "ESC-07",
  "anim": "esc_correr",
@@ -21,665 +21,159 @@
  "claves": [
   {
    "f": 0,
+   "guardada": true,
+   "arma": {
+    "angulo": -157.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": 8.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 54,
     "piernas": 54,
     "agarre": [
-     31,
-     48
+     38,
+     47
     ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2
+    "agarre2": [
+     32,
+     44
+    ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 54"
+   "nota": "tu celda 54 entera; arma guardada"
   },
   {
    "f": 1,
+   "guardada": true,
+   "arma": {
+    "angulo": -171.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -6.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 55,
     "piernas": 55,
     "agarre": [
-     31,
-     48
+     36,
+     50
     ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2
+    "agarre2": [
+     30,
+     47
+    ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 55"
+   "nota": "tu celda 55 entera; arma guardada"
   },
   {
    "f": 2,
+   "guardada": true,
+   "arma": {
+    "angulo": -171.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -6.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 56,
     "piernas": 56,
     "agarre": [
-     31,
-     48
+     38,
+     53
     ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2
+    "agarre2": [
+     32,
+     50
+    ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 56"
+   "nota": "tu celda 56 entera; arma guardada"
   },
   {
    "f": 3,
+   "guardada": true,
+   "arma": {
+    "angulo": -163.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": 2.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 57,
     "piernas": 57,
     "agarre": [
+     38,
+     52
+    ],
+    "agarre2": [
      31,
-     48
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2
+     49
+    ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 57"
+   "nota": "tu celda 57 entera; arma guardada"
   },
   {
    "f": 4,
+   "guardada": true,
+   "arma": {
+    "angulo": -169.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -4.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 58,
     "piernas": 58,
     "agarre": [
-     31,
-     48
+     34,
+     57
     ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     -3
+    "agarre2": [
+     28,
+     51
     ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 58"
+   "nota": "tu celda 58 entera; arma guardada"
   },
   {
    "f": 5,
+   "guardada": true,
+   "arma": {
+    "angulo": -159.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": 6.0
+   },
+   "capa2": "detras",
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 59,
     "piernas": 59,
     "agarre": [
-     31,
+     34,
+     49
+    ],
+    "agarre2": [
+     27,
      48
-    ],
-    "brazos_nuevos": [
-     {
-      "quitar": [
-       [
-        15,
-        42
-       ],
-       [
-        25,
-        40
-       ],
-       [
-        25,
-        52
-       ],
-       [
-        15,
-        52
-       ]
-      ],
-      "hombro": [
-       30,
-       44
-      ],
-      "grados": -5,
-      "largo": 13,
-      "puno": [
-       60,
-       [
-        46,
-        37,
-        54,
-        46
-       ],
-       [
-        50,
-        41
-       ],
-       0
-      ],
-      "detras": true,
-      "sujeta": "arma2",
-      "ancho": [
-       5,
-       4
-      ],
-      "desplaza_agarre": [
-       -3,
-       0
-      ]
-     },
-     {
-      "quitar": [
-       [
-        43,
-        36
-       ],
-       [
-        57,
-        36
-       ],
-       [
-        57,
-        50
-       ],
-       [
-        39,
-        50
-       ],
-       [
-        39,
-        44
-       ],
-       [
-        43,
-        41
-       ]
-      ],
-      "hombro": [
-       38,
-       45
-      ],
-      "grados": 0,
-      "largo": 0,
-      "solo_quitar": true
-     }
-    ],
-    "inclinar": 2,
-    "ajuste": [
-     0,
-     2
     ]
    },
-   "arma": {
-    "angulo": 120
-   },
-   "arma2": {
-    "angulo": 0
-   },
-   "capa": "detras",
-   "capa2": "delante",
-   "nota": "guardia de ESC-01 de cintura arriba, piernas de la celda 59"
+   "nota": "tu celda 59 entera; arma guardada"
   }
  ]
 }
