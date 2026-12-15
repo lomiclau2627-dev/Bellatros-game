@@ -140,16 +140,16 @@
   {
    "prueba": "parecido de silueta entre fotogramas (IoU, informativo)",
    "ok": true,
-   "detalle": "mín 0.774, media 0.944",
+   "detalle": "mín 0.792, media 0.948",
    "datos": [
     1.0,
-    0.774,
+    0.792,
     1.0,
     1.0,
     1.0,
     1.0,
     1.0,
-    0.774
+    0.792
    ]
   },
   {
@@ -202,5 +202,5 @@
    "datos": null
   }
  ],
- "fecha": "2026-12-15T01:09:43Z"
+ "fecha": "2026-12-15T01:18:06Z"
 }

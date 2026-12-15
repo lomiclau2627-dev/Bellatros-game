@@ -48,9 +48,9 @@ def brazos(cerca=((43, 49), (47, 48)), lejos=((37, 51), (42, 52)), aj=(0, 0)):
 def guardia(aj=(0, 0)):
     """Guardia de Lomi (su imagen del 14/12, revisada por el auditor): el brazo cercano baja, dobla el codo y el
     antebrazo sube un poco hasta el puño delante del vientre; la mano lejana asoma entera debajo; dagas en X."""
-    s = {'partes': True, 'arriba': 113, 'piernas': PIERNAS, 'agarre': [50, 48], 'agarre2': [47, 50], 'inclinar': 1,
+    s = {'partes': True, 'arriba': 113, 'piernas': PIERNAS, 'agarre': [50, 50], 'agarre2': [42, 50], 'inclinar': 1,
          'brazos': {'poli': [[38, 46], [54, 46], [54, 52], [44, 52], [38, 51]], 'pivote': [38, 48], 'grados': -12},
-         'punos': [[50, 48], [47, 50]],
+         'punos': [[50, 48], [50, 50], [42, 50]],
          'brazos_nuevos': [{'quitar': [[45, 41], [54, 41], [54, 45.6], [45, 45.6]], 'hombro': [40, 45], 'grados': 0, 'largo': 0, 'solo_quitar': True}]}
     if aj != (0, 0):
         s['ajuste'] = list(aj)
@@ -58,7 +58,7 @@ def guardia(aj=(0, 0)):
 
 
 G = guardia()
-GD = {'arma': {'angulo': -110, 'escorzo': 0.85}, 'arma2': {'angulo': -60, 'escorzo': 0.85}, 'capa2': 'delante'}
+GD = {'arma': {'angulo': -130, 'escorzo': 1.0}, 'arma2': {'angulo': -50, 'escorzo': 1.0}, 'capa2': 'delante'}
 BASE = {'familia': 'dagas', 'empunadura': 'doble', 'arma_piloto': 'daga', 'fps': 24, '_version': 6,
         '_poses': 'Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.'}
 
@@ -66,15 +66,17 @@ RECETAS = {
     'DAG-01': dict(anim='dag_guardia', nombre='Guardia con dagas', accion='guardia', bucle=True, fps=8, impacto=[],
                    cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano'},
-        {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -107, 'escorzo': 0.85}, 'arma2': {'angulo': -57, 'escorzo': 0.85}, 'capa2': 'delante', 'nota': 'respira'},
+        {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -127, 'escorzo': 1.0}, 'arma2': {'angulo': -53, 'escorzo': 1.0}, 'capa2': 'delante', 'nota': 'respira'},
         {'f': 8, 'cuerpo': G, **GD}]),
     'DAG-03': dict(anim='dag_tajo_cruzado', nombre='Tajo cruzado', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia'},
-        {'f': 1, 'cuerpo': brazos(((43, 47), (48, 41)), ((37, 52), (44, 54))), 'arma': {'angulo': 10},
-         'arma2': {'angulo': -120}, 'capa2': 'delante', 'nota': 'anticipación: el brazo cercano empieza a subir'},
-        {'f': 2, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150},
+        {'f': 1, 'cuerpo': G, 'arma': {'angulo': -40, 'escorzo': 1.0}, 'arma2': {'angulo': -50, 'escorzo': 1.0},
+         'capa2': 'delante', 'nota': 'anticipación: la daga cercana gira hacia delante'},
+        {'f': 2, 'cuerpo': brazos(((43, 47), (48, 41)), ((37, 52), (44, 54))), 'arma': {'angulo': 10},
+         'arma2': {'angulo': -120}, 'capa2': 'delante', 'nota': 'el brazo cercano sube'},
+        {'f': 3, 'cuerpo': t(89, inc=-1), 'arma': {'angulo': 60}, 'arma2': {'angulo': -150},
          'nota': 'arma el brazo arriba (tronco 89)'},
         {'f': 4, 'cuerpo': t(110, inc=1), 'arma': {'angulo': -15}, 'arma2': {'angulo': -165}, 'capa2': 'delante',
          'barrido_desde': {'angulo': 60}, 'nota': 'Lomi 14/12: al acabar los brazos quedan cruzados y las puntas hacia fuera'},
@@ -88,6 +90,8 @@ RECETAS = {
         {'f': 4, 'cuerpo': t(107, inc=2), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante', 'estela_recta': 10,
          'nota': 'puñalada doble: los dos brazos estirados (tronco 107)'},
         {'f': 6, 'cuerpo': t(107, inc=2), 'arma': {'angulo': 0}, 'arma2': {'angulo': 0}, 'capa2': 'delante'},
+        {'f': 7, 'cuerpo': G, 'arma': {'angulo': -75, 'escorzo': 1.0}, 'arma2': {'angulo': -50, 'escorzo': 1.0}, 'capa2': 'delante',
+         'nota': 'vuelve a la guardia: la daga cercana gira hacia abajo'},
         {'f': 8, 'cuerpo': G, **GD}]),
     'DAG-05': dict(anim='dag_descendente', nombre='Golpe descendente', accion='ataque_3', bucle=False, impacto=[4, 5, 6],
                    cancelable_desde=8, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 4},

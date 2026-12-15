@@ -26,10 +26,10 @@
     "piernas": 98,
     "agarre": [
      50,
-     48
+     50
     ],
     "agarre2": [
-     47,
+     42,
      50
     ],
     "inclinar": 1,
@@ -68,7 +68,11 @@
       48
      ],
      [
-      47,
+      50,
+      50
+     ],
+     [
+      42,
       50
      ]
     ],
@@ -103,12 +107,12 @@
     ]
    },
    "arma": {
-    "angulo": -110,
-    "escorzo": 0.85
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -60,
-    "escorzo": 0.85
+    "angulo": -50,
+    "escorzo": 1.0
    },
    "capa2": "delante",
    "nota": "guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano"
@@ -121,10 +125,10 @@
     "piernas": 98,
     "agarre": [
      50,
-     48
+     50
     ],
     "agarre2": [
-     47,
+     42,
      50
     ],
     "inclinar": 1,
@@ -163,7 +167,11 @@
       48
      ],
      [
-      47,
+      50,
+      50
+     ],
+     [
+      42,
       50
      ]
     ],
@@ -202,12 +210,12 @@
     ]
    },
    "arma": {
-    "angulo": -107,
-    "escorzo": 0.85
+    "angulo": -127,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -57,
-    "escorzo": 0.85
+    "angulo": -53,
+    "escorzo": 1.0
    },
    "capa2": "delante",
    "nota": "respira"
@@ -220,10 +228,10 @@
     "piernas": 98,
     "agarre": [
      50,
-     48
+     50
     ],
     "agarre2": [
-     47,
+     42,
      50
     ],
     "inclinar": 1,
@@ -262,7 +270,11 @@
       48
      ],
      [
-      47,
+      50,
+      50
+     ],
+     [
+      42,
       50
      ]
     ],
@@ -297,12 +309,12 @@
     ]
    },
    "arma": {
-    "angulo": -110,
-    "escorzo": 0.85
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -60,
-    "escorzo": 0.85
+    "angulo": -50,
+    "escorzo": 1.0
    },
    "capa2": "delante"
   }

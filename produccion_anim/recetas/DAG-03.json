@@ -38,10 +38,10 @@
     "piernas": 98,
     "agarre": [
      50,
-     48
+     50
     ],
     "agarre2": [
-     47,
+     42,
      50
     ],
     "inclinar": 1,
@@ -80,7 +80,11 @@
       48
      ],
      [
-      47,
+      50,
+      50
+     ],
+     [
+      42,
       50
      ]
     ],
@@ -115,18 +119,117 @@
     ]
    },
    "arma": {
-    "angulo": -110,
-    "escorzo": 0.85
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -60,
-    "escorzo": 0.85
+    "angulo": -50,
+    "escorzo": 1.0
    },
    "capa2": "delante",
    "nota": "guardia"
   },
   {
    "f": 1,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 98,
+    "agarre": [
+     50,
+     50
+    ],
+    "agarre2": [
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": -40,
+    "escorzo": 1.0
+   },
+   "arma2": {
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante",
+   "nota": "anticipación: la daga cercana gira hacia delante"
+  },
+  {
+   "f": 2,
    "cuerpo": {
     "partes": true,
     "arriba": 98,
@@ -257,10 +360,10 @@
     "angulo": -120
    },
    "capa2": "delante",
-   "nota": "anticipación: el brazo cercano empieza a subir"
+   "nota": "el brazo cercano sube"
   },
   {
-   "f": 2,
+   "f": 3,
    "cuerpo": {
     "partes": true,
     "arriba": 89,
@@ -343,10 +446,10 @@
     "piernas": 98,
     "agarre": [
      50,
-     48
+     50
     ],
     "agarre2": [
-     47,
+     42,
      50
     ],
     "inclinar": 1,
@@ -385,7 +488,11 @@
       48
      ],
      [
-      47,
+      50,
+      50
+     ],
+     [
+      42,
       50
      ]
     ],
@@ -420,12 +527,12 @@
     ]
    },
    "arma": {
-    "angulo": -110,
-    "escorzo": 0.85
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -60,
-    "escorzo": 0.85
+    "angulo": -50,
+    "escorzo": 1.0
    },
    "capa2": "delante"
   }
