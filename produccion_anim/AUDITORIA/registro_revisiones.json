@@ -320,6 +320,12 @@
     "commit": "99c8c8d",
     "estado": "APROBADA",
     "nota": "Lomi eligió (c): los dos pisotones con el mismo pie. f5 = 91 (rodilla arriba legible, apoyo x23 fijo), f6 = 81 distinto de f3 (solo baja el brazo cercano, tronco +1). Resto igual que v2 aprobado."
+   },
+   {
+    "version": "v4",
+    "commit": "5d1177b",
+    "estado": "APROBADA",
+    "nota": "Aclaración de Lomi 19:18: el 2.º pisotón = la pierna de atrás pasa delante y pisa (paso). 12 fotogramas; pie de apoyo fijo en cada cambio (medido). f5 = paso con piernas de 69 (estrechas, casi de frente): aceptado como posición de paso de 1 fotograma (aviso). Avance 14 px: lo resta sistemas con desplazamiento real."
    }
   ]
  }
