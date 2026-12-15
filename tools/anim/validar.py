@@ -203,6 +203,8 @@ def validar_dir(gen):
         dx = abs(pies[i][0] - pies[j][0])
         dy = abs(pies[i][1] - pies[j][1])
         declarado = str(i) in map(str, meta['desplazamiento_real_px'])
+        # caminar/correr: los pies cambian en cada paso por diseño (ciclo de piernas de Lomi, 48-59)
+        declarado = declarado or meta.get('accion') in ('caminar', 'correr')
         if (dx > SALTO_PIE and not declarado) or dy > 2:
             saltos_pie.append({'de': j, 'a': i, 'dx': round(dx, 1), 'dy': dy})
         if puntas[i] and puntas[j]:

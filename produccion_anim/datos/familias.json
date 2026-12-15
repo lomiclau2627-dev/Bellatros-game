@@ -219,6 +219,12 @@
     "accion": "guardia",
     "bucle": true
    },
+   "DAG-02": {
+    "id": "dag_caminar",
+    "nombre": "Caminar con dagas",
+    "accion": "caminar",
+    "bucle": true
+   },
    "DAG-03": {
     "id": "dag_tajo_cruzado",
     "nombre": "Tajo cruzado",

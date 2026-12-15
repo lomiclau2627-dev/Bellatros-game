@@ -77,6 +77,11 @@ RECETAS = {
         {'f': 0, 'cuerpo': G, **GD, 'nota': 'guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano'},
         {'f': 4, 'cuerpo': guardia((0, 1)), 'arma': {'angulo': -127, 'escorzo': 1.0}, 'arma2': {'angulo': -53, 'escorzo': 1.0}, 'capa2': 'delante', 'nota': 'respira'},
         {'f': 8, 'cuerpo': G, **GD}]),
+    'DAG-02': dict(anim='dag_caminar', nombre='Caminar con dagas', accion='caminar', bucle=True, fps=10, impacto=[],
+                   cancelable_desde=0, efectos=[], desplazamiento_real_px={}, dano_mult=0, empuje=0,
+                   _poses='Lomi 15/12: de cintura para arriba la guardia (celda 113), piernas del ciclo de carrera de su hoja (54-59).',
+                   claves=[dict({'f': i, 'cuerpo': dict(G, piernas=cn), **GD}, **({'nota': 'piernas de la celda %d' % cn}))
+                           for i, cn in enumerate([54, 55, 56, 57, 58, 59])]),
     'DAG-03': dict(anim='dag_tajo_cruzado', nombre='Tajo cruzado', accion='ataque_1', bucle=False, impacto=[4, 5],
                    cancelable_desde=7, efectos=[{'f': 4, 'tipo': 'sonido_corte'}], desplazamiento_real_px={'4': 3},
                    dano_mult=1.0, empuje=40, estela_ancho=0.8, estela_extra=2.0, claves=[
