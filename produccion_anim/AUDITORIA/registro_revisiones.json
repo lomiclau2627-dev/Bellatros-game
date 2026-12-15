@@ -86,6 +86,27 @@
      "acortar la hoja cercana o inclinarla para que no pase de medio muslo",
      "mantener: brazo lejano oculto, nada en la cabeza; enviar comparación + silueta superpuesta a la misma escala"
     ]
+   },
+   {
+    "version": "v11",
+    "commit": "ffb6d3d",
+    "estado": "CORREGIBLE",
+    "fecha": "2026-12-15T01:2x",
+    "cumple": [
+     "brazo de 113 desde el hombro, giro -12° (<15°)",
+     "brazo lejano oculto, nada en la cabeza",
+     "altura del puño coincide con la ref en la silueta superpuesta",
+     "hojas no pasan de medio muslo"
+    ],
+    "motivos": [
+     "a tamaño de juego las hojas no se leen como X: salen casi paralelas hacia abajo y forman un bloque blanco con un rombo oscuro en medio",
+     "el mango cercano tapa casi todo el puño; en la ref se ven las manos"
+    ],
+    "pide": [
+     "mango cercano detrás del puño (puño visible)",
+     "abrir los ángulos (cercana ~-130°, lejana ~-50°) para que el cruce y las dos puntas hacia fuera se lean a 1x",
+     "limpiar el rombo oscuro entre hojas (contorno doble); comprobar a 1x y x2"
+    ]
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
