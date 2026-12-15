@@ -157,5 +157,36 @@
    }
   ],
   "referencia": "celdas 107 y 113 de heroe_poses"
+ },
+ {
+  "fecha": "2026-12-15T11:2x",
+  "animaciones": [
+   "DAG-02"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "885b12f",
+    "estado": "CORREGIBLE",
+    "cumple": [
+     "de cintura arriba = guardia aprobada (reglas hombro/brazo lejano)",
+     "piernas = celdas 54-59 de Lomi sin tocar",
+     "punto bajo el pie en f0 = pie de la celda 54 (aceptado)"
+    ],
+    "motivos": [
+     "54-59 es un ciclo de CARRERA (fase aérea, tronco inclinado): no es caminar",
+     "el tronco de la guardia va erguido sobre piernas de carrera; en las celdas de Lomi el tronco se inclina hacia delante: queda rígido y con la barriga adelantada en f0/f5",
+     "altura de la cabeza no sigue a la de las celdas: coronilla 23,26,29,28,33,25 frente a 25,28,31,30,32,29 de Lomi (f4 +1, f5 -4: 5 px de sacudida extra)"
+    ],
+    "pide": [
+     "llamarla correr con dagas (o preguntar a Lomi si quiere ese ciclo para caminar)",
+     "inclinar el tronco en cada fotograma como la celda de piernas (2-4 px en el hombro)",
+     "desfase vertical constante respecto a cada celda de Lomi: misma oscilación que su ciclo"
+    ]
+   }
+  ],
+  "referencia": "celdas 54-59 (ciclo de carrera) y guardia DAG v13"
  }
 ]
