@@ -82,6 +82,29 @@ def caja_cabeza(silueta, cuerpo):
     return max(0, cx - 9), y0, cx + 9, y0 + 15
 
 
+
+def referencia_con_piezas(T, hoja, v):
+    """referencia_partes + las piezas pegadas de otras celdas (cabeza de otra celda, etc.), sin girar brazos.
+    Así, con una cabeza trasplantada, el chequeo de «brazo en la cara» compara con esa cabeza y no con la vieja."""
+    if not v.get('piezas'):
+        return T.referencia_partes(hoja, v)
+    import poses as P
+    sin = dict(v); sin['inclinar'] = 0
+    c = T.referencia_partes(hoja, sin).copy()
+    for pz in v['piezas']:
+        src = celda(hoja, pz['celda'])
+        ox, oy = pz['mover']
+        for y, x0, x1 in pz['quitar']:
+            c[y, x0:x1 + 1] = 0
+        for y, x0, x1 in pz['copiar']:
+            for x in range(x0, x1 + 1):
+                if 0 <= y + oy < CELDA and 0 <= x + ox < CELDA and src[y, x, 3] > 0:
+                    if not (pz.get('debajo') and c[y + oy, x + ox, 3] > 0):
+                        c[y + oy, x + ox] = src[y, x]
+    if v.get('inclinar'):
+        c = P.inclinar(c, v['inclinar'], desde=v.get('inclinar_desde', 28))
+    return c
+
 def cuerpo_de(idx, hoja, nuevas):
     if idx >= 1000:
         k = idx - 1000
@@ -197,7 +220,7 @@ def auditar(gen, hoja, nuevas, estados):
                 if v.get('tipo') != 'partes' or pn.shape[1] < (i + 1) * CELDA:
                     continue
                 c = pn[:, i * CELDA:(i + 1) * CELDA]
-                ref = T.referencia_partes(hoja, v)
+                ref = referencia_con_piezas(T, hoja, v)
                 hb = caja_cabeza(ref[..., 3] > 0, ref[..., 3] > 0)
                 if hb is None:
                     continue

@@ -140,5 +140,22 @@
    }
   ],
   "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
+ },
+ {
+  "fecha": "2026-12-15T10:1x",
+  "animaciones": [
+   "DAG-04"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v14",
+    "commit": "bad9c72",
+    "estado": "APROBADA",
+    "nota": "f4/f6 = tronco, brazos y piernas de 107 + cabeza de 113 (piezas). Cabeza pegada coincide con la 113 (chequeo cabeza con piezas: 0 px de brazo encima). Brazos de 107 nacen bajo la barbilla, del hombro, como en la celda de Lomi. Zancada ±5 px declarada, sin saltos de pie. Pie trasero de puntillas = el de la 107. Aviso aceptado: hoja junto a la cara en f4 (estocada)."
+   }
+  ],
+  "referencia": "celdas 107 y 113 de heroe_poses"
  }
 ]
