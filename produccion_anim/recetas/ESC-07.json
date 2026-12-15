@@ -27,7 +27,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": 8.0
+    "angulo": 8.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -39,8 +40,8 @@
      47
     ],
     "agarre2": [
-     32,
-     44
+     30,
+     45
     ]
    },
    "nota": "tu celda 54 entera; arma guardada"
@@ -53,7 +54,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": -6.0
+    "angulo": -6.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -65,8 +67,8 @@
      50
     ],
     "agarre2": [
-     30,
-     47
+     28,
+     48
     ]
    },
    "nota": "tu celda 55 entera; arma guardada"
@@ -79,7 +81,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": -6.0
+    "angulo": -6.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -91,8 +94,8 @@
      53
     ],
     "agarre2": [
-     32,
-     50
+     30,
+     51
     ]
    },
    "nota": "tu celda 56 entera; arma guardada"
@@ -105,7 +108,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": 2.0
+    "angulo": 2.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -117,8 +121,8 @@
      52
     ],
     "agarre2": [
-     31,
-     49
+     29,
+     50
     ]
    },
    "nota": "tu celda 57 entera; arma guardada"
@@ -131,7 +135,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": -4.0
+    "angulo": -4.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -143,8 +148,8 @@
      57
     ],
     "agarre2": [
-     28,
-     51
+     26,
+     52
     ]
    },
    "nota": "tu celda 58 entera; arma guardada"
@@ -157,7 +162,8 @@
    },
    "capa": "delante",
    "arma2": {
-    "angulo": 6.0
+    "angulo": 6.0,
+    "ancho": 5.5
    },
    "capa2": "detras",
    "cuerpo": {
@@ -169,8 +175,8 @@
      49
     ],
     "agarre2": [
-     27,
-     48
+     25,
+     49
     ]
    },
    "nota": "tu celda 59 entera; arma guardada"

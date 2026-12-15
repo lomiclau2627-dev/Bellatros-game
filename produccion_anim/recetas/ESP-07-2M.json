@@ -23,8 +23,8 @@
     "arriba": 54,
     "piernas": 54,
     "agarre": [
-     38,
-     36
+     35,
+     32
     ]
    },
    "nota": "tu celda 54 entera; arma guardada"
@@ -41,8 +41,8 @@
     "arriba": 55,
     "piernas": 55,
     "agarre": [
-     36,
-     39
+     33,
+     35
     ]
    },
    "nota": "tu celda 55 entera; arma guardada"
@@ -59,8 +59,8 @@
     "arriba": 56,
     "piernas": 56,
     "agarre": [
-     38,
-     42
+     35,
+     38
     ]
    },
    "nota": "tu celda 56 entera; arma guardada"
@@ -77,8 +77,8 @@
     "arriba": 57,
     "piernas": 57,
     "agarre": [
-     37,
-     41
+     34,
+     37
     ]
    },
    "nota": "tu celda 57 entera; arma guardada"
@@ -95,8 +95,8 @@
     "arriba": 58,
     "piernas": 58,
     "agarre": [
-     34,
-     43
+     31,
+     39
     ]
    },
    "nota": "tu celda 58 entera; arma guardada"
@@ -113,8 +113,8 @@
     "arriba": 59,
     "piernas": 59,
     "agarre": [
-     33,
-     40
+     30,
+     36
     ]
    },
    "nota": "tu celda 59 entera; arma guardada"

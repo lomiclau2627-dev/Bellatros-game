@@ -1,6 +1,6 @@
 # Informe de validación — HAC-07 (hacha_guerra)
 
-Fecha: 2026-12-15T15:41:00Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-15T15:48:36Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -25,7 +25,7 @@ Fecha: 2026-12-15T15:41:00Z · Estado: **validada** · Intentos: 1
 | las dos manos caben en el mango (>= 6 px) | ✅ | mango de 24 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.504, media 0.567 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.493, media 0.562 |
 | volteo horizontal permitido | ✅ | arma simétrica: la izquierda es la misma hoja volteada |
 
 Las métricas no sustituyen la revisión visual: la animación pasa a APPROVED solo cuando Lomi la aprueba.

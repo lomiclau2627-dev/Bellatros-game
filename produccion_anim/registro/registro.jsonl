@@ -951,3 +951,15 @@
 {"t": "2026-12-15T15:41:16Z", "evento": "validar", "id": "ESC-01", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-15T15:41:16Z", "evento": "validar", "id": "ESP-01-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-15T15:41:17Z", "evento": "validar", "id": "DAG-01", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:32Z", "evento": "producir", "id": "ESP-07-2M", "arma": "mandoble", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:33Z", "evento": "validar", "id": "ESP-07-2M", "arma": "mandoble", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:34Z", "evento": "producir", "id": "ESC-07", "arma": "espada_escudo", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:35Z", "evento": "validar", "id": "ESC-07", "arma": "espada_escudo", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:35Z", "evento": "producir", "id": "HAC-07", "arma": "hacha_guerra", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:36Z", "evento": "validar", "id": "HAC-07", "arma": "hacha_guerra", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:36Z", "evento": "producir", "id": "ARC-07", "arma": "arco", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:37Z", "evento": "validar", "id": "ARC-07", "arma": "arco", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:37Z", "evento": "producir", "id": "DAG-07", "arma": "daga", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:38Z", "evento": "validar", "id": "DAG-07", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T15:48:38Z", "evento": "producir", "id": "LAN-07", "arma": "lanza", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T15:48:39Z", "evento": "validar", "id": "LAN-07", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}

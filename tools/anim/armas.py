@@ -199,6 +199,8 @@ def dibujar_escudo(arma, agarre, orient, tam):
     H, W = tam
     d = arma['dimensiones_px']
     rx, ry = d.get('escudo_rx', 3.5), d.get('escudo_ry', 8)
+    # a la espalda se ve algo girado: más ancho (orient 'ancho', Lomi 15/12 al correr)
+    rx = orient.get('ancho', rx)
     cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
     (ax, ay), _ = direccion(orient)
     cx, cy = agarre[0] + 0.5 + ax * 1.5, agarre[1] + 0.5 + ay * 1.5

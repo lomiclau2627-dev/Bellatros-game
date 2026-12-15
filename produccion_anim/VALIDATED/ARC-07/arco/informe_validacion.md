@@ -1,6 +1,6 @@
 # Informe de validación — ARC-07 (arco)
 
-Fecha: 2026-12-15T15:41:01Z · Estado: **validada** · Intentos: 1
+Fecha: 2026-12-15T15:48:37Z · Estado: **validada** · Intentos: 1
 
 | prueba | resultado | detalle |
 |---|---|---|
@@ -25,7 +25,7 @@ Fecha: 2026-12-15T15:41:01Z · Estado: **validada** · Intentos: 1
 | las dos manos caben en el mango (>= 6 px) | ✅ | mango de 6 px |
 | pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
 | el arma no salta sin estela que lo justifique | ✅ |  |
-| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.474, media 0.561 |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.521, media 0.581 |
 | volteo horizontal permitido | ✅ | arma asimétrica: necesita hoja propia para la izquierda |
 
 Las métricas no sustituyen la revisión visual: la animación pasa a APPROVED solo cuando Lomi la aprueba.

@@ -50,15 +50,15 @@ DE = {
     'DAG-07': ('DAG-01', 'dag_correr', 'Correr con dagas', 'dagas',
                [('arma', 'cadera', [1, 0], -160, 'delante'), ('arma2', 'cadera_atras', [1, 0], -165, 'detras')]),
     'ESP-07-2M': ('ESP-01-2M', 'esp2m_correr', 'Correr con espada a dos manos', 'espada',
-                  [('arma', 'espalda', [2, -5], -122, 'detras')]),
+                  [('arma', 'espalda', [-1, -9], -122, 'detras')]),
     'ESC-07': ('ESC-01', 'esc_correr', 'Correr con espada y escudo', 'espada',
-               [('arma', 'cadera', [0, 0], -165, 'delante'), ('arma2', 'espalda', [-4, 3], 0, 'detras')]),
+               [('arma', 'cadera', [0, 0], -165, 'delante'), ('arma2', 'espalda', [-6, 4], {'angulo': 0, 'ancho': 5.5}, 'detras')]),
     'LAN-07': ('LAN-01', 'lan_correr', 'Correr con lanza', 'lanza',
                [('arma', 'espalda', [0, 0], 140, 'detras')]),
     'HAC-07': ('HAC-01', 'hac_correr', 'Correr con hacha', 'hacha',
                [('arma', 'espalda', [0, 2], 118, 'detras')]),
     'ARC-07': ('ARC-01', 'arc_correr', 'Correr con arco', 'arco',
-               [('arma', 'espalda', [-1, 3], 20, 'detras')]),
+               [('arma', 'espalda', [-6, 3], 20, 'detras')]),
 }
 INERCIA = 2.0  # grados por píxel que sube o baja el cuerpo respecto al fotograma anterior (el arma se queda atrás)
 
@@ -76,7 +76,8 @@ def receta(rid):
         k = {'f': i, 'guardada': True}
         for arma, ancla, d, ang, capa in coloca:
             pt = [a[ancla][0] + d[0], a[ancla][1] + d[1]]
-            ori = {'angulo': round(ang - INERCIA * dy, 1)}
+            ori = dict(ang) if isinstance(ang, dict) else {'angulo': ang}
+            ori['angulo'] = round(ori['angulo'] - INERCIA * dy, 1)
             if arma == 'arma':
                 cuerpo['agarre'] = pt
                 k['arma'] = ori

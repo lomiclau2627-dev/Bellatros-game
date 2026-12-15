@@ -31,6 +31,28 @@ def receta(rid):
     return r
 
 
+def _componentes(m):
+    """Componentes conexas (8 vecinos) de una máscara: listas de (y, x)."""
+    vist = np.zeros_like(m, bool)
+    out = []
+    for y0, x0 in zip(*np.nonzero(m)):
+        if vist[y0, x0]:
+            continue
+        pila, comp = [(y0, x0)], []
+        vist[y0, x0] = True
+        while pila:
+            y, x = pila.pop()
+            comp.append((y, x))
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < m.shape[0] and 0 <= xx < m.shape[1] and m[yy, xx] and not vist[yy, xx]:
+                        vist[yy, xx] = True
+                        pila.append((yy, xx))
+        out.append(comp)
+    return out
+
+
 def buscar_agarre(c, zona, d):
     """Centro del puño: píxel opaco más lejano en la dirección d dentro de la zona, retrocedido 2,5 px,
     y promediado con los píxeles del puño que lo rodean."""
@@ -252,6 +274,17 @@ def producir(rid, arma_id=None, salida_extra=None):
             for qx, qy in p['pose_def']['punos']:
                 puno |= ((xx - qx - DESP[0]) ** 2 + (yy - qy - DESP[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
+        if p.get('guardada'):
+            # arma guardada (el auditor 15/12): ningún trozo suelto de menos de ~4 px que asome entre el cuerpo
+            vis = capa[..., 3] > 0
+            if p.get('capa') == 'detras':
+                vis &= cuerpo[..., 3] == 0
+            for comp_px in _componentes(vis):
+                ys_k = [q[0] for q in comp_px]
+                xs_k = [q[1] for q in comp_px]
+                if max(max(ys_k) - min(ys_k), max(xs_k) - min(xs_k)) + 1 < 5:
+                    for q in comp_px:
+                        capa[q] = 0
         if p.get('cabeza_delante'):
             # armas largas que cruzan el cuerpo (lanza): van delante del torso pero la cabeza las tapa
             filas = np.nonzero((cuerpo[..., 3] > 0).any(1))[0]
