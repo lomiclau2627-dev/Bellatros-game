@@ -963,3 +963,5 @@
 {"t": "2026-12-15T15:48:38Z", "evento": "validar", "id": "DAG-07", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}
 {"t": "2026-12-15T15:48:38Z", "evento": "producir", "id": "LAN-07", "arma": "lanza", "fotogramas": 6, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
 {"t": "2026-12-15T15:48:39Z", "evento": "validar", "id": "LAN-07", "arma": "lanza", "ok": true, "fallos": [], "arreglos": []}
+{"t": "2026-12-15T19:12:41Z", "evento": "producir", "id": "DAG-01M", "arma": "daga", "fotogramas": 8, "metodos": ["B pose nueva por partes"], "modelos_ia": []}
+{"t": "2026-12-15T19:12:42Z", "evento": "validar", "id": "DAG-01M", "arma": "daga", "ok": true, "fallos": [], "arreglos": []}

@@ -69,9 +69,24 @@ def exportar():
             k = idx - 1000
             hoja[(k // COLUMNAS) * CELDA:(k // COLUMNAS + 1) * CELDA, (k % COLUMNAS) * CELDA:(k % COLUMNAS + 1) * CELDA] = px
         Image.fromarray(hoja).save(os.path.join(DEST_PNG, 'cuerpo_armas.png'))
+        # poses del Mezclador (Lomi 15/12): mapa para que pelo, ojos y ropa sigan la pose (tools/anim/mezclador.py)
+        mezclas = sorted({d['mezcla'] for d, _ in poses.values() if d.get('tipo') == 'mezcla'})
+        if mezclas:
+            import mezclador as MZ
+            hoja_o = rgba(os.path.join(PROD, 'ORIGINAL', 'heroe_poses.png'))
+            tiras = {n: MZ.mapa_png(hoja_o, MZ.cargar(n), 6)[1] for n in mezclas}
+            atlas = np.zeros((CELDA * len(mezclas), CELDA * 5, 4), np.uint8)
+            for k, n in enumerate(mezclas):
+                atlas[k * CELDA:(k + 1) * CELDA, :tiras[n].shape[1]] = tiras[n]
+            Image.fromarray(atlas).save(os.path.join(DEST_PNG, 'mapas_mezcla.png'))
+            for d, _ in poses.values():
+                if d.get('tipo') == 'mezcla':
+                    d['fila'] = mezclas.index(d['mezcla'])
+                    d['bloques'] = tiras[d['mezcla']].shape[1] // CELDA
+                    d['mapas'] = 'res://assets/sprites/armas/mapas_mezcla.png'
         cat['poses_nuevas'] = {'hoja': 'res://assets/sprites/armas/cuerpo_armas.png', 'columnas': COLUMNAS, 'primera': 1000,
                                'poses': {str(i): {k: d[k] for k in ('base', 'borrar', 'inclinar', 'tipo', 'arriba', 'piernas', 'cintura',
-                                                               'desfase', 'inclinar_desde') if k in d}
+                                                               'desfase', 'inclinar_desde', 'mezcla', 'fila', 'bloques', 'mapas') if k in d}
                                          for i, (d, _) in sorted(poses.items())}}
     escribir_json(DEST_CAT, cat)
     registrar('exportar', animaciones=exportadas)

@@ -1,0 +1,72 @@
+{
+ "nombre": "PGA1",
+ "hoja": "heroe_poses.png",
+ "tam": 72,
+ "partes": {
+  "cabeza": {
+   "celda": 100,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_izq": {
+   "celda": 100,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_der": {
+   "celda": 101,
+   "mover": [
+    -2,
+    -1
+   ],
+   "girar": 180,
+   "espejo": true,
+   "visible": true
+  },
+  "tronco": {
+   "celda": 100,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "piernas": {
+   "celda": 100,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  }
+ },
+ "orden": [
+  "brazo_izq",
+  "piernas",
+  "tronco",
+  "brazo_der",
+  "cabeza"
+ ],
+ "rellenar_tronco": true,
+ "nota": "Las uniones se alinean solas (hombro, cuello, cintura); «mover» es el ajuste extra en píxeles; «girar» en grados, positivo = hacia arriba, alrededor de la unión. Recortes: etiqueta por píxel en RLE (0 nada, 1 cabeza, 2 brazo izq, 3 brazo der, 4 tronco, 5 piernas).",
+ "recortes": {
+  "100": "076f,14,042,18,03f,1a,03d,1c,03b,1e,039,1f,03a,1f,039,1f,039,1f,039,1f,03a,1e,035,21,04,1d,035,23,03,1e,033,25,03,1c,033,26,44,1a,034,26,47,12,42,12,42,01,41,06,32,029,26,412,04,34,028,27,412,02,36,026,28,412,03,35,026,28,411,05,34,027,26,411,06,35,027,22,01,21,01,4f,09,33,02e,4b,0d,31,030,48,040,5c,03c,5e,039,510,038,511,037,512,035,512,035,514,034,59,02,58,034,58,05,57,032,5a,05,56,032,5b,06,55,031,5b,07,55,030,5b,09,53,032,59,0a,53,033,55,01,51,0a,55,035,51,0e,53,046,51,0188",
+  "101": "069d,11,045,15,041,18,03f,1a,03d,1c,03c,1d,03a,1f,038,110,039,1f,039,1f,039,110,037,110,035,23,110,034,24,42,1d,034,25,43,1c,41,31,032,24,49,16,42,32,030,25,4b,13,43,33,02e,26,410,35,02d,24,02,411,34,02c,25,03,410,35,02a,26,04,4e,37,029,27,04,4d,36,02a,27,05,4c,36,02b,25,07,4c,35,02c,23,08,5e,32,037,511,036,513,035,513,034,514,033,514,035,58,01,59,035,58,01,59,037,5d,03b,56,02,54,03b,56,04,52,03c,56,042,55,043,55,043,54,043,55,043,56,042,55,044,53,046,51,0191"
+ },
+ "id_mezclador": "pga1_mxp141aa",
+ "guardada": "2026-12-15T18:27:55.011224Z"
+}

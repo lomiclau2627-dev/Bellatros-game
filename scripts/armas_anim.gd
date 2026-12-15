@@ -157,6 +157,32 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 		img.decompress()
 	var cel := img.get_region(Rect2i((b % 12) * C, (b / 12) * C, C, C))
 	cel.convert(Image.FORMAT_RGBA8)
+	if d.get("tipo", "") == "mezcla":
+		# pose de Lomi hecha con el Mezclador (tools/anim/mezclador.py): el mapa dice, parte a parte y en orden de
+		# pintado, de qué píxel de qué celda sale cada píxel; la capa coge ese píxel de su propia celda.
+		var mi: Image = load(d["mapas"]).get_image()
+		if mi.is_compressed():
+			mi.decompress()
+		var fila := int(d["fila"])
+		var nueva := Image.create(C, C, false, Image.FORMAT_RGBA8)
+		var celdas := {}
+		for bl in int(d["bloques"]):
+			for y in C:
+				for x in C:
+					var m := mi.get_pixel(bl * C + x, fila * C + y)
+					if m.a <= 0.0:
+						continue
+					var pc := m.b8
+					if not celdas.has(pc):
+						var r := img.get_region(Rect2i((pc % 12) * C, (pc / 12) * C, C, C))
+						r.convert(Image.FORMAT_RGBA8)
+						celdas[pc] = r
+					var px: Color = celdas[pc].get_pixel(m.r8, m.g8)
+					if px.a > 0.0:
+						nueva.set_pixel(x, y, px)
+		var tm := ImageTexture.create_from_image(nueva)
+		_cache_capas[clave] = tm
+		return tm
 	if d.get("tipo", "") == "partes":
 		# pose por partes (tools/anim/trasplante.py empalmar): de la cintura para arriba la celda «arriba»
 		# desplazada, de la cintura para abajo la celda «piernas». La capa hace lo mismo con sus dos celdas.

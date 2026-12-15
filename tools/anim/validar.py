@@ -96,6 +96,19 @@ def validar_dir(gen):
         for k, (idx, d) in enumerate(sorted(meta['poses_nuevas'].items(), key=lambda kv: int(kv[0]))):
             c = tira[:, k * CELDA:(k + 1) * CELDA]
             nuevas[int(idx)] = c
+            if d.get('tipo') == 'mezcla':
+                # pose de Lomi del Mezclador: tiene que ser su PNG píxel a píxel y sin colores que no estén en su hoja
+                import mezclador as MZ
+                suyo = rgba(MZ.ruta(d['mezcla'], 'png'))
+                dif = int((c != suyo).any(-1).sum())
+                rep, _ = MZ.componer(hoja_o, MZ.cargar(d['mezcla']))
+                dif_rep = int((rep != suyo).any(-1).sum())
+                pal = {tuple(v) for v in hoja_o.reshape(-1, 4) if v[3] > 0} | {tuple(MZ.CONT)}
+                colores_nuevos = len({tuple(v) for v in c[c[..., 3] > 0]} - pal)
+                if dif or dif_rep or colores_nuevos:
+                    errores_pose.append({'pose': int(idx), 'mezcla': d['mezcla'], 'px_distintos_de_su_png': dif,
+                                         'px_distintos_al_repetir_el_mezclador': dif_rep, 'colores_nuevos': colores_nuevos})
+                continue
             if d.get('tipo') == 'partes':
                 # pose por partes de las celdas de Lomi: fuera de los brazos girados es su empalme píxel a píxel
                 import trasplante as T

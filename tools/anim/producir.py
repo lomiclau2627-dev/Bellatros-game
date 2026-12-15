@@ -85,6 +85,16 @@ def pose_nueva(hoja, spec, orient=None, arma=None):
     import poses as P
     b = spec.get('base', 98)
     dx = spec.get('inclinar', 0)
+    if spec.get('mezcla'):
+        # pose de Lomi hecha con el Mezclador (15/12): su PNG tal cual, repetido aquí píxel a píxel
+        import mezclador as MZ
+        rec = MZ.cargar(spec['mezcla'])
+        c, _ = MZ.componer(hoja, rec)
+        puno = tuple(spec['agarre'])
+        defi = {'tipo': 'mezcla', 'mezcla': spec['mezcla'], 'base': int(rec['partes']['tronco']['celda']), 'borrar': [],
+                'inclinar': 0, 'manos': [list(spec['agarre'])] + ([list(spec['agarre2'])] if spec.get('agarre2') else []),
+                'agarre2': spec.get('agarre2'), 'punos': spec.get('punos'), 'segmentos': []}
+        return _registrar_pose(spec, {}, c, puno, defi)
     if spec.get('partes'):
         import trasplante as T
         c, puno, defi = T.pose_partes(hoja, spec)
@@ -257,7 +267,7 @@ def producir(rid, arma_id=None, salida_extra=None):
         elif 'pose_def' in p and p['pose_def'].get('punos'):
             # el agarre está entre los dos puños (lanza): solo tapan los puños, el asta va delante de lo demás
             puno = np.zeros((H, W), bool)
-        elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
+        elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') in ('partes', 'mezcla'):
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         elif 'pose_def' in p and p['pose_def'].get('caja_manos'):
             # pose por partes: las manos de Lomi van delante del mango en toda su caja
