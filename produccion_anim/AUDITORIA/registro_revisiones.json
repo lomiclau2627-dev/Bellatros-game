@@ -223,5 +223,38 @@
     ]
    }
   ]
+ },
+ {
+  "fecha": "2026-12-15T15:5x",
+  "animaciones": [
+   "DAG-07",
+   "ESP-07-2M",
+   "ESC-07",
+   "LAN-07",
+   "HAC-07",
+   "ARC-07"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v3 (arma guardada, pedido de Lomi)",
+    "commit": "8025785",
+    "estados": {
+     "DAG-07": "APROBADA",
+     "LAN-07": "APROBADA (aviso: el regatón asoma bajo la cadera delantera; aceptable)",
+     "ESP-07-2M": "CORREGIBLE: empuñadura escondida tras la cabeza, se lee como una hoja suelta",
+     "ESC-07": "CORREGIBLE: escudo de canto = raya dorada ilegible",
+     "HAC-07": "CORREGIBLE: el extremo del mango sale como un punto suelto entre las piernas",
+     "ARC-07": "CORREGIBLE: el arco se lee como un palo; trozo suelto junto a la pierna de atrás"
+    },
+    "pide": [
+     "2M: mover el anclaje 3-4 px atrás/arriba para que guarda y puño asomen sobre el hombro de atrás",
+     "ESC: escudo como óvalo de 4-6 px de ancho (algo girado), con el umbo visible",
+     "HAC y ARC: ningún trozo de arma suelto (<4 px) separado del resto; ocultar el extremo tras el cuerpo o que salga continuo por detrás de la cadera",
+     "ARC: que se lea la curva y la cuerda"
+    ]
+   }
+  ]
  }
 ]
