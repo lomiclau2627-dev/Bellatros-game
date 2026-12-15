@@ -254,6 +254,12 @@
      "HAC y ARC: ningún trozo de arma suelto (<4 px) separado del resto; ocultar el extremo tras el cuerpo o que salga continuo por detrás de la cadera",
      "ARC: que se lea la curva y la cuerda"
     ]
+   },
+   {
+    "version": "v4",
+    "commit": "d2a7874",
+    "estado": "APROBADA (ESP-07-2M, ESC-07, HAC-07, ARC-07)",
+    "nota": "2M: puño y cruz asoman tras la cabeza sobre el hombro de atrás. ESC: escudo como óvalo con umbo, espada al cinto. HAC: sin trozos sueltos (producir.py quita islas <5 px en claves guardadas). ARC: curva y cuerda legibles. Punto bajo el pie en f0 = celda 54."
    }
   ]
  }
