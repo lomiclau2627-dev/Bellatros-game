@@ -262,5 +262,40 @@
     "nota": "2M: puño y cruz asoman tras la cabeza sobre el hombro de atrás. ESC: escudo como óvalo con umbo, espada al cinto. HAC: sin trozos sueltos (producir.py quita islas <5 px en claves guardadas). ARC: curva y cuerda legibles. Punto bajo el pie en f0 = celda 54."
    }
   ]
+ },
+ {
+  "fecha": "2026-12-15T19:2x",
+  "animaciones": [
+   "MAG-TIERRA-ATQ (PMTA1..11)"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "07c800c",
+    "estado": "CORREGIBLE",
+    "cumple": [
+     "secuencia pedida (2 pisotones + 2 puñetazos, base 98)",
+     "partes de celdas de Lomi vía Mezclador",
+     "giros de brazo ≤15°",
+     "pelo/ojos siguen a cada parte"
+    ],
+    "motivos": [
+     "f5: piernas de 101 en espejo invierten la luz (estilo de Lomi)",
+     "pie de apoyo se desliza en 1→2 y 4→5",
+     "f8 puñetazo 1 apenas extiende el brazo respecto a la guardia (no se lee como golpe)",
+     "f10: cabeza de 107 salta arriba/atrás respecto a f9 y f11",
+     "aviso: f3 y f6 idénticos"
+    ],
+    "pide": [
+     "f5: celda sin espejo con la otra rodilla arriba; si no existe, preguntar a Lomi",
+     "fijar el pie de apoyo (mismo x/y que el fotograma anterior)",
+     "f8: brazo más extendido (otra celda) + tronco 1-2 px hacia delante",
+     "f10: cabeza de 98 sobre el tronco de 107 (piezas) o coronilla ≤2 px de diferencia",
+     "f6: variar algo respecto a f3 (brazos o peso)"
+    ]
+   }
+  ]
  }
 ]
