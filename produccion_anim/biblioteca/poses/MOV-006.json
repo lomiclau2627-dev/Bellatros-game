@@ -1,0 +1,36 @@
+{
+ "id": "MOV-006",
+ "categoria": "MOV",
+ "categoria_nombre": "Movimiento",
+ "descripcion": "Celda 53 de tu hoja (aún sin animación)",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 53
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/MOV-006/v1.png",
+   "sha256": "17adf48eb18b3740aea6e29b69c1357b12ca87aef787a7b4d774bd256275236d",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 53,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 53
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "ATQ-038",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Armado: el brazo cruza el pecho",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 2,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    42,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    35,
+    44
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-037"
+ ],
+ "posteriores": [
+  "ATQ-039"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-038/v1.png",
+   "sha256": "c19b6a1eb58a223bdb05f3589cf5be4e82644340ea2ecfcf12fc30df2d83cf5a",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     42,
+     48
+    ],
+    "puno": [
+     36,
+     44
+    ],
+    "inclinar": -1
+   },
+   "orient_muestra": {
+    "plano": 150
+   },
+   "indice_godot": 1001
+  }
+ ]
+}

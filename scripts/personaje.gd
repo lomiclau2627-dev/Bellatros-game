@@ -80,9 +80,11 @@ void fragment() {
 """
 
 var capas := {}  # nombre -> AnimatedSprite2D pegado encima del cuerpo
+var arma_id := ""  # arma equipada con animaciones propias (ArmasAnim), "" = sin arma
+var capa_arma: AnimatedSprite2D
 
 
-func _frames_de(hoja: Texture2D) -> SpriteFrames:
+func _frames_de(hoja: Texture2D, es_cuerpo: bool = false) -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for nombre in anims:
@@ -91,6 +93,11 @@ func _frames_de(hoja: Texture2D) -> SpriteFrames:
 		frames.set_animation_speed(nombre, datos[1])
 		frames.set_animation_loop(nombre, datos[2])
 		for i in datos[0]:
+			if i >= 1000:  # pose nueva de las animaciones de arma (ArmasAnim)
+				var tp := ArmasAnim.textura_pose(hoja, i, es_cuerpo)
+				if tp:
+					frames.add_frame(nombre, tp)
+				continue
 			var at := AtlasTexture.new()
 			at.atlas = hoja
 			at.region = Rect2((i % COLUMNAS) * CELDA, (i / COLUMNAS) * CELDA, CELDA, CELDA)
@@ -100,7 +107,7 @@ func _frames_de(hoja: Texture2D) -> SpriteFrames:
 
 func crear_cuerpo(hoja: Texture2D) -> void:
 	cuerpo = AnimatedSprite2D.new()
-	cuerpo.sprite_frames = _frames_de(hoja)
+	cuerpo.sprite_frames = _frames_de(hoja, true)
 	cuerpo.centered = false
 	cuerpo.offset = Vector2(-CELDA / 2.0, -69)
 	var sh := Shader.new()
@@ -153,7 +160,47 @@ func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0, t
 	_sincronizar_capas()
 
 
+## Equipa un arma con animaciones de familia (ArmasAnim). La capa del arma sigue al cuerpo fotograma a
+## fotograma y solo se ve en las animaciones de arma; delante o detrás del cuerpo según el fotograma.
+func equipar_arma(id: String) -> void:
+	if capa_arma:
+		capa_arma.queue_free()
+		capa_arma = null
+	arma_id = id
+	if id == "" or ArmasAnim.anims_de_arma(id).is_empty():
+		return  # sin animaciones usables: el personaje sigue con las de sin arma
+	capa_arma = AnimatedSprite2D.new()
+	capa_arma.name = "Arma"
+	capa_arma.sprite_frames = ArmasAnim.frames_arma(id)
+	capa_arma.centered = false
+	capa_arma.visible = false
+	cuerpo.add_child(capa_arma)
+	if not cuerpo.frame_changed.is_connected(_sincronizar_capas):
+		cuerpo.frame_changed.connect(_sincronizar_capas)
+		cuerpo.animation_changed.connect(_sincronizar_capas)
+	_sincronizar_capas()
+
+
+func _sincronizar_arma() -> void:
+	if capa_arma == null:
+		return
+	var nombre := String(cuerpo.animation)
+	if not capa_arma.sprite_frames.has_animation(nombre):
+		capa_arma.visible = false
+		return
+	var a: Dictionary = ArmasAnim.catalogo()["animaciones"][nombre]
+	if capa_arma.animation != nombre:
+		capa_arma.animation = nombre
+	capa_arma.frame = cuerpo.frame
+	capa_arma.flip_h = cuerpo.flip_h
+	capa_arma.offset = Vector2(-float(a["pie"][0]), -float(a["pie"][1]))
+	var capas_f: Array = a.get("capas", [])
+	capa_arma.z_index = ArmasAnim.Z_DETRAS if cuerpo.frame < capas_f.size() and capas_f[cuerpo.frame] == "detras" else ArmasAnim.Z_DELANTE
+	capa_arma.visible = true
+
+
 func _sincronizar_capas() -> void:
+	_sincronizar_arma()
 	for c in capas.values():
 		if c.animation != cuerpo.animation:
 			c.animation = cuerpo.animation
@@ -233,7 +280,7 @@ func orientar(dir: int) -> void:
 		mirando = dir
 		cuerpo.flip_h = dir < 0
 		cuerpo.offset.x = -CELDA / 2.0 if dir > 0 else -CELDA / 2.0
-		if not capas.is_empty():
+		if not capas.is_empty() or capa_arma:
 			_sincronizar_capas()
 
 

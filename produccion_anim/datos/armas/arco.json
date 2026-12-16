@@ -1,0 +1,51 @@
+{
+ "id": "arco",
+ "nombre": "Arco corto",
+ "familia": "arco",
+ "empunadura": "dos_manos",
+ "manos": [
+  "delantera",
+  "trasera"
+ ],
+ "dimensiones_px": {
+  "radio": 12,
+  "curva": 4,
+  "hoja_largo": 0,
+  "hoja_ancho": 0,
+  "guarda_ancho": 0,
+  "guarda_grueso": 0,
+  "mango_largo": 6,
+  "pomo": 0
+ },
+ "punto_agarre": "centro del mango (origen local 0,0); la hoja apunta a +x",
+ "posicion": {
+  "en_mano": "arco en la mano delantera, la de atrás tensa la cuerda",
+  "en_reposo": "a la espalda"
+ },
+ "alcance_px": 200,
+ "velocidad": 0.8,
+ "dano_base": 8,
+ "animaciones_compatibles": [
+  "ARC-01",
+  "ARC-03",
+  "ARC-04"
+ ],
+ "efectos": {
+  "impacto": "chispas_acero",
+  "estela": "barrido_acero",
+  "elemento": "trazo del elemento activo si hay arma conjurada"
+ },
+ "asimetrica": true,
+ "colores": {
+  "hoja_luz": "#eef2f8",
+  "hoja_medio": "#b4bccc",
+  "hoja_sombra": "#7c8598",
+  "guarda_luz": "#e0b450",
+  "guarda_sombra": "#9a6a28",
+  "mango_luz": "#8a5634",
+  "mango_sombra": "#5a3420",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py (dibujar_arco); no había arcos en el repo",
+ "tipo": "arco"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "SAL-003",
+ "categoria": "SAL",
+ "categoria_nombre": "Saltos",
+ "descripcion": "Celda 93 de tu hoja; la usan: salto_completo",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 93
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "SAL-002"
+ ],
+ "posteriores": [],
+ "usada_en": [
+  "héroe: salto_completo"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/SAL-003/v1.png",
+   "sha256": "0e7b38ceb1f27a8e35711ae7a9c3944da62517fa0d6d0138b67d88da813b911b",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 93,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 93
+  }
+ ]
+}

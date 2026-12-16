@@ -1,0 +1,75 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 3,
+ "_poses": "Espada a dos manos (Lomi, 13/12, según su hoja de referencias a lápiz). Cuerpo = guardia 98 sin sus dos brazos; los dos se redibujan por partes con las dos manos en el mango (el lejano sale de detrás del torso). Solo filas 5+.",
+ "id": "ESP-06-2M",
+ "base_id": "ESP-06",
+ "accion": "bloqueo",
+ "anim": "esp2m_bloqueo",
+ "nombre": "Bloqueo a dos manos",
+ "bucle": false,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": "GUA-003",
+   "arma": {
+    "angulo": 35
+   }
+  },
+  {
+   "f": 2,
+   "cuerpo": "DEF-001",
+   "arma": {
+    "angulo": 95
+   },
+   "barrido_desde": {
+    "angulo": 35
+   },
+   "nota": "hoja vertical delante: para el golpe"
+  },
+  {
+   "f": 7,
+   "cuerpo": "DEF-001",
+   "arma": {
+    "angulo": 95
+   },
+   "nota": "mantiene"
+  },
+  {
+   "f": 8,
+   "cuerpo": "DEF-002",
+   "arma": {
+    "angulo": 70
+   }
+  },
+  {
+   "f": 10,
+   "cuerpo": "GUA-003",
+   "arma": {
+    "angulo": 35
+   }
+  }
+ ],
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cancelable_desde": 8,
+ "desplazamiento_real_px": {},
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "parada"
+  }
+ ],
+ "dano_mult": 0,
+ "empuje": 40,
+ "_impacto": "en el bloqueo la ventana de impacto es la de parada: no hace daño, desvía."
+}

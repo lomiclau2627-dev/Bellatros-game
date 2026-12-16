@@ -1,0 +1,44 @@
+{
+ "id": "ATQ-005",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Celda 63 de tu hoja; la usan: golpe1_3, tec_embestida",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 63
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "ATQ-001",
+  "HAB-002"
+ ],
+ "posteriores": [
+  "GUA-002"
+ ],
+ "usada_en": [
+  "héroe: golpe1_3",
+  "héroe: tec_embestida"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-005/v1.png",
+   "sha256": "eff963b7e3889265da8837f621f30c6d4fe0748693d39a60136104201b95d9b8",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 63,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 63
+  }
+ ]
+}

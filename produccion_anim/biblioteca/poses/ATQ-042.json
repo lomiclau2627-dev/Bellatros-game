@@ -1,0 +1,77 @@
+{
+ "id": "ATQ-042",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Seguimiento: el brazo baja",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 10,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    49,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    55,
+    49
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-041"
+ ],
+ "posteriores": [
+  "REC-002"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-042/v1.png",
+   "sha256": "71ce8190d2e614769ed4935e7c633d39c11bee69719bd1da365d3930f2b8baee",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     49,
+     47
+    ],
+    "puno": [
+     55,
+     49
+    ]
+   },
+   "orient_muestra": {
+    "plano": -42
+   },
+   "indice_godot": 1005
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "ATQ-039",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Armado máximo",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03",
+  "fotograma": 3,
+  "base": 98,
+  "referencia": "ESP-03 v3"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "una_mano",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ]
+  ],
+  "codos": [
+   [
+    40,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    30,
+    43
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-038"
+ ],
+ "posteriores": [
+  "ATQ-040"
+ ],
+ "usada_en": [
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-039/v1.png",
+   "sha256": "b598edb9817a54524348859d0180cd43aac8f7eda87edc9e98a67bbbb3de3159",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "aprobada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "codo": [
+     40,
+     47
+    ],
+    "puno": [
+     31,
+     43
+    ],
+    "inclinar": -1
+   },
+   "orient_muestra": {
+    "plano": 170
+   },
+   "indice_godot": 1002
+  }
+ ]
+}

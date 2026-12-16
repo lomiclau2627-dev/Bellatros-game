@@ -1,0 +1,445 @@
+{
+ "familia": "espada",
+ "empunadura": "con_escudo",
+ "arma_piloto": "espada_escudo",
+ "arma2_id": "piezas/escudo_redondo",
+ "fps": 24,
+ "_version": 4,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
+ "id": "ESC-03",
+ "base_id": "ESC-03",
+ "anim": "esc_tajo",
+ "nombre": "Tajo con espada y escudo",
+ "accion": "ataque_1",
+ "bucle": false,
+ "impacto": [
+  4,
+  5
+ ],
+ "cancelable_desde": 7,
+ "efectos": [
+  {
+   "f": 4,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 5,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "desplazamiento_real_px": {
+  "4": 3
+ },
+ "dano_mult": 1.0,
+ "empuje": 50,
+ "estela_ancho": 0.8,
+ "estela_extra": 2.0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 89,
+    "piernas": 98,
+    "agarre": [
+     51,
+     35
+    ],
+    "agarre2": [
+     19,
+     48
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa2": "delante",
+   "barrido_desde": {
+    "angulo": 120
+   },
+   "nota": "alza la espada (tronco 89)"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     51,
+     44
+    ],
+    "agarre2": [
+     19,
+     51
+    ],
+    "brazo_nuevo": {
+     "quitar": [
+      [
+       44,
+       41
+      ],
+      [
+       62,
+       38
+      ],
+      [
+       62,
+       51
+      ],
+      [
+       44,
+       51
+      ]
+     ],
+     "hombro": [
+      42,
+      46
+     ],
+     "grados": -45,
+     "largo": 6,
+     "ancho": [
+      5,
+      4
+     ],
+     "puno": [
+      60,
+      [
+       46,
+       37,
+       54,
+       46
+      ],
+      [
+       50,
+       41
+      ]
+     ]
+    }
+   },
+   "arma": {
+    "angulo": -32
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa2": "delante",
+   "barrido_desde": {
+    "angulo": 120
+   },
+   "nota": "tajo: el brazo baja estirado a 45° (tronco 87, brazo nuevo con tu puño)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     51,
+     44
+    ],
+    "agarre2": [
+     19,
+     51
+    ],
+    "brazo_nuevo": {
+     "quitar": [
+      [
+       44,
+       41
+      ],
+      [
+       62,
+       38
+      ],
+      [
+       62,
+       51
+      ],
+      [
+       44,
+       51
+      ]
+     ],
+     "hombro": [
+      42,
+      46
+     ],
+     "grados": -55,
+     "largo": 7,
+     "ancho": [
+      5,
+      4
+     ],
+     "puno": [
+      60,
+      [
+       46,
+       37,
+       54,
+       46
+      ],
+      [
+       50,
+       41
+      ]
+     ]
+    }
+   },
+   "arma": {
+    "angulo": -38
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa2": "delante",
+   "nota": "más recorrido: termina a 55°"
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     49,
+     41
+    ],
+    "agarre2": [
+     21,
+     47
+    ]
+   },
+   "arma": {
+    "angulo": 5
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa2": "delante",
+   "nota": "recupera"
+  },
+  {
+   "f": 10,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante",
+   "barrido_desde": {
+    "angulo": 95
+   }
+  }
+ ]
+}

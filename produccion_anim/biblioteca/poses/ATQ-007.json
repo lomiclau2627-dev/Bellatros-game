@@ -1,0 +1,36 @@
+{
+ "id": "ATQ-007",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Celda 65 de tu hoja (aún sin animación)",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 65
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-007/v1.png",
+   "sha256": "a9bf6794e4f55dfc67f9dae7d0c9dbcb70d9661c97219341364b942515b54b40",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 65,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 65
+  }
+ ]
+}

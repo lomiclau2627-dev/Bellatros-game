@@ -846,6 +846,7 @@ func _crear_controles() -> void:
 		"saltar": [KEY_SPACE],
 		"atacar": [KEY_J, KEY_Z],
 		"tecnica": [KEY_K, KEY_X],
+		"bloquear": [KEY_I, KEY_V],
 		"elemento": [KEY_L, KEY_C],
 		"menu": [KEY_F, KEY_TAB, KEY_M],
 	}
@@ -856,7 +857,7 @@ func _crear_controles() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = tecla
 			InputMap.action_add_event(accion, ev)
-	var botones := {"saltar": JOY_BUTTON_A, "atacar": JOY_BUTTON_X, "tecnica": JOY_BUTTON_Y, "elemento": JOY_BUTTON_B, "menu": JOY_BUTTON_START}
+	var botones := {"saltar": JOY_BUTTON_A, "atacar": JOY_BUTTON_X, "tecnica": JOY_BUTTON_Y, "elemento": JOY_BUTTON_B, "menu": JOY_BUTTON_START, "bloquear": JOY_BUTTON_RIGHT_SHOULDER}
 	for accion in botones:
 		var jb := InputEventJoypadButton.new()
 		jb.button_index = botones[accion]

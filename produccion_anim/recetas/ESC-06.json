@@ -1,0 +1,465 @@
+{
+ "familia": "espada",
+ "empunadura": "con_escudo",
+ "arma_piloto": "espada_escudo",
+ "arma2_id": "piezas/escudo_redondo",
+ "fps": 24,
+ "_version": 4,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
+ "id": "ESC-06",
+ "base_id": "ESC-06",
+ "anim": "esc_bloqueo",
+ "nombre": "Bloqueo con el escudo",
+ "accion": "bloqueo",
+ "bucle": false,
+ "impacto": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "cancelable_desde": 7,
+ "efectos": [
+  {
+   "f": 2,
+   "tipo": "parada"
+  }
+ ],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 50,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": 5,
+      "largo": 15,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 135
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante",
+   "nota": "Lomi 14/12: escudo estirado delante, entre el cuerpo y la amenaza; espada recogida atrás (tronco 60)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": 5,
+      "largo": 15,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ],
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 135
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     31,
+     48
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": 120
+   },
+   "arma2": {
+    "angulo": 0
+   },
+   "capa": "detras",
+   "capa2": "delante"
+  }
+ ]
+}

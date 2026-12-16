@@ -1,0 +1,18 @@
+{
+ "archivos": {},
+ "trabajos": {
+  "ESP-03/espada_corta": {
+   "huella": {
+    "arma": "512b059859dd7f12a6f15ef0219f6078e5b8acc29f75a1cb9ebed70e17f6a7cc",
+    "receta": "ae1211d290d35a027366e2b6647c5224a1aa58212dfce15d0f4544b47ad76429",
+    "herramientas": {
+     "producir.py": "75e610c603437117d927bff32aae78e4c81b7a34f4386a0d0b3afd0e3d0b5722",
+     "armas.py": "beb1a1c90e3b23617b2ce01f25018a5eb31a8b1d2b8efb454c345c07526d6aed",
+     "validar.py": "9d3b8c801467ee4363dd6d67809da91f3a7700711b6c817d793da4438fe24437"
+    }
+   },
+   "ok": true,
+   "fecha": "2026-12-13T18:41:45Z"
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "ATQ-055",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Lanza: estocada larga",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    33,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    48,
+    48
+   ],
+   [
+    40,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    58,
+    46
+   ],
+   [
+    50,
+    46
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-055/v1.png",
+   "sha256": "147ff33bfc9cd74f3bbf2af13b40198a9f3ec53cd9683323dacb212710690474",
+   "fecha": "2026-12-13T21:07:18Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     51,
+     46
+    ],
+    "sep": 9,
+    "inclinar": 3
+   },
+   "orient_muestra": {
+    "angulo": 2
+   },
+   "indice_godot": 1068
+  }
+ ]
+}

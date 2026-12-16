@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-049",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Carga",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-05-2M",
+  "fotograma": 4,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    39,
+    49
+   ],
+   [
+    35,
+    50
+   ]
+  ],
+  "manos": [
+   [
+    29,
+    49
+   ],
+   [
+    25,
+    49
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-048"
+ ],
+ "posteriores": [
+  "ATQ-050"
+ ],
+ "usada_en": [
+  "ESP-05-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-049/v1.png",
+   "sha256": "eb6d83bf711e542e62a5b6c5b93dd9ca95f668408c5daa9b32d53aa54fd2ca15",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     30,
+     49
+    ],
+    "inclinar": -3
+   },
+   "orient_muestra": {
+    "angulo": 0
+   },
+   "indice_godot": 1050
+  }
+ ]
+}

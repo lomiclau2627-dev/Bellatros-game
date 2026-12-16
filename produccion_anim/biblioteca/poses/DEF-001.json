@@ -1,0 +1,86 @@
+{
+ "id": "DEF-001",
+ "categoria": "DEF",
+ "categoria_nombre": "Defensa",
+ "descripcion": "Hoja vertical delante: para el golpe",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-06-2M",
+  "fotograma": 2,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    32,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    47,
+    49
+   ],
+   [
+    39,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    46,
+    42
+   ],
+   [
+    46,
+    46
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-003"
+ ],
+ "posteriores": [
+  "DEF-002"
+ ],
+ "usada_en": [
+  "ESP-06-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/DEF-001/v1.png",
+   "sha256": "f1f0232f3f92d59aebcf86bb9a88474292a785a0e8218be2016a1f1d0cd2baeb",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     44
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 95
+   },
+   "indice_godot": 1036
+  }
+ ]
+}

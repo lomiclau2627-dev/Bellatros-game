@@ -1,0 +1,239 @@
+{
+ "familia": "hacha",
+ "empunadura": "dos_manos",
+ "arma_piloto": "hacha_guerra",
+ "_version": 1,
+ "_poses": "Mismas poses por partes que ESP-01-2M (celdas de Lomi), con el hacha.",
+ "id": "HAC-01",
+ "base_id": "HAC-01",
+ "accion": "guardia",
+ "anim": "hac_guardia",
+ "nombre": "Guardia con hacha",
+ "bucle": true,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
+   "arma": {
+    "angulo": 44
+   },
+   "nota": "guardia: tronco 116, brazos +6°"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 2
+    },
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "arma": {
+    "angulo": 40
+   },
+   "nota": "respira: el tronco baja 1 px"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": 6
+    }
+   },
+   "arma": {
+    "angulo": 44
+   },
+   "nota": "vuelve"
+  }
+ ],
+ "fps": 8,
+ "impacto": [],
+ "cancelable_desde": 0,
+ "efectos": [],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 0
+}

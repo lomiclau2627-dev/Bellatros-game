@@ -1,0 +1,42 @@
+{
+ "id": "HAB-011",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 107 de tu hoja; la usan: tecnica_arriba",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 107
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "HAB-012"
+ ],
+ "posteriores": [
+  "GUA-002"
+ ],
+ "usada_en": [
+  "héroe: tecnica_arriba"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-011/v1.png",
+   "sha256": "184fb7b01f8a771d27a55f4ec2ed93e8b04b6798118bd038b63181dd238a741a",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 107,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 107
+  }
+ ]
+}

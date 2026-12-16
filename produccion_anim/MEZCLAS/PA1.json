@@ -1,0 +1,72 @@
+{
+ "nombre": "PA1",
+ "hoja": "heroe_poses.png",
+ "tam": 72,
+ "partes": {
+  "cabeza": {
+   "celda": 48,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_izq": {
+   "celda": 48,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_der": {
+   "celda": 48,
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "tronco": {
+   "celda": 48,
+   "mover": [
+    -1,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "piernas": {
+   "celda": 82,
+   "mover": [
+    -3,
+    -2
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  }
+ },
+ "orden": [
+  "brazo_izq",
+  "piernas",
+  "tronco",
+  "brazo_der",
+  "cabeza"
+ ],
+ "rellenar_tronco": true,
+ "nota": "Las uniones se alinean solas (hombro, cuello, cintura); «mover» es el ajuste extra en píxeles; «girar» en grados, positivo = hacia arriba, alrededor de la unión. Recortes: etiqueta por píxel en RLE (0 nada, 1 cabeza, 2 brazo izq, 3 brazo der, 4 tronco, 5 piernas).",
+ "recortes": {
+  "48": "069a,11,02,11,043,16,041,18,03f,1a,03d,1c,03b,1e,039,1f,03a,1f,039,1f,039,1f,038,111,038,1f,03a,1e,03a,1d,03b,1d,03c,11,44,17,03b,49,12,41,03b,4a,11,43,039,410,037,412,036,412,036,21,4f,32,035,22,4e,33,035,25,4b,33,034,26,4a,34,034,26,4a,35,033,26,5b,34,032,27,5b,35,030,28,5b,36,030,27,5b,36,030,27,5c,34,032,25,5d,33,034,24,5d,32,039,5e,31,039,56,02,56,039,57,03,54,039,57,03,56,039,56,03,55,03a,55,04,55,03a,54,06,53,03a,56,06,51,03b,55,044,53,046,51,0191",
+  "82": "0651,14,042,18,03f,1a,03d,1c,03c,1d,03a,1f,039,110,038,1f,039,1f,039,1f,03a,1e,03a,1e,03a,1d,03b,1d,03c,1c,03b,41,14,43,13,42,03a,4a,11,44,038,21,4f,31,036,23,4d,33,034,25,4c,34,032,25,4b,37,032,24,4b,36,034,23,4c,34,036,21,01,41,01,4a,32,03e,49,03f,48,03f,5a,03d,5b,03d,5c,03b,5d,03b,5d,03a,5f,039,5f,039,5e,03a,57,02,54,03a,56,04,53,03b,56,03,55,03a,56,03,56,039,55,04,55,03a,54,06,53,03a,55,05,55,03a,53,07,55,038,55,07,53,03a,53,09,51,03c,51,0192"
+ },
+ "id_mezclador": "pa1_mxp16fi2",
+ "guardada": "2026-12-15T18:29:46.734008Z"
+}

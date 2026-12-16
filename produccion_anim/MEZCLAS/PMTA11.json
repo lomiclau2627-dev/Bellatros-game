@@ -1,0 +1,75 @@
+{
+ "nombre": "PMTA11",
+ "hoja": "heroe_poses.png",
+ "tam": 72,
+ "partes": {
+  "cabeza": {
+   "celda": 98,
+   "parte": "cabeza",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_izq": {
+   "celda": 107,
+   "parte": "brazo_izq",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_der": {
+   "celda": 98,
+   "parte": "brazo_der",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "tronco": {
+   "celda": 107,
+   "parte": "tronco",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "piernas": {
+   "celda": 98,
+   "parte": "piernas",
+   "mover": [
+    7,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  }
+ },
+ "orden": [
+  "brazo_izq",
+  "piernas",
+  "tronco",
+  "cabeza",
+  "brazo_der"
+ ],
+ "rellenar_tronco": true,
+ "recortes": {
+  "107": "0726,14,042,18,03f,1a,03d,1c,03c,1d,03a,1e,03a,1f,039,1f,039,1f,039,110,039,1e,03a,1d,03b,1d,03b,21,1b,06,33,03,31,02e,23,19,41,05,35,01,33,02c,25,17,46,3b,02b,26,14,4a,39,02b,24,411,37,02c,23,413,32,01,32,02e,21,414,31,033,4f,02,41,035,4c,01,41,03b,4b,03e,49,03f,49,03d,5c,03a,5f,038,511,036,513,034,515,032,5c,01,59,032,59,01,51,03,59,031,57,08,59,030,58,09,58,02f,57,0b,58,02f,55,0d,58,02f,53,0f,58,02e,52,011,57,02d,54,012,56,02b,56,013,55,02b,54,015,53,02d,52,017,51,0181",
+  "98": "0849,14,042,18,03f,1a,03d,1c,03c,1d,03a,1f,039,110,038,1f,039,1f,06,31,032,1f,05,33,032,1e,04,35,02f,42,1d,04,36,02e,43,1e,41,02,37,02c,45,1c,44,01,35,02d,46,1a,45,36,028,22,03,46,16,49,35,028,24,03,46,13,4c,34,027,26,02,415,33,028,27,4f,04,42,33,029,26,410,05,41,01,31,02b,26,4e,035,24,02,42,01,49,03d,5d,03a,510,037,512,035,514,034,515,032,5a,01,5b,031,59,05,59,031,58,08,57,031,55,01,51,0a,56,031,55,0c,55,032,55,0d,54,031,55,0e,55,031,53,010,54,032,51,011,55,044,53,046,51,0184"
+ },
+ "nota_pose": "puñetazo 2: tronco y brazo lejano de 107 (cruza por delante del pecho), cabeza de 98, brazo cercano en guardia de 98, piernas de 98"
+}

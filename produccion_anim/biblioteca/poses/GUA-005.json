@@ -1,0 +1,91 @@
+{
+ "id": "GUA-005",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Espada y escudo: escudo delante, espada atrás",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    46,
+    50
+   ],
+   [
+    24,
+    50
+   ]
+  ],
+  "manos": [
+   [
+    51,
+    45
+   ],
+   [
+    24,
+    43
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-005/v1.png",
+   "sha256": "94a3a5e7da87705f35521ec4f5b5c68021dfd0cf713f52bab9d5c126548d70a2",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       51,
+       45
+      ],
+      "codo": [
+       46,
+       50
+      ]
+     },
+     "detras": {
+      "puno": [
+       24,
+       43
+      ],
+      "codo": [
+       24,
+       50
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1062
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-036",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Seguimiento: la hoja se va atrás",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-03-2M",
+  "fotograma": 9,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    43,
+    50
+   ],
+   [
+    38,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    44
+   ],
+   [
+    46,
+    46
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-035"
+ ],
+ "posteriores": [
+  "REC-001"
+ ],
+ "usada_en": [
+  "ESP-03-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-036/v1.png",
+   "sha256": "2300aec12f42fdc210fc4d91575520b2a909d2c352aa31200ed67a4c4872ec96",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     46,
+     45
+    ],
+    "inclinar": 1
+   },
+   "orient_muestra": {
+    "plano": -50
+   },
+   "indice_godot": 1016
+  }
+ ]
+}

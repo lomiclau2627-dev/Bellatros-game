@@ -1,0 +1,35 @@
+# Informe de validación — ARC-04 (arco)
+
+Fecha: 2026-12-14T14:49:17Z · Estado: **validada** · Intentos: 1
+
+| prueba | resultado | detalle |
+|---|---|---|
+| hoja_completa.png: se abre | ✅ |  |
+| capa_arma.png: se abre | ✅ |  |
+| hoja_completa.png: RGBA 8 bit | ✅ | RGBA |
+| hoja_completa.png: dimensiones | ✅ | (1024, 96) (esperado (1024, 96)) |
+| hoja_completa.png: tamaño de textura <= 4096 | ✅ | (1024, 96) |
+| hoja_completa.png: transparencia binaria | ✅ | alfas [0, 255] |
+| capa_arma.png: RGBA 8 bit | ✅ | RGBA |
+| capa_arma.png: dimensiones | ✅ | (1024, 96) (esperado (1024, 96)) |
+| capa_arma.png: tamaño de textura <= 4096 | ✅ | (1024, 96) |
+| capa_arma.png: transparencia binaria | ✅ | alfas [0, 255] |
+| nombres de archivo para Godot | ✅ |  |
+| fps y fotogramas | ✅ |  |
+| ventana de impacto dentro de la animación | ✅ |  |
+| cancelable después del impacto | ✅ |  |
+| poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango | ✅ |  |
+| fotogramas no vacíos ni rotos | ✅ | vacíos: [] |
+| colores dentro de la paleta (cuerpo y arma) | ✅ |  |
+| silueta y anatomía intactas (cuerpo = celda original) | ✅ |  |
+| arma en la mano y sin estirarse | ✅ |  |
+| el arma cabe entera en el lienzo (no se corta) | ✅ |  |
+| las dos manos caben en el mango (>= 6 px) | ✅ | mango de 6 px |
+| pies estables entre fotogramas (sin saltos injustificados) | ✅ |  |
+| el arma no salta sin estela que lo justifique | ✅ |  |
+| parecido de silueta entre fotogramas (IoU, informativo) | ✅ | mín 0.523, media 0.839 |
+| hitbox en todos los fotogramas de impacto | ✅ |  |
+| el impacto llega hacia delante | ✅ |  |
+| volteo horizontal permitido | ✅ | arma asimétrica: necesita hoja propia para la izquierda |
+
+Las métricas no sustituyen la revisión visual: la animación pasa a APPROVED solo cuando Lomi la aprueba.

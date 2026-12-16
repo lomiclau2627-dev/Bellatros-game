@@ -1,0 +1,42 @@
+{
+ "id": "HAB-009",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 90 de tu hoja; la usan: tec_cortina",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 90
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "SAL-002"
+ ],
+ "posteriores": [
+  "GUA-002"
+ ],
+ "usada_en": [
+  "héroe: tec_cortina"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-009/v1.png",
+   "sha256": "f7127c754fba0a75256f05282d1f54592a6e62b3fc74933cc0748baa69b5d00f",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 90,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 90
+  }
+ ]
+}

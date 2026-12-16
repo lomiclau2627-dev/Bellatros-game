@@ -1,0 +1,199 @@
+{
+ "id": "HAC-04",
+ "arma": "hacha_guerra",
+ "estado": "validada",
+ "intentos": 1,
+ "arreglos": [],
+ "pruebas": [
+  {
+   "prueba": "hoja_completa.png: se abre",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "capa_arma.png: se abre",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "hoja_completa.png: RGBA 8 bit",
+   "ok": true,
+   "detalle": "RGBA",
+   "datos": null
+  },
+  {
+   "prueba": "hoja_completa.png: dimensiones",
+   "ok": true,
+   "detalle": "(1024, 192) (esperado (1024, 192))",
+   "datos": null
+  },
+  {
+   "prueba": "hoja_completa.png: tamaño de textura <= 4096",
+   "ok": true,
+   "detalle": "(1024, 192)",
+   "datos": null
+  },
+  {
+   "prueba": "hoja_completa.png: transparencia binaria",
+   "ok": true,
+   "detalle": "alfas [0, 255]",
+   "datos": null
+  },
+  {
+   "prueba": "capa_arma.png: RGBA 8 bit",
+   "ok": true,
+   "detalle": "RGBA",
+   "datos": null
+  },
+  {
+   "prueba": "capa_arma.png: dimensiones",
+   "ok": true,
+   "detalle": "(1024, 192) (esperado (1024, 192))",
+   "datos": null
+  },
+  {
+   "prueba": "capa_arma.png: tamaño de textura <= 4096",
+   "ok": true,
+   "detalle": "(1024, 192)",
+   "datos": null
+  },
+  {
+   "prueba": "capa_arma.png: transparencia binaria",
+   "ok": true,
+   "detalle": "alfas [0, 255]",
+   "datos": null
+  },
+  {
+   "prueba": "nombres de archivo para Godot",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "fps y fotogramas",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "ventana de impacto dentro de la animación",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "cancelable después del impacto",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "poses nuevas: cuerpo de Lomi intacto fuera del brazo y anatomía dentro de rango",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "fotogramas no vacíos ni rotos",
+   "ok": true,
+   "detalle": "vacíos: []",
+   "datos": null
+  },
+  {
+   "prueba": "colores dentro de la paleta (cuerpo y arma)",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "silueta y anatomía intactas (cuerpo = celda original)",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "arma en la mano y sin estirarse",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "el arma cabe entera en el lienzo (no se corta)",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "las dos manos caben en el mango (>= 6 px)",
+   "ok": true,
+   "detalle": "mango de 24 px",
+   "datos": null
+  },
+  {
+   "prueba": "pies estables entre fotogramas (sin saltos injustificados)",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "el arma no salta sin estela que lo justifique",
+   "ok": true,
+   "detalle": "",
+   "datos": []
+  },
+  {
+   "prueba": "parecido de silueta entre fotogramas (IoU, informativo)",
+   "ok": true,
+   "detalle": "mín 0.384, media 0.719",
+   "datos": [
+    0.54,
+    0.541,
+    0.938,
+    0.94,
+    0.475,
+    0.384,
+    0.538,
+    0.935,
+    0.983,
+    1.0,
+    0.486,
+    1.0,
+    0.588
+   ]
+  },
+  {
+   "prueba": "hitbox en todos los fotogramas de impacto",
+   "ok": true,
+   "detalle": "",
+   "datos": [
+    [
+     0,
+     -33,
+     39,
+     26
+    ],
+    [
+     -1,
+     -25,
+     37,
+     26
+    ]
+   ]
+  },
+  {
+   "prueba": "el impacto llega hacia delante",
+   "ok": true,
+   "detalle": "",
+   "datos": null
+  },
+  {
+   "prueba": "volteo horizontal permitido",
+   "ok": true,
+   "detalle": "arma simétrica: la izquierda es la misma hoja volteada",
+   "datos": null
+  }
+ ],
+ "fecha": "2026-12-13T22:23:05Z"
+}

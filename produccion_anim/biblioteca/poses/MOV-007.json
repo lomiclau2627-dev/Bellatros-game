@@ -1,0 +1,40 @@
+{
+ "id": "MOV-007",
+ "categoria": "MOV",
+ "categoria_nombre": "Movimiento",
+ "descripcion": "Celda 54 de tu hoja; la usan: correr",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 54
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [
+  "MOV-008"
+ ],
+ "usada_en": [
+  "héroe: correr"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/MOV-007/v1.png",
+   "sha256": "dd8428bcca1aaaa7aa74d97bd491a0d015cd8cdcb0d7ec74b2960655ddd95e62",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 54,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 54
+  }
+ ]
+}

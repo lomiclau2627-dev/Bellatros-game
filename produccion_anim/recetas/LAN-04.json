@@ -1,0 +1,194 @@
+{
+ "familia": "lanza",
+ "empunadura": "dos_manos",
+ "arma_piloto": "lanza",
+ "fps": 24,
+ "_version": 2,
+ "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; el asta pasa por sus dos puños.",
+ "id": "LAN-04",
+ "base_id": "LAN-04",
+ "anim": "lan_golpe_alto",
+ "nombre": "Golpe alto con la lanza",
+ "accion": "ataque_2",
+ "bucle": false,
+ "impacto": [
+  5,
+  6
+ ],
+ "cancelable_desde": 8,
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  }
+ ],
+ "desplazamiento_real_px": {
+  "5": 3
+ },
+ "dano_mult": 1.3,
+ "empuje": 60,
+ "estela_ancho": 0.8,
+ "estela_extra": 2.0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     35,
+     44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
+    ]
+   },
+   "arma": {
+    "angulo": 12.1
+   },
+   "nota": "guardia"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 89,
+    "piernas": 98,
+    "agarre": [
+     35,
+     42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
+    ],
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 22.1
+   },
+   "nota": "alza la lanza (tronco 89)"
+  },
+  {
+   "f": 3,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 89,
+    "piernas": 98,
+    "agarre": [
+     35,
+     42
+    ],
+    "punos": [
+     [
+      51,
+      35
+     ],
+     [
+      19,
+      48
+     ]
+    ],
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 22.1
+   }
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     35,
+     48
+    ],
+    "punos": [
+     [
+      51,
+      44
+     ],
+     [
+      19,
+      51
+     ]
+    ],
+    "inclinar": 3
+   },
+   "arma": {
+    "angulo": 4.3
+   },
+   "barrido_desde": {
+    "angulo": 22
+   },
+   "nota": "golpea hacia delante y abajo (tronco 87)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 87,
+    "piernas": 98,
+    "agarre": [
+     35,
+     48
+    ],
+    "punos": [
+     [
+      51,
+      44
+     ],
+     [
+      19,
+      51
+     ]
+    ],
+    "inclinar": 3
+   },
+   "arma": {
+    "angulo": 4.3
+   }
+  },
+  {
+   "f": 9,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 98,
+    "piernas": 98,
+    "agarre": [
+     35,
+     44
+    ],
+    "punos": [
+     [
+      49,
+      41
+     ],
+     [
+      21,
+      47
+     ]
+    ]
+   },
+   "arma": {
+    "angulo": 12.1
+   }
+  }
+ ]
+}

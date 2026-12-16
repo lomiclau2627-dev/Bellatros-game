@@ -3,6 +3,7 @@ extends Personaje
 ## El héroe: movimiento de plataformas, combo de 3 golpes, técnicas por dirección y barra de Maná.
 
 signal cambio_barras
+signal efecto_arma(tipo: String, pos: Vector2)  # efectos de las animaciones de arma (sonido, chispas...)
 
 const VEL := 120.0
 const ACEL := 900.0
@@ -47,6 +48,10 @@ var _vel_embestida := 0.0
 var _t_vida := 0.0
 var _t_dano := 0.0  # pose de golpe recibido
 var _t_bajar := 0.0  # dejándose caer de una plataforma
+var arma_anim := {}  # animación de arma en curso (ArmasAnim.anim_para), {} = golpes sin arma
+var _f_arma := -1  # último fotograma de la animación de arma ya procesado
+var paradas := 0  # golpes parados con el bloqueo del arma (para pruebas y estadísticas)
+var _golpeados_arma: Array = []  # enemigos ya tocados en la ventana de impacto actual
 
 ## Animaciones del héroe sobre heroe_poses.png (hoja de poses de Lomi sombreada con la paleta del personaje base).
 ## Fotogramas en los que el golpe toca: los barridos (120+) y los que ya llevan trazo dibujado.
@@ -105,6 +110,7 @@ func _ready() -> void:
 	add_child(forma)
 	# las secuencias del Editor de sprites (animaciones/heroe_poses.json) sustituyen a las de la tabla
 	anims = Secuencias.mezclar(ANIMS_HEROE, "res://animaciones/heroe_poses.json")
+	anims.merge(ArmasAnim.tabla_cuerpo())  # cuerpo de las animaciones de arma (celdas de la misma hoja)
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	armas = preload("res://scripts/orbita_armas.gd").new()
 	armas.position = Vector2(0, -26)
@@ -230,7 +236,10 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, objetivo, (ACEL if dir != 0 else FRENO) * delta)
 	if not atacando:
 		orientar(dir)
+	_procesar_arma()
 
+	if not bloqueado and Input.is_action_just_pressed("bloquear") and _puede_encadenar():
+		bloquear()
 	if not bloqueado:
 		if Input.is_action_just_pressed("atacar"):
 			_cola_ataque = 0.3
@@ -313,6 +322,9 @@ func _animar(dir: int, agachado: bool) -> void:
 		if cuerpo.animation == "correr" and cuerpo.frame != _paso and cuerpo.frame in [0, mitad]:
 			VFX.estallido(mundo, global_position + Vector2(-mirando * 4, 0), Color(0.92, 0.95, 1.0), 3, 30, 0.25, 1.2, 0, false)
 		_paso = cuerpo.frame
+	elif arma_id != "" and not ArmasAnim.anim_para(arma_id, "guardia").is_empty():
+		# con arma equipada, la guardia del arma (en bucle) en vez del quieto
+		anim(ArmasAnim.anim_para(arma_id, "guardia")["anim"])
 	else:
 		anim("quieto")
 		# respiración: el pecho sube y baja muy poco
@@ -335,6 +347,8 @@ func _puede_encadenar() -> bool:
 		return false
 	if _t_ataque <= 0.0:
 		return true
+	if _atacando_con_arma():
+		return cuerpo.frame >= int(arma_anim.get("cancelable_desde", 999))
 	if _t_impacto > 0.0:
 		return false
 	# el remate (3.er golpe) se deja ver casi entero antes de volver a empezar
@@ -357,6 +371,14 @@ func _tiempo_impacto(nombre: String) -> float:
 
 
 func _atacar(tipo: int) -> void:
+	if arma_id != "":
+		var a := ArmasAnim.anim_para(arma_id, "ataque_%d" % tipo)
+		if a.is_empty():
+			a = ArmasAnim.anim_para(arma_id, "ataque_1")
+		if not a.is_empty():
+			_atacar_arma(a)
+			return
+	arma_anim = {}
 	if tipo != _tipo_combo or _t_combo <= 0.0 or _combo >= 3:
 		_combo = 1
 	else:
@@ -376,6 +398,98 @@ func _atacar(tipo: int) -> void:
 	anim(nombre, true)
 	# anticipación: se encoge un poco antes de soltar el golpe
 	aplastar(Vector2(0.94, 1.05), maxf(_t_impacto, 0.06))
+
+
+## Bloqueo con el arma (animación «bloqueo» de su familia). Su ventana de impacto es la de parada.
+func bloquear() -> bool:
+	if arma_id == "":
+		return false
+	var a := ArmasAnim.anim_para(arma_id, "bloqueo")
+	if a.is_empty():
+		return false
+	_atacar_arma(a)
+	return true
+
+
+func esta_bloqueando() -> bool:
+	return _atacando_con_arma() and arma_anim.get("accion") == "bloqueo"
+
+
+## En la ventana de parada, un golpe que llega de frente no hace daño.
+func para_golpe(desde: Vector2) -> bool:
+	if not esta_bloqueando() or not (cuerpo.frame in arma_anim.get("impacto", [])):
+		return false
+	var lado := signf(desde.x - global_position.x)
+	return lado == 0.0 or int(lado) == mirando
+
+
+func _atacando_con_arma() -> bool:
+	return not arma_anim.is_empty() and _t_ataque > 0.0 and cuerpo.animation == arma_anim["anim"]
+
+
+## Ataque con arma: la animación de su familia (corte horizontal...). Daño en su ventana de impacto,
+## desplazamiento real por fotograma y efectos sincronizados con el fotograma.
+func _atacar_arma(a: Dictionary) -> void:
+	if not bloqueado:
+		orientar(int(Input.is_action_pressed("derecha")) - int(Input.is_action_pressed("izquierda")))
+	arma_anim = a
+	_combo = 1
+	_t_impacto = -1.0
+	_f_arma = -1
+	_golpeados_arma = []
+	anim(a["anim"], true)
+	_dur_golpe = maxf(0.2, duracion_anim(a["anim"]))
+	_t_ataque = _dur_golpe
+	_t_combo = _t_ataque + 0.35
+	_procesar_arma()
+
+
+## Cada fotograma nuevo de la animación de arma: desplazamiento real, efectos y ventana de impacto.
+func _procesar_arma() -> void:
+	if not _atacando_con_arma():
+		return
+	var f := cuerpo.frame
+	# el desplazamiento real (no el del dibujo): px por fotograma convertidos en velocidad
+	var dx := ArmasAnim.desplazamiento(arma_anim, f)
+	if dx != 0.0 and is_on_floor():
+		velocity.x = mirando * dx * float(arma_anim["fps"])
+	if f == _f_arma:
+		return
+	_f_arma = f
+	for e in arma_anim.get("efectos", []):
+		if int(e.get("f", -1)) == f:
+			_efecto_arma(str(e.get("tipo", "")))
+	if f in arma_anim.get("impacto", []) and not esta_bloqueando():
+		_impacto_arma(f)
+
+
+func _efecto_arma(tipo: String) -> void:
+	var hb := ArmasAnim.hitbox(arma_anim, arma_anim["impacto"][0], mirando)
+	var pos := global_position + (hb.get_center() if hb.size != Vector2.ZERO else Vector2(mirando * 24, -30))
+	if tipo == "chispas_acero":
+		VFX.estallido(mundo, pos + Vector2(mirando * hb.size.x * 0.4, 0), Color(1.0, 0.95, 0.8), 6, 110, 0.22, 1.3)
+	efecto_arma.emit(tipo, pos)
+
+
+func _impacto_arma(f: int) -> void:
+	var hb := ArmasAnim.hitbox(arma_anim, f, mirando)
+	if hb.size == Vector2.ZERO:
+		return
+	var primero: bool = f == int(arma_anim["impacto"][0])
+	if primero:
+		aplastar(Vector2(1.08, 0.95), 0.1)
+	var elem := Datos.elemento_activo
+	var color: Color = Datos.COLORES[elem]
+	var ar := ArmasAnim.arma(arma_id)
+	var dano := int(round(float(ar.get("dano_base", 9)) * float(arma_anim.get("dano_mult", 1.0)) * Datos.mult_fuerza()))
+	if randf() < Datos.prob_critico():
+		dano = int(round(dano * 1.5))
+	var rect := Rect2(global_position + hb.position, hb.size)
+	var n := Magia.danar_en(mundo, rect, dano, global_position, float(arma_anim.get("empuje", 60)), color, "ninguno", elem, _golpeados_arma)
+	if n > 0:
+		VFX.pausa_golpe(0.05)
+		VFX.sacudir(2.0)
+		mana = min(mana_max, mana + 2.0 * n)
 
 
 ## El fotograma que golpea: daño, trazo del elemento, empuje y peso del golpe.
@@ -563,6 +677,13 @@ func _al_recibir() -> void:
 
 func herir(dano: int, desde: Vector2) -> void:
 	if _invulnerable > 0 or muerto:
+		return
+	if para_golpe(desde):
+		paradas += 1
+		_invulnerable = 0.15
+		VFX.estallido(mundo, global_position + Vector2(mirando * 14, -26), Color(1.0, 0.95, 0.8), 8, 120, 0.22, 1.3)
+		VFX.sacudir(1.5)
+		efecto_arma.emit("parada", global_position + Vector2(mirando * 14, -26))
 		return
 	# la Defensa de la ropa reduce el daño
 	dano = maxi(1, int(round(dano * Datos.factor_defensa())))

@@ -1,0 +1,86 @@
+{
+ "id": "ATQ-050",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Sale del cuerpo",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-05-2M",
+  "fotograma": 5,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    37,
+    47
+   ],
+   [
+    34,
+    50
+   ]
+  ],
+  "manos": [
+   [
+    44,
+    46
+   ],
+   [
+    40,
+    46
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-049"
+ ],
+ "posteriores": [
+  "ATQ-051"
+ ],
+ "usada_en": [
+  "ESP-05-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-050/v1.png",
+   "sha256": "803d38d7953a3b775ca6180745fe2368efb816e72cc376dcd191b638fd64e483",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     42,
+     46
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 0
+   },
+   "indice_godot": 1051
+  }
+ ]
+}

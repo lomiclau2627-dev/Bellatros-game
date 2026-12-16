@@ -1,0 +1,556 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 7,
+ "_poses": "Método de Lomi (13/12): poses por partes de sus celdas (tronco y brazos de una, piernas de la 116); los brazos solo se giran desde el hombro. Versión anterior en recetas/historial/.",
+ "id": "ESP-03-2M",
+ "base_id": "ESP-03",
+ "accion": "ataque_1",
+ "anim": "esp2m_corte_h",
+ "nombre": "Corte horizontal a dos manos",
+ "bucle": false,
+ "estela_ancho": 1.0,
+ "estela_extra": 4.0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     41
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       29,
+       41
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
+      ],
+      [
+       54,
+       37
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       29,
+       46
+      ]
+     ],
+     "pivote": [
+      31,
+      43
+     ],
+     "grados": -42
+    }
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "guardia"
+  },
+  {
+   "f": 1,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 110
+   },
+   "barrido_desde": {
+    "angulo": 10
+   },
+   "nota": "sube la espada (tronco 85)"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 160
+   },
+   "capa": "detras",
+   "barrido_desde": {
+    "angulo": 110
+   },
+   "nota": "armado: espada atrás por encima del hombro (85, brazos +15°, tronco atrás)"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -2
+   },
+   "arma": {
+    "angulo": 166
+   },
+   "capa": "detras",
+   "nota": "carga"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": 130
+   },
+   "barrido_desde": {
+    "plano": 175
+   },
+   "nota": "tajo: viene hacia la cámara (116)"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ],
+    "brazos": {
+     "poli": [
+      [
+       25,
+       43
+      ],
+      [
+       31,
+       43
+      ],
+      [
+       33,
+       44
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       42,
+       40
+      ],
+      [
+       47,
+       39
+      ],
+      [
+       54,
+       43
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       44,
+       51
+      ],
+      [
+       25,
+       50
+      ]
+     ],
+     "pivote": [
+      29,
+      46
+     ],
+     "grados": -4
+    },
+    "inclinar": 2
+   },
+   "arma": {
+    "plano": 60
+   },
+   "barrido_desde": {
+    "plano": 130
+   }
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     40
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "plano": 0
+   },
+   "barrido_desde": {
+    "plano": 60
+   },
+   "nota": "impacto: brazos extendidos (107)"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     40
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "inclinar": 2
+   },
+   "arma": {
+    "plano": -20
+   },
+   "barrido_desde": {
+    "plano": 10
+   }
+  },
+  {
+   "f": 9,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": -50
+   },
+   "capa": "detras",
+   "barrido_desde": {
+    "plano": -20
+   },
+   "nota": "seguimiento: la hoja se va atrás (113)"
+  },
+  {
+   "f": 11,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "inclinar": 1
+   },
+   "arma": {
+    "plano": -70
+   },
+   "capa": "detras"
+  },
+  {
+   "f": 12,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ]
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "recupera"
+  },
+  {
+   "f": 14,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     41
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       29,
+       41
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
+      ],
+      [
+       54,
+       37
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       29,
+       46
+      ]
+     ],
+     "pivote": [
+      31,
+      43
+     ],
+     "grados": -42
+    }
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "guardia"
+  }
+ ],
+ "impacto": [
+  6,
+  7,
+  8
+ ],
+ "cancelable_desde": 12,
+ "desplazamiento_real_px": {
+  "5": 3,
+  "6": 5,
+  "7": 3
+ },
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 7,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "dano_mult": 1.25,
+ "empuje": 90
+}

@@ -1,0 +1,64 @@
+{
+ "id": "GUA-002",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Guardia de combate (celda 98): base de las poses editadas de armas",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 98
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "ATQ-002",
+  "ATQ-005",
+  "ATQ-025",
+  "ATQ-023",
+  "HAB-009",
+  "SAL-002",
+  "HAB-010",
+  "HAB-011",
+  "REC-002"
+ ],
+ "posteriores": [
+  "ATQ-002",
+  "ATQ-024",
+  "ATQ-023",
+  "ATQ-026",
+  "ATQ-037"
+ ],
+ "usada_en": [
+  "héroe: golpe1_1",
+  "héroe: golpe1_3",
+  "héroe: golpe3_1",
+  "héroe: golpe3_2",
+  "héroe: golpe3_3",
+  "héroe: tec_cortina",
+  "héroe: tec_embestida",
+  "héroe: tec_oleada",
+  "héroe: tecnica",
+  "héroe: tecnica_arriba",
+  "ESP-03"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-002/v1.png",
+   "sha256": "03aa23b41c2d3284903f4a76043360a51cfebc86e698359c3a40e07eafcb7077",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 98,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 98
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "DEF-004",
+ "categoria": "DEF",
+ "categoria_nombre": "Defensa",
+ "descripcion": "Se cubre la cara con los antebrazos",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    50,
+    46
+   ],
+   [
+    41,
+    47
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    36
+   ],
+   [
+    44,
+    37
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/DEF-004/v1.png",
+   "sha256": "0c60036d8b6aceee419d492d53c23242db0c1ca2acfdb131e611da042031ff22",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       48,
+       36
+      ],
+      "codo": [
+       50,
+       46
+      ]
+     },
+     "detras": {
+      "puno": [
+       44,
+       37
+      ],
+      "codo": [
+       41,
+       47
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1061
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "DEF-002",
+ "categoria": "DEF",
+ "categoria_nombre": "Defensa",
+ "descripcion": "Bloqueo a dos manos, fotograma 8",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-06-2M",
+  "fotograma": 8,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    30,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    44,
+    50
+   ],
+   [
+    37,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    46,
+    43
+   ],
+   [
+    44,
+    47
+   ]
+  ]
+ },
+ "anteriores": [
+  "DEF-001"
+ ],
+ "posteriores": [
+  "GUA-003"
+ ],
+ "usada_en": [
+  "ESP-06-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/DEF-002/v1.png",
+   "sha256": "410e084561d1cf413a878b255b55dc6668cc1b1a43675891f7404954f8465f65",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     45,
+     45
+    ]
+   },
+   "orient_muestra": {
+    "angulo": 70
+   },
+   "indice_godot": 1037
+  }
+ ]
+}

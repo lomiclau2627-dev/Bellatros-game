@@ -1,0 +1,19 @@
+{
+ "mag_concentrar": "HAB-021",
+ "mag_lanzar_1": "HAB-022",
+ "mag_lanzar_2": "HAB-023",
+ "mag_invocar": "HAB-024",
+ "mag_cortina": "HAB-025",
+ "mag_suelo": "HAB-026",
+ "mag_escudo": "DEF-003",
+ "def_cubrirse": "DEF-004",
+ "esc_guardia": "GUA-005",
+ "esc_empuje": "ATQ-052",
+ "dag_guardia": "GUA-006",
+ "dag_cruce": "ATQ-053",
+ "dag_punalada": "ATQ-054",
+ "lan_guardia": "GUA-007",
+ "lan_estocada": "ATQ-055",
+ "arc_tensar": "ATQ-056",
+ "rec_respirar": "REC-004"
+}

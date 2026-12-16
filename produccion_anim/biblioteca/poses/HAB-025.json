@@ -1,0 +1,196 @@
+{
+ "id": "HAB-025",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Magia: brazos arriba al frente (cortina)",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    47,
+    37
+   ],
+   [
+    36,
+    37
+   ]
+  ],
+  "manos": [
+   [
+    48,
+    30
+   ],
+   [
+    38,
+    29
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 4,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-025/v1.png",
+   "sha256": "0f93882e0221ef4a9e2c0ea33f878d0f3c563991ae457486c4e7d3ba420efdbe",
+   "fecha": "2026-12-13T21:07:17Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       48,
+       30
+      ],
+      "codo": [
+       47,
+       37
+      ]
+     },
+     "detras": {
+      "puno": [
+       38,
+       29
+      ],
+      "codo": [
+       36,
+       37
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1058
+  },
+  {
+   "v": 2,
+   "png": "poses/HAB-025/v2.png",
+   "sha256": "8f6c4c0a41a9341c7836ac41683748c803d1164a526801dde416be95c6380643",
+   "fecha": "2026-12-13T21:07:32Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       48,
+       30
+      ],
+      "codo": [
+       47,
+       37
+      ]
+     },
+     "detras": {
+      "puno": [
+       34,
+       29
+      ],
+      "codo": [
+       30,
+       38
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1071
+  },
+  {
+   "v": 3,
+   "png": "poses/HAB-025/v3.png",
+   "sha256": "bcef9595b845c7c9b07229d0ca8224dd34ca7f23dbb151f7a70960ab8fc288e6",
+   "fecha": "2026-12-13T21:07:50Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       52,
+       31
+      ],
+      "codo": [
+       49,
+       38
+      ]
+     },
+     "detras": {
+      "puno": [
+       49,
+       36
+      ],
+      "codo": [
+       39,
+       46
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1072
+  },
+  {
+   "v": 4,
+   "png": "poses/HAB-025/v4.png",
+   "sha256": "5d8d80bcb6f6c8bfceccee7fdf9e3cf307d6b15cd1a4b5c894daf614b3444da6",
+   "fecha": "2026-12-13T21:07:58Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "brazos": {
+     "delante": {
+      "puno": [
+       56,
+       33
+      ],
+      "codo": [
+       51,
+       40
+      ]
+     },
+     "detras": {
+      "puno": [
+       49,
+       36
+      ],
+      "codo": [
+       39,
+       46
+      ]
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1073
+  }
+ ]
+}

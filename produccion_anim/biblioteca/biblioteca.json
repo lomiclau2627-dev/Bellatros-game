@@ -1,0 +1,1600 @@
+{
+ "version": 1,
+ "poses": {
+  "MOV-001": {
+   "categoria": "MOV",
+   "descripcion": "Celda 48 de tu hoja; la usan: caminar",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 48
+   }
+  },
+  "MOV-002": {
+   "categoria": "MOV",
+   "descripcion": "Celda 49 de tu hoja; la usan: caminar",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 49
+   }
+  },
+  "MOV-003": {
+   "categoria": "MOV",
+   "descripcion": "Celda 50 de tu hoja; la usan: caminar",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 50
+   }
+  },
+  "MOV-004": {
+   "categoria": "MOV",
+   "descripcion": "Celda 51 de tu hoja; la usan: caminar",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 51
+   }
+  },
+  "MOV-005": {
+   "categoria": "MOV",
+   "descripcion": "Celda 52 de tu hoja; la usan: caminar",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 52
+   }
+  },
+  "MOV-006": {
+   "categoria": "MOV",
+   "descripcion": "Celda 53 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 53
+   }
+  },
+  "MOV-007": {
+   "categoria": "MOV",
+   "descripcion": "Celda 54 de tu hoja; la usan: correr",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 54
+   }
+  },
+  "MOV-008": {
+   "categoria": "MOV",
+   "descripcion": "Celda 55 de tu hoja; la usan: correr",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 55
+   }
+  },
+  "MOV-009": {
+   "categoria": "MOV",
+   "descripcion": "Celda 56 de tu hoja; la usan: correr",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 56
+   }
+  },
+  "MOV-010": {
+   "categoria": "MOV",
+   "descripcion": "Celda 57 de tu hoja; la usan: correr",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 57
+   }
+  },
+  "HAB-001": {
+   "categoria": "HAB",
+   "descripcion": "Celda 58 de tu hoja; la usan: tec_embestida",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 58
+   }
+  },
+  "ATQ-001": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 59 de tu hoja; la usan: frenar, golpe1_2, golpe1_3, tec_embestida",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 59
+   }
+  },
+  "ATQ-002": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 60 de tu hoja; la usan: golpe1_1",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 60
+   }
+  },
+  "ATQ-003": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 61 de tu hoja; la usan: golpe1_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 61
+   }
+  },
+  "ATQ-004": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 62 de tu hoja; la usan: golpe1_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 62
+   }
+  },
+  "ATQ-005": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 63 de tu hoja; la usan: golpe1_3, tec_embestida",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 63
+   }
+  },
+  "ATQ-006": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 64 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 64
+   }
+  },
+  "ATQ-007": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 65 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 65
+   }
+  },
+  "ATQ-008": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 66 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 66
+   }
+  },
+  "ATQ-009": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 67 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 67
+   }
+  },
+  "ATQ-010": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 68 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 68
+   }
+  },
+  "ATQ-011": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 69 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 69
+   }
+  },
+  "ATQ-012": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 70 de tu hoja; la usan: golpe2_1",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 70
+   }
+  },
+  "ATQ-013": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 71 de tu hoja; la usan: golpe2_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 71
+   }
+  },
+  "ATQ-014": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 72 de tu hoja; la usan: golpe2_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 72
+   }
+  },
+  "ATQ-015": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 73 de tu hoja; la usan: golpe2_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 73
+   }
+  },
+  "ATQ-016": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 74 de tu hoja; la usan: golpe2_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 74
+   }
+  },
+  "ATQ-017": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 75 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 75
+   }
+  },
+  "HAB-002": {
+   "categoria": "HAB",
+   "descripcion": "Celda 76 de tu hoja; la usan: tec_embestida",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 76
+   }
+  },
+  "ATQ-018": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 77 de tu hoja; la usan: golpe2_2, golpe2_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 77
+   }
+  },
+  "ATQ-019": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 78 de tu hoja; la usan: golpe2_1, golpe2_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 78
+   }
+  },
+  "ATQ-020": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 79 de tu hoja; la usan: golpe2_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 79
+   }
+  },
+  "ATQ-021": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 80 de tu hoja; la usan: golpe2_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 80
+   }
+  },
+  "HAB-003": {
+   "categoria": "HAB",
+   "descripcion": "Celda 81 de tu hoja; la usan: carga, tec_embestida, tecnica, tecnica_abajo, tecnica_arriba",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 81
+   }
+  },
+  "HAB-004": {
+   "categoria": "HAB",
+   "descripcion": "Celda 82 de tu hoja; la usan: tecnica",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 82
+   }
+  },
+  "HAB-005": {
+   "categoria": "HAB",
+   "descripcion": "Celda 83 de tu hoja; la usan: tecnica_abajo",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 83
+   }
+  },
+  "HAB-006": {
+   "categoria": "HAB",
+   "descripcion": "Celda 84 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 84
+   }
+  },
+  "HAB-007": {
+   "categoria": "HAB",
+   "descripcion": "Celda 85 de tu hoja; la usan: tecnica",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 85
+   }
+  },
+  "GUA-001": {
+   "categoria": "GUA",
+   "descripcion": "Celda 86 de tu hoja; la usan: guardia",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 86
+   }
+  },
+  "ATQ-022": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 87 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 87
+   }
+  },
+  "HAB-008": {
+   "categoria": "HAB",
+   "descripcion": "Celda 88 de tu hoja; la usan: tecnica_abajo",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 88
+   }
+  },
+  "ATQ-023": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 89 de tu hoja; la usan: golpe3_2",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 89
+   }
+  },
+  "HAB-009": {
+   "categoria": "HAB",
+   "descripcion": "Celda 90 de tu hoja; la usan: tec_cortina",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 90
+   }
+  },
+  "SAL-001": {
+   "categoria": "SAL",
+   "descripcion": "Celda 91 de tu hoja; la usan: salto_completo, salto_inicio",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 91
+   }
+  },
+  "SAL-002": {
+   "categoria": "SAL",
+   "descripcion": "Celda 92 de tu hoja; la usan: caer, salto_completo, subir, tec_cortina, tec_oleada",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 92
+   }
+  },
+  "SAL-003": {
+   "categoria": "SAL",
+   "descripcion": "Celda 93 de tu hoja; la usan: salto_completo",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 93
+   }
+  },
+  "DAN-001": {
+   "categoria": "DAN",
+   "descripcion": "Celda 94 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 94
+   }
+  },
+  "DAN-002": {
+   "categoria": "DAN",
+   "descripcion": "Celda 95 de tu hoja; la usan: dano",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 95
+   }
+  },
+  "DAN-003": {
+   "categoria": "DAN",
+   "descripcion": "Celda 96 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 96
+   }
+  },
+  "DAN-004": {
+   "categoria": "DAN",
+   "descripcion": "Celda 97 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 97
+   }
+  },
+  "GUA-002": {
+   "categoria": "GUA",
+   "descripcion": "Guardia de combate (celda 98): base de las poses editadas de armas",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 98
+   }
+  },
+  "ATQ-024": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 99 de tu hoja; la usan: golpe3_1",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 99
+   }
+  },
+  "ATQ-025": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 100 de tu hoja; la usan: golpe3_1",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 100
+   }
+  },
+  "ATQ-026": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 101 de tu hoja; la usan: golpe3_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 101
+   }
+  },
+  "ATQ-027": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 102 de tu hoja; la usan: golpe3_3",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 102
+   }
+  },
+  "ATQ-028": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 103 de tu hoja; la usan: golpe3_3, tecnica_abajo",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 103
+   }
+  },
+  "HAB-010": {
+   "categoria": "HAB",
+   "descripcion": "Celda 104 de tu hoja; la usan: tecnica",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 104
+   }
+  },
+  "ATQ-029": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 105 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 105
+   }
+  },
+  "ATQ-030": {
+   "categoria": "ATQ",
+   "descripcion": "Celda 106 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 106
+   }
+  },
+  "HAB-011": {
+   "categoria": "HAB",
+   "descripcion": "Celda 107 de tu hoja; la usan: tecnica_arriba",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 107
+   }
+  },
+  "HAB-012": {
+   "categoria": "HAB",
+   "descripcion": "Celda 108 de tu hoja; la usan: tecnica_arriba",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 108
+   }
+  },
+  "HAB-013": {
+   "categoria": "HAB",
+   "descripcion": "Celda 109 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 109
+   }
+  },
+  "HAB-014": {
+   "categoria": "HAB",
+   "descripcion": "Celda 110 de tu hoja; la usan: tecnica_arriba",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 110
+   }
+  },
+  "HAB-015": {
+   "categoria": "HAB",
+   "descripcion": "Celda 111 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 111
+   }
+  },
+  "HAB-016": {
+   "categoria": "HAB",
+   "descripcion": "Celda 112 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 112
+   }
+  },
+  "HAB-017": {
+   "categoria": "HAB",
+   "descripcion": "Celda 113 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 113
+   }
+  },
+  "HAB-018": {
+   "categoria": "HAB",
+   "descripcion": "Celda 114 de tu hoja; la usan: tecnica_arriba",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 114
+   }
+  },
+  "HAB-019": {
+   "categoria": "HAB",
+   "descripcion": "Celda 115 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 115
+   }
+  },
+  "HAB-020": {
+   "categoria": "HAB",
+   "descripcion": "Celda 116 de tu hoja (aún sin animación)",
+   "tipo": "original",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "hoja": "heroe_poses.png",
+    "celda": 116
+   }
+  },
+  "GUA-003": {
+   "categoria": "GUA",
+   "descripcion": "Guardia: espada al frente, las dos manos en el mango",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-01-2M",
+    "fotograma": 0,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "GUA-004": {
+   "categoria": "GUA",
+   "descripcion": "Respira: baja un poco",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-01-2M",
+    "fotograma": 4,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-031": {
+   "categoria": "ATQ",
+   "descripcion": "Sube la espada",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 1,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-032": {
+   "categoria": "ATQ",
+   "descripcion": "Armado: sobre el hombro de atrás",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 2,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-033": {
+   "categoria": "ATQ",
+   "descripcion": "Tajo: viene hacia la cámara",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 5,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-034": {
+   "categoria": "ATQ",
+   "descripcion": "Corte horizontal a dos manos, fotograma 6",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 6,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-035": {
+   "categoria": "ATQ",
+   "descripcion": "Impacto: brazos extendidos",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 7,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-036": {
+   "categoria": "ATQ",
+   "descripcion": "Seguimiento: la hoja se va atrás",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 9,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "REC-001": {
+   "categoria": "REC",
+   "descripcion": "Recupera",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03-2M",
+    "fotograma": 12,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-037": {
+   "categoria": "ATQ",
+   "descripcion": "Preparación: lleva la espada al pecho",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 1,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-038": {
+   "categoria": "ATQ",
+   "descripcion": "Armado: el brazo cruza el pecho",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 2,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-039": {
+   "categoria": "ATQ",
+   "descripcion": "Armado máximo",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 3,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-040": {
+   "categoria": "ATQ",
+   "descripcion": "Tajo: la hoja viene hacia la cámara",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 6,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-041": {
+   "categoria": "ATQ",
+   "descripcion": "Impacto: brazo extendido",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 7,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-042": {
+   "categoria": "ATQ",
+   "descripcion": "Seguimiento: el brazo baja",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 10,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "REC-002": {
+   "categoria": "REC",
+   "descripcion": "Recuperación",
+   "tipo": "derivada",
+   "estado": "aprobada",
+   "version_actual": 1,
+   "empunadura": "una_mano",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-03",
+    "fotograma": 13,
+    "base": 98,
+    "referencia": "ESP-03 v3"
+   }
+  },
+  "ATQ-043": {
+   "categoria": "ATQ",
+   "descripcion": "Corte vertical a dos manos, fotograma 1",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 1,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-044": {
+   "categoria": "ATQ",
+   "descripcion": "Por encima de la cabeza",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 2,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-045": {
+   "categoria": "ATQ",
+   "descripcion": "Baja",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 5,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-046": {
+   "categoria": "ATQ",
+   "descripcion": "Impacto: las manos bajan",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 6,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-047": {
+   "categoria": "ATQ",
+   "descripcion": "Al suelo: manos a la altura de las rodillas",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 7,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "REC-003": {
+   "categoria": "REC",
+   "descripcion": "Recupera",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-04-2M",
+    "fotograma": 11,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-048": {
+   "categoria": "ATQ",
+   "descripcion": "Recoge la espada muy dentro del cuerpo, codos atrás",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-05-2M",
+    "fotograma": 2,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-049": {
+   "categoria": "ATQ",
+   "descripcion": "Carga",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-05-2M",
+    "fotograma": 4,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-050": {
+   "categoria": "ATQ",
+   "descripcion": "Sale del cuerpo",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-05-2M",
+    "fotograma": 5,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "ATQ-051": {
+   "categoria": "ATQ",
+   "descripcion": "Estocada: brazos y espada muy fuera del cuerpo",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-05-2M",
+    "fotograma": 6,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "DEF-001": {
+   "categoria": "DEF",
+   "descripcion": "Hoja vertical delante: para el golpe",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-06-2M",
+    "fotograma": 2,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "DEF-002": {
+   "categoria": "DEF",
+   "descripcion": "Bloqueo a dos manos, fotograma 8",
+   "tipo": "derivada",
+   "estado": "validada",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [
+    "espada"
+   ],
+   "origen": {
+    "receta": "ESP-06-2M",
+    "fotograma": 8,
+    "base": 98,
+    "referencia": "hoja a lápiz de Lomi (13/12)"
+   }
+  },
+  "HAB-021": {
+   "categoria": "HAB",
+   "descripcion": "Magia: concentra, manos juntas ante el pecho",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "HAB-022": {
+   "categoria": "HAB",
+   "descripcion": "Magia: lanza con una mano, la otra atrás",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "HAB-023": {
+   "categoria": "HAB",
+   "descripcion": "Magia: lanza con las dos manos al frente",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "HAB-024": {
+   "categoria": "HAB",
+   "descripcion": "Magia: brazo en alto, invoca",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "HAB-025": {
+   "categoria": "HAB",
+   "descripcion": "Magia: brazos arriba al frente (cortina)",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 4,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "HAB-026": {
+   "categoria": "HAB",
+   "descripcion": "Magia: empuja hacia el suelo con las dos manos",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "DEF-003": {
+   "categoria": "DEF",
+   "descripcion": "Magia: escudo, palma abierta al frente",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "DEF-004": {
+   "categoria": "DEF",
+   "descripcion": "Se cubre la cara con los antebrazos",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "GUA-005": {
+   "categoria": "GUA",
+   "descripcion": "Espada y escudo: escudo delante, espada atrás",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "ATQ-052": {
+   "categoria": "ATQ",
+   "descripcion": "Espada y escudo: golpe con el escudo",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "GUA-006": {
+   "categoria": "GUA",
+   "descripcion": "Dagas: guardia baja, agarre invertido",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "ATQ-053": {
+   "categoria": "ATQ",
+   "descripcion": "Dagas: corte cruzado ante el pecho",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "ATQ-054": {
+   "categoria": "ATQ",
+   "descripcion": "Dagas: puñalada con la mano de atrás",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "GUA-007": {
+   "categoria": "GUA",
+   "descripcion": "Lanza: guardia, punta al frente",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "ATQ-055": {
+   "categoria": "ATQ",
+   "descripcion": "Lanza: estocada larga",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "dos_manos",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "ATQ-056": {
+   "categoria": "ATQ",
+   "descripcion": "Arco: tensa la cuerda hasta la cara",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  },
+  "REC-004": {
+   "categoria": "REC",
+   "descripcion": "Recupera el aliento, brazos sueltos",
+   "tipo": "derivada",
+   "estado": "borrador",
+   "version_actual": 1,
+   "empunadura": "ninguna",
+   "armas_compatibles": [],
+   "origen": {
+    "lote": 1,
+    "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+   }
+  }
+ },
+ "actualizado": "2026-12-13T21:07:58Z"
+}

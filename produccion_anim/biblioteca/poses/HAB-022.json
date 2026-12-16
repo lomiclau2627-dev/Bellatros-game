@@ -1,0 +1,89 @@
+{
+ "id": "HAB-022",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Magia: lanza con una mano, la otra atrás",
+ "tipo": "derivada",
+ "origen": {
+  "lote": 1,
+  "nota": "lote 1 de poses nuevas (13/12): solo brazos editados sobre la guardia 98"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    50,
+    42
+   ],
+   [
+    31,
+    53
+   ]
+  ],
+  "manos": [
+   [
+    57,
+    42
+   ],
+   [
+    25,
+    52
+   ]
+  ]
+ },
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [],
+ "estado": "borrador",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-022/v1.png",
+   "sha256": "3f4903fe4e07c3b58cdbf4874cecff56c3e55b5786a38946d07a60082524fd84",
+   "fecha": "2026-12-13T21:07:16Z",
+   "estado": "borrador",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "inclinar": 1,
+    "brazos": {
+     "delante": {
+      "puno": [
+       56,
+       42
+      ],
+      "codo": [
+       50,
+       42
+      ]
+     },
+     "detras": {
+      "puno": [
+       24,
+       52
+      ],
+      "codo_abajo": true
+     }
+    }
+   },
+   "orient_muestra": null,
+   "indice_godot": 1055
+  }
+ ]
+}

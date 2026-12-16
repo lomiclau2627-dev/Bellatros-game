@@ -120,7 +120,7 @@ func _poner_hojas() -> void:
 	if cuerpo_propio or heroe.get_meta("hoja_cuerpo", "base") != "base":
 		var anim := heroe.cuerpo.animation
 		var fot := heroe.cuerpo.frame
-		heroe.cuerpo.sprite_frames = heroe._frames_de(cuerpo_propio if cuerpo_propio else load("res://assets/sprites/heroe_poses.png"))
+		heroe.cuerpo.sprite_frames = heroe._frames_de(cuerpo_propio if cuerpo_propio else load("res://assets/sprites/heroe_poses.png"), cuerpo_propio == null)
 		heroe.cuerpo.play(anim)
 		heroe.cuerpo.frame = fot
 		heroe.set_meta("hoja_cuerpo", clave_cuerpo)

@@ -1,0 +1,47 @@
+{
+ "id": "ATQ-001",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Celda 59 de tu hoja; la usan: frenar, golpe1_2, golpe1_3, tec_embestida",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 59
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [
+  "ATQ-004",
+  "HAB-001"
+ ],
+ "posteriores": [
+  "ATQ-005",
+  "HAB-002"
+ ],
+ "usada_en": [
+  "héroe: frenar",
+  "héroe: golpe1_2",
+  "héroe: golpe1_3",
+  "héroe: tec_embestida"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-001/v1.png",
+   "sha256": "796a4ca5892368f21b38a8d7faa834acb584d235cfb032f3f2098c92f0f6d908",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 59,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 59
+  }
+ ]
+}

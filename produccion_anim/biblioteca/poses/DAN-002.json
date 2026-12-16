@@ -1,0 +1,38 @@
+{
+ "id": "DAN-002",
+ "categoria": "DAN",
+ "categoria_nombre": "Daño",
+ "descripcion": "Celda 95 de tu hoja; la usan: dano",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 95
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [
+  "héroe: dano"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/DAN-002/v1.png",
+   "sha256": "0be79ee7f0cd3a7addfa51f0b881ef0ac921d30aae059b5ce57386a4d234db13",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 95,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 95
+  }
+ ]
+}

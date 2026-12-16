@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-044",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Por encima de la cabeza",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-04-2M",
+  "fotograma": 2,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    31,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    37,
+    40
+   ],
+   [
+    38,
+    44
+   ]
+  ],
+  "manos": [
+   [
+    40,
+    35
+   ],
+   [
+    42,
+    39
+   ]
+  ]
+ },
+ "anteriores": [
+  "ATQ-043"
+ ],
+ "posteriores": [
+  "ATQ-045"
+ ],
+ "usada_en": [
+  "ESP-04-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-044/v1.png",
+   "sha256": "96b9fd4ac346b71dac606bf8b7b92e852b5dc72890bea5b4453c53685ea64bd7",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     42,
+     37
+    ],
+    "inclinar": -1
+   },
+   "orient_muestra": {
+    "angulo": 115
+   },
+   "indice_godot": 1022
+  }
+ ]
+}

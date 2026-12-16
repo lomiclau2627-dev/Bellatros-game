@@ -1,0 +1,47 @@
+{
+ "id": "HAB-003",
+ "categoria": "HAB",
+ "categoria_nombre": "Habilidades especiales",
+ "descripcion": "Celda 81 de tu hoja; la usan: carga, tec_embestida, tecnica, tecnica_abajo, tecnica_arriba",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 81
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [
+  "HAB-001",
+  "HAB-004",
+  "HAB-005",
+  "HAB-018"
+ ],
+ "usada_en": [
+  "héroe: carga",
+  "héroe: tec_embestida",
+  "héroe: tecnica",
+  "héroe: tecnica_abajo",
+  "héroe: tecnica_arriba"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/HAB-003/v1.png",
+   "sha256": "8de457c58cb291d205fa1f83f13c27dcc8231097b97764c813d7c93ddbb2650d",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 81,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 81
+  }
+ ]
+}

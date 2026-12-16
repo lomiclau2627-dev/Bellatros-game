@@ -1,0 +1,178 @@
+{
+ "id": "ESP-03",
+ "anim": "esp_corte_h",
+ "nombre": "Corte horizontal",
+ "familia": "espada",
+ "empunadura": "una_mano",
+ "arma_piloto": "espada_corta",
+ "fps": 24,
+ "bucle": false,
+ "_claves": "Poses clave. f = fotograma; cuerpo = celda de heroe_poses.png (reutilizada tal cual); agarre = zona (x0,y0,x1,y1 en la celda) y dirección en la que está el puño; arma = orientación (angulo en pantalla o plano horizontal visto de lado); barrido_desde = estela desde esa orientación. Los fotogramas entre claves con el mismo cuerpo se interpolan (solo el arma, con suavizado); con cuerpo distinto se mantiene la clave anterior.",
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": "GUA-002",
+   "agarre": {
+    "zona": [
+     45,
+     34,
+     54,
+     44
+    ],
+    "dir": [
+     1,
+     -0.3
+    ]
+   },
+   "arma": {
+    "angulo": 62
+   },
+   "nota": "guardia (pose 98 de Lomi)"
+  },
+  {
+   "f": 1,
+   "cuerpo": "ATQ-037",
+   "arma": {
+    "angulo": 128
+   },
+   "barrido_desde": {
+    "angulo": 64
+   },
+   "nota": "preparación: lleva la espada al pecho"
+  },
+  {
+   "f": 2,
+   "cuerpo": "ATQ-038",
+   "arma": {
+    "plano": 150
+   },
+   "nota": "armado: el brazo cruza el pecho"
+  },
+  {
+   "f": 3,
+   "cuerpo": "ATQ-039",
+   "arma": {
+    "plano": 170
+   },
+   "nota": "armado máximo"
+  },
+  {
+   "f": 5,
+   "cuerpo": "ATQ-039",
+   "arma": {
+    "plano": 178
+   },
+   "nota": "carga (se mantiene)"
+  },
+  {
+   "f": 6,
+   "cuerpo": "ATQ-040",
+   "arma": {
+    "plano": 88
+   },
+   "barrido_desde": {
+    "plano": 178
+   },
+   "nota": "tajo: la hoja viene hacia la cámara"
+  },
+  {
+   "f": 7,
+   "cuerpo": "ATQ-041",
+   "arma": {
+    "plano": 8
+   },
+   "barrido_desde": {
+    "plano": 88
+   },
+   "nota": "impacto: brazo extendido"
+  },
+  {
+   "f": 8,
+   "cuerpo": "ATQ-041",
+   "arma": {
+    "plano": -6
+   },
+   "barrido_desde": {
+    "plano": 40
+   }
+  },
+  {
+   "f": 9,
+   "cuerpo": "ATQ-041",
+   "arma": {
+    "plano": -16
+   }
+  },
+  {
+   "f": 10,
+   "cuerpo": "ATQ-042",
+   "arma": {
+    "plano": -42
+   },
+   "barrido_desde": {
+    "plano": -12
+   },
+   "nota": "seguimiento: el brazo baja"
+  },
+  {
+   "f": 12,
+   "cuerpo": "ATQ-042",
+   "arma": {
+    "plano": -58
+   }
+  },
+  {
+   "f": 13,
+   "cuerpo": "REC-002",
+   "arma": {
+    "angulo": 72
+   },
+   "nota": "recuperación"
+  },
+  {
+   "f": 15,
+   "cuerpo": "GUA-002",
+   "agarre": {
+    "zona": [
+     45,
+     34,
+     54,
+     44
+    ],
+    "dir": [
+     1,
+     -0.3
+    ]
+   },
+   "arma": {
+    "angulo": 62
+   },
+   "nota": "vuelve a la guardia"
+  }
+ ],
+ "impacto": [
+  7,
+  8,
+  9
+ ],
+ "cancelable_desde": 13,
+ "desplazamiento_real_px": {
+  "6": 3,
+  "7": 5,
+  "8": 2
+ },
+ "efectos": [
+  {
+   "f": 7,
+   "tipo": "chispas_acero"
+  },
+  {
+   "f": 6,
+   "tipo": "sonido_corte"
+  }
+ ],
+ "dano_mult": 1.0,
+ "empuje": 70,
+ "_version": 3,
+ "_poses": "v3 (13/12, pedido de Lomi): solo poses desde la fila 5 de su hoja. Cuerpo = guardia de combate 98 (la de los combos); en las claves nuevas se borra su brazo delantero y se redibuja por partes (hombro, codo, puño) con su grosor, contorno y paleta. Cabeza, torso, piernas y brazo trasero son los de Lomi."
+}

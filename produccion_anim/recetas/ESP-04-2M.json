@@ -1,0 +1,658 @@
+{
+ "familia": "espada",
+ "empunadura": "dos_manos",
+ "arma_piloto": "mandoble",
+ "fps": 24,
+ "_version": 6,
+ "_poses": "Método de Lomi (13/12): cada pose sale de partes de sus celdas (tronco y brazos de una, piernas de otra, unidas por la cintura); los brazos solo se giran desde el hombro con RotSprite. No se dibuja ningún brazo. Versión anterior en recetas/historial/ESP-04-2M_v3.json. Las piernas son siempre las de la celda 116 (como en el ejemplo de Lomi), así los pies no saltan.",
+ "id": "ESP-04-2M",
+ "base_id": "ESP-04",
+ "accion": "ataque_2",
+ "anim": "esp2m_corte_v",
+ "nombre": "Corte vertical a dos manos",
+ "bucle": false,
+ "estela_ancho": 0.95,
+ "estela_extra": 4.0,
+ "claves": [
+  {
+   "f": 0,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     41
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       29,
+       41
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
+      ],
+      [
+       54,
+       37
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       29,
+       46
+      ]
+     ],
+     "pivote": [
+      31,
+      43
+     ],
+     "grados": -42
+    }
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "guardia baja (Lomi 14/12: brazos 45° abajo)"
+  },
+  {
+   "f": 1,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ]
+   },
+   "arma": {
+    "angulo": 82
+   },
+   "barrido_desde": {
+    "angulo": 10
+   },
+   "nota": "alza la espada (tronco 85 + piernas 116)"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 118
+   },
+   "capa": "detras",
+   "nota": "por encima de la cabeza (brazos de 85 subidos 15°)"
+  },
+  {
+   "f": 4,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 85,
+    "piernas": 116,
+    "agarre": [
+     47,
+     40
+    ],
+    "manos": [
+     44,
+     37,
+     50,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       27,
+       40
+      ],
+      [
+       33,
+       41
+      ],
+      [
+       41,
+       43
+      ],
+      [
+       43,
+       36
+      ],
+      [
+       51,
+       36
+      ],
+      [
+       51,
+       46
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       28,
+       47
+      ]
+     ],
+     "pivote": [
+      33,
+      45
+     ],
+     "grados": 15
+    },
+    "inclinar": -1
+   },
+   "arma": {
+    "angulo": 126
+   },
+   "capa": "detras",
+   "nota": "carga"
+  },
+  {
+   "f": 5,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 116,
+    "piernas": 116,
+    "agarre": [
+     48,
+     45
+    ],
+    "manos": [
+     43,
+     41,
+     53,
+     48
+    ]
+   },
+   "arma": {
+    "angulo": 30
+   },
+   "barrido_desde": {
+    "angulo": 122
+   },
+   "nota": "tajo: tronco 116 + piernas 116"
+  },
+  {
+   "f": 6,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -12
+    },
+    "inclinar": 2,
+    "ajuste": [
+     0,
+     1
+    ]
+   },
+   "arma": {
+    "angulo": -15
+   },
+   "barrido_desde": {
+    "angulo": 30
+   },
+   "nota": "impacto (tronco 113 + piernas 116)"
+  },
+  {
+   "f": 7,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -20
+    },
+    "inclinar": 3,
+    "ajuste": [
+     1,
+     2
+    ]
+   },
+   "arma": {
+    "angulo": -32
+   },
+   "barrido_desde": {
+    "angulo": -15
+   },
+   "nota": "al suelo: manos hacia las rodillas"
+  },
+  {
+   "f": 9,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": -20
+    },
+    "inclinar": 3,
+    "ajuste": [
+     1,
+     2
+    ]
+   },
+   "arma": {
+    "angulo": -34
+   }
+  },
+  {
+   "f": 11,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 116,
+    "agarre": [
+     48,
+     47
+    ],
+    "manos": [
+     43,
+     43,
+     53,
+     51
+    ],
+    "brazos": {
+     "poli": [
+      [
+       30,
+       44
+      ],
+      [
+       35,
+       44
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       45,
+       41
+      ],
+      [
+       51,
+       41
+      ],
+      [
+       52,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       36,
+       52
+      ],
+      [
+       30,
+       51
+      ]
+     ],
+     "pivote": [
+      33,
+      47
+     ],
+     "grados": 0
+    },
+    "inclinar": 0
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "recupera (tronco 113 + piernas 116)"
+  },
+  {
+   "f": 13,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 107,
+    "piernas": 116,
+    "agarre": [
+     48,
+     41
+    ],
+    "manos": [
+     42,
+     37,
+     53,
+     44
+    ],
+    "brazos": {
+     "poli": [
+      [
+       29,
+       41
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       37,
+       40
+      ],
+      [
+       40,
+       37
+      ],
+      [
+       54,
+       37
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       40,
+       46
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       29,
+       46
+      ]
+     ],
+     "pivote": [
+      31,
+      43
+     ],
+     "grados": -42
+    }
+   },
+   "arma": {
+    "angulo": 10
+   },
+   "nota": "guardia baja (Lomi 14/12: brazos 45° abajo)"
+  }
+ ],
+ "impacto": [
+  6,
+  7
+ ],
+ "cancelable_desde": 11,
+ "desplazamiento_real_px": {
+  "5": 2,
+  "6": 4
+ },
+ "efectos": [
+  {
+   "f": 5,
+   "tipo": "sonido_corte"
+  },
+  {
+   "f": 7,
+   "tipo": "chispas_acero"
+  }
+ ],
+ "dano_mult": 1.4,
+ "empuje": 60
+}

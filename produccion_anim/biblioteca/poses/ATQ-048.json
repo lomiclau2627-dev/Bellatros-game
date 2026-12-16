@@ -1,0 +1,87 @@
+{
+ "id": "ATQ-048",
+ "categoria": "ATQ",
+ "categoria_nombre": "Ataques",
+ "descripcion": "Recoge la espada muy dentro del cuerpo, codos atrás",
+ "tipo": "derivada",
+ "origen": {
+  "receta": "ESP-05-2M",
+  "fotograma": 2,
+  "base": 98,
+  "referencia": "hoja a lápiz de Lomi (13/12)"
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "dos_manos",
+ "armas_compatibles": [
+  "espada"
+ ],
+ "anclajes": {
+  "hombros": [
+   [
+    43,
+    43
+   ],
+   [
+    29,
+    46
+   ]
+  ],
+  "codos": [
+   [
+    40,
+    49
+   ],
+   [
+    22,
+    48
+   ]
+  ],
+  "manos": [
+   [
+    30,
+    49
+   ],
+   [
+    26,
+    49
+   ]
+  ]
+ },
+ "anteriores": [
+  "GUA-003"
+ ],
+ "posteriores": [
+  "ATQ-049"
+ ],
+ "usada_en": [
+  "ESP-05-2M"
+ ],
+ "estado": "validada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/ATQ-048/v1.png",
+   "sha256": "8b2eb0c430343c8ce0df6a694f29c95817292cab0361ca9ea163a3eba5f6036b",
+   "fecha": "2026-12-13T21:05:44Z",
+   "estado": "validada",
+   "celda": null,
+   "construccion": {
+    "base": 98,
+    "dos_manos": true,
+    "agarre": [
+     31,
+     49
+    ],
+    "inclinar": -3
+   },
+   "orient_muestra": {
+    "angulo": 0
+   },
+   "indice_godot": 1049
+  }
+ ]
+}

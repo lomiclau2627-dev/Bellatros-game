@@ -1,0 +1,50 @@
+{
+ "id": "daga",
+ "nombre": "Daga",
+ "familia": "dagas",
+ "empunadura": "doble",
+ "manos": [
+  "delantera",
+  "trasera"
+ ],
+ "dimensiones_px": {
+  "hoja_largo": 12,
+  "hoja_ancho": 3,
+  "guarda_ancho": 5,
+  "guarda_grueso": 1,
+  "mango_largo": 3,
+  "pomo": 1
+ },
+ "punto_agarre": "centro del mango (origen local 0,0); la hoja apunta a +x",
+ "posicion": {
+  "en_mano": "una en cada mano",
+  "en_reposo": "en el cinto"
+ },
+ "alcance_px": 14,
+ "velocidad": 1.4,
+ "dano_base": 6,
+ "animaciones_compatibles": [
+  "DAG-01",
+  "DAG-03",
+  "DAG-04",
+  "DAG-05",
+  "DAG-06"
+ ],
+ "efectos": {
+  "impacto": "chispas_acero",
+  "estela": "barrido_acero",
+  "elemento": "trazo del elemento activo si hay arma conjurada"
+ },
+ "asimetrica": false,
+ "colores": {
+  "hoja_luz": "#eef2f8",
+  "hoja_medio": "#b4bccc",
+  "hoja_sombra": "#7c8598",
+  "guarda_luz": "#e0b450",
+  "guarda_sombra": "#9a6a28",
+  "mango_luz": "#8a5634",
+  "mango_sombra": "#5a3420",
+  "contorno": "#16141e"
+ },
+ "origen": "dibujo procedural de tools/anim/armas.py (no había sprites de dagas en el repo)"
+}

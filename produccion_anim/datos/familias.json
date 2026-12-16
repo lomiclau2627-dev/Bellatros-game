@@ -1,0 +1,326 @@
+{
+ "_nota": "Familias de armas. Las armas de una familia comparten el movimiento (poses del cuerpo, agarre, ángulos, impacto e hitbox relativos); el sistema solo vuelve a dibujar la capa del arma. Un arma que no encaje (más larga que largo_max, otra empuñadura o asimétrica) pide animaciones propias.",
+ "espada": {
+  "nombre": "Espadas",
+  "empunaduras": [
+   "una_mano",
+   "dos_manos",
+   "con_escudo"
+  ],
+  "largo_max": {
+   "una_mano": 30,
+   "dos_manos": 44,
+   "con_escudo": 30
+  },
+  "animaciones": {
+   "ESP-01": {
+    "id": "esp_guardia",
+    "nombre": "Guardia con espada",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "ESP-07": {
+    "id": "esp2m_correr",
+    "nombre": "Correr con espada a dos manos",
+    "accion": "correr",
+    "bucle": true
+   },
+   "ESP-02": {
+    "id": "esp_caminar",
+    "nombre": "Caminar con espada",
+    "accion": "caminar",
+    "bucle": true
+   },
+   "ESP-03": {
+    "id": "esp_corte_h",
+    "nombre": "Corte horizontal",
+    "accion": "ataque_1",
+    "bucle": false,
+    "piloto": true
+   },
+   "ESP-04": {
+    "id": "esp_corte_v",
+    "nombre": "Corte vertical",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "ESP-05": {
+    "id": "esp_estocada",
+    "nombre": "Estocada",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "ESP-06": {
+    "id": "esp_bloqueo",
+    "nombre": "Bloqueo",
+    "accion": "bloqueo",
+    "bucle": false
+   },
+   "ESC-01": {
+    "id": "esc_guardia",
+    "nombre": "Guardia con espada y escudo",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "ESC-07": {
+    "id": "esc_correr",
+    "nombre": "Correr con espada y escudo",
+    "accion": "correr",
+    "bucle": true
+   },
+   "ESC-03": {
+    "id": "esc_tajo",
+    "nombre": "Tajo con espada y escudo",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "ESC-05": {
+    "id": "esc_estocada",
+    "nombre": "Estocada con escudo",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "ESC-06": {
+    "id": "esc_bloqueo",
+    "nombre": "Bloqueo con el escudo",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  },
+  "reutilizable_dos_manos": "poses del cuerpo y tiempos de ESP-01/03/04/06; cambian el agarre (dos puños juntos) y el largo. ESP-05 a dos manos necesita poses nuevas.",
+  "largo_min_dos_manos": 30
+ },
+ "hacha": {
+  "nombre": "Hachas",
+  "empunaduras": [
+   "una_mano",
+   "dos_manos"
+  ],
+  "largo_max": {
+   "una_mano": 26,
+   "dos_manos": 44
+  },
+  "comparte_con": {
+   "espada": [
+    "ESP-01",
+    "ESP-02",
+    "ESP-04",
+    "ESP-06"
+   ]
+  },
+  "animaciones": {
+   "HAC-01": {
+    "id": "hac_guardia",
+    "nombre": "Guardia con hacha",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "HAC-07": {
+    "id": "hac_correr",
+    "nombre": "Correr con hacha",
+    "accion": "correr",
+    "bucle": true
+   },
+   "HAC-03": {
+    "id": "hac_tajo_h",
+    "nombre": "Tajo horizontal con hacha",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "HAC-04": {
+    "id": "hac_golpe_v",
+    "nombre": "Hachazo de arriba abajo",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "HAC-06": {
+    "id": "hac_bloqueo",
+    "nombre": "Bloqueo con el asta",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
+ },
+ "lanza": {
+  "nombre": "Lanzas",
+  "empunaduras": [
+   "dos_manos"
+  ],
+  "largo_max": {
+   "dos_manos": 56
+  },
+  "animaciones": {
+   "LAN-01": {
+    "id": "lan_guardia",
+    "nombre": "Guardia con lanza",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "LAN-07": {
+    "id": "lan_correr",
+    "nombre": "Correr con lanza",
+    "accion": "correr",
+    "bucle": true
+   },
+   "LAN-03": {
+    "id": "lan_estocada",
+    "nombre": "Estocada larga",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "LAN-04": {
+    "id": "lan_golpe_alto",
+    "nombre": "Golpe alto con la lanza",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "LAN-06": {
+    "id": "lan_bloqueo",
+    "nombre": "Bloqueo con el asta",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
+ },
+ "arco": {
+  "nombre": "Arcos",
+  "empunaduras": [
+   "dos_manos"
+  ],
+  "largo_max": {
+   "dos_manos": 40
+  },
+  "asimetrica": true,
+  "animaciones": {
+   "ARC-01": {
+    "id": "arc_guardia",
+    "nombre": "Guardia con arco",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "ARC-07": {
+    "id": "arc_correr",
+    "nombre": "Correr con arco",
+    "accion": "correr",
+    "bucle": true
+   },
+   "ARC-03": {
+    "id": "arc_disparo",
+    "nombre": "Tensar y disparar",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "ARC-04": {
+    "id": "arc_disparo_rapido",
+    "nombre": "Disparo rápido",
+    "accion": "ataque_2",
+    "bucle": false
+   }
+  }
+ },
+ "baston": {
+  "nombre": "Bastones",
+  "empunaduras": [
+   "una_mano",
+   "dos_manos"
+  ],
+  "largo_max": {
+   "una_mano": 34,
+   "dos_manos": 50
+  },
+  "comparte_con": {
+   "lanza": []
+  },
+  "animaciones": {}
+ },
+ "dagas": {
+  "nombre": "Dagas",
+  "empunaduras": [
+   "doble"
+  ],
+  "largo_max": {
+   "doble": 16
+  },
+  "_nota": "Una daga en cada mano (agarre invertido en guardia). Poses por partes de las celdas de Lomi (su norma del 13/12).",
+  "animaciones": {
+   "DAG-01": {
+    "id": "dag_guardia",
+    "nombre": "Guardia con dagas",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "DAG-03": {
+    "id": "dag_tajo_cruzado",
+    "nombre": "Tajo cruzado",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "DAG-04": {
+    "id": "dag_punalada",
+    "nombre": "Puñalada",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "DAG-05": {
+    "id": "dag_descendente",
+    "nombre": "Golpe descendente",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "DAG-06": {
+    "id": "dag_bloqueo",
+    "nombre": "Bloqueo cruzado",
+    "accion": "bloqueo",
+    "bucle": false
+   },
+   "DAG-07": {
+    "id": "dag_correr",
+    "nombre": "Correr con dagas",
+    "accion": "correr",
+    "bucle": true
+   }
+  }
+ },
+ "magia": {
+  "nombre": "Magia",
+  "empunaduras": [
+   "foco"
+  ],
+  "largo_max": {
+   "foco": 10
+  },
+  "_nota": "Combate mágico: el foco es una esfera junto al puño; el efecto del elemento lo pone el juego.",
+  "animaciones": {
+   "MAG-01": {
+    "id": "mag_guardia",
+    "nombre": "Guardia mágica",
+    "accion": "guardia",
+    "bucle": true
+   },
+   "MAG-03": {
+    "id": "mag_lanzar_1",
+    "nombre": "Lanzar con una mano",
+    "accion": "ataque_1",
+    "bucle": false
+   },
+   "MAG-04": {
+    "id": "mag_lanzar_2",
+    "nombre": "Lanzar con las dos manos",
+    "accion": "ataque_2",
+    "bucle": false
+   },
+   "MAG-05": {
+    "id": "mag_invocar",
+    "nombre": "Invocar en alto",
+    "accion": "ataque_3",
+    "bucle": false
+   },
+   "MAG-06": {
+    "id": "mag_escudo",
+    "nombre": "Escudo mágico",
+    "accion": "bloqueo",
+    "bucle": false
+   }
+  }
+ }
+}

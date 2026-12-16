@@ -1,0 +1,178 @@
+{
+ "familia": "dagas",
+ "empunadura": "doble",
+ "arma_piloto": "daga",
+ "fps": 15,
+ "_version": 3,
+ "_poses": "Lomi 15/12: sus celdas de carrera 54-59 enteras (brazos en movimiento) y el arma guardada.",
+ "id": "DAG-07",
+ "base_id": "DAG-07",
+ "anim": "dag_correr",
+ "nombre": "Correr con dagas",
+ "accion": "correr",
+ "bucle": true,
+ "impacto": [],
+ "cancelable_desde": 0,
+ "efectos": [],
+ "desplazamiento_real_px": {},
+ "dano_mult": 0,
+ "empuje": 0,
+ "claves": [
+  {
+   "f": 0,
+   "guardada": true,
+   "arma": {
+    "angulo": -152.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -157.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 54,
+    "piernas": 54,
+    "agarre": [
+     39,
+     47
+    ],
+    "agarre2": [
+     37,
+     47
+    ]
+   },
+   "nota": "tu celda 54 entera; arma guardada"
+  },
+  {
+   "f": 1,
+   "guardada": true,
+   "arma": {
+    "angulo": -166.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -171.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 55,
+    "piernas": 55,
+    "agarre": [
+     37,
+     50
+    ],
+    "agarre2": [
+     36,
+     50
+    ]
+   },
+   "nota": "tu celda 55 entera; arma guardada"
+  },
+  {
+   "f": 2,
+   "guardada": true,
+   "arma": {
+    "angulo": -166.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -171.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 56,
+    "piernas": 56,
+    "agarre": [
+     39,
+     53
+    ],
+    "agarre2": [
+     37,
+     53
+    ]
+   },
+   "nota": "tu celda 56 entera; arma guardada"
+  },
+  {
+   "f": 3,
+   "guardada": true,
+   "arma": {
+    "angulo": -158.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -163.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 57,
+    "piernas": 57,
+    "agarre": [
+     39,
+     52
+    ],
+    "agarre2": [
+     37,
+     52
+    ]
+   },
+   "nota": "tu celda 57 entera; arma guardada"
+  },
+  {
+   "f": 4,
+   "guardada": true,
+   "arma": {
+    "angulo": -164.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -169.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 58,
+    "piernas": 58,
+    "agarre": [
+     35,
+     57
+    ],
+    "agarre2": [
+     31,
+     57
+    ]
+   },
+   "nota": "tu celda 58 entera; arma guardada"
+  },
+  {
+   "f": 5,
+   "guardada": true,
+   "arma": {
+    "angulo": -154.0
+   },
+   "capa": "delante",
+   "arma2": {
+    "angulo": -159.0
+   },
+   "capa2": "detras",
+   "cuerpo": {
+    "partes": true,
+    "arriba": 59,
+    "piernas": 59,
+    "agarre": [
+     35,
+     49
+    ],
+    "agarre2": [
+     32,
+     49
+    ]
+   },
+   "nota": "tu celda 59 entera; arma guardada"
+  }
+ ]
+}

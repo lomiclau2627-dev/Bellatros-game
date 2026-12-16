@@ -1,0 +1,38 @@
+{
+ "id": "GUA-001",
+ "categoria": "GUA",
+ "categoria_nombre": "Guardia",
+ "descripcion": "Celda 86 de tu hoja; la usan: guardia",
+ "tipo": "original",
+ "origen": {
+  "hoja": "heroe_poses.png",
+  "celda": 86
+ },
+ "orientacion": {
+  "mira": "derecha",
+  "volteable": true
+ },
+ "empunadura": "ninguna",
+ "armas_compatibles": [],
+ "anclajes": null,
+ "anteriores": [],
+ "posteriores": [],
+ "usada_en": [
+  "héroe: guardia"
+ ],
+ "estado": "aprobada",
+ "version_actual": 1,
+ "versiones": [
+  {
+   "v": 1,
+   "png": "poses/GUA-001/v1.png",
+   "sha256": "6ae3617885de494463bb8f54187b2b6f7d04e47eac61223b636ea541d54731f6",
+   "fecha": "2026-12-13T21:05:43Z",
+   "estado": "aprobada",
+   "celda": 86,
+   "construccion": null,
+   "orient_muestra": null,
+   "indice_godot": 86
+  }
+ ]
+}
