@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "hoja": "fuego_pilar",
+ "imagen": "res://assets/efectos/fuego_pilar.png",
+ "columnas": 11,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "fps": 13.0,
+   "bucle": true
+  }
+ }
+}

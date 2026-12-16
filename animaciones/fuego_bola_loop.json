@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "hoja": "fuego_bola_loop",
+ "imagen": "res://assets/efectos/fuego_bola_loop.png",
+ "columnas": 6,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 10.0,
+   "bucle": true
+  }
+ }
+}

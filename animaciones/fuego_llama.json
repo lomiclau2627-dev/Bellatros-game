@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "hoja": "fuego_llama",
+ "imagen": "res://assets/efectos/fuego_llama.png",
+ "columnas": 5,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    4,
+    3,
+    2,
+    0,
+    1
+   ],
+   "fps": 10.0,
+   "bucle": true
+  }
+ }
+}

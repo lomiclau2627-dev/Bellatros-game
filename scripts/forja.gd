@@ -56,7 +56,7 @@ func _ready() -> void:
 	fila.add_child(titulo)
 	_elemento = OptionButton.new()
 	for e in Datos.ELEMENTOS:
-		_elemento.add_item(e.capitalize())
+		_elemento.add_item(Datos.nombre(e))
 	_elemento.item_selected.connect(func(_i): _actualizar_info())
 	_ranura = OptionButton.new()
 	for r in ["neutro", "lado", "arriba", "abajo"]:
@@ -152,7 +152,7 @@ func _actualizar_info() -> void:
 	var e := _elem()
 	var n := Datos.nivel(e)
 	var actual = Datos.tecnica(e, _ran())
-	_info.text = "%s Nv %d · %d XP · Poder máximo %d · Ocupa ahora: %s" % [e.capitalize(), n, Datos.xp[e], Receta.max_puntos(n), actual["nombre"] if actual else "nada"]
+	_info.text = "%s Nv %d · %d XP · Poder máximo %d · Ocupa ahora: %s" % [Datos.nombre(e), n, Datos.xp[e], Receta.max_puntos(n), actual["nombre"] if actual else "nada"]
 
 
 func _pulsar_forjar() -> void:
@@ -236,13 +236,14 @@ func _mostrar(bruta: Dictionary) -> void:
 	var antes := Receta.puntos(r)
 	r = Receta.ajustar_a_nivel(r, Datos.nivel(e))
 	_receta = r
-	var formas := {"proyectil": "Proyectil", "arma_conjurada": "Arma conjurada (%s)" % r["arma"], "zona": "Zona", "muro": "Muro"}
+	var formas := {"proyectil": "Proyectil", "arma_conjurada": "Arma conjurada (%s)" % r["arma"], "zona": "Zona", "muro": "Muro",
+		"cortina": "Cortina", "oleada": "Oleada", "embestida": "Embestida"}
 	var aviso := ""
 	if Receta.puntos(r) < antes:
 		aviso = "\n[color=#ffb070]Demasiado poder para tu nivel: se ha rebajado de %d a %d puntos.[/color]" % [antes, Receta.puntos(r)]
 	var col: String = Datos.COLORES[e].to_html(false)
 	_resultado.text = "[b][color=#%s]%s[/color][/b]  ·  %s de %s · ranura %s\nPotencia %d · Cantidad %d · Tamaño %d · Velocidad %d · Duración %d · Efecto: %s\nCoste: [b]%d Maná[/b] por uso · Poder %d/%d%s" % [
-		col, r["nombre"], formas[r["forma"]], e, r["ranura"], r["potencia"], r["cantidad"], r["tamano"], r["velocidad"], r["duracion"], r["efecto"],
+		col, r["nombre"], formas.get(r["forma"], r["forma"]), Datos.nombre(e), r["ranura"], r["potencia"], r["cantidad"], r["tamano"], r["velocidad"], r["duracion"], r["efecto"],
 		Receta.coste_mana(r), Receta.puntos(r), Receta.max_puntos(Datos.nivel(e)), aviso]
 	if not Datos.puede_forjar(e):
 		_aprender.disabled = true

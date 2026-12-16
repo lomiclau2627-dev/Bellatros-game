@@ -11,12 +11,13 @@ var _origen_x := 0.0
 var _patrulla := 1
 var _aturdido := 0.0
 var vel := 55.0
+var _t_golpe := 0.0  # mientras dura la animación del golpe no se cambia de animación
 
 
 func _ready() -> void:
 	add_to_group("enemigos")
 	collision_layer = 4
-	collision_mask = 1 | 8
+	collision_mask = 1 | 8 | 16  # 16: plataformas de un solo sentido
 	vida_max = 42
 	vida = vida_max
 	var forma := CollisionShape2D.new()
@@ -27,14 +28,20 @@ func _ready() -> void:
 	forma.position = Vector2(0, -15)
 	add_child(forma)
 	# los enemigos usan el mismo cuerpo y animaciones que el héroe, con piel sombría
-	anims = Heroe.ANIMS_HEROE
+	anims = Secuencias.mezclar(Heroe.ANIMS_HEROE, "res://animaciones/heroe_poses.json")
 	crear_cuerpo(load("res://assets/sprites/heroe_poses.png"))
 	poner_piel(Datos.PIEL_ENEMIGO)
 	_origen_x = global_position.x
 	vel = randf_range(48, 66)
 
 
+func _aturdir(segundos: float) -> void:
+	_aturdido = maxf(_aturdido, segundos)
+	destello(Color(0.6, 0.8, 1.0))
+
+
 func _al_recibir() -> void:
+	_t_golpe = 0.0
 	_aturdido = 0.35
 	_preparando = 0.0
 	anim("dano")
@@ -47,10 +54,15 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, 500 * delta)
 		move_and_slide()
 		return
-	_t_ataque -= delta
+	_t_ataque -= delta * lentitud()
 	_aturdido -= delta
 	if _aturdido > 0:
 		velocity.x = move_toward(velocity.x, 0, 400 * delta)
+		move_and_slide()
+		return
+	if _t_golpe > 0.0:
+		_t_golpe -= delta
+		velocity.x = move_toward(velocity.x, 0, 300 * delta)
 		move_and_slide()
 		return
 	var dx := objetivo.global_position.x - global_position.x if objetivo else 9999.0
@@ -63,11 +75,11 @@ func _physics_process(delta: float) -> void:
 	elif objetivo and not objetivo.muerto and absf(dx) < 170 and dy < 60:
 		orientar(int(signf(dx)))
 		if absf(dx) < 28 and _t_ataque <= 0:
-			_preparando = 0.38
+			_preparando = 0.38 / lentitud()
 			anim("guardia")
 			destello(Color(1, 0.2, 0.2))
 		elif absf(dx) >= 24:
-			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3, 500 * delta)
+			velocity.x = move_toward(velocity.x, signf(dx) * vel * 1.3 * lentitud(), 500 * delta)
 			anim("correr")
 		else:
 			velocity.x = move_toward(velocity.x, 0, 500 * delta)
@@ -76,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		if absf(global_position.x - _origen_x) > 60:
 			_patrulla = int(signf(_origen_x - global_position.x))
 		orientar(_patrulla)
-		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5, 400 * delta)
+		velocity.x = move_toward(velocity.x, _patrulla * vel * 0.5 * lentitud(), 400 * delta)
 		anim("correr")
 	move_and_slide()
 	if is_on_wall() and _preparando <= 0:
@@ -85,7 +97,8 @@ func _physics_process(delta: float) -> void:
 
 func _golpear() -> void:
 	_t_ataque = 1.1
-	anim("golpe1")
+	anim("golpe1_1")
+	_t_golpe = duracion_anim("golpe1_1")
 	velocity.x = mirando * 90
 	var rect := Rect2(global_position + Vector2(0 if mirando > 0 else -30, -36), Vector2(30, 32))
 	VFX.estallido(mundo, global_position + Vector2(mirando * 20, -24), Color(1, 0.6, 0.5), 6, 60, 0.2, 1.4, 0, false)
@@ -103,6 +116,8 @@ func morir() -> void:
 	elif ultimo_elemento == "viento":
 		VFX.anim(mundo, "viento_ciclon", global_position + Vector2(0, -20), 18.0, false, 0, -1, 0.8, false, 0.2)
 		Magia.hojas(mundo, global_position + Vector2(0, -20), 10)
+	else:
+		Estilos.muerte(mundo, global_position, ultimo_elemento)
 	VFX.sacudir(4.0)
 	get_tree().call_group("juego", "enemigo_derrotado", self)
 	var tw := create_tween()

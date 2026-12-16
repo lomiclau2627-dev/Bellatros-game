@@ -23,6 +23,7 @@ var _mundo: Node2D
 var _rayos: Array = []
 var _t := 0.0
 var _mira := 40.0
+var _elem_inicial := ""
 const POS_BANDIDOS := [420, 640, 900, 1150, 1400, 1650, 1900, 2150]
 
 
@@ -34,6 +35,14 @@ func _ready() -> void:
 		if lento != null and str(lento).is_valid_float():
 			Datos.velocidad = clampf(float(str(lento)), 0.05, 1.0)
 			Engine.time_scale = Datos.velocidad
+		# ?pj=BT1.2.coleta.c44628: personaje hecho en el Creador de personajes
+		var pj = JavaScriptBridge.eval("new URLSearchParams(location.search).get('pj')")
+		if pj != null and Datos.aplicar_codigo(str(pj)):
+			Datos.guardar()
+		# ?elem=hielo: empieza con ese elemento (para revisar los efectos de uno en concreto)
+		var elem_url = JavaScriptBridge.eval("new URLSearchParams(location.search).get('elem')")
+		if elem_url != null and str(elem_url) in Datos.ELEMENTOS:
+			_elem_inicial = str(elem_url)
 	var tinte := CanvasModulate.new()
 	tinte.color = Color(0.96, 0.97, 1.0)
 	add_child(tinte)
@@ -71,11 +80,68 @@ func _ready() -> void:
 	# antes de jugar: personalización y ruleta
 	var inicio = preload("res://scripts/inicio.gd").new()
 	inicio.empezar.connect(_poner_piel)
+	Datos.hojas_cambiadas.connect(_poner_piel)
+	Datos.cambio_estado.connect(_vestir)
 	add_child(inicio)
 
 
 func _poner_piel() -> void:
-	heroe.poner_piel(Datos.PIELES[Datos.piel][1])
+	heroe.poner_piel(Datos.tonos_piel())
+	heroe.poner_capa("ojos", load("res://assets/sprites/ojos.png"), Datos.color_ojos, Datos.ORDEN_CAPA["ojos"])
+	var hoja: Texture2D = null
+	if Datos.pelo != "" and not Datos.hojas.has("pelo"):
+		hoja = load("res://assets/sprites/pelos/%s.png" % Datos.pelo)
+	heroe.poner_capa("pelo", hoja, Datos.color_pelo, Datos.ORDEN_CAPA["pelo"])
+	_poner_hojas()
+	_vestir()
+
+
+## Hojas propias del jugador (Mis hojas): el cuerpo cambia la hoja del héroe; las demás van por capas.
+func _poner_hojas() -> void:
+	if heroe == null or heroe.cuerpo == null:
+		return
+	var cuerpo_propio: Texture2D = Datos.textura_hoja("cuerpo")
+	var clave_cuerpo := "propio" if cuerpo_propio else "base"
+	if cuerpo_propio or heroe.get_meta("hoja_cuerpo", "base") != "base":
+		var anim := heroe.cuerpo.animation
+		var fot := heroe.cuerpo.frame
+		heroe.cuerpo.sprite_frames = heroe._frames_de(cuerpo_propio if cuerpo_propio else load("res://assets/sprites/heroe_poses.png"))
+		heroe.cuerpo.play(anim)
+		heroe.cuerpo.frame = fot
+		heroe.set_meta("hoja_cuerpo", clave_cuerpo)
+	var usar_piel: bool = cuerpo_propio == null or bool(Datos.hojas.get("cuerpo", {}).get("tenir", true))
+	heroe._mat_destello.set_shader_parameter("usar_piel", usar_piel)
+	for c in Datos.CAPAS_HOJA:
+		if c[0] == "cuerpo":
+			continue
+		var h: Dictionary = Datos.hojas.get(c[0], {})
+		var tex: Texture2D = Datos.textura_hoja(c[0]) if not h.is_empty() else null
+		if tex == null and not heroe.capas.has("hoja_" + c[0]):
+			continue
+		heroe.poner_capa("hoja_" + c[0], tex, Color.html(str(h.get("color", "ffffff"))), c[2], bool(h.get("tenir", false)))
+
+
+## Pone sobre el héroe la ropa y la armadura equipadas (cabeza, torso, piernas y pies).
+func _vestir() -> void:
+	if heroe == null or heroe.cuerpo == null:
+		return
+	for hueco in ["cabeza", "torso", "piernas", "pies"]:
+		var id: String = str(Datos.equipo.get(hueco, ""))
+		var aspecto = Datos.ASPECTO.get(id)
+		var hoja: Texture2D = null
+		var color := Color.WHITE
+		if aspecto != null:
+			hoja = load("res://assets/sprites/equipo/%s.png" % aspecto[0])
+			color = aspecto[1]
+		# solo se rehace la capa si ha cambiado lo que lleva puesto
+		var clave := id
+		if heroe.get_meta("eq_" + hueco, "-") == clave:
+			continue
+		heroe.set_meta("eq_" + hueco, clave)
+		heroe.poner_capa("eq_" + hueco, hoja, color, Datos.ORDEN_CAPA[hueco])
+	if _elem_inicial != "":
+		Datos.elemento_activo = _elem_inicial
+		Datos.cambio_estado.emit()
 
 
 func _process(delta: float) -> void:
@@ -86,8 +152,6 @@ func _process(delta: float) -> void:
 		camara.position = heroe.position + Vector2(_mira, -40)
 	for i in _rayos.size():
 		_rayos[i].modulate.a = 0.06 + 0.04 * sin(_t * 0.7 + i * 1.7)
-	if (Input.is_action_just_pressed("menu") or Input.is_action_just_pressed("ui_cancel")) and not forja.visible and not menu.visible and not get_tree().paused:
-		menu.abrir()
 
 
 func _capa(textura: String, escala: float, z: int, repetir: float, y: float = 0.0) -> Parallax2D:
@@ -194,6 +258,8 @@ func _plataformas() -> void:
 	var datos := [[520, 180], [760, 150], [1040, 175], [1320, 140], [1560, 178], [1800, 150], [2050, 175]]
 	for d in datos:
 		var p := StaticBody2D.new()
+		p.collision_layer = 16  # capa propia: el héroe puede dejarse caer (abajo + salto)
+		p.add_to_group("plataformas")
 		p.position = Vector2(d[0], d[1])
 		var forma := CollisionShape2D.new()
 		var r := RectangleShape2D.new()
@@ -291,6 +357,8 @@ func _crear_bandido(pos: Vector2) -> void:
 func enemigo_derrotado(e: Enemigo) -> void:
 	var elem := e.ultimo_elemento
 	Datos.ganar_xp(elem, 12)
+	Datos.ganar_xp_pj(Datos.XP_ENEMIGO)
+	_soltar_botin(e.global_position)
 	heroe.mana = min(heroe.mana_max, heroe.mana + 12)
 	# orbes de experiencia que vuelan al héroe
 	for i in 5:
@@ -300,12 +368,31 @@ func enemigo_derrotado(e: Enemigo) -> void:
 		tw.tween_property(o, "global_position", o.global_position + Vector2(randf_range(-30, 30), randf_range(-40, -10)), 0.3).set_ease(Tween.EASE_OUT)
 		tw.tween_method(func(t): if is_instance_valid(heroe): o.global_position = o.global_position.lerp(heroe.global_position + Vector2(0, -24), t), 0.0, 1.0, 0.45)
 		tw.tween_callback(o.queue_free)
-	hud.aviso("+12 XP de %s" % elem)
+	hud.aviso("+12 XP de %s" % Datos.nombre(elem))
 	await get_tree().create_timer(6.0).timeout
 	if get_tree().get_nodes_in_group("enemigos").filter(func(x): return not x.muerto).size() < 4:
 		var x: float = POS_BANDIDOS.pick_random()
 		if absf(x - heroe.position.x) > 220:
 			_crear_bandido(Vector2(x, SUELO_Y - 2))
+
+
+## Botín: a veces el bandido suelta una pieza de ropa que vuela al héroe y va a la mochila.
+func _soltar_botin(pos: Vector2) -> void:
+	if randf() >= Datos.PROB_BOTIN:
+		return
+	var id := Datos.botin_aleatorio()
+	var color: Color = Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1]
+	if not Datos.dar_objeto(id):
+		hud.aviso("Mochila llena")
+		return
+	var o := VFX.halo(self, color, 0.3)
+	o.global_position = pos + Vector2(0, -24)
+	var tw := o.create_tween()
+	tw.tween_property(o, "global_position", o.global_position + Vector2(0, -30), 0.35).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(t): if is_instance_valid(heroe): o.global_position = o.global_position.lerp(heroe.global_position + Vector2(0, -24), t), 0.0, 1.0, 0.4)
+	tw.tween_callback(o.queue_free)
+	await get_tree().create_timer(0.8).timeout
+	hud.aviso("Botín: %s (%s)" % [Datos.OBJETOS[id]["nombre"], Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][0]])
 
 
 func _heroe_murio(_h) -> void:
@@ -316,4 +403,5 @@ func _heroe_murio(_h) -> void:
 	heroe.mana = heroe.mana_max * 0.5
 	heroe.velocity = Vector2.ZERO
 	heroe.position.y = SUELO_Y - 40
+	heroe.levantarse()
 	VFX.estallido(self, heroe.global_position + Vector2(0, -20), Color(1, 0.95, 0.7), 30, 120)

@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "hoja": "fuego_chorro_largo",
+ "imagen": "res://assets/efectos/fuego_chorro_largo.png",
+ "columnas": 1,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    0
+   ],
+   "fps": 10.0,
+   "bucle": true
+  }
+ }
+}

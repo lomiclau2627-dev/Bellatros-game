@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "hoja": "heroe_poses",
+ "imagen": "res://assets/sprites/heroe_poses.png",
+ "columnas": 12,
+ "filas": 12,
+ "animaciones": {
+  "caer": {
+   "fotogramas": [
+    92
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "caminar": {
+   "fotogramas": [
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "fps": 10.0,
+   "bucle": true
+  },
+  "carga": {
+   "fotogramas": [
+    81
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "correr": {
+   "fotogramas": [
+    54,
+    55,
+    56,
+    57
+   ],
+   "fps": 15.0,
+   "bucle": true
+  },
+  "dano": {
+   "fotogramas": [
+    37,
+    95,
+    37,
+    95
+   ],
+   "fps": 6.0,
+   "bucle": false
+  },
+  "frenar": {
+   "fotogramas": [
+    59
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "golpe1_1": {
+   "fotogramas": [
+    98,
+    98,
+    120,
+    60,
+    60,
+    60,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe1_2": {
+   "fotogramas": [
+    61,
+    61,
+    61,
+    121,
+    62,
+    62,
+    62,
+    62,
+    59,
+    59
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe1_3": {
+   "fotogramas": [
+    59,
+    59,
+    59,
+    59,
+    122,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe2_1": {
+   "fotogramas": [
+    78,
+    78,
+    70,
+    70,
+    70,
+    70,
+    78,
+    78
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe2_2": {
+   "fotogramas": [
+    72,
+    72,
+    71,
+    71,
+    124,
+    79,
+    123,
+    80,
+    80,
+    80,
+    80,
+    77,
+    77
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe2_3": {
+   "fotogramas": [
+    78,
+    78,
+    78,
+    74,
+    74,
+    73,
+    73,
+    73,
+    73,
+    77,
+    77
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe3_1": {
+   "fotogramas": [
+    98,
+    98,
+    99,
+    99,
+    99,
+    126,
+    100,
+    100,
+    100,
+    100,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe3_2": {
+   "fotogramas": [
+    98,
+    125,
+    89,
+    89,
+    89,
+    89,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "golpe3_3": {
+   "fotogramas": [
+    98,
+    98,
+    101,
+    101,
+    101,
+    101,
+    102,
+    102,
+    102,
+    103,
+    103,
+    103,
+    103
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "guardia": {
+   "fotogramas": [
+    86
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "morir": {
+   "fotogramas": [
+    37,
+    39,
+    38,
+    40
+   ],
+   "fps": 8.0,
+   "bucle": false
+  },
+  "quieto": {
+   "fotogramas": [
+    0
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "salto_completo": {
+   "fotogramas": [
+    91,
+    92,
+    93
+   ],
+   "fps": 2.0,
+   "bucle": false
+  },
+  "salto_inicio": {
+   "fotogramas": [
+    91
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "subir": {
+   "fotogramas": [
+    92
+   ],
+   "fps": 1.0,
+   "bucle": false
+  },
+  "tec_cortina": {
+   "fotogramas": [
+    0,
+    1,
+    1,
+    1,
+    92,
+    92,
+    92,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "tec_embestida": {
+   "fotogramas": [
+    81,
+    81,
+    81,
+    58,
+    58,
+    59,
+    76,
+    76,
+    76,
+    76,
+    76,
+    76,
+    63,
+    63,
+    63,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "tec_oleada": {
+   "fotogramas": [
+    0,
+    0,
+    92,
+    92,
+    92,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "tecnica": {
+   "fotogramas": [
+    81,
+    81,
+    81,
+    82,
+    82,
+    82,
+    85,
+    85,
+    127,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "tecnica_abajo": {
+   "fotogramas": [
+    81,
+    81,
+    81,
+    83,
+    83,
+    88,
+    88,
+    103,
+    103,
+    103,
+    103,
+    103,
+    103,
+    1,
+    1
+   ],
+   "fps": 24.0,
+   "bucle": false
+  },
+  "tecnica_arriba": {
+   "fotogramas": [
+    81,
+    81,
+    81,
+    114,
+    114,
+    110,
+    110,
+    108,
+    108,
+    107,
+    107,
+    107,
+    107,
+    107,
+    98,
+    98
+   ],
+   "fps": 24.0,
+   "bucle": false
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "hoja": "fuego_impacto",
+ "imagen": "res://assets/efectos/fuego_impacto.png",
+ "columnas": 4,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "fps": 9.0,
+   "bucle": true
+  }
+ }
+}

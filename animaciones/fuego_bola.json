@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "hoja": "fuego_bola",
+ "imagen": "res://assets/efectos/fuego_bola.png",
+ "columnas": 4,
+ "filas": 1,
+ "animaciones": {
+  "nueva": {
+   "fotogramas": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "fps": 10.0,
+   "bucle": true
+  }
+ }
+}

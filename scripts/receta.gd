@@ -4,7 +4,25 @@ extends RefCounted
 ## La IA (o el intérprete local) solo elige piezas y valores; el juego valida, recorta y pone el coste.
 
 const FORMAS := ["proyectil", "arma_conjurada", "zona", "muro", "cortina", "oleada", "embestida"]
-const EFECTOS := ["quemadura", "empuje", "perforar", "ninguno"]
+const EFECTOS := ["quemadura", "empuje", "perforar", "congelar", "aturdir", "atraer", "curar", "ninguno"]
+## Palabras que delatan cada elemento en la descripción (intérprete sin IA). El orden importa: fusiones antes que bases.
+const PALABRAS := [
+	["vapor", ["vapor", "niebla", "bruma", "neblina"]],
+	["magma", ["magma", "lava", "volcán", "volcan", "erupción", "erupcion"]],
+	["gravedad", ["gravedad", "gravit", "singularidad", "agujero negro", "aplast", "levita"]],
+	["hielo", ["hielo", "helad", "escarcha", "glaci", "congel", "cristal de hielo", "nieve"]],
+	["cosmico", ["cósmic", "cosmic", "estrella", "astral", "meteor", "galaxia", "nebulosa", "cometa"]],
+	["oscuridad", ["oscur", "sombra", "tinieblas", "vacío", "vacio", "umbr"]],
+	["luz", ["luz", "luminos", "sagrad", "radiante", "brillo", "divin"]],
+	["curacion", ["cura", "sana", "sanación", "sanacion", "vital", "regener"]],
+	["rayo", ["rayo", "relámpago", "relampago", "trueno", "eléctric", "electric", "tormenta eléctrica"]],
+	["sonido", ["sonido", "sónic", "sonic", "eco", "grito", "resonan", "música", "musica"]],
+	["metal", ["metal", "acero", "hierro", "sierra", "cuchillas de"]],
+	["fuego", ["fuego", "llama", "ígne", "igne", "ardiente", "brasa", "infierno", "quema"]],
+	["agua", ["agua", "marea", "géiser", "geiser", "ola ", "acuátic", "acuatic", "torrente"]],
+	["tierra", ["tierra", "roca", "piedra", "terremoto", "sísmic", "sismic", "montaña"]],
+	["viento", ["viento", "aire", "ráfaga", "rafaga", "tornado", "huracán", "huracan", "brisa", "vendaval", "torbellino"]],
+]
 const ARMAS := ["daga", "espada", "lanza", "hacha", "ninguna"]
 const LIMITES := {
 	"potencia": [1, 5], "cantidad": [1, 5], "tamano": [1, 3], "velocidad": [1, 3], "duracion": [1, 10],
@@ -18,7 +36,7 @@ static func validar(d) -> Variant:
 		return null
 	var r := {}
 	r["elemento"] = str(d.get("elemento", "fuego"))
-	if r["elemento"] not in ["fuego", "viento"]:
+	if r["elemento"] not in Datos.ELEMENTOS:
 		return null
 	r["forma"] = str(d.get("forma", "proyectil"))
 	if r["forma"] not in FORMAS:
@@ -86,10 +104,10 @@ static func interpretar_local(texto: String, elemento: String, ranura: String) -
 	var t := texto.to_lower()
 	var r := {"elemento": elemento, "ranura": ranura, "forma": "proyectil", "potencia": 2, "cantidad": 1,
 		"tamano": 2, "velocidad": 2, "duracion": 4, "efecto": "ninguno", "arma": "ninguna"}
-	if _hay(t, ["fuego", "llama", "ígne", "igne", "ardiente", "brasa", "infierno", "magma", "quema"]):
-		r["elemento"] = "fuego"
-	elif _hay(t, ["viento", "aire", "ráfaga", "rafaga", "tornado", "huracán", "huracan", "brisa", "vendaval", "torbellino"]):
-		r["elemento"] = "viento"
+	for par in PALABRAS:
+		if _hay(t, par[1]):
+			r["elemento"] = par[0]
+			break
 	for arma in ["daga", "espada", "lanza", "hacha"]:
 		if arma in t:
 			r["forma"] = "arma_conjurada"
@@ -132,10 +150,16 @@ static func interpretar_local(texto: String, elemento: String, ranura: String) -
 		r["efecto"] = "empuje"
 	elif _hay(t, ["atraviesa", "perfor", "penetr", "corta"]):
 		r["efecto"] = "perforar"
-	elif r["elemento"] == "fuego":
-		r["efecto"] = "quemadura"
+	elif _hay(t, ["congel", "hiel", "ralentiz"]):
+		r["efecto"] = "congelar"
+	elif _hay(t, ["aturd", "paraliz", "electrocut"]):
+		r["efecto"] = "aturdir"
+	elif _hay(t, ["atrae", "atraer", "absorbe", "succion"]):
+		r["efecto"] = "atraer"
+	elif _hay(t, ["cura", "sana", "regener"]):
+		r["efecto"] = "curar"
 	else:
-		r["efecto"] = "empuje"
+		r["efecto"] = Datos.efecto_de(r["elemento"])
 	r["nombre"] = _nombre_de(texto, r)
 	r["descripcion"] = texto.substr(0, 140)
 	return r
@@ -158,7 +182,10 @@ static func _nombre_de(texto: String, r: Dictionary) -> String:
 		"oleada": {"fuego": "Oleada ígnea", "viento": "Oleada de viento"},
 		"embestida": {"fuego": "Embestida ígnea", "viento": "Embestida de viento"},
 	}
-	var n: String = nombres[r["forma"]][r["elemento"]]
+	var genericos := {"proyectil": "Proyectil %s", "arma_conjurada": "%%s %s", "zona": "Tormenta %s", "muro": "Muro %s",
+		"cortina": "Cortina %s", "oleada": "Oleada %s", "embestida": "Embestida %s"}
+	var elem: String = r["elemento"]
+	var n: String = nombres[r["forma"]].get(elem, genericos[r["forma"]] % Datos.COMPLEMENTO.get(elem, ""))
 	if "%s" in n:
 		var arma: String = r["arma"]
 		var plural := arma + "s" if r["cantidad"] > 1 else arma
@@ -175,7 +202,7 @@ static func esquema_json() -> Dictionary:
 		"required": ["nombre", "elemento", "forma", "arma", "potencia", "cantidad", "tamano", "velocidad", "duracion", "efecto", "descripcion"],
 		"properties": {
 			"nombre": {"type": "string", "description": "Nombre corto y épico en español, máximo 28 letras"},
-			"elemento": {"type": "string", "enum": ["fuego", "viento"]},
+			"elemento": {"type": "string", "enum": Datos.ELEMENTOS},
 			"forma": {"type": "string", "enum": FORMAS},
 			"arma": {"type": "string", "enum": ARMAS},
 			"potencia": entero, "cantidad": entero, "tamano": entero, "velocidad": entero, "duracion": entero,
@@ -198,11 +225,12 @@ forma:
 - oleada: el personaje se agacha y el elemento se expande bajo y a ras de suelo hacia los dos lados (típico de la ranura abajo).
 - embestida: el personaje se lanza hacia delante envuelto en el elemento, golpeando lo que atraviesa (típico de la ranura lado).
 valores (enteros): potencia 1-5 (daño), cantidad 1-5 (cuántos), tamano 1-3, velocidad 1-3, duracion 1-10 (segundos que dura, para arma, zona y muro).
-efecto: quemadura (daño continuo, típico del fuego), empuje (aleja, típico del viento), perforar (atraviesa enemigos) o ninguno.
+efecto: quemadura (daño continuo: fuego, magma, vapor), empuje (aleja: viento, agua, tierra, sonido), perforar (atraviesa enemigos: metal, luz, cósmico), congelar (ralentiza: hielo), aturdir (paraliza un momento: rayo), atraer (acerca al enemigo: gravedad), curar (cura al jugador al golpear: curación) o ninguno.
+elemento: fuego, agua, viento, tierra (base); rayo, curacion, sonido, metal (alterados); vapor, magma, gravedad, hielo (fusiones); luz, oscuridad, cosmico (especiales).
 
 Reglas:
 - Elige la forma que mejor encaje con la idea aunque no sea exacta. No inventes piezas nuevas.
 - Si la ranura es arriba, abajo o lado y la descripción no pide otra cosa, usa cortina, oleada o embestida respectivamente.
-- Respeta el elemento que se indica salvo que la descripción pida claramente el otro.
+- Respeta el elemento que se indica salvo que la descripción pida claramente otro.
 - Sé generoso con lo que pide el jugador; el juego ajusta el poder a su nivel después.
 - El nombre va en español, corto y con estilo de fantasía medieval."""
