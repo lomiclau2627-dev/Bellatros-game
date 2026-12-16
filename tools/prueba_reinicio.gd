@@ -73,7 +73,7 @@ func _fase1(juego) -> void:
 	# progreso real por las vías del juego: EXP de combate, conversión, mejoras, evolución, ruleta
 	for i in 40:
 		Datos.ganar_xp_pj(Datos.XP_ENEMIGO)
-	nu.conceder({"exp": 1500, "pm": 20, "pf": 20}, "Prueba")
+	nu.conceder({"exp": 1500, "pm": 60, "pf": 20}, "Prueba")  # evolucionar a azul cuesta 36 PM desde el 14/12
 	nu.convertir("magico", 3)
 	nu.convertir("fisico", 3)
 	_ok(nu.comprar_mejora("caudal") and nu.comprar_mejora("caudal") and nu.comprar_mejora("canalizar"), "3 mejoras mágicas")

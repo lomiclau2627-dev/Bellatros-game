@@ -1,7 +1,8 @@
 class_name NucleoMeditar
 extends Control
 ## Representación visual de los núcleos de Meditar, fiel a las referencias de Lomi.
-##   "presentacion": composición completa (núcleo original + estrellas en órbita + anillos + partículas).
+##   "presentacion": composición completa (núcleo + estrellas en órbita + anillos + partículas), con el grado
+##                   mágico y las estrellas reales del personaje (NucleoVisualDatos.PRESENTACION).
 ##   "magico": solo el núcleo; su color sale del grado mágico real (NucleoVisualDatos.tinte_magico).
 ##   "fisico": solo las estrellas; una por grado físico real (NucleoVisualDatos.estrellas_fisico).
 ## Todo lo configurable está en scripts/nucleo_visual_datos.gd. Uso:
@@ -12,7 +13,7 @@ const D := preload("res://scripts/nucleo_visual_datos.gd")
 
 var modo := "presentacion"
 ## Grados que se muestran. -1 = leer el grado real de Datos.nucleos al entrar en el árbol.
-var etapa_magica := -1
+var etapa_magica := -1  # grado visual: color * 3 + subetapa (Nucleos.grado_magico)
 var etapa_fisica := -1
 var tipo: String:  # compatibilidad con el nombre antiguo
 	get:
@@ -21,6 +22,7 @@ var tipo: String:  # compatibilidad con el nombre antiguo
 static var _tex_nucleo: Texture2D
 static var _tex_estrella: Texture2D
 static var _shader: Shader
+static var _tex_constelacion: Texture2D  # null = provisional (se usan las estrellas de la presentación)
 
 var _t := 0.0
 var _detras: Control
@@ -35,6 +37,7 @@ var _evo := 0.0  # 1 -> 0 tras evolucionar
 var _evo_pos := Vector2.ZERO  # dónde nace el destello (centro o estrella nueva), relativo al centro / R
 var _estrellas: Array[Dictionary] = []
 var _polvo := []
+var _giro := 0.0  # ángulo acumulado del remolino del núcleo mágico
 
 
 func _ready() -> void:
@@ -42,7 +45,7 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_cargar_recursos()
 	if etapa_magica < 0:
-		etapa_magica = Datos.nucleos.etapa["magico"]
+		etapa_magica = Datos.nucleos.grado_magico()
 	if etapa_fisica < 0:
 		etapa_fisica = Datos.nucleos.etapa["fisico"]
 	for nombre in ["detras", "nucleo", "delante"]:
@@ -74,6 +77,8 @@ static func _cargar_recursos() -> void:
 	_tex_nucleo = _con_mipmaps(D.TEXTURA_NUCLEO)
 	_tex_estrella = _con_mipmaps(D.TEXTURA_ESTRELLA)
 	_shader = load(D.SHADER_TINTE)
+	if ResourceLoader.exists(D.TEXTURA_ESTRELLA_CONSTELACION):
+		_tex_constelacion = _con_mipmaps(D.TEXTURA_ESTRELLA_CONSTELACION)
 
 
 ## El proyecto usa filtro "nearest" (pixel art); estas texturas se reducen mucho, así que llevan mipmaps.
@@ -87,7 +92,7 @@ static func _con_mipmaps(ruta: String) -> Texture2D:
 
 ## Monta la escena según el modo y los grados actuales (sin animación).
 func _preparar() -> void:
-	_tinte = D.tinte_original() if modo == "presentacion" else D.tinte_magico(etapa_magica)
+	_tinte = D.tinte_original() if modo == "presentacion" and D.PRESENTACION["tinte"] == "original" else D.tinte_magico(etapa_magica)
 	_mezcla = 1.0
 	_estrellas.clear()
 	var n := num_estrellas()
@@ -100,7 +105,8 @@ func _preparar() -> void:
 func num_estrellas() -> int:
 	match modo:
 		"presentacion":
-			return int(D.PRESENTACION["estrellas"])
+			var e = D.PRESENTACION["estrellas"]
+			return D.estrellas_fisico(etapa_fisica) if str(e) == "actual" else int(e)
 		"fisico":
 			return D.estrellas_fisico(etapa_fisica)
 	return 0
@@ -116,8 +122,10 @@ func animar_evolucion() -> void:
 	_evo = 1.0
 	_evo_pos = Vector2.ZERO
 	if modo == "magico":
-		_tinte_desde = D.tinte_magico(maxi(etapa_magica - 1, 0))
-		_mezcla = 0.0
+		# Lomi (14/12): el núcleo pasa directamente al color nuevo, sin fundido; solo queda el destello
+		_tinte = D.tinte_magico(etapa_magica)
+		_tinte_desde = {}
+		_mezcla = 1.0
 	elif modo == "fisico":
 		var antes := D.estrellas_fisico(maxi(etapa_fisica - 1, 0))
 		var n := num_estrellas()
@@ -179,6 +187,7 @@ func _radio() -> float:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_giro += delta * TAU * float(D.GIRO_NUCLEO["velocidad"]) * (1.0 + 4.0 * _evo)
 	_evo = maxf(0.0, _evo - delta * 0.7)
 	if _mezcla < 1.0:
 		_mezcla = minf(1.0, _mezcla + delta / 1.3)
@@ -217,10 +226,13 @@ func _dibujar_nucleo() -> void:
 	_mat.set_shader_parameter("fuerza", t["fuerza"])
 	_mat.set_shader_parameter("brillo", t["brillo"])
 	_mat.set_shader_parameter("destello", _evo * 0.6 if modo == "magico" else 0.0)
+	# la energía gira (más deprisa justo después de evolucionar)
+	_mat.set_shader_parameter("giro", _giro)
+	_mat.set_shader_parameter("torsion", float(D.GIRO_NUCLEO["torsion"]))
 	var r := _radio()
 	var resp := 1.0 + 0.012 * sin(_t * 1.3)  # respiración suave, sin deformar
 	var lado := 2.0 * r * 171.0 / 166.0 * resp  # el cuerpo del orbe ocupa 166 px de radio en la textura
-	_nucleo.draw_set_transform(size / 2.0, 0.035 * sin(_t * 0.45), Vector2.ONE)
+	_nucleo.draw_set_transform(size / 2.0, 0.0, Vector2.ONE)
 	_nucleo.draw_texture_rect(_tex_nucleo, Rect2(-Vector2(lado, lado) / 2.0, Vector2(lado, lado)), false)
 
 
@@ -238,6 +250,8 @@ func _dibujar_capa(detras: bool) -> void:
 		capa.draw_texture_rect(VFX.brillo(), Rect2(c - Vector2(h, h) / 2.0, Vector2(h, h)), false, Color(col, t["halo"] * (0.55 + _evo * 0.6)))
 	if modo != "magico":
 		_dibujar_anillos(capa, c, r, detras)
+		if modo == "fisico" and not detras:
+			_dibujar_conexiones(capa, c, r)
 		_dibujar_estrellas(capa, c, r, detras)
 	if not detras and _evo > 0.0:
 		var e := 1.0 - _evo
@@ -292,11 +306,69 @@ func _dibujar_anillos(capa: Control, c: Vector2, r: float, detras: bool) -> void
 			capa.draw_rect(Rect2(p, Vector2.ONE * 0.8), Color(0.75, 0.88, 1.0, b))
 
 
+## Estrella propia de la constelación física (sprite del área visual): una sola imagen, que titila y aparece.
+func _dibujar_estrellas_constelacion(capa: Control, c: Vector2, r: float, orden: Array) -> void:
+	for e in orden:
+		var pos := _pos_estrella(e, c, r)
+		var ap: float = e["aparicion"]
+		var tam: float = D.TAM_ESTRELLA_CONSTELACION * r * (1.0 + 0.08 * sin(_t * 2.3 * e["frec"] + e["fase"])) * ease(ap, 0.4)
+		var luz := 0.85 + 0.2 * sin(_t * 3.1 * e["frec"] + e["fase"] * 2.0)
+		capa.draw_texture_rect(_tex_constelacion, Rect2(pos - Vector2(tam, tam) / 2.0, Vector2(tam, tam)), false, Color(luz, luz, luz, minf(1.0, ap * 2.0)))
+		if ap < 1.0:
+			_evo_pos = (pos - c) / r
+
+
+## Posición en pantalla de una estrella (misma fórmula que _dibujar_estrellas).
+func _pos_estrella(e: Dictionary, c: Vector2, r: float) -> Vector2:
+	var o: Dictionary = D.ORBITA
+	var ang: float = e["ang"] + o["vaiven"] * sin(_t * 0.7 * e["frec"] + e["fase"])
+	return c + Vector2(cos(ang) * o["radio_x"], sin(ang) * o["radio_y"]).rotated(o["inclinacion"]) * r
+
+
+## Núcleo físico: las estrellas se unen en constelación con hilos de energía; por cada hilo viaja un pulso
+## de luz de una estrella a la siguiente, y una estrella nueva se conecta al aparecer. Con 1 estrella no hay hilos.
+func _dibujar_conexiones(capa: Control, c: Vector2, r: float) -> void:
+	var cfg: Dictionary = D.CONEXIONES
+	var n := _estrellas.size()
+	if not cfg["activas"] or n < 2:
+		return
+	var col: Color = cfg["color"]
+	var orden := _estrellas.duplicate()
+	orden.sort_custom(func(a, b): return fposmod(a["ang"], TAU) < fposmod(b["ang"], TAU))
+	var pares := []
+	for i in n:
+		if n == 2 and i == 1:
+			break  # con dos estrellas, un solo hilo
+		pares.append([orden[i], orden[(i + 1) % n]])
+	if n >= 5:  # a partir de 5 estrellas, hilos interiores (estrella de varias puntas)
+		for i in n:
+			pares.append([orden[i], orden[(i + 2) % n]])
+	for k in pares.size():
+		var a: Dictionary = pares[k][0]
+		var b: Dictionary = pares[k][1]
+		var vis: float = minf(a["aparicion"], b["aparicion"])
+		if vis <= 0.0:
+			continue
+		var pa := _pos_estrella(a, c, r)
+		var pb := _pos_estrella(b, c, r)
+		var interior := k >= n
+		var alfa: float = cfg["opacidad"] * vis * (0.45 if interior else 1.0) * (0.8 + 0.2 * sin(_t * 1.9 + k))
+		capa.draw_line(pa, pb, Color(col, alfa * 0.35), cfg["ancho"] * 3.0, true)
+		capa.draw_line(pa, pb, Color(col.lightened(0.3), alfa), cfg["ancho"], true)
+		var f := fposmod(_t * float(cfg["pulsos_por_seg"]) + k * 0.37, 1.0)
+		var p := pa.lerp(pb, f)
+		var g := r * 0.22
+		capa.draw_texture_rect(VFX.brillo(), Rect2(p - Vector2(g, g) / 2.0, Vector2(g, g)), false, Color(col.lightened(0.4), alfa * 1.6 * sin(f * PI)))
+
+
 func _dibujar_estrellas(capa: Control, c: Vector2, r: float, detras: bool) -> void:
 	var o: Dictionary = D.ORBITA
 	var celda := float(_tex_estrella.get_height())
 	var orden := _estrellas.duplicate()
 	orden.sort_custom(func(a, b): return sin(a["ang"]) < sin(b["ang"]))  # las de detrás primero
+	if modo == "fisico" and _tex_constelacion != null:
+		_dibujar_estrellas_constelacion(capa, c, r, orden)
+		return
 	for e in orden:
 		# cada estrella titila y se adelanta/atrasa a su ritmo: ninguna es copia exacta de otra
 		var ang: float = e["ang"] + o["vaiven"] * sin(_t * 0.7 * e["frec"] + e["fase"])
