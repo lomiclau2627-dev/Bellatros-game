@@ -81,11 +81,11 @@ func _probar() -> void:
 	for k in 4:
 		Datos.equipar(0)
 	await _esperar(5)
-	_ok(h.capas.has("eq_cabeza") and h.capas.has("eq_torso") and h.capas.has("eq_piernas") and h.capas.has("eq_pies"), "se ven yelmo, cota, grebas y botas")
+	_ok(h.capas.has("eq_casco") and h.capas.has("eq_pechera") and h.capas.has("eq_pantalones") and h.capas.has("eq_botas"), "se ven yelmo, cota, grebas y botas")
 	_cap("equipo")
-	Datos.quitar("cabeza")
+	Datos.quitar("casco")
 	await _esperar(2)
-	_ok(not h.capas.has("eq_cabeza"), "al quitar el yelmo desaparece")
+	_ok(not h.capas.has("eq_casco"), "al quitar el yelmo desaparece")
 	_ok(not h.capas.has("pelo"), "sin pelo quita la capa")
 	# Mis hojas: una hoja propia (rejilla de 64 px) se guarda, se dibuja en todas las animaciones y se quita
 	var img := Image.create(64 * 12, 64 * 12, false, Image.FORMAT_RGBA8)

@@ -55,6 +55,8 @@ func _limpiar() -> void:
 func _mostrar(pagina: String) -> void:
 	_limpiar()
 	_confirmar_borrado = false
+	_confirmar_tirar = _confirmar_tirar and _mantener_tirar
+	_mantener_tirar = false
 	_pagina = pagina
 	match pagina:
 		"mapa":
@@ -150,28 +152,49 @@ func _dibujar_mapa(c: Control) -> void:
 
 
 # --- Inventario ---------------------------------------------------------------
+## Disposición de la referencia que pasó Lomi (16/12): cabecera con nombre, técnicas activas arriba, huecos de
+## equipo en anillo alrededor del personaje (con su versión «social»), estadísticas, pestañas de la mochila,
+## papelera y, a la derecha, la cuadrícula de objetos con el botón Ordenar. Los iconos son provisionales
+## (letras y colores): los dibujos los pide docs/REGISTRO_RECURSOS.md.
 
-var _pestana := "personaje"
-const NADA := -100
-var _sel := NADA  # objeto elegido: índice de la mochila, o -1 - índice del hueco si es uno puesto
+var _pestana := "equipo"  # equipo (inventario) o personaje (atributos)
+var _sel := ""  # "m<i>" objeto de la mochila, "e<hueco>" objeto puesto, "t<ranura>" técnica
+var _categoria := "items"
+var _ver_social := false  # el anillo enseña los huecos sociales
+var _confirmar_tirar := false
+var _mantener_tirar := false
+const NADA := ""
+const PANEL_OSCURO := Color(0.09, 0.07, 0.13)
+const BORDE_SUAVE := Color(0.3, 0.24, 0.4)
+## Posición de cada hueco en el anillo (centro 0,0; radio 1) y su etiqueta.
+const ANILLO := {"casco": Vector2(0, -1), "pechera": Vector2(-0.9, -0.42), "pantalones": Vector2(0.86, -0.42),
+	"guantes": Vector2(-0.9, 0.5), "botas": Vector2(0.86, 0.5), "accesorio": Vector2(0, 1)}
+const SIGNO_RANURA := {"neutro": "o", "lado": ">", "arriba": "^", "abajo": "v"}
 
 
 func _inventario() -> void:
-	var p := UI.pantalla(self, 330)
+	if _pestana == "personaje":
+		var pp := UI.pantalla(self, 330)
+		_raiz = pp[0]
+		_cabecera(pp[1], "Atributos")
+		var volver: Button = pp[1].get_child(0).get_child(1)
+		volver.text = "Inventario"
+		volver.pressed.disconnect(_mostrar)
+		volver.pressed.connect(_cambiar_pestana.bind("equipo"))
+		pp[1].add_child(_panel_personaje())
+		return
+	var p := UI.pantalla(self, 404)
 	_raiz = p[0]
 	var v: VBoxContainer = p[1]
-	_cabecera(v, "Inventario")
-	var pestanas := HBoxContainer.new()
-	for par in [["Personaje", "personaje"], ["Equipo", "equipo"]]:
-		var b := UI.boton(par[0], _cambiar_pestana.bind(par[1]), 80)
-		b.toggle_mode = true
-		b.button_pressed = _pestana == par[1]
-		pestanas.add_child(b)
-	v.add_child(pestanas)
-	if _pestana == "equipo":
-		v.add_child(_panel_equipo())
-	else:
-		v.add_child(_panel_personaje())
+	v.add_theme_constant_override("separation", 3)
+	v.add_child(_inv_cabecera())
+	var cuerpo := HBoxContainer.new()
+	cuerpo.add_theme_constant_override("separation", 4)
+	v.add_child(cuerpo)
+	cuerpo.add_child(_inv_izquierda())
+	cuerpo.add_child(_inv_centro())
+	cuerpo.add_child(_inv_mochila())
+	v.add_child(_inv_pie())
 
 
 func _cambiar_pestana(p: String) -> void:
@@ -180,19 +203,33 @@ func _cambiar_pestana(p: String) -> void:
 	_mostrar("inventario")
 
 
-func _casilla(texto: String, color: Color, accion: Callable, elegida: bool, ancho: float = 24) -> Button:
+func _subpanel(hijo: Control, margen: int = 3) -> PanelContainer:
+	var pc := PanelContainer.new()
+	var s := StyleBoxFlat.new()
+	s.bg_color = PANEL_OSCURO
+	s.border_color = BORDE_SUAVE
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(3)
+	s.set_content_margin_all(margen)
+	pc.add_theme_stylebox_override("panel", s)
+	pc.add_child(hijo)
+	return pc
+
+
+func _casilla(texto: String, color: Color, accion: Callable, elegida: bool, ancho: float = 20, alto: float = 20) -> Button:
 	var b := UI.boton(texto, accion)
-	b.custom_minimum_size = Vector2(ancho, 24)
+	b.custom_minimum_size = Vector2(ancho, alto)
 	b.add_theme_font_size_override("font_size", 7)
 	b.add_theme_color_override("font_color", color)
+	b.add_theme_color_override("font_hover_color", color.lightened(0.3))
 	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.12, 0.09, 0.17) if not elegida else Color(0.26, 0.18, 0.1)
-	s.border_color = color.darkened(0.2) if texto != "" else Color(0.3, 0.24, 0.4)
+	s.bg_color = Color(0.16, 0.13, 0.22) if not elegida else Color(0.3, 0.2, 0.1)
+	s.border_color = color.darkened(0.15) if texto != "" else Color(0.24, 0.2, 0.32)
 	s.set_border_width_all(2 if elegida else 1)
-	s.set_corner_radius_all(2)
-	b.add_theme_stylebox_override("normal", s)
-	b.add_theme_stylebox_override("hover", s)
-	b.add_theme_stylebox_override("pressed", s)
+	s.set_corner_radius_all(3)
+	s.set_content_margin_all(0)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, s)
 	return b
 
 
@@ -204,93 +241,317 @@ func _abrev(id: String) -> String:
 	return (palabras[0].substr(0, 1) + ultima.substr(0, 1)).to_upper()
 
 
-func _panel_equipo() -> HBoxContainer:
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 10)
-	var izq := VBoxContainer.new()
-	izq.add_theme_constant_override("separation", 3)
-	fila.add_child(izq)
-	izq.add_child(UI.etiqueta("Puesto  ·  Defensa %d" % Datos.defensa(), 8, UI.AMBAR))
-	var puesto := GridContainer.new()
-	puesto.columns = 3
-	puesto.add_theme_constant_override("h_separation", 3)
-	puesto.add_theme_constant_override("v_separation", 3)
-	for i in Datos.HUECOS.size():
-		var h: String = Datos.HUECOS[i]
-		if Datos.equipo.has(h):
-			var id: String = Datos.equipo[h]
-			puesto.add_child(_casilla(_abrev(id), Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1], _elegir.bind(-1 - i), _sel == -1 - i, 52))
+func _color_rareza(id: String) -> Color:
+	return Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1]
+
+
+func _inv_cabecera() -> HBoxContainer:
+	var f := HBoxContainer.new()
+	f.add_theme_constant_override("separation", 5)
+	var retrato := _subpanel(_figura(16), 1)
+	f.add_child(retrato)
+	var nombres := VBoxContainer.new()
+	nombres.add_theme_constant_override("separation", -2)
+	nombres.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nombres.add_child(UI.etiqueta("%s  ·  Nivel %d" % [Datos.nombre_pj, Datos.nivel_pj], 9, UI.AMBAR))
+	nombres.add_child(UI.etiqueta("Inventario y equipo", 7, UI.SUAVE))
+	f.add_child(nombres)
+	f.add_child(UI.boton("Atributos", _cambiar_pestana.bind("personaje")))
+	var x := UI.boton("X", _mostrar.bind("principal"), 20)
+	f.add_child(x)
+	return f
+
+
+## Columna izquierda: técnicas activas arriba y el anillo de huecos alrededor del personaje.
+func _inv_izquierda() -> VBoxContainer:
+	var c := VBoxContainer.new()
+	c.add_theme_constant_override("separation", 3)
+	var tec := HBoxContainer.new()
+	tec.add_theme_constant_override("separation", 4)
+	tec.alignment = BoxContainer.ALIGNMENT_CENTER
+	var e: String = Datos.elemento_activo
+	for ranura in Datos.RANURAS:
+		var r = Datos.tecnica(e, ranura)
+		var col: Color = Datos.COLORES.get(e, UI.SUAVE).lightened(0.35) if r else UI.SUAVE * Color(1, 1, 1, 0.5)
+		var b := _casilla(SIGNO_RANURA[ranura], col, _elegir.bind("t" + ranura), _sel == "t" + ranura, 24, 15)
+		b.add_theme_font_size_override("font_size", 8)
+		tec.add_child(b)
+	c.add_child(_subpanel(tec))
+	c.add_child(_subpanel(_anillo(), 2))
+	return c
+
+
+func _anillo() -> Control:
+	var lienzo := Control.new()
+	lienzo.name = "Anillo"
+	lienzo.custom_minimum_size = Vector2(156, 128)
+	var centro := Vector2(78, 64)
+	var radio := Vector2(54, 46)
+	lienzo.draw.connect(func():
+		lienzo.draw_arc(centro, 42.0, 0, TAU, 48, Color(0.36, 0.3, 0.48, 0.7), 1.0))
+	var fig := _figura(60)
+	fig.position = centro - Vector2(30, 31)
+	lienzo.add_child(fig)
+	for h in Datos.HUECOS:
+		var clave: String = (Datos.SOCIAL if _ver_social else "") + h
+		var pos: Vector2 = centro + ANILLO[h] * radio
+		var et := UI.etiqueta(Datos.NOMBRE_HUECO[h].to_upper(), 5, UI.SUAVE)
+		et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		et.size = Vector2(48, 7)
+		et.position = pos - Vector2(24, 18)
+		lienzo.add_child(et)
+		var b: Button
+		if Datos.equipo.has(clave):
+			var id: String = Datos.equipo[clave]
+			b = _casilla(_abrev(id), _color_rareza(id), _elegir.bind("e" + clave), _sel == "e" + clave)
 		else:
-			puesto.add_child(_casilla(Datos.NOMBRE_HUECO[h], UI.SUAVE * Color(1, 1, 1, 0.6), func(): pass, false, 52))
-	izq.add_child(puesto)
-	izq.add_child(UI.etiqueta("Mochila  %d/%d" % [Datos.mochila.size(), Datos.MOCHILA_MAX], 8, UI.AMBAR))
-	var rejilla := GridContainer.new()
-	rejilla.columns = 8
-	rejilla.add_theme_constant_override("h_separation", 3)
-	rejilla.add_theme_constant_override("v_separation", 3)
-	for i in Datos.MOCHILA_MAX:
-		if i < Datos.mochila.size():
-			var id: String = Datos.mochila[i]
-			rejilla.add_child(_casilla(_abrev(id), Datos.RAREZAS[Datos.OBJETOS[id]["rareza"]][1], _elegir.bind(i), _sel == i))
-		else:
-			rejilla.add_child(_casilla("", UI.SUAVE, func(): pass, false))
-	izq.add_child(rejilla)
-	# ficha del objeto elegido
-	var der := VBoxContainer.new()
-	der.add_theme_constant_override("separation", 3)
-	der.custom_minimum_size.x = 96
-	fila.add_child(der)
-	var id_sel := _id_elegido()
-	if id_sel == "":
-		var t := UI.etiqueta("Toca un objeto para verlo. Los bandidos sueltan ropa al caer.", 7, UI.SUAVE)
-		t.autowrap_mode = TextServer.AUTOWRAP_WORD
-		t.custom_minimum_size.x = 96
-		der.add_child(t)
-		return fila
-	var o: Dictionary = Datos.OBJETOS[id_sel]
-	var rar: Array = Datos.RAREZAS[o["rareza"]]
-	var nombre := UI.etiqueta(o["nombre"], 8, rar[1])
-	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD
-	nombre.custom_minimum_size.x = 96
-	der.add_child(nombre)
-	der.add_child(UI.etiqueta("%s · %s" % [rar[0], Datos.NOMBRE_HUECO[o["hueco"]]], 7, UI.SUAVE))
-	var bonos := UI.etiqueta(Datos.texto_bonos(id_sel).replace(", ", "\n"), 7)
-	der.add_child(bonos)
-	if _sel >= 0:
-		der.add_child(UI.boton("Equipar", _equipar_sel))
-	else:
-		var q := UI.boton("Quitar", _quitar_sel)
-		q.disabled = Datos.mochila.size() >= Datos.MOCHILA_MAX
-		der.add_child(q)
-	return fila
+			b = _casilla("", UI.SUAVE, _elegir.bind("e" + clave), _sel == "e" + clave)
+			b.modulate.a = 0.55 if _ver_social else 1.0
+		b.name = "Hueco_" + clave
+		b.position = pos - Vector2(10, 10)
+		lienzo.add_child(b)
+	var modo := _casilla("Social" if not _ver_social else "Combate", UI.TINTA, _cambiar_social, false, 40, 13)
+	modo.name = "VerSocial"
+	modo.add_theme_font_size_override("font_size", 6)
+	modo.position = Vector2(1, 114)
+	lienzo.add_child(modo)
+	if _ver_social:
+		var aviso := UI.etiqueta("SOCIAL: solo aspecto", 5, UI.AMBAR)
+		aviso.position = Vector2(100, 118)
+		lienzo.add_child(aviso)
+	return lienzo
 
 
-func _id_elegido() -> String:
-	if _sel >= 0 and _sel < Datos.mochila.size():
-		return Datos.mochila[_sel]
-	if _sel < 0 and _sel > NADA:
-		var h: String = Datos.HUECOS[clampi(-1 - _sel, 0, Datos.HUECOS.size() - 1)]
-		return Datos.equipo.get(h, "")
-	return ""
-
-
-func _elegir(i: int) -> void:
-	_sel = i
+func _cambiar_social() -> void:
+	_ver_social = not _ver_social
+	_sel = NADA
 	_mostrar("inventario")
 
 
-func _equipar_sel() -> void:
-	var hueco: String = Datos.OBJETOS[Datos.mochila[_sel]]["hueco"]
-	if Datos.equipar(_sel):
-		_sel = -1 - Datos.HUECOS.find(hueco)
+## El personaje tal como se ve en el juego (cuerpo, ojos, ropa y pelo) en su fotograma actual.
+func _figura(tam: float) -> Control:
+	var raiz := Control.new()
+	raiz.custom_minimum_size = Vector2(tam, tam)
+	raiz.size = raiz.custom_minimum_size
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h = juego.heroe if juego else null
+	if h == null or h.cuerpo == null or h.cuerpo.sprite_frames == null:
+		return raiz
+	var sprites: Array = [h.cuerpo]
+	var capas: Array = h.capas.values().filter(func(c): return is_instance_valid(c) and not c.is_queued_for_deletion() and c.visible)
+	capas.sort_custom(func(a, b): return a.z_index < b.z_index)
+	sprites.append_array(capas)
+	# en el retrato pequeño solo la cabeza; en el anillo el cuerpo entero
+	var zona := Rect2(22, 6, 30, 30) if tam < 32 else Rect2(14, 8, 44, 62)
+	for s in sprites:
+		var fr: SpriteFrames = s.sprite_frames
+		var anim: StringName = s.animation if fr.has_animation(s.animation) else &"default"
+		if not fr.has_animation(anim) or fr.get_frame_count(anim) == 0:
+			continue
+		var tex = fr.get_frame_texture(anim, clampi(s.frame, 0, fr.get_frame_count(anim) - 1))
+		if tex == null:
+			continue
+		var at := AtlasTexture.new()
+		if tex is AtlasTexture:
+			at.atlas = tex.atlas
+			at.region = Rect2(tex.region.position + zona.position, zona.size)
+		else:
+			at.atlas = tex
+			at.region = zona
+		var tr := TextureRect.new()
+		tr.texture = at
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.size = raiz.size
+		tr.material = s.material
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		raiz.add_child(tr)
+	return raiz
+
+
+## Columna central: estadísticas, pestañas de la mochila y papelera.
+func _inv_centro() -> VBoxContainer:
+	var c := VBoxContainer.new()
+	c.add_theme_constant_override("separation", 3)
+	c.custom_minimum_size.x = 92
+	var st := VBoxContainer.new()
+	st.add_theme_constant_override("separation", 1)
+	for fila in [["V", "Vida", str(Datos.vida_max_pj()), Color(0.9, 0.3, 0.35)],
+			["E", "Energía", str(int(Datos.mana_max_pj())), Color(0.55, 0.85, 0.35)],
+			["D", "Daño", "%d%%" % int(round(Datos.mult_fuerza() * 100.0)), Color(0.75, 0.78, 0.9)],
+			["F", "Defensa", str(Datos.defensa()), Color(0.6, 0.7, 0.85)]]:
+		var f := HBoxContainer.new()
+		f.add_theme_constant_override("separation", 3)
+		var ic := _casilla(fila[0], fila[3], func(): pass, false, 12, 12)
+		ic.add_theme_font_size_override("font_size", 6)
+		ic.focus_mode = Control.FOCUS_NONE
+		ic.tooltip_text = fila[1]
+		f.add_child(ic)
+		var n := UI.etiqueta(fila[1], 6, UI.SUAVE)
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		f.add_child(n)
+		var val := UI.etiqueta(fila[2], 8)
+		val.name = "Stat_" + fila[1]
+		f.add_child(val)
+		st.add_child(f)
+	c.add_child(_subpanel(st))
+	var cats := VBoxContainer.new()
+	cats.add_theme_constant_override("separation", 2)
+	for cat in Datos.PESTANAS_MOCHILA:
+		var n := 0
+		for id in Datos.mochila:
+			n += 1 if Datos.categoria_de(id) == cat[0] else 0
+		var b := UI.boton("%s%s" % [cat[1], "  %d" % n if n > 0 else ""], _cambiar_categoria.bind(cat[0]))
+		b.name = "Cat_" + cat[0]
+		b.toggle_mode = true
+		b.button_pressed = _categoria == cat[0]
+		b.custom_minimum_size.y = 12
+		b.add_theme_font_size_override("font_size", 7)
+		for estado in ["normal", "hover", "pressed", "disabled", "focus"]:
+			var caja := (UI.tema().get_stylebox(estado, "Button") as StyleBoxFlat).duplicate()
+			caja.content_margin_top = 0
+			caja.content_margin_bottom = 0
+			b.add_theme_stylebox_override(estado, caja)
+		cats.add_child(b)
+	c.add_child(_subpanel(cats))
+	var papelera := HBoxContainer.new()
+	papelera.alignment = BoxContainer.ALIGNMENT_CENTER
+	var tirable := _sel.begins_with("m")
+	var t := UI.boton("¿Tirar?" if _confirmar_tirar else "Papelera", _papelera, 64)
+	t.name = "Papelera"
+	t.disabled = not tirable
+	t.add_theme_font_size_override("font_size", 7)
+	if _confirmar_tirar:
+		t.add_theme_color_override("font_color", Color(1, 0.45, 0.4))
+	papelera.add_child(t)
+	c.add_child(papelera)
+	return c
+
+
+func _cambiar_categoria(cat: String) -> void:
+	_categoria = cat
+	_sel = NADA
+	_mostrar("inventario")
+
+
+## Columna derecha: cuadrícula de la mochila (solo la pestaña elegida) y Ordenar.
+func _inv_mochila() -> VBoxContainer:
+	var c := VBoxContainer.new()
+	c.add_theme_constant_override("separation", 2)
+	var rejilla := GridContainer.new()
+	rejilla.name = "Mochila"
+	rejilla.columns = 4
+	rejilla.add_theme_constant_override("h_separation", 2)
+	rejilla.add_theme_constant_override("v_separation", 2)
+	var indices := []
+	for i in Datos.mochila.size():
+		if Datos.categoria_de(Datos.mochila[i]) == _categoria:
+			indices.append(i)
+	for k in Datos.MOCHILA_MAX:
+		if k < indices.size():
+			var i: int = indices[k]
+			var id: String = Datos.mochila[i]
+			rejilla.add_child(_casilla(_abrev(id), _color_rareza(id), _elegir.bind("m%d" % i), _sel == "m%d" % i))
+		else:
+			var vacia := _casilla("", UI.SUAVE, func(): pass, false)
+			vacia.focus_mode = Control.FOCUS_NONE
+			rejilla.add_child(vacia)
+	c.add_child(_subpanel(rejilla))
+	var f := HBoxContainer.new()
+	var cuenta := UI.etiqueta("%d/%d" % [Datos.mochila.size(), Datos.MOCHILA_MAX], 7, UI.SUAVE)
+	cuenta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f.add_child(cuenta)
+	var ord := UI.boton("Ordenar", _ordenar)
+	ord.name = "Ordenar"
+	ord.add_theme_font_size_override("font_size", 7)
+	f.add_child(ord)
+	c.add_child(f)
+	return c
+
+
+## Pie: ficha de lo elegido y sus acciones (equipar, equipar social, quitar).
+func _inv_pie() -> PanelContainer:
+	var f := HBoxContainer.new()
+	f.add_theme_constant_override("separation", 4)
+	var txt := UI.etiqueta("Toca un objeto o un hueco. Los bandidos sueltan ropa al caer.", 7, UI.SUAVE)
+	txt.name = "Ficha"
+	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	txt.clip_text = true
+	f.add_child(txt)
+	if _sel.begins_with("t"):
+		var ranura := _sel.substr(1)
+		var r = Datos.tecnica(Datos.elemento_activo, ranura)
+		txt.text = "Técnica %s (%s): %s" % [ranura, Datos.nombre(Datos.elemento_activo), r["nombre"] if r else "vacía"]
+		txt.add_theme_color_override("font_color", UI.TINTA)
+	var id := _id_elegido()
+	if id != "":
+		var o: Dictionary = Datos.OBJETOS[id]
+		txt.text = "%s · %s · %s · %s" % [o["nombre"], Datos.RAREZAS[o["rareza"]][0], Datos.NOMBRE_HUECO[o["hueco"]], Datos.texto_bonos(id)]
+		txt.add_theme_color_override("font_color", _color_rareza(id))
+		if _sel.begins_with("m"):
+			f.add_child(UI.boton("Equipar", _equipar_sel))
+			f.add_child(UI.boton("Social", _equipar_sel.bind(true)))
+		else:
+			var q := UI.boton("Quitar", _quitar_sel)
+			q.disabled = Datos.mochila.size() >= Datos.MOCHILA_MAX
+			f.add_child(q)
+	for b in f.get_children():
+		if b is Button:
+			b.add_theme_font_size_override("font_size", 7)
+	return _subpanel(f, 2)
+
+
+func _id_elegido() -> String:
+	if _sel.begins_with("m"):
+		var i := int(_sel.substr(1))
+		return Datos.mochila[i] if i >= 0 and i < Datos.mochila.size() else ""
+	if _sel.begins_with("e"):
+		return str(Datos.equipo.get(_sel.substr(1), ""))
+	return ""
+
+
+func _elegir(s: String) -> void:
+	_sel = s
+	_mostrar("inventario")
+
+
+func _equipar_sel(social: bool = false) -> void:
+	var i := int(_sel.substr(1))
+	var hueco: String = (Datos.SOCIAL if social else "") + str(Datos.OBJETOS[Datos.mochila[i]]["hueco"])
+	if Datos.equipar(i, social):
+		_sel = "e" + hueco
+		_ver_social = social
 	_mostrar("inventario")
 
 
 func _quitar_sel() -> void:
-	if Datos.quitar(Datos.HUECOS[-1 - _sel]):
-		_sel = Datos.mochila.size() - 1
+	if Datos.quitar(_sel.substr(1)):
+		var id: String = Datos.mochila[Datos.mochila.size() - 1]
+		_categoria = Datos.categoria_de(id)
+		_sel = "m%d" % (Datos.mochila.size() - 1)
 	else:
 		_sel = NADA
+	_mostrar("inventario")
+
+
+## Papelera: el primer toque pregunta, el segundo tira el objeto elegido de la mochila.
+func _papelera() -> void:
+	if not _sel.begins_with("m"):
+		return
+	if not _confirmar_tirar:
+		_confirmar_tirar = true
+		_mantener_tirar = true
+		_mostrar("inventario")
+		return
+	Datos.tirar(int(_sel.substr(1)))
+	_sel = NADA
+	_mostrar("inventario")
+
+
+func _ordenar() -> void:
+	Datos.ordenar_mochila()
+	_sel = NADA
 	_mostrar("inventario")
 
 
