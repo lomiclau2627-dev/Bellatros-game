@@ -1,0 +1,98 @@
+{
+ "_info": "Revisión visual del auditor (fotograma a fotograma, ampliado x5, comparado con las celdas de Lomi). Base: rama claude/project-thread-yoy6l3 @ 09bff44 (14/12 18:41). Estados: APROBADA, CORREGIBLE, RECHAZADA, PENDIENTE. El estado de auditoría NO cambia el estado del juego: solo Lomi aprueba o retira.",
+ "fecha": "2026-12-14",
+ "base_commit": "09bff44",
+ "animaciones": {
+  "ESC-01": {"estado": "RECHAZADA", "errores": [
+    {"cat": "combate", "grav": "grave", "f": [0,8], "texto": "En la guardia el escudo está a la espalda (detrás del hombro trasero), no entre el personaje y la amenaza. Una guardia de espada y escudo pone el escudo delante del cuerpo."},
+    {"cat": "perspectiva", "grav": "media", "f": [0], "texto": "El escudo se pinta 'delante' en la capa, pero está en el lado de la espalda: está delante en el dibujo, no delante del cuerpo respecto al enemigo."}],
+   "ejemplo": [0], "corregir": "Pose por partes con el brazo trasero adelantado (tronco de 107 o 116, cuyo brazo lejano cruza el pecho) para llevar el escudo a x≥45 de la celda; espada recogida a la altura del hombro trasero."},
+  "ESC-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [0,10], "texto": "El escudo se queda a la espalda durante todo el tajo; en un ataque con escudo, este sigue cubriendo el frente."},
+    {"cat": "combate", "grav": "media", "f": [2], "texto": "Estela de golpe en la anticipación (f2): se lee como un segundo ataque."},
+    {"cat": "anatomia", "grav": "aviso", "f": [4,6], "texto": "Brazo dibujado de cero (permitido por Lomi): grosor y contorno correctos, pero el puño de la celda 60 queda más grande y cuadrado que los puños de la 87."}],
+   "ejemplo": [4], "corregir": "Escudo adelantado (como en ESC-01 corregida) y quitar la estela del f2."},
+  "ESC-05": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [0,8], "texto": "Estocada con el escudo detrás de la espalda: el personaje ataca sin cubrirse."},
+    {"cat": "perspectiva", "grav": "media", "f": [4,7], "texto": "La estela recta de la estocada tapa la cara (empieza dentro de la cabeza, no en las manos)."}],
+   "ejemplo": [4], "corregir": "Escudo delante; recortar la estela para que nazca en el puño."},
+  "ESC-06": {"estado": "RECHAZADA", "errores": [
+    {"cat": "continuidad", "grav": "grave", "f": [1,2], "texto": "El escudo salta de la espalda al frente en un solo fotograma (se teletransporta), y vuelve igual en f8."},
+    {"cat": "combate", "grav": "grave", "f": [2,7], "texto": "La espada está pintada por delante del escudo y en el mismo puño: queda entre el escudo y el enemigo y no está recogida para contraatacar."},
+    {"cat": "combate", "grav": "media", "f": [2,7], "texto": "El escudo queda a la altura del vientre, de canto: la cabeza y el pecho quedan descubiertos."},
+    {"cat": "estilo", "grav": "media", "f": [2,7], "texto": "Costura visible en la cintura (empalme tronco 107 + piernas 98): línea de contorno que corta el vientre."}],
+   "ejemplo": [2], "corregir": "Escudo delante desde la guardia (sin salto), subido hasta cubrir pecho y barbilla, espada detrás del escudo recogida a la altura del hombro trasero; limpiar la costura de la cintura."},
+  "ESP-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "anatomia", "grav": "media", "f": [1,14], "texto": "Variante a una mano hecha con el método antiguo (brazo redibujado sobre la 98 con poses.py), un método que Lomi rechazó el 13/12. No respeta la norma de poses por partes."},
+    {"cat": "combate", "grav": "media", "f": [1,10], "texto": "Estela en la anticipación (f1) y en la recuperación (f10)."}],
+   "ejemplo": [1], "corregir": "Rehacer por partes si se mantiene la variante a una mano; si no se usa, dejarla fuera del juego."},
+  "ESP-01-2M": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "anatomia", "grav": "media", "f": [0,8], "texto": "Al girar los brazos de la 107 (-42°) el cuerpo pierde un 12-15% de área: el brazo cercano queda más fino que en la hoja y se pierde el hombro trasero."}],
+   "ejemplo": [0], "corregir": "Repasar a mano el antebrazo girado para recuperar el grosor de 5 px y el contorno del hombro."},
+  "ESP-03-2M": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "continuidad", "grav": "media", "f": [0,1], "texto": "La espada pasa de la guardia baja a estar sobre la cabeza en un fotograma (salto de unos 150°)."},
+    {"cat": "combate", "grav": "media", "f": [1,2], "texto": "La estela grande aparece al armar el golpe (f1-f2), no en el tajo: parece que golpea hacia atrás."},
+    {"cat": "anatomia", "grav": "media", "f": [0,14], "texto": "Hereda la pose 1148 (brazos adelgazados)."}],
+   "ejemplo": [1], "corregir": "Intermedio de subida sin estela; estela solo en f5-f8."},
+  "ESP-04-2M": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [1], "texto": "Estela en la anticipación (f1)."},
+    {"cat": "anatomia", "grav": "media", "f": [0,13], "texto": "Hereda la pose 1148."}],
+   "ejemplo": [1], "corregir": "Quitar la estela del f1."},
+  "ESP-05-2M": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "perspectiva", "grav": "media", "f": [5,7], "texto": "La estela recta de la estocada pasa por delante de la cara."},
+    {"cat": "perspectiva", "grav": "aviso", "f": [1,5], "texto": "La espada cambia de plano (delante/detrás) sin girar entre f1-f2 y f4-f5."}],
+   "ejemplo": [6], "corregir": "Que la estela nazca en el puño y quede detrás de la cabeza."},
+  "ESP-06-2M": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [2], "texto": "El bloqueo dibuja una estela de golpe grande: un bloqueo frena, no barre."},
+    {"cat": "perspectiva", "grav": "media", "f": [2,7], "texto": "La guarnición queda justo delante de la cara: el personaje se tapa los ojos."}],
+   "ejemplo": [2], "corregir": "Sin estela; hoja vertical algo adelantada (o diagonal) con las manos a la altura del pecho."},
+  "HAC-01": {"estado": "APROBADA", "errores": []},
+  "HAC-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [0,14], "texto": "Mismas poses y ritmo que la espada (15 f a 24 fps): el hacha no transmite peso (falta una anticipación más larga y un arrastre tras el impacto)."},
+    {"cat": "combate", "grav": "media", "f": [1,2], "texto": "Estela al armar el golpe."}],
+   "ejemplo": [1], "corregir": "Alargar la anticipación 2-3 fotogramas, mantener el impacto y añadir arrastre del torso."},
+  "HAC-04": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [0,13], "texto": "Copia de la espada: sin peso propio del hacha."},
+    {"cat": "combate", "grav": "media", "f": [1], "texto": "Estela en la anticipación."}],
+   "ejemplo": [1], "corregir": "Como HAC-03."},
+  "HAC-06": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [2,7], "texto": "Bloquea con el hacha vertical como si fuera una espada y con estela de golpe; un bloqueo con el asta la pone atravesada delante del cuerpo."}],
+   "ejemplo": [2], "corregir": "Asta horizontal o diagonal delante del pecho, sin estela."},
+  "DAG-01": {"estado": "APROBADA", "errores": [
+    {"cat": "combate", "grav": "aviso", "f": [0,8], "texto": "La daga trasera apunta hacia atrás y abajo: protege poco, pero es una guardia válida."}]},
+  "DAG-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "continuidad", "grav": "media", "f": [1,2], "texto": "La daga delantera gira 115° de golpe entre f1 y f2 sin estela (se teletransporta)."}],
+   "ejemplo": [2], "corregir": "Un intermedio o empezar la estela en f2."},
+  "DAG-04": {"estado": "APROBADA", "errores": []},
+  "DAG-05": {"estado": "APROBADA", "errores": []},
+  "DAG-06": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "perspectiva", "grav": "media", "f": [1,2], "texto": "El cuerpo pasa en un fotograma de perfil con piernas abiertas a casi de frente con piernas juntas: cambio de perspectiva y salto de pies."},
+    {"cat": "combate", "grav": "aviso", "f": [2,7], "texto": "Hojas hacia el suelo (lo pidió Lomi): protegen las piernas pero no el pecho ni la cabeza."}],
+   "ejemplo": [2], "corregir": "Mantener las piernas de la guardia (98) y cruzar solo los brazos."},
+  "LAN-01": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "perspectiva", "grav": "media", "f": [0,8], "texto": "El asta cruza la cara a la altura de la boca; sujeta con las manos a la altura del pecho pasaría bajo la barbilla."}],
+   "ejemplo": [0], "corregir": "Bajar el asta 3-4 px o subir los puños."},
+  "LAN-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [4,5], "texto": "La estela sale por detrás del regatón, a la espalda: parece una segunda punta."},
+    {"cat": "biomecanica", "grav": "media", "f": [4,5], "texto": "En la estocada solo se ve la mano delantera; la trasera no agarra el asta."},
+    {"cat": "perspectiva", "grav": "aviso", "f": [0,8], "texto": "El asta tapa la cara en todos los fotogramas."}],
+   "ejemplo": [4], "corregir": "Estela delante de la punta o a lo largo del asta; mano trasera en el asta."},
+  "LAN-04": {"estado": "APROBADA", "errores": [
+    {"cat": "continuidad", "grav": "aviso", "f": [4,5], "texto": "Cambio de silueta fuerte en el golpe (es el impacto; aceptable)."}]},
+  "LAN-06": {"estado": "APROBADA", "errores": []},
+  "ARC-01": {"estado": "APROBADA", "errores": []},
+  "ARC-03": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "biomecanica", "grav": "media", "f": [2,6], "texto": "La cuerda tensada llega al pecho o a la cara pero la mano trasera no está en ella."},
+    {"cat": "combate", "grav": "media", "f": [2,6], "texto": "La flecha solo tiene la punta: falta el astil entre la cuerda y el arco."},
+    {"cat": "combate", "grav": "aviso", "f": [7,10], "texto": "Tras soltar no se ve la cuerda."}],
+   "ejemplo": [4], "corregir": "Puño trasero en el vértice de la cuerda y flecha completa."},
+  "ARC-04": {"estado": "CORREGIBLE", "errores": [
+    {"cat": "combate", "grav": "media", "f": [4,6], "texto": "En el disparo no se ven ni la cuerda ni la flecha, y la mano trasera no aparece."}],
+   "ejemplo": [4], "corregir": "Como ARC-03."},
+  "MAG-01": {"estado": "PENDIENTE", "errores": [{"cat": "combate", "grav": "aviso", "texto": "Lomi dará otras instrucciones para la magia."}]},
+  "MAG-03": {"estado": "PENDIENTE", "errores": []},
+  "MAG-04": {"estado": "PENDIENTE", "errores": []},
+  "MAG-05": {"estado": "PENDIENTE", "errores": [{"cat": "combate", "grav": "aviso", "f": [2,6], "texto": "'Invocar en alto' con un solo brazo y un orbe pequeño: poca intención."}]},
+  "MAG-06": {"estado": "PENDIENTE", "errores": [{"cat": "combate", "grav": "media", "f": [2,6], "texto": "'Escudo mágico' sin barrera visible: el efecto no tiene origen ni forma de escudo."}], "ejemplo": [2]}
+ }
+}

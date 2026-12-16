@@ -1,0 +1,363 @@
+[
+ {
+  "fecha": "2026-12-14T22:05",
+  "animaciones": [
+   "DAG-01",
+   "DAG-03",
+   "DAG-04",
+   "DAG-05",
+   "DAG-06"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v5",
+    "commit": "9767291",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "brazo cercano recto sin codo",
+     "mano lejana ilegible",
+     "contorno doble en el vientre",
+     "DAG-03 estela en anticipación",
+     "DAG-06 salto de piernas (celda 1111)"
+    ]
+   },
+   {
+    "version": "v6",
+    "commit": "3cd83b3",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "hojas paralelas, no en cruz"
+    ]
+   },
+   {
+    "version": "v7",
+    "commit": "75b9401",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "hojas divergentes en Λ (ángulos indicados al revés por el auditor)"
+    ]
+   },
+   {
+    "version": "v8",
+    "commit": "7d00e45",
+    "estado": "CORREGIBLE",
+    "motivos": [
+     "cruce sobre el puño lejano; se adelanta la mano lejana (opción a)"
+    ]
+   },
+   {
+    "version": "v9",
+    "commit": "5789423",
+    "estado": "APROBADA",
+    "nota": "mano lejana solo 2 px por debajo de la cercana (menor)"
+   },
+   {
+    "version": "v9",
+    "commit": "5789423",
+    "estado": "CORREGIBLE (aprobación retirada 14/12 23:10)",
+    "motivos": [
+     "comparada la silueta completa: brazos estirados lejos del cuerpo (ref: recogidos, puños en el vientre)",
+     "la cruz de la ref son los antebrazos, no las hojas; hojas cortas pegadas al antebrazo",
+     "mano izquierda claramente más baja en la ref",
+     "error del auditor: aprobó revisando solo los puntos pedidos, sin superponer la silueta"
+    ],
+    "propuesta": "tronco+brazos de la celda 6.6 (#65) con piernas de la 98"
+   },
+   {
+    "version": "v10",
+    "commit": "3052778",
+    "estado": "CORREGIBLE",
+    "fecha": "2026-12-15",
+    "cumple": [
+     "brazo cercano original de Lomi, nace del hombro y pegado al cuerpo (regla 1)",
+     "brazo lejano no visible por el ángulo, nunca asoma por debajo (regla 2)",
+     "0 píxeles de brazo en la cabeza"
+    ],
+    "motivos": [
+     "silueta superpuesta: en la ref los dos puños están bajos, a la altura del vientre; en v10 el puño queda a la altura del pecho",
+     "en la ref la X la forman los antebrazos/manos juntas; en v10 las dos hojas salen del mismo punto y divergen (Λ), no se cruzan",
+     "hoja cercana demasiado larga (llega a la rodilla); en la ref las hojas son cortas y pegadas al antebrazo"
+    ],
+    "pide": [
+     "bajar el puño cercano 4-6 px hasta el vientre (girar el brazo de 113 en el hombro ≤12° o usar el brazo de una celda con el puño bajo)",
+     "que las hojas se crucen por debajo/delante del puño: cercana hacia atrás-abajo, lejana hacia delante-abajo, el cruce a 3-5 px del puño",
+     "acortar la hoja cercana o inclinarla para que no pase de medio muslo",
+     "mantener: brazo lejano oculto, nada en la cabeza; enviar comparación + silueta superpuesta a la misma escala"
+    ]
+   },
+   {
+    "version": "v11",
+    "commit": "ffb6d3d",
+    "estado": "CORREGIBLE",
+    "fecha": "2026-12-15T01:2x",
+    "cumple": [
+     "brazo de 113 desde el hombro, giro -12° (<15°)",
+     "brazo lejano oculto, nada en la cabeza",
+     "altura del puño coincide con la ref en la silueta superpuesta",
+     "hojas no pasan de medio muslo"
+    ],
+    "motivos": [
+     "a tamaño de juego las hojas no se leen como X: salen casi paralelas hacia abajo y forman un bloque blanco con un rombo oscuro en medio",
+     "el mango cercano tapa casi todo el puño; en la ref se ven las manos"
+    ],
+    "pide": [
+     "mango cercano detrás del puño (puño visible)",
+     "abrir los ángulos (cercana ~-130°, lejana ~-50°) para que el cruce y las dos puntas hacia fuera se lean a 1x",
+     "limpiar el rombo oscuro entre hojas (contorno doble); comprobar a 1x y x2"
+    ]
+   },
+   {
+    "version": "v12",
+    "commit": "f4fadfa",
+    "estado": "CORREGIBLE (guardia APROBADA como pose)",
+    "fecha": "2026-12-15T01:3x",
+    "cumple": [
+     "silueta superpuesta coincide con la ref: puño a la altura de la ref, hojas en X bajo el puño con puntas hacia fuera",
+     "puño visible",
+     "brazo desde el hombro, lejano oculto; los px que marca cabeza_px son el brazo lejano borrado y el hombro girado bajo la barbilla (revisado a mano)"
+    ],
+    "motivos": [
+     "DAG-04 f1→f2: la daga gira 130° de golpe (guardia -130° a estocada) sin intermedio",
+     "DAG-03 f7→f8: gira 110° de golpe al volver a la guardia"
+    ],
+    "pide": [
+     "clave puente en DAG-04 entre f1 y f2 (hoja ~-60°, brazo recogiéndose)",
+     "clave puente en DAG-03 antes de volver a la guardia (o recuperar en 2 pasos)"
+    ],
+    "avisos_aceptados": [
+     "DAG-05 f3→f4 cambio de silueta 42% = impacto deliberado",
+     "DAG-04 f4 la hoja roza la cara 11 px en la estocada (profundidad correcta)"
+    ]
+   },
+   {
+    "version": "v13",
+    "commit": "f64e95c",
+    "estado": "APROBADA",
+    "fecha": "2026-12-15T01:3x",
+    "nota": "guardia igual que v12 (silueta superpuesta coincide con la ref, reglas hombro/brazo lejano cumplidas); claves puente DAG-04 f1 y DAG-03 f7 eliminan los giros de 130°/110°; chequeo automático sin saltos. Avisos aceptados: DAG-05 f3→f4 impacto, DAG-04 f4 hoja roza la cara en la estocada."
+   }
+  ],
+  "referencia": "imagen de Lomi 14/12 21:04 (uploads/hearth/354341b6...)"
+ },
+ {
+  "fecha": "2026-12-15T10:1x",
+  "animaciones": [
+   "DAG-04"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v14",
+    "commit": "bad9c72",
+    "estado": "APROBADA",
+    "nota": "f4/f6 = tronco, brazos y piernas de 107 + cabeza de 113 (piezas). Cabeza pegada coincide con la 113 (chequeo cabeza con piezas: 0 px de brazo encima). Brazos de 107 nacen bajo la barbilla, del hombro, como en la celda de Lomi. Zancada ±5 px declarada, sin saltos de pie. Pie trasero de puntillas = el de la 107. Aviso aceptado: hoja junto a la cara en f4 (estocada)."
+   }
+  ],
+  "referencia": "celdas 107 y 113 de heroe_poses"
+ },
+ {
+  "fecha": "2026-12-15T11:2x",
+  "animaciones": [
+   "DAG-02",
+   "DAG-07"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "885b12f",
+    "estado": "CORREGIBLE",
+    "cumple": [
+     "de cintura arriba = guardia aprobada (reglas hombro/brazo lejano)",
+     "piernas = celdas 54-59 de Lomi sin tocar",
+     "punto bajo el pie en f0 = pie de la celda 54 (aceptado)"
+    ],
+    "motivos": [
+     "54-59 es un ciclo de CARRERA (fase aérea, tronco inclinado): no es caminar",
+     "el tronco de la guardia va erguido sobre piernas de carrera; en las celdas de Lomi el tronco se inclina hacia delante: queda rígido y con la barriga adelantada en f0/f5",
+     "altura de la cabeza no sigue a la de las celdas: coronilla 23,26,29,28,33,25 frente a 25,28,31,30,32,29 de Lomi (f4 +1, f5 -4: 5 px de sacudida extra)"
+    ],
+    "pide": [
+     "llamarla correr con dagas (o preguntar a Lomi si quiere ese ciclo para caminar)",
+     "inclinar el tronco en cada fotograma como la celda de piernas (2-4 px en el hombro)",
+     "desfase vertical constante respecto a cada celda de Lomi: misma oscilación que su ciclo"
+    ]
+   },
+   {
+    "version": "v2 (DAG-07 correr)",
+    "commit": "8d48eec",
+    "estado": "APROBADA",
+    "nota": "renombrada a correr (15 fps); tronco +2 px de inclinación; coronilla = oscilación de las celdas 54-59 desplazada -2 (sin sacudida extra). f0 punto y f4 piernas difusas = celdas 54/58 de Lomi. Las otras 5 familias -07 pendientes de revisar por separado."
+   }
+  ],
+  "referencia": "celdas 54-59 (ciclo de carrera) y guardia DAG v13"
+ },
+ {
+  "fecha": "2026-12-15T11:3x",
+  "animaciones": [
+   "ESP-07-2M",
+   "ESC-07",
+   "LAN-07",
+   "HAC-07",
+   "ARC-07"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "8d48eec",
+    "estados": {
+     "LAN-07": "APROBADA (aviso: asta a la altura de la barbilla, igual que la guardia LAN-01 aprobada por Lomi)",
+     "ARC-07": "APROBADA",
+     "ESP-07-2M": "PENDIENTE: hereda la guardia 2M (1148/1149) que falla «brazo nace del hombro» en la revisión del 14/12; espera la decisión de Lomi",
+     "ESC-07": "PENDIENTE: hereda la guardia ESC (1161) marcada en la revisión del 14/12; espera la decisión de Lomi",
+     "HAC-07": "PENDIENTE: hereda la guardia HAC (1084) marcada el 14/12; además el hacha no tiene peso al correr (la cabeza no se retrasa ni rebota)"
+    },
+    "pide_hacha": [
+     "al rehacer: hacha apoyada o más baja/atrás, y que la cabeza del arma vaya 1 fotograma por detrás de la oscilación del cuerpo (1-2 px)"
+    ]
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-15T15:5x",
+  "animaciones": [
+   "DAG-07",
+   "ESP-07-2M",
+   "ESC-07",
+   "LAN-07",
+   "HAC-07",
+   "ARC-07"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v3 (arma guardada, pedido de Lomi)",
+    "commit": "8025785",
+    "estados": {
+     "DAG-07": "APROBADA",
+     "LAN-07": "APROBADA (aviso: el regatón asoma bajo la cadera delantera; aceptable)",
+     "ESP-07-2M": "CORREGIBLE: empuñadura escondida tras la cabeza, se lee como una hoja suelta",
+     "ESC-07": "CORREGIBLE: escudo de canto = raya dorada ilegible",
+     "HAC-07": "CORREGIBLE: el extremo del mango sale como un punto suelto entre las piernas",
+     "ARC-07": "CORREGIBLE: el arco se lee como un palo; trozo suelto junto a la pierna de atrás"
+    },
+    "pide": [
+     "2M: mover el anclaje 3-4 px atrás/arriba para que guarda y puño asomen sobre el hombro de atrás",
+     "ESC: escudo como óvalo de 4-6 px de ancho (algo girado), con el umbo visible",
+     "HAC y ARC: ningún trozo de arma suelto (<4 px) separado del resto; ocultar el extremo tras el cuerpo o que salga continuo por detrás de la cadera",
+     "ARC: que se lea la curva y la cuerda"
+    ]
+   },
+   {
+    "version": "v4",
+    "commit": "d2a7874",
+    "estado": "APROBADA (ESP-07-2M, ESC-07, HAC-07, ARC-07)",
+    "nota": "2M: puño y cruz asoman tras la cabeza sobre el hombro de atrás. ESC: escudo como óvalo con umbo, espada al cinto. HAC: sin trozos sueltos (producir.py quita islas <5 px en claves guardadas). ARC: curva y cuerda legibles. Punto bajo el pie en f0 = celda 54."
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-15T19:2x",
+  "animaciones": [
+   "MAG-TIERRA-ATQ (PMTA1..11)"
+  ],
+  "productor": "hilo Recursos visuales y animaciones",
+  "rama": "claude/project-thread-yoy6l3",
+  "rondas": [
+   {
+    "version": "v1",
+    "commit": "07c800c",
+    "estado": "CORREGIBLE",
+    "cumple": [
+     "secuencia pedida (2 pisotones + 2 puñetazos, base 98)",
+     "partes de celdas de Lomi vía Mezclador",
+     "giros de brazo ≤15°",
+     "pelo/ojos siguen a cada parte"
+    ],
+    "motivos": [
+     "f5: piernas de 101 en espejo invierten la luz (estilo de Lomi)",
+     "pie de apoyo se desliza en 1→2 y 4→5",
+     "f8 puñetazo 1 apenas extiende el brazo respecto a la guardia (no se lee como golpe)",
+     "f10: cabeza de 107 salta arriba/atrás respecto a f9 y f11",
+     "aviso: f3 y f6 idénticos"
+    ],
+    "pide": [
+     "f5: celda sin espejo con la otra rodilla arriba; si no existe, preguntar a Lomi",
+     "fijar el pie de apoyo (mismo x/y que el fotograma anterior)",
+     "f8: brazo más extendido (otra celda) + tronco 1-2 px hacia delante",
+     "f10: cabeza de 98 sobre el tronco de 107 (piezas) o coronilla ≤2 px de diferencia",
+     "f6: variar algo respecto a f3 (brazos o peso)"
+    ]
+   },
+   {
+    "version": "v2",
+    "commit": "6702f81",
+    "estado": "CORREGIBLE (solo f5; resto aprobado)",
+    "cumple": [
+     "sin espejo",
+     "pie de apoyo fijo (medido)",
+     "f8 brazo de 107 + tronco +2",
+     "f10 cabeza 98 sobre 107, coronilla 2 px",
+     "f6 distinto de f3"
+    ],
+    "motivos": [
+     "f5 piernas de 92: vistas de frente sobre tronco de 3/4 y el pie izq. solo cuelga 3-4 px: no se lee como levantar la rodilla para pisar",
+     "revisadas 50,64,69,87,89,90,92,97,105: ninguna levanta la rodilla de atrás de perfil"
+    ],
+    "pide": [
+     "preguntar a Lomi: (a) aceptar la 92, (b) permitir redibujar/girar el muslo de atrás siguiendo sus píxeles (como el brazo dibujado de ESC), (c) segundo pisotón con el mismo pie (91)"
+    ]
+   },
+   {
+    "version": "v3",
+    "commit": "99c8c8d",
+    "estado": "APROBADA",
+    "nota": "Lomi eligió (c): los dos pisotones con el mismo pie. f5 = 91 (rodilla arriba legible, apoyo x23 fijo), f6 = 81 distinto de f3 (solo baja el brazo cercano, tronco +1). Resto igual que v2 aprobado."
+   },
+   {
+    "version": "v4",
+    "commit": "5d1177b",
+    "estado": "APROBADA",
+    "nota": "Aclaración de Lomi 19:18: el 2.º pisotón = la pierna de atrás pasa delante y pisa (paso). 12 fotogramas; pie de apoyo fijo en cada cambio (medido). f5 = paso con piernas de 69 (estrechas, casi de frente): aceptado como posición de paso de 1 fotograma (aviso). Avance 14 px: lo resta sistemas con desplazamiento real."
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-15T23:0x",
+  "animaciones": [
+   "pisada_punetazos (Mezclador, poses clave de Lomi)"
+  ],
+  "productor": "Lomi (Mezclador de poses)",
+  "rondas": [
+   {
+    "version": "v1",
+    "estado": "CORREGIBLE (opinión pedida por Lomi)",
+    "bien": [
+     "estructura clara: guardia, sube rodilla, pisa, serie de golpes",
+     "pisada2 (rodilla arriba) y pisada4 (pisotón abierto) se leen bien",
+     "método poses clave de Lomi + intermedios del productor = correcto"
+    ],
+    "motivos": [
+     "pisada3 y puñetazo2 = misma pose (61), con la mano de atrás junto a la cara",
+     "las piernas cambian de celda en cada puñetazo (62→59→61→67): los pies saltan",
+     "vistas mezcladas: perfil, de frente (pisada4) y de espaldas (puñetazo3, celda 59 de carrera): el cuerpo gira adelante y atrás",
+     "solo puñetazo4 estira el brazo; 1 y 3 no se leen como golpes",
+     "cabeza baja ~4 px en puñetazo3"
+    ],
+    "propuesta": [
+     "tras pisar, piernas fijas (las de pisada4) en todos los puñetazos",
+     "golpes alternando brazos con brazo estirado (107/116/87) en el impacto",
+     "cabeza ±2 px",
+     "1-2 intermedios entre claves: giros ≤15°, desplazamientos ≤2 px"
+    ]
+   }
+  ]
+ }
+]
