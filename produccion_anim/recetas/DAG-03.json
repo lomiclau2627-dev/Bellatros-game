@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 24,
- "_version": 3,
+ "_version": 6,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-03",
  "base_id": "DAG-03",
@@ -34,27 +34,336 @@
    "f": 0,
    "cuerpo": {
     "partes": true,
+    "arriba": 113,
+    "piernas": 98,
+    "agarre": [
+     50,
+     50
+    ],
+    "agarre2": [
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": -130,
+    "escorzo": 1.0
+   },
+   "arma2": {
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante",
+   "nota": "guardia"
+  },
+  {
+   "f": 1,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 98,
+    "agarre": [
+     50,
+     50
+    ],
+    "agarre2": [
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": -40,
+    "escorzo": 1.0
+   },
+   "arma2": {
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante",
+   "nota": "anticipación: la daga cercana gira hacia delante"
+  },
+  {
+   "f": 2,
+   "cuerpo": {
+    "partes": true,
     "arriba": 98,
     "piernas": 98,
     "agarre": [
      49,
      41
     ],
-    "agarre2": [
-     21,
-     47
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "codo": [
+       37,
+       52
+      ],
+      "mano": [
+       44,
+       54
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "mano_delante": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       44
+      ],
+      "codo": [
+       43,
+       47
+      ],
+      "mano": [
+       48,
+       41
+      ],
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "sujeta": "arma",
+      "ancho": [
+       5,
+       4
+      ]
+     }
     ]
    },
    "arma": {
-    "angulo": -55
+    "angulo": 10
    },
    "arma2": {
-    "angulo": -140
+    "angulo": -120
    },
-   "nota": "guardia"
+   "capa2": "delante",
+   "nota": "el brazo cercano sube"
   },
   {
-   "f": 2,
+   "f": 3,
    "cuerpo": {
     "partes": true,
     "arriba": 89,
@@ -130,26 +439,201 @@
    "capa2": "delante"
   },
   {
-   "f": 8,
+   "f": 7,
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 113,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     50,
+     50
     ],
     "agarre2": [
-     21,
-     47
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ]
    },
    "arma": {
-    "angulo": -55
+    "angulo": -75,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -140
-   }
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante",
+   "nota": "vuelve a la guardia: la daga cercana gira hacia abajo"
+  },
+  {
+   "f": 8,
+   "cuerpo": {
+    "partes": true,
+    "arriba": 113,
+    "piernas": 98,
+    "agarre": [
+     50,
+     50
+    ],
+    "agarre2": [
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
+    ]
+   },
+   "arma": {
+    "angulo": -130,
+    "escorzo": 1.0
+   },
+   "arma2": {
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante"
   }
  ]
 }

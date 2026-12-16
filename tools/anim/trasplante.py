@@ -17,6 +17,24 @@ def mascara_poligono(poli, tam=72):
     return np.array(m, bool)
 
 
+def _tramos(m):
+    """Máscara -> lista de tramos [y, x0, x1] (x1 incluido), para guardarla en el catálogo y repetirla en Godot."""
+    out = []
+    for y in range(m.shape[0]):
+        xs = np.where(m[y])[0]
+        if not len(xs):
+            continue
+        x0 = p = int(xs[0])
+        for x in xs[1:]:
+            x = int(x)
+            if x != p + 1:
+                out.append([y, x0, p])
+                x0 = x
+            p = x
+        out.append([y, x0, p])
+    return out
+
+
 def scale2x(a):
     h, w = a.shape[:2]
     p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode='edge')
@@ -161,7 +179,7 @@ def mover(p, pivote, grados, desf, inclinar):
     return [int(round(x)), int(round(y))]
 
 
-def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None):
+def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None, base_puno=0):
     """Brazo recto nuevo (Lomi 14/12: «haz el brazo siguiendo los píxeles»): se barre el perfil de sus brazos
     (contorno, luz f5, medio c8, sombra 96, contorno) desde el hombro con el grosor de sus celdas, y al final va
     SU puño (de otra celda), girado con RotSprite. Devuelve (celda, agarre)."""
@@ -194,7 +212,61 @@ def dibujar_brazo(c, hombro, grados, largo, ancho=(5, 4), puno=None):
         src = _celda(hoja, n)
         f = np.zeros_like(src)
         f[y0:y1 + 1, x0:x1 + 1] = src[y0:y1 + 1, x0:x1 + 1]
-        f = rotar(f, (fx, fy), grados)
+        f = rotar(f, (fx, fy), grados - base_puno)
+        ys, xs = np.where(f[..., 3] > 0)
+        ty, tx = ys + ag[1] - fy, xs + ag[0] - fx
+        ok = (ty >= 0) & (ty < c.shape[0]) & (tx >= 0) & (tx < c.shape[1])
+        out[ty[ok], tx[ok]] = f[ys[ok], xs[ok]]
+    return out, ag
+
+
+def dibujar_brazo_codo(c, hombro, codo, mano, ancho=(5, 4), puno=None, base_puno=0):
+    """Brazo doblado (hombro -> codo -> muñeca) con el perfil de los brazos de Lomi; su puño va en la muñeca,
+    girado en la dirección del antebrazo. Devuelve (celda, agarre)."""
+    import math
+    out = c.copy()
+    tono = {k: np.array(list(bytes.fromhex(v)) + [255], np.uint8) for k, v in
+            (('l', 'f5f5fb'), ('m', 'c8c8ce'), ('s', '96969c'))}
+    segs = [(hombro, codo, ancho[0]), (codo, mano, ancho[1])]
+    # 1) contorno de los dos tramos, 2) relleno encima (así el codo queda limpio)
+    for paso in ('contorno', 'relleno'):
+        for (ax, ay), (bx, by), w in segs:
+            L = math.hypot(bx - ax, by - ay) or 1
+            ux, uy = (bx - ax) / L, (by - ay) / L
+            nx, ny = -uy, ux
+            if nx + ny * 0.3 < 0:  # el lado de luz arriba
+                nx, ny = -nx, -ny
+            for y in range(c.shape[0]):
+                for x in range(c.shape[1]):
+                    px, py = x + 0.5 - ax, y + 0.5 - ay
+                    t, d = px * ux + py * uy, px * nx + py * ny
+                    if t < -1.2 or t > L + 1.2:
+                        continue
+                    half = w / 2
+                    if paso == 'contorno':
+                        if abs(d) <= half + 1:
+                            if abs(d) > half:
+                                # no dobles la línea: si justo por fuera ya hay contorno del cuerpo, este sobra
+                                sg = 1 if d > 0 else -1
+                                qx, qy = int(round(x + nx * sg)), int(round(y + ny * sg))
+                                if (0 <= qx < c.shape[1] and 0 <= qy < c.shape[0] and c[qy, qx, 3] > 0
+                                        and (c[qy, qx, :3] == CONTORNO[:3]).all()):
+                                    continue
+                            out[y, x] = CONTORNO
+                    elif abs(d) <= half and -0.6 <= t <= L + 0.6:
+                        k = (half - d) / w if True else 0
+                        k = (d + half) / w
+                        out[y, x] = tono['s'] if k < 0.3 else (tono['m'] if k < 0.6 else tono['l'])
+    L = math.hypot(mano[0] - codo[0], mano[1] - codo[1]) or 1
+    ux, uy = (mano[0] - codo[0]) / L, (mano[1] - codo[1]) / L
+    ag = (int(round(mano[0] + ux * 3)), int(round(mano[1] + uy * 3)))
+    if puno:
+        from producir import celda as _celda
+        hoja, n, (x0, y0, x1, y1), (fx, fy) = puno
+        src = _celda(hoja, n)
+        f = np.zeros_like(src)
+        f[y0:y1 + 1, x0:x1 + 1] = src[y0:y1 + 1, x0:x1 + 1]
+        f = rotar(f, (fx, fy), math.degrees(math.atan2(-uy, ux)) - base_puno)
         ys, xs = np.where(f[..., 3] > 0)
         ty, tx = ys + ag[1] - fy, xs + ag[0] - fx
         ok = (ty >= 0) & (ty < c.shape[0]) & (tx >= 0) & (tx < c.shape[1])
@@ -217,10 +289,50 @@ def pose_partes(hoja, spec):
     bn = spec.get('brazo_nuevo')
     if bn:
         sup, _ = separar(A, bn['quitar'])
+    bns = spec.get('brazos_nuevos') or []
+    for b in bns:
+        sup, _ = separar(sup, b['quitar'])
     aj = tuple(spec.get('ajuste', (0, 0)))
     (dx, dy), ya, yb = desfase(A, B, ca, cb, aj)
     c = empalmar(sup, B, ca, cb, aj)
     ag_nuevo = None
+    ags = {}
+    for b in bns:
+        if b.get('solo_quitar'):
+            continue  # brazo que no se ve (queda al otro lado del cuerpo)
+        hb = (b['hombro'][0] + dx, b['hombro'][1] + dy)
+        p = b['puno']
+        if b.get('codo'):
+            cd = (b['codo'][0] + dx, b['codo'][1] + dy)
+            mn = (b['mano'][0] + dx, b['mano'][1] + dy)
+            capa, agb = dibujar_brazo_codo(np.zeros_like(c) if b.get('detras') else c, hb, cd, mn,
+                                           tuple(b.get('ancho', (5, 4))), (hoja, p[0], p[1], p[2]),
+                                           p[3] if len(p) > 3 else 0)
+            if b.get('detras'):
+                m = (capa[..., 3] > 0) & (c[..., 3] == 0)
+                if b.get('mano_delante'):
+                    # el brazo va por detrás del torso pero la mano asoma por delante (Lomi 14/12)
+                    yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+                    m |= (capa[..., 3] > 0) & ((xx - agb[0]) ** 2 + (yy - agb[1]) ** 2 <= 4.5 ** 2)
+                c[m] = capa[m]
+            else:
+                c = capa
+            off = b.get('desplaza_agarre', (0, 0))
+            ags[b.get('sujeta', 'arma')] = [agb[0] + off[0], agb[1] + off[1]]
+            continue
+        if b.get('detras'):
+            vacio = np.zeros_like(c)
+            capa, agb = dibujar_brazo(vacio, hb, b['grados'], b['largo'], tuple(b.get('ancho', (5, 4))),
+                                      (hoja, p[0], p[1], p[2]), p[3] if len(p) > 3 else 0)
+            m = (capa[..., 3] > 0) & (c[..., 3] == 0)
+            c[m] = capa[m]
+        else:
+            c, agb = dibujar_brazo(c, hb, b['grados'], b['largo'], tuple(b.get('ancho', (5, 4))),
+                                   (hoja, p[0], p[1], p[2]), p[3] if len(p) > 3 else 0)
+        off = b.get('desplaza_agarre', (0, 0))  # p. ej. el escudo un poco hacia el cuerpo para tapar el puño entero
+        ags[b.get('sujeta', 'arma')] = [agb[0] + off[0], agb[1] + off[1]]
+    if 'arma' in ags:
+        ag_nuevo = tuple(ags['arma'])
     if bn:
         hb = (bn['hombro'][0] + dx, bn['hombro'][1] + dy)
         c, ag_nuevo = dibujar_brazo(c, hb, bn['grados'], bn['largo'], tuple(bn.get('ancho', (5, 4))),
@@ -237,6 +349,31 @@ def pose_partes(hoja, spec):
         mov[ty[ok], tx[ok]] = capa[ys[ok], xs[ok]]
         m = mov[..., 3] > 0
         c[m] = mov[m]
+    piezas = []
+    for pz in spec.get('piezas') or []:
+        # pieza de OTRA celda de Lomi (cabeza, brazo, tronco...): se copia tal cual dentro de su polígono y se
+        # pega con el punto «origen» sobre «destino» (coordenadas de la celda de arriba, como los hombros).
+        # «quitar» borra antes lo que tapa (p. ej. la cabeza de la celda de arriba). Lomi 15/12.
+        src = celda(hoja, pz['celda'])
+        ox, oy = pz['destino'][0] - pz['origen'][0] + dx, pz['destino'][1] - pz['origen'][1] + dy
+        h, w = c.shape[:2]
+        rq = []
+        if pz.get('quitar'):
+            mq = mascara_poligono([[x + dx, y + dy] for x, y in pz['quitar']], h)
+            c[mq] = 0
+            rq = _tramos(mq)
+        ms = mascara_poligono(pz['poli'], h) & (src[..., 3] > 0)
+        ys, xs = np.where(ms)
+        ty, tx = ys + oy, xs + ox
+        ok = (ty >= 0) & (ty < h) & (tx >= 0) & (tx < w)
+        ys, xs, ty, tx = ys[ok], xs[ok], ty[ok], tx[ok]
+        if pz.get('debajo'):
+            libre = c[ty, tx, 3] == 0
+            ys, xs, ty, tx = ys[libre], xs[libre], ty[libre], tx[libre]
+        c[ty, tx] = src[ys, xs]
+        mo = mascara_poligono(pz['poli'], h)  # el polígono entero: la capa de pelo puede sobresalir del cuerpo
+        piezas.append({'celda': pz['celda'], 'mover': [int(ox), int(oy)], 'quitar': rq, 'copiar': _tramos(mo),
+                       'debajo': bool(pz.get('debajo')), 'nombre': pz.get('nombre', '')})
     inc = spec.get('inclinar', 0)
     desde = 28
     if inc:
@@ -250,11 +387,15 @@ def pose_partes(hoja, spec):
         esq = [mv((x, y)) for x in (x0, x1) for y in (y0, y1)]
         caja = [min(p[0] for p in esq), min(p[1] for p in esq), max(p[0] for p in esq), max(p[1] for p in esq)]
     ag2 = mv(spec['agarre2']) if spec.get('agarre2') else None
+    if 'arma2' in ags:
+        ag2 = ags['arma2']
     defi = {'tipo': 'partes', 'base': spec['arriba'], 'arriba': spec['arriba'], 'piernas': spec['piernas'],
             'cintura': [int(ya), int(yb)], 'desfase': [int(dx), int(dy)], 'inclinar': inc, 'inclinar_desde': desde,
             'brazos': spec.get('brazos') or ({'poli': bn['quitar'], 'pivote': bn['hombro'], 'grados': bn['grados']} if bn else None),
-            'brazo_nuevo': bn, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
+            'brazo_nuevo': bn, 'brazos_nuevos': bns or None, 'borrar': [], 'segmentos': [], 'manos': [ag] + ([ag2] if ag2 else []),
             'caja_manos': caja, 'agarre2': ag2}
+    if piezas:
+        defi['piezas'] = piezas
     if spec.get('punos'):
         # puños que tapan el arma (lanza: el asta pasa por delante del cuerpo salvo por las manos)
         defi['punos'] = [mv(q) for q in spec['punos']]
@@ -278,12 +419,44 @@ def referencia_partes(hoja, d):
 def mascara_brazos(d, tam=72):
     """Zona de los brazos (antes y después de girarlos) en la pose final."""
     m = np.zeros((tam, tam), bool)
+    for pz in d.get('piezas') or []:
+        # zona tocada por las piezas de otras celdas (antes de inclinar): lo que se quitó y lo que se pegó
+        for y, x0, x1 in pz['quitar']:
+            m[y, x0:x1 + 1] = True
+        ox, oy = pz['mover']
+        for y, x0, x1 in pz['copiar']:
+            if 0 <= y + oy < tam:
+                m[y + oy, max(0, x0 + ox):max(0, min(tam, x1 + ox + 1))] = True
+    if d.get('piezas') and d.get('inclinar'):
+        import poses as P
+        mm = np.zeros((tam, tam, 4), np.uint8)
+        mm[m] = 255
+        m = m | (P.inclinar(mm, d['inclinar'], desde=d.get('inclinar_desde', 28))[..., 3] > 0)
     br = d.get('brazos')
-    if not br:
+    if not br and not d.get('brazos_nuevos'):
         return m
-    for g in (0, br['grados']):
+    for g in ((0, br['grados']) if br else ()):
         pol = [mover(p, br['pivote'], g, d['desfase'], d.get('inclinar', 0)) for p in br['poli']]
         m |= mascara_poligono(pol, tam)
+    for b in d.get('brazos_nuevos') or []:
+        dx, dy = d['desfase']
+        m |= mascara_poligono([[x + dx, y + dy] for x, y in b['quitar']], tam)
+        hx, hy = b['hombro'][0] + dx, b['hombro'][1] + dy
+        import math
+        if b.get('codo'):
+            yy, xx = np.mgrid[0:tam, 0:tam]
+            pts = [(hx, hy), (b['codo'][0] + dx, b['codo'][1] + dy), (b['mano'][0] + dx, b['mano'][1] + dy)]
+            for (ax, ay), (bx2, by2) in zip(pts, pts[1:]):
+                vx, vy = bx2 - ax, by2 - ay
+                t = np.clip(((xx - ax) * vx + (yy - ay) * vy) / max(1e-6, vx * vx + vy * vy), 0, 1)
+                m |= (xx - ax - t * vx) ** 2 + (yy - ay - t * vy) ** 2 <= 7 ** 2
+            continue
+        th = math.radians(b.get('grados', 0))
+        gx, gy = hx + math.cos(th) * (b['largo'] + 3), hy - math.sin(th) * (b['largo'] + 3)
+        yy, xx = np.mgrid[0:tam, 0:tam]
+        vx, vy = gx - hx, gy - hy
+        t = np.clip(((xx - hx) * vx + (yy - hy) * vy) / max(1e-6, vx * vx + vy * vy), 0, 1)
+        m |= (xx - hx - t * vx) ** 2 + (yy - hy - t * vy) ** 2 <= 7 ** 2
     bn = d.get('brazo_nuevo')
     if bn and d.get('manos'):
         # brazo dibujado: cápsula del hombro al puño (radio 7, cabe el puño entero)

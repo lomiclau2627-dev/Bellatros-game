@@ -96,6 +96,19 @@ def validar_dir(gen):
         for k, (idx, d) in enumerate(sorted(meta['poses_nuevas'].items(), key=lambda kv: int(kv[0]))):
             c = tira[:, k * CELDA:(k + 1) * CELDA]
             nuevas[int(idx)] = c
+            if d.get('tipo') == 'mezcla':
+                # pose de Lomi del Mezclador: tiene que ser su PNG píxel a píxel y sin colores que no estén en su hoja
+                import mezclador as MZ
+                suyo = rgba(MZ.ruta(d['mezcla'], 'png'))
+                dif = int((c != suyo).any(-1).sum())
+                rep, _ = MZ.componer(hoja_o, MZ.cargar(d['mezcla']))
+                dif_rep = int((rep != suyo).any(-1).sum())
+                pal = {tuple(v) for v in hoja_o.reshape(-1, 4) if v[3] > 0} | {tuple(MZ.CONT)}
+                colores_nuevos = len({tuple(v) for v in c[c[..., 3] > 0]} - pal)
+                if dif or dif_rep or colores_nuevos:
+                    errores_pose.append({'pose': int(idx), 'mezcla': d['mezcla'], 'px_distintos_de_su_png': dif,
+                                         'px_distintos_al_repetir_el_mezclador': dif_rep, 'colores_nuevos': colores_nuevos})
+                continue
             if d.get('tipo') == 'partes':
                 # pose por partes de las celdas de Lomi: fuera de los brazos girados es su empalme píxel a píxel
                 import trasplante as T
@@ -155,7 +168,8 @@ def validar_dir(gen):
                                   'cuerpo': ['#%02x%02x%02x' % c for c in list(fuera_c)[:4]]})
         # silueta y anatomía: donde no hay arma, el cuerpo tiene que ser la celda original píxel a píxel
         dif = (comp[sin_arma] != orig[sin_arma]).any(-1).sum()
-        tapado = ((capa[..., 3] > 0) & (orig[..., 3] > 0)).sum()
+        # un arma en la capa de atrás no tapa el cuerpo: el cuerpo se pinta encima
+        tapado = 0 if f.get('capa') == 'detras' and (not f.get('mano_oculta') or f.get('guardada')) else ((capa[..., 3] > 0) & (orig[..., 3] > 0)).sum()
         total = (orig[..., 3] > 0).sum()
         # con estela delante (el tajo viene hacia la cámara) se permite tapar más cuerpo
         if dif > 0 or tapado > total * (0.4 if meta['fotogramas'][i]['barrido'] else 0.25):
@@ -164,12 +178,16 @@ def validar_dir(gen):
         gx, gy = f['agarre']
         manos = [(mx + DESP[0], my + DESP[1]) for mx, my in f.get('manos', [])]
         en_puno = orig[gy, gx, 3] > 0 or any(orig[min(H - 1, my), min(W - 1, mx), 3] > 0 for mx, my in manos)
+        # arma guardada (espalda, cinto; Lomi 15/12 al correr): no va en la mano, va sujeta al cuerpo en ese punto
+        en_puno = en_puno or bool(f.get('guardada'))
         yy, xx = np.mgrid[0:H, 0:W]
         cerca = ((xx - gx) ** 2 + (yy - gy) ** 2 <= 5.5 ** 2) & (capa[..., 3] > 0)
         p = punta(capa if not (f['barrido'] or f.get('arma2') or arma.get('tipo') == 'arco') else A.dibujar(arma, (gx, gy), f['arma'], (H, W)), (gx, gy))
         largo = math.hypot(p[0] - gx, p[1] - gy) if p else 0
-        if not en_puno or not cerca.any() or largo > largo_max:
-            errores_agarre.append({'f': i, 'agarre_en_puno': bool(en_puno), 'arma_sale_del_puno': bool(cerca.any()),
+        # mano al otro lado del cuerpo (espada y escudo, Lomi 14/12): la empuñadura no se ve, solo la hoja
+        sale = cerca.any() or (f.get('mano_oculta') and (capa[..., 3] > 0).any())
+        if not en_puno or not sale or largo > largo_max:
+            errores_agarre.append({'f': i, 'agarre_en_puno': bool(en_puno), 'arma_sale_del_puno': bool(sale),
                                    'largo': round(largo, 1), 'largo_max': largo_max})
         # pies (para saltos de posición)
         op = orig[..., 3] > 0
@@ -201,6 +219,8 @@ def validar_dir(gen):
         dx = abs(pies[i][0] - pies[j][0])
         dy = abs(pies[i][1] - pies[j][1])
         declarado = str(i) in map(str, meta['desplazamiento_real_px'])
+        # caminar/correr: los pies cambian en cada paso por diseño (ciclo de piernas de Lomi, 48-59)
+        declarado = declarado or meta.get('accion') in ('caminar', 'correr')
         if (dx > SALTO_PIE and not declarado) or dy > 2:
             saltos_pie.append({'de': j, 'a': i, 'dx': round(dx, 1), 'dy': dy})
         if puntas[i] and puntas[j]:

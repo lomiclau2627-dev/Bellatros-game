@@ -38,6 +38,7 @@ U = {
     'giro_max': 100,          # grados que puede girar el arma entre dos fotogramas sin estela
     'cara_px': 6,             # px del arma/estela delante de la cara para avisar
     'escudo_detras_x': 32,    # x (celda) por debajo de la cual el escudo queda a la espalda
+    'cabeza_px': 4,           # px de brazo que pueden cambiar dentro de la cabeza
 }
 
 CATEGORIAS = ['integridad', 'anatomia', 'estilo', 'biomecanica', 'combate', 'perspectiva', 'continuidad']
@@ -80,6 +81,29 @@ def caja_cabeza(silueta, cuerpo):
     cx = int(round(top.mean()))
     return max(0, cx - 9), y0, cx + 9, y0 + 15
 
+
+
+def referencia_con_piezas(T, hoja, v):
+    """referencia_partes + las piezas pegadas de otras celdas (cabeza de otra celda, etc.), sin girar brazos.
+    Así, con una cabeza trasplantada, el chequeo de «brazo en la cara» compara con esa cabeza y no con la vieja."""
+    if not v.get('piezas'):
+        return T.referencia_partes(hoja, v)
+    import poses as P
+    sin = dict(v); sin['inclinar'] = 0
+    c = T.referencia_partes(hoja, sin).copy()
+    for pz in v['piezas']:
+        src = celda(hoja, pz['celda'])
+        ox, oy = pz['mover']
+        for y, x0, x1 in pz['quitar']:
+            c[y, x0:x1 + 1] = 0
+        for y, x0, x1 in pz['copiar']:
+            for x in range(x0, x1 + 1):
+                if 0 <= y + oy < CELDA and 0 <= x + ox < CELDA and src[y, x, 3] > 0:
+                    if not (pz.get('debajo') and c[y + oy, x + ox, 3] > 0):
+                        c[y + oy, x + ox] = src[y, x]
+    if v.get('inclinar'):
+        c = P.inclinar(c, v['inclinar'], desde=v.get('inclinar_desde', 28))
+    return c
 
 def cuerpo_de(idx, hoja, nuevas):
     if idx >= 1000:
@@ -182,6 +206,41 @@ def auditar(gen, hoja, nuevas, estados):
             pi = info.get('piernas')
             if pi is not None and origen is not None and pi != origen:
                 pass  # empalme por la cintura: normal según la norma de Lomi
+
+    # ---------------- anatomía: brazos dentro de la zona de la cabeza (Lomi 14/12: «los brazos nacen del
+    # hombro, no de la cara»). Se compara cada pose por partes con sus celdas sin tocar.
+    pn_ruta = os.path.join(gen, 'poses_nuevas.png')
+    if os.path.exists(pn_ruta) and poses_nuevas:
+        try:
+            sys.path.insert(0, os.path.join(RAIZ, 'tools', 'anim'))
+            import trasplante as T
+            pn = rgba(pn_ruta)
+            for i, k in enumerate(sorted(poses_nuevas, key=int)):
+                v = poses_nuevas[k]
+                if v.get('tipo') != 'partes' or pn.shape[1] < (i + 1) * CELDA:
+                    continue
+                c = pn[:, i * CELDA:(i + 1) * CELDA]
+                ref = referencia_con_piezas(T, hoja, v)
+                hb = caja_cabeza(ref[..., 3] > 0, ref[..., 3] > 0)
+                if hb is None:
+                    continue
+                x0, y0, x1, y1 = hb
+                z = (slice(y0, y0 + 17), slice(max(0, x0 - 1), x1 + 2))
+                dif = (c[z] != ref[z]).any(-1) & ((c[z][..., 3] > 0) | (ref[z][..., 3] > 0))
+                # Quitar un brazo (entrada 'solo_quitar' o polígono 'quitar') no es «brazo en la cara»:
+                # se descuentan los píxeles dentro de los polígonos de borrado.
+                quitar = [b.get('quitar') for b in (v.get('brazos_nuevos') or []) if b and b.get('quitar')]
+                if quitar:
+                    from PIL import Image as _I, ImageDraw as _D
+                    mk = _I.new('L', (CELDA, CELDA), 0)
+                    for pol in quitar:
+                        _D.Draw(mk).polygon([tuple(q) for q in pol], fill=1)
+                    dif &= ~(np.array(mk, bool)[z])
+                if int(dif.sum()) > U['cabeza_px']:
+                    H.add('anatomia', 'media', f'pose {k}: {int(dif.sum())} px cambiados dentro de la cabeza: '
+                          'brazo por delante de la cara o naciendo de ella (debe nacer del hombro)')
+        except Exception as e:  # la comprobación no debe tumbar el resto
+            H.add('integridad', 'aviso', f'no pude comparar las poses con la cabeza original: {e}')
 
     # ---------------- continuidad
     pies = []

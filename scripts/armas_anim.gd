@@ -157,6 +157,32 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 		img.decompress()
 	var cel := img.get_region(Rect2i((b % 12) * C, (b / 12) * C, C, C))
 	cel.convert(Image.FORMAT_RGBA8)
+	if d.get("tipo", "") == "mezcla":
+		# pose de Lomi hecha con el Mezclador (tools/anim/mezclador.py): el mapa dice, parte a parte y en orden de
+		# pintado, de qué píxel de qué celda sale cada píxel; la capa coge ese píxel de su propia celda.
+		var mi: Image = load(d["mapas"]).get_image()
+		if mi.is_compressed():
+			mi.decompress()
+		var fila := int(d["fila"])
+		var nueva := Image.create(C, C, false, Image.FORMAT_RGBA8)
+		var celdas := {}
+		for bl in int(d["bloques"]):
+			for y in C:
+				for x in C:
+					var m := mi.get_pixel(bl * C + x, fila * C + y)
+					if m.a <= 0.0:
+						continue
+					var pc := m.b8
+					if not celdas.has(pc):
+						var r := img.get_region(Rect2i((pc % 12) * C, (pc / 12) * C, C, C))
+						r.convert(Image.FORMAT_RGBA8)
+						celdas[pc] = r
+					var px: Color = celdas[pc].get_pixel(m.r8, m.g8)
+					if px.a > 0.0:
+						nueva.set_pixel(x, y, px)
+		var tm := ImageTexture.create_from_image(nueva)
+		_cache_capas[clave] = tm
+		return tm
 	if d.get("tipo", "") == "partes":
 		# pose por partes (tools/anim/trasplante.py empalmar): de la cintura para arriba la celda «arriba»
 		# desplazada, de la cintura para abajo la celda «piernas». La capa hace lo mismo con sus dos celdas.
@@ -182,6 +208,33 @@ static func textura_pose(hoja: Texture2D, i: int, es_cuerpo: bool) -> Texture2D:
 					if px.a > 0.0:
 						nueva.set_pixel(x, ty, px)
 		cel = nueva
+		# piezas de otras celdas (cabeza, brazos...; tools/anim/trasplante.py, Lomi 15/12): la capa copia
+		# los mismos tramos de su propia celda, así el pelo y los ojos siguen a la cabeza que se pega.
+		for pz in d.get("piezas", []):
+			for t in pz["quitar"]:
+				for x in range(int(t[1]), int(t[2]) + 1):
+					cel.set_pixel(x, int(t[0]), Color(0, 0, 0, 0))
+			var pc := int(pz["celda"])
+			var src := img.get_region(Rect2i((pc % 12) * C, (pc / 12) * C, C, C))
+			src.convert(Image.FORMAT_RGBA8)
+			var mx := int(pz["mover"][0])
+			var my := int(pz["mover"][1])
+			var debajo: bool = pz.get("debajo", false)
+			for t in pz["copiar"]:
+				var y := int(t[0])
+				var ty := y + my
+				if ty < 0 or ty >= C:
+					continue
+				for x in range(int(t[1]), int(t[2]) + 1):
+					var tx := x + mx
+					if tx < 0 or tx >= C:
+						continue
+					var px := src.get_pixel(x, y)
+					if px.a <= 0.0:
+						continue
+					if debajo and cel.get_pixel(tx, ty).a > 0.0:
+						continue
+					cel.set_pixel(tx, ty, px)
 	var bo: Array = d["borrar"]
 	if not bo.is_empty() and typeof(bo[0]) != TYPE_ARRAY:
 		bo = [bo]  # formato antiguo: una sola caja

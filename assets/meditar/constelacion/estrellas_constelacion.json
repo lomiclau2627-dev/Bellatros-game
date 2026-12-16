@@ -1,0 +1,99 @@
+{
+ "id": "UI-MED-CONST-01",
+ "nombre": "Estrellas del árbol de habilidades (constelaciones)",
+ "tipo": "spritesheet_ui",
+ "uso": "nodos del árbol de habilidades de Meditar dibujado como constelaciones",
+ "png": "res://assets/meditar/constelacion/estrellas_constelacion.png",
+ "celda": [
+  32,
+  32
+ ],
+ "columnas": 6,
+ "filas": 8,
+ "ancla": [
+  16,
+  16
+ ],
+ "animaciones": {
+  "bloqueada": {
+   "fila": 0,
+   "fotogramas": 1,
+   "fps": 1,
+   "bucle": true,
+   "duracion_s": 1.0
+  },
+  "disponible": {
+   "fila": 1,
+   "fotogramas": 6,
+   "fps": 6,
+   "bucle": true,
+   "duracion_s": 1.0
+  },
+  "desbloqueada": {
+   "fila": 2,
+   "fotogramas": 6,
+   "fps": 5,
+   "bucle": true,
+   "duracion_s": 1.2
+  },
+  "desbloquear": {
+   "fila": 3,
+   "fotogramas": 6,
+   "fps": 14,
+   "bucle": false,
+   "duracion_s": 0.429
+  },
+  "bloqueada_mayor": {
+   "fila": 4,
+   "fotogramas": 1,
+   "fps": 1,
+   "bucle": true,
+   "duracion_s": 1.0
+  },
+  "disponible_mayor": {
+   "fila": 5,
+   "fotogramas": 6,
+   "fps": 6,
+   "bucle": true,
+   "duracion_s": 1.0
+  },
+  "desbloqueada_mayor": {
+   "fila": 6,
+   "fotogramas": 6,
+   "fps": 5,
+   "bucle": true,
+   "duracion_s": 1.2
+  },
+  "desbloquear_mayor": {
+   "fila": 7,
+   "fotogramas": 6,
+   "fps": 14,
+   "bucle": false,
+   "duracion_s": 0.429
+  }
+ },
+ "notas": {
+  "bloqueada": "habilidad aún no alcanzable",
+  "disponible": "se puede desbloquear ahora (halo que late)",
+  "desbloqueada": "habilidad conseguida (luz plena que titila)",
+  "desbloquear": "transición de un solo uso al desbloquear; al acabar pasar a 'desbloqueada'",
+  "_mayor": "misma serie algo más grande con anillo exterior: nodos raíz o hitos de etapa",
+  "tinte": "las estrellas son casi blancas: se pueden teñir con modulate (color del elemento o del núcleo)",
+  "diferencia_con_nucleos": "sin puntas, sin estela ni chispas; redondas, pequeñas y con poco detalle"
+ },
+ "hilos": {
+  "png": "res://assets/meditar/constelacion/hilos_constelacion.png",
+  "tamano": [
+   32,
+   16
+  ],
+  "filas": {
+   "apagado": 0,
+   "encendido": 1
+  },
+  "alto_fila": 8,
+  "repetible": "horizontal (texture_repeat); estirar a lo largo entre dos estrellas, centro en y=4"
+ },
+ "origen": "tools/estrellas_constelacion.py (diseño nuevo, no deriva de ninguna hoja)",
+ "estado": "aprobada"
+}

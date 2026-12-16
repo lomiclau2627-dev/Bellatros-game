@@ -19,6 +19,12 @@
     "accion": "guardia",
     "bucle": true
    },
+   "ESP-07": {
+    "id": "esp2m_correr",
+    "nombre": "Correr con espada a dos manos",
+    "accion": "correr",
+    "bucle": true
+   },
    "ESP-02": {
     "id": "esp_caminar",
     "nombre": "Caminar con espada",
@@ -54,6 +60,12 @@
     "id": "esc_guardia",
     "nombre": "Guardia con espada y escudo",
     "accion": "guardia",
+    "bucle": true
+   },
+   "ESC-07": {
+    "id": "esc_correr",
+    "nombre": "Correr con espada y escudo",
+    "accion": "correr",
     "bucle": true
    },
    "ESC-03": {
@@ -103,6 +115,12 @@
     "accion": "guardia",
     "bucle": true
    },
+   "HAC-07": {
+    "id": "hac_correr",
+    "nombre": "Correr con hacha",
+    "accion": "correr",
+    "bucle": true
+   },
    "HAC-03": {
     "id": "hac_tajo_h",
     "nombre": "Tajo horizontal con hacha",
@@ -136,6 +154,12 @@
     "id": "lan_guardia",
     "nombre": "Guardia con lanza",
     "accion": "guardia",
+    "bucle": true
+   },
+   "LAN-07": {
+    "id": "lan_correr",
+    "nombre": "Correr con lanza",
+    "accion": "correr",
     "bucle": true
    },
    "LAN-03": {
@@ -172,6 +196,12 @@
     "id": "arc_guardia",
     "nombre": "Guardia con arco",
     "accion": "guardia",
+    "bucle": true
+   },
+   "ARC-07": {
+    "id": "arc_correr",
+    "nombre": "Correr con arco",
+    "accion": "correr",
     "bucle": true
    },
    "ARC-03": {
@@ -242,6 +272,12 @@
     "nombre": "Bloqueo cruzado",
     "accion": "bloqueo",
     "bucle": false
+   },
+   "DAG-07": {
+    "id": "dag_correr",
+    "nombre": "Correr con dagas",
+    "accion": "correr",
+    "bucle": true
    }
   }
  },

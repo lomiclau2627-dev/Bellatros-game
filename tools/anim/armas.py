@@ -39,7 +39,8 @@ def direccion(orient):
             dx, dy, largo = 0.0, 1.0, 1e-3
         return (dx / largo, dy / largo), max(largo, 0.18)
     th = math.radians(orient.get('angulo', 0.0))
-    return (math.cos(th), -math.sin(th)), 1.0
+    # 'escorzo' opcional: la hoja apunta en parte hacia la cámara y se ve más corta (dagas, Lomi 15/12)
+    return (math.cos(th), -math.sin(th)), float(orient.get('escorzo', 1.0))
 
 
 def piezas(arma):
@@ -198,6 +199,8 @@ def dibujar_escudo(arma, agarre, orient, tam):
     H, W = tam
     d = arma['dimensiones_px']
     rx, ry = d.get('escudo_rx', 3.5), d.get('escudo_ry', 8)
+    # a la espalda se ve algo girado: más ancho (orient 'ancho', Lomi 15/12 al correr)
+    rx = orient.get('ancho', rx)
     cols = {k: hexrgb(v) for k, v in arma['colores'].items()}
     (ax, ay), _ = direccion(orient)
     cx, cy = agarre[0] + 0.5 + ax * 1.5, agarre[1] + 0.5 + ay * 1.5

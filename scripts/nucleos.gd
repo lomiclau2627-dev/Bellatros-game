@@ -6,12 +6,15 @@ extends RefCounted
 
 signal cambiado
 signal evolucionado(nucleo: String, etapa: int)
+signal subetapa_cambiada(grado: int)  # el núcleo mágico pasa de oscuro a medio o de medio a claro
 
 const NUCLEOS := ["magico", "fisico"]
 const D := preload("res://scripts/nucleos_datos.gd")
 
 var experiencia := 0  # experiencia general, sin convertir
 var puntos := {"magico": 0, "fisico": 0}  # PM y PF
+## Evoluciones hechas: en el mágico, el color (0 = negro ... 6 = blanco); en el físico, la estrella (0 = primera).
+## La subetapa del mágico (oscuro, medio, claro) no se guarda: sale de las mejoras del ciclo (subetapa()).
 var etapa := {"magico": 0, "fisico": 0}
 var ciclo := {"magico": 0, "fisico": 0}  # ciclos completados (= evoluciones hechas)
 var mejoras_ciclo := {"magico": 0, "fisico": 0}  # mejoras compradas en el ciclo actual
@@ -28,29 +31,53 @@ static func nombre_punto(n: String) -> String:
 # --- Etapas -------------------------------------------------------------------
 
 func etapa_max(n: String) -> int:
-	return D.COLORES_MAGICO.size() * D.SUBETAPAS.size() - 1 if n == "magico" else D.ESTRELLAS.size() - 1
+	return D.COLORES_MAGICO.size() - 1 if n == "magico" else D.ESTRELLAS.size() - 1
 
 
+## Color del núcleo mágico (índice de color: 0 = negro).
 func color_magico(e: int = -1) -> Array:
 	if e < 0:
 		e = etapa["magico"]
-	return D.COLORES_MAGICO[e / D.SUBETAPAS.size()]
+	return D.COLORES_MAGICO[clampi(e, 0, D.COLORES_MAGICO.size() - 1)]
 
 
+## Subetapa del núcleo mágico (0 oscuro, 1 medio, 2 claro) según el porcentaje de mejoras del ciclo actual.
+func subetapa() -> int:
+	var nec := mejoras_necesarias("magico")
+	var frac := float(mejoras_ciclo["magico"]) / float(maxi(1, nec))
+	var s := 0
+	for k in D.SUBETAPA_UMBRAL.size():
+		if frac >= float(D.SUBETAPA_UMBRAL[k]) - 0.0001:
+			s = k
+	return s
+
+
+## Mejoras del ciclo necesarias para llegar a la subetapa k del color actual.
+func mejoras_para_subetapa(k: int) -> int:
+	return int(ceil(float(D.SUBETAPA_UMBRAL[k]) * mejoras_necesarias("magico") - 0.0001))
+
+
+## Grado visual del mágico: color * 3 + subetapa (0 = negro oscuro ... 20 = blanco claro).
+func grado_magico() -> int:
+	return etapa["magico"] * D.SUBETAPAS.size() + subetapa()
+
+
+## Nombre de la etapa. En el mágico, la del color actual lleva su subetapa real; otro color, «oscuro».
 func nombre_etapa(n: String, e: int = -1) -> String:
 	if e < 0:
 		e = etapa[n]
 	if n == "magico":
-		return "Núcleo %s %s" % [color_magico(e)[1].to_lower(), D.SUBETAPAS[e % D.SUBETAPAS.size()]]
+		var sub := subetapa() if e == etapa["magico"] else 0
+		return "Núcleo %s %s" % [color_magico(e)[1].to_lower(), D.SUBETAPAS[sub]]
 	return "%s estrella" % D.ESTRELLAS[e]
 
 
-## Color del núcleo mágico con la subetapa (oscuro más apagado, claro más brillante).
-func tono_magico(e: int = -1) -> Color:
-	if e < 0:
-		e = etapa["magico"]
-	var c: Color = color_magico(e)[2]
-	match e % 3:
+## Color del núcleo mágico para un grado (color * 3 + subetapa; -1 = el actual): oscuro más apagado, claro más brillante.
+func tono_magico(g: int = -1) -> Color:
+	if g < 0:
+		g = grado_magico()
+	var c: Color = color_magico(g / D.SUBETAPAS.size())[2]
+	match g % D.SUBETAPAS.size():
 		0: return c.darkened(0.35)
 		2: return c.lightened(0.25)
 	return c
@@ -200,9 +227,13 @@ func comprar_mejora(id: String) -> bool:
 		return false
 	var m := mejora_def(id)
 	var n: String = m["nucleo"]
+	var sub_antes := subetapa()
 	puntos[n] -= coste_mejora(id)
 	mejoras[id] = nivel_mejora(id) + 1
 	mejoras_ciclo[n] += 1
+	if n == "magico" and subetapa() != sub_antes:
+		_anotar("El núcleo pasa a " + nombre_etapa("magico"))
+		subetapa_cambiada.emit(grado_magico())
 	cambiado.emit()
 	return true
 
@@ -222,6 +253,28 @@ func motivo_no_evolucion(n: String) -> String:
 	if puntos[n] < coste_evolucion(n):
 		return "Faltan %s (%d)" % [nombre_punto(n), coste_evolucion(n)]
 	return ""
+
+
+## Lo que va a pasar al evolucionar (para la ventana previa): etapa nueva, coste, bonos que suben,
+## mejoras que se abren, mejoras que pedirá el ciclo siguiente y si da tirada de ruleta.
+func vista_evolucion(n: String) -> Dictionary:
+	var v := {"nucleo": n, "posible": motivo_no_evolucion(n) == "", "motivo": motivo_no_evolucion(n),
+		"desde": nombre_etapa(n), "hasta": "", "coste": coste_evolucion(n), "puntos": puntos[n],
+		"bonos": [], "mejoras_nuevas": [], "mejoras_siguiente_ciclo": 0, "tirada": n == "magico"}
+	if etapa[n] >= etapa_max(n):
+		return v
+	var sig: int = etapa[n] + 1
+	v["hasta"] = nombre_etapa(n, sig)
+	var cfg: Dictionary = D.BONO_EVOLUCION[n]
+	for a in cfg["atributos"]:
+		var antes := bono(a)
+		v["bonos"].append({"atributo": a, "nombre": D.ATRIBUTOS[a]["nombre"], "antes": antes, "despues": antes + float(cfg["pct"])})
+	for m in mejoras_de(n):
+		if int(m["etapa"]) == sig:
+			v["mejoras_nuevas"].append(m["nombre"])
+	var t: Array = D.MEJORAS_POR_CICLO[n]
+	v["mejoras_siguiente_ciclo"] = int(t[mini(ciclo[n] + 1, t.size() - 1)])
+	return v
 
 
 func evolucionar(n: String) -> bool:
@@ -258,12 +311,12 @@ func bono(atributo: String) -> float:
 
 # --- Afinidades y ruleta ----------------------------------------------------------
 
-## Porcentajes [nada, básica, evolucionada/fusión, especial] para el color actual del núcleo mágico.
+## Porcentajes [nada, básica, evolucionada/fusión, especial] para un color del núcleo mágico (-1 = el actual).
 func probabilidades(e: int = -1) -> Array:
 	if e < 0:
 		e = etapa["magico"]
 	var orden: Array = D.COLORES_MAGICO.map(func(c): return c[0])
-	var i: int = e / D.SUBETAPAS.size()
+	var i: int = clampi(e, 0, orden.size() - 1)  # un juego de porcentajes por color
 	var propio = D.RULETA.get(orden[i])
 	if propio is Array:
 		return propio
@@ -354,17 +407,23 @@ func _anotar(t: String) -> void:
 # --- Guardado ---------------------------------------------------------------------
 
 func a_dict() -> Dictionary:
-	return {"exp": experiencia, "puntos": puntos, "etapa": etapa, "ciclo": ciclo, "mejoras_ciclo": mejoras_ciclo,
+	return {"version": 2, "exp": experiencia, "puntos": puntos, "etapa": etapa, "ciclo": ciclo, "mejoras_ciclo": mejoras_ciclo,
 		"mejoras": mejoras, "afinidades": afinidades, "tiradas": tiradas, "historial": historial}
 
 
 func desde_dict(d: Dictionary) -> void:
 	experiencia = maxi(0, int(d.get("exp", 0)))
 	tiradas = maxi(0, int(d.get("tiradas", 0)))
+	var antigua := int(d.get("version", 1)) < 2  # antes del 14/12 cada subetapa mágica era una evolución
 	for n in NUCLEOS:
 		puntos[n] = maxi(0, int(d.get("puntos", {}).get(n, 0)))
-		etapa[n] = clampi(int(d.get("etapa", {}).get(n, 0)), 0, etapa_max(n))
-		ciclo[n] = maxi(0, int(d.get("ciclo", {}).get(n, 0)))
+		var e := int(d.get("etapa", {}).get(n, 0))
+		var c := int(d.get("ciclo", {}).get(n, 0))
+		if antigua and n == "magico":
+			e /= D.SUBETAPAS.size()
+			c = e
+		etapa[n] = clampi(e, 0, etapa_max(n))
+		ciclo[n] = maxi(0, c)
 		mejoras_ciclo[n] = maxi(0, int(d.get("mejoras_ciclo", {}).get(n, 0)))
 	mejoras = {}
 	if d.get("mejoras") is Dictionary:

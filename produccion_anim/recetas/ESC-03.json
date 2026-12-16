@@ -4,7 +4,7 @@
  "arma_piloto": "espada_escudo",
  "arma2_id": "piezas/escudo_redondo",
  "fps": 24,
- "_version": 2,
+ "_version": 4,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98; espada delante, escudo en la mano de atrás.",
  "id": "ESC-03",
  "base_id": "ESC-03",
@@ -42,16 +42,99 @@
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
-    "agarre2": [
-     21,
-     47
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ]
    },
    "arma": {
-    "angulo": 55
+    "angulo": 120
    },
    "arma2": {
     "angulo": 0
@@ -81,8 +164,9 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "barrido_desde": {
-    "angulo": 55
+    "angulo": 120
    },
    "nota": "alza la espada (tronco 89)"
   },
@@ -150,6 +234,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "barrido_desde": {
     "angulo": 120
    },
@@ -219,6 +304,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "nota": "más recorrido: termina a 55°"
   },
   {
@@ -242,6 +328,7 @@
    "arma2": {
     "angulo": 0
    },
+   "capa2": "delante",
    "nota": "recupera"
   },
   {
@@ -251,22 +338,108 @@
     "arriba": 98,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     31,
+     48
     ],
-    "agarre2": [
-     21,
-     47
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        15,
+        42
+       ],
+       [
+        25,
+        40
+       ],
+       [
+        25,
+        52
+       ],
+       [
+        15,
+        52
+       ]
+      ],
+      "hombro": [
+       30,
+       44
+      ],
+      "grados": -5,
+      "largo": 13,
+      "puno": [
+       60,
+       [
+        46,
+        37,
+        54,
+        46
+       ],
+       [
+        50,
+        41
+       ],
+       0
+      ],
+      "detras": true,
+      "sujeta": "arma2",
+      "ancho": [
+       5,
+       4
+      ],
+      "desplaza_agarre": [
+       -3,
+       0
+      ]
+     },
+     {
+      "quitar": [
+       [
+        43,
+        36
+       ],
+       [
+        57,
+        36
+       ],
+       [
+        57,
+        50
+       ],
+       [
+        39,
+        50
+       ],
+       [
+        39,
+        44
+       ],
+       [
+        43,
+        41
+       ]
+      ],
+      "hombro": [
+       38,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ]
    },
    "arma": {
-    "angulo": 55
+    "angulo": 120
    },
    "arma2": {
     "angulo": 0
    },
    "capa": "detras",
-   "capa2": "delante"
+   "capa2": "delante",
+   "barrido_desde": {
+    "angulo": 95
+   }
   }
  ]
 }

@@ -1,0 +1,75 @@
+{
+ "nombre": "PMTA5",
+ "hoja": "heroe_poses.png",
+ "tam": 72,
+ "partes": {
+  "cabeza": {
+   "celda": 98,
+   "parte": "cabeza",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_izq": {
+   "celda": 98,
+   "parte": "brazo_izq",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": -8,
+   "espejo": false,
+   "visible": true
+  },
+  "brazo_der": {
+   "celda": 98,
+   "parte": "brazo_der",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 8,
+   "espejo": false,
+   "visible": true
+  },
+  "tronco": {
+   "celda": 98,
+   "parte": "tronco",
+   "mover": [
+    0,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  },
+  "piernas": {
+   "celda": 69,
+   "parte": "piernas",
+   "mover": [
+    -6,
+    0
+   ],
+   "girar": 0,
+   "espejo": false,
+   "visible": true
+  }
+ },
+ "orden": [
+  "brazo_izq",
+  "piernas",
+  "tronco",
+  "cabeza",
+  "brazo_der"
+ ],
+ "rellenar_tronco": true,
+ "recortes": {
+  "69": "0650,14,042,18,03f,1a,03d,1c,03c,1d,03a,1e,03a,1f,039,1f,039,1f,039,1f,03a,1e,03a,1d,03b,1d,03b,1c,03d,21,1a,03c,22,13,41,11,41,12,42,03b,24,4a,31,038,25,4a,32,037,26,48,34,036,26,49,34,036,24,49,35,037,23,48,37,037,22,59,35,03a,5a,33,03b,59,01,31,03c,5b,03d,5b,03d,5c,03b,5d,03b,5e,039,5e,03a,57,01,56,03a,57,01,56,03a,56,03,55,039,57,03,54,03a,56,03,55,03a,57,02,56,039,56,03,55,03a,55,05,53,03c,53,07,52,03d,51,08,53,044,55,043,55,044,53,046,51,0188",
+  "98": "0849,14,042,18,03f,1a,03d,1c,03c,1d,03a,1f,039,110,038,1f,039,1f,06,31,032,1f,05,33,032,1e,04,35,02f,42,1d,04,36,02e,43,1e,41,02,37,02c,45,1c,44,01,35,02d,46,1a,45,36,028,22,03,46,16,49,35,028,24,03,46,13,4c,34,027,26,02,415,33,028,27,4f,04,42,33,029,26,410,05,41,01,31,02b,26,4e,035,24,02,42,01,49,03d,5d,03a,510,037,512,035,514,034,515,032,5a,01,5b,031,59,05,59,031,58,08,57,031,55,01,51,0a,56,031,55,0c,55,032,55,0d,54,031,55,0e,55,031,53,010,54,032,51,011,55,044,53,046,51,0184"
+ },
+ "nota_pose": "paso: la pierna de atrás pasa junto a la de apoyo (piernas de 69, apoya en x33); brazos a medio subir"
+}

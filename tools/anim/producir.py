@@ -31,6 +31,28 @@ def receta(rid):
     return r
 
 
+def _componentes(m):
+    """Componentes conexas (8 vecinos) de una máscara: listas de (y, x)."""
+    vist = np.zeros_like(m, bool)
+    out = []
+    for y0, x0 in zip(*np.nonzero(m)):
+        if vist[y0, x0]:
+            continue
+        pila, comp = [(y0, x0)], []
+        vist[y0, x0] = True
+        while pila:
+            y, x = pila.pop()
+            comp.append((y, x))
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < m.shape[0] and 0 <= xx < m.shape[1] and m[yy, xx] and not vist[yy, xx]:
+                        vist[yy, xx] = True
+                        pila.append((yy, xx))
+        out.append(comp)
+    return out
+
+
 def buscar_agarre(c, zona, d):
     """Centro del puño: píxel opaco más lejano en la dirección d dentro de la zona, retrocedido 2,5 px,
     y promediado con los píxeles del puño que lo rodean."""
@@ -63,6 +85,16 @@ def pose_nueva(hoja, spec, orient=None, arma=None):
     import poses as P
     b = spec.get('base', 98)
     dx = spec.get('inclinar', 0)
+    if spec.get('mezcla'):
+        # pose de Lomi hecha con el Mezclador (15/12): su PNG tal cual, repetido aquí píxel a píxel
+        import mezclador as MZ
+        rec = MZ.cargar(spec['mezcla'])
+        c, _ = MZ.componer(hoja, rec)
+        puno = tuple(spec['agarre'])
+        defi = {'tipo': 'mezcla', 'mezcla': spec['mezcla'], 'base': int(rec['partes']['tronco']['celda']), 'borrar': [],
+                'inclinar': 0, 'manos': [list(spec['agarre'])] + ([list(spec['agarre2'])] if spec.get('agarre2') else []),
+                'agarre2': spec.get('agarre2'), 'punos': spec.get('punos'), 'segmentos': []}
+        return _registrar_pose(spec, {}, c, puno, defi)
     if spec.get('partes'):
         import trasplante as T
         c, puno, defi = T.pose_partes(hoja, spec)
@@ -220,13 +252,22 @@ def producir(rid, arma_id=None, salida_extra=None):
                 capa2[((xx - g2[0]) ** 2 + (yy - g2[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)] = 0
             if p.get('capa2', 'detras') == 'detras':
                 capa2[cuerpo[..., 3] > 0] = 0
+            elif p.get('capa') == 'detras':
+                # espada detrás y escudo delante (Lomi 14/12: el escudo tapa la mano): la espada se recorta con el
+                # cuerpo aquí y la capa entera va delante, así el escudo queda por encima de la mano
+                capa[cuerpo[..., 3] > 0] = 0
+                p['capa'] = 'delante'
+                p['espada_detras'] = True
             m2 = (capa2[..., 3] > 0) & (capa[..., 3] == 0)
             capa[m2] = capa2[m2]
         # el puño tapa la empuñadura
-        if 'pose_def' in p and p['pose_def'].get('punos'):
+        if p.get('guardada'):
+            # arma guardada (Lomi 15/12): no hay puño; la capa ya decide si va delante o detrás del cuerpo
+            puno = np.zeros((H, W), bool)
+        elif 'pose_def' in p and p['pose_def'].get('punos'):
             # el agarre está entre los dos puños (lanza): solo tapan los puños, el asta va delante de lo demás
             puno = np.zeros((H, W), bool)
-        elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') == 'partes':
+        elif 'pose_def' in p and p['pose_def'].get('caja_manos') is None and p['pose_def'].get('tipo') in ('partes', 'mezcla'):
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         elif 'pose_def' in p and p['pose_def'].get('caja_manos'):
             # pose por partes: las manos de Lomi van delante del mango en toda su caja
@@ -239,10 +280,21 @@ def producir(rid, arma_id=None, salida_extra=None):
             puno = ((xx - mx) ** 2 + (yy - my) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         else:
             puno = ((xx - g[0]) ** 2 + (yy - g[1]) ** 2 <= 3.2 ** 2) & (cuerpo[..., 3] > 0)
-        if 'pose_def' in p and p['pose_def'].get('punos'):
+        if 'pose_def' in p and p['pose_def'].get('punos') and not p.get('guardada'):
             for qx, qy in p['pose_def']['punos']:
                 puno |= ((xx - qx - DESP[0]) ** 2 + (yy - qy - DESP[1]) ** 2 <= 2.6 ** 2) & (cuerpo[..., 3] > 0)
         capa[puno] = 0
+        if p.get('guardada'):
+            # arma guardada (el auditor 15/12): ningún trozo suelto de menos de ~4 px que asome entre el cuerpo
+            vis = capa[..., 3] > 0
+            if p.get('capa') == 'detras':
+                vis &= cuerpo[..., 3] == 0
+            for comp_px in _componentes(vis):
+                ys_k = [q[0] for q in comp_px]
+                xs_k = [q[1] for q in comp_px]
+                if max(max(ys_k) - min(ys_k), max(xs_k) - min(xs_k)) + 1 < 5:
+                    for q in comp_px:
+                        capa[q] = 0
         if p.get('cabeza_delante'):
             # armas largas que cruzan el cuerpo (lanza): van delante del torso pero la cabeza las tapa
             filas = np.nonzero((cuerpo[..., 3] > 0).any(1))[0]
@@ -289,7 +341,9 @@ def producir(rid, arma_id=None, salida_extra=None):
                       'barrido': bool(p.get('barrido_desde') or p.get('estela_recta')), 'metodo': f['metodo'],
                       'arma2': {k: round(v, 2) for k, v in p['arma2'].items()} if p.get('arma2') else None,
                       'manos': p['pose_def']['manos'] if 'pose_def' in p else [list(f['agarre_celda'])],
-                      'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene')})
+                      'hitbox': hb, 'interpolado': p.get('interpolado'), 'mantiene': p.get('mantiene'),
+                      'mano_oculta': bool(p.get('espada_detras') or p.get('guardada')),
+                      'guardada': bool(p.get('guardada'))})
     Image.fromarray(completa).save(os.path.join(gen, 'hoja_completa.png'))
     nuevas = {}
     for i in range(n):

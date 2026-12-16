@@ -3,7 +3,7 @@
  "empunadura": "doble",
  "arma_piloto": "daga",
  "fps": 8,
- "_version": 3,
+ "_version": 6,
  "_poses": "Poses por partes de las celdas de Lomi; piernas siempre de la 98. Ningún brazo dibujado.",
  "id": "DAG-01",
  "base_id": "DAG-01",
@@ -22,38 +22,187 @@
    "f": 0,
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 113,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     50,
+     50
     ],
     "agarre2": [
-     21,
-     47
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ]
    },
    "arma": {
-    "angulo": -55
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -140
+    "angulo": -50,
+    "escorzo": 1.0
    },
-   "nota": "guardia: tu celda 98, dagas invertidas"
+   "capa2": "delante",
+   "nota": "guardia (Lomi 14/12 23:09): tronco y brazo cercano de su celda 113, brazo lejano oculto por el ángulo; su daga asoma tras el puño cercano"
   },
   {
    "f": 4,
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 113,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     50,
+     50
     ],
     "agarre2": [
-     21,
-     47
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ],
     "ajuste": [
      0,
@@ -61,34 +210,113 @@
     ]
    },
    "arma": {
-    "angulo": -50
+    "angulo": -127,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -136
+    "angulo": -53,
+    "escorzo": 1.0
    },
+   "capa2": "delante",
    "nota": "respira"
   },
   {
    "f": 8,
    "cuerpo": {
     "partes": true,
-    "arriba": 98,
+    "arriba": 113,
     "piernas": 98,
     "agarre": [
-     49,
-     41
+     50,
+     50
     ],
     "agarre2": [
-     21,
-     47
+     42,
+     50
+    ],
+    "inclinar": 1,
+    "brazos": {
+     "poli": [
+      [
+       38,
+       46
+      ],
+      [
+       54,
+       46
+      ],
+      [
+       54,
+       52
+      ],
+      [
+       44,
+       52
+      ],
+      [
+       38,
+       51
+      ]
+     ],
+     "pivote": [
+      38,
+      48
+     ],
+     "grados": -12
+    },
+    "punos": [
+     [
+      50,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      42,
+      50
+     ]
+    ],
+    "brazos_nuevos": [
+     {
+      "quitar": [
+       [
+        45,
+        41
+       ],
+       [
+        54,
+        41
+       ],
+       [
+        54,
+        45.6
+       ],
+       [
+        45,
+        45.6
+       ]
+      ],
+      "hombro": [
+       40,
+       45
+      ],
+      "grados": 0,
+      "largo": 0,
+      "solo_quitar": true
+     }
     ]
    },
    "arma": {
-    "angulo": -55
+    "angulo": -130,
+    "escorzo": 1.0
    },
    "arma2": {
-    "angulo": -140
-   }
+    "angulo": -50,
+    "escorzo": 1.0
+   },
+   "capa2": "delante"
   }
  ]
 }
