@@ -82,6 +82,9 @@ corte 16; `esp_corte_h` termina 1,2,2,2; `tecnica_abajo` sin los 2 últimos.
 
 Entregas de cada versión (GIF y tiras) en los archivos del proyecto, `belatross/animaciones/<familia>_vN/`.
 Las versiones anteriores a la vigente son historial: no se vuelven a abrir.
+Desde el 16/12 las 25 carpetas de versiones antiguas están en `belatross/archivo/animaciones/` y la producción
+intermedia (`produccion_anim/WORKING`, `GENERATED`, `VALIDATED`) ya no va en git: se regenera con `tools/anim`
+(copia en `belatross/archivo/produccion_anim_intermedia_2026-12-16.zip`). Ver [LIMPIEZA_PRODUCCION.md](LIMPIEZA_PRODUCCION.md).
 
 ## 4. Auditor de animaciones
 
