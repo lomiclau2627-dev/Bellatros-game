@@ -33,9 +33,11 @@ pointing/emulate_touch_from_mouse=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
-2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_transforms_to_pixel=false
 environment/defaults/default_clear_color=Color(0.08, 0.07, 0.16, 1)
 
 [physics]
+
+common/physics_interpolation=true
 
 2d/default_gravity=900.0

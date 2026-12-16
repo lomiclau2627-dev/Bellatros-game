@@ -92,6 +92,7 @@ static func lanzar(h: Heroe, r: Dictionary, ranura: String) -> void:
 				var dir := Vector2.from_angle(base_ang + abanico)
 				dir.x *= h.mirando
 				p.configurar(mundo, r, origen + Vector2(0, (i - (n - 1) / 2.0) * (6 if ranura == "abajo" else 0)), dir, i * 0.06 if ranura == "abajo" else 0.0)
+				p.crecer = ranura == "abajo"
 				mundo.add_child(p)
 			VFX.sacudir(1.5)
 		"arma_conjurada":
@@ -252,11 +253,17 @@ class Proyectil extends Node2D:
 	var _t_estela := 0.0
 	var _variante := 0
 	var _base := 1.0
+	## Técnica hacia abajo: el proyectil crece de pequeño a grande según se aleja.
+	var crecer := false
+	var _origen := Vector2.ZERO
+	var _k := 1.0
 
 	func configurar(m: Node, receta: Dictionary, pos: Vector2, d: Vector2, espera: float) -> void:
 		mundo = m
 		r = receta
 		global_position = pos
+		_origen = pos
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 		dir = d.normalized()
 		vel = 150.0 + r["velocidad"] * 70.0
 		tam = 0.6 + r["tamano"] * 0.3
@@ -402,7 +409,10 @@ class Proyectil extends Node2D:
 		vida -= delta
 		global_position += dir * vel * delta
 		_animar_forma(delta)
-		var rect := Rect2(global_position - Vector2(8, 8) * tam, Vector2(16, 16) * tam)
+		if crecer:
+			_k = lerpf(0.45, 1.5, smoothstep(0.0, 170.0, global_position.distance_to(_origen)))
+			_forma.scale *= _k
+		var rect := Rect2(global_position - Vector2(8, 8) * tam * _k, Vector2(16, 16) * tam * _k)
 		var n := Magia.danar_en(mundo, rect, Magia.dano_de(r), global_position - dir * 20, 110.0, color, r["efecto"], r["elemento"], golpeados)
 		if n > 0:
 			VFX.pausa_golpe(0.04)
@@ -857,6 +867,8 @@ class Embestida extends Node2D:
 
 	func _ready() -> void:
 		global_position = h.global_position
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON  # va pegada al héroe, que se interpola
+		reset_physics_interpolation()
 		VFX.sacudir(2.0)
 		var nombre := ""
 		var esc_final := 0.75
@@ -875,6 +887,7 @@ class Embestida extends Node2D:
 				return
 			nombre = e["estela"][0]
 			esc_final = e["estela"][4]
+		_estela.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF  # se estira con un tween
 		_estela.flip_h = h.mirando < 0
 		var w := VFX.tam_fx(nombre).x
 		_estela.offset.x = (-w / 2.0 + 8.0) * (1 if h.mirando > 0 else -1)

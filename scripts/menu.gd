@@ -587,9 +587,47 @@ func _ajustes() -> void:
 	clave.text_changed.connect(func(t): Datos.api_key = t.strip_edges(); Datos.guardar())
 	fila.add_child(clave)
 	v.add_child(fila)
+	_npcs_ajustes(v)
 	var borrar := UI.boton("Nueva partida", func(): pass)
 	borrar.pressed.connect(_nueva_partida.bind(borrar))
 	v.add_child(borrar)
+
+
+## NPC del Creador de NPC: pegar su código para añadirlo al nivel, y lista para quitarlos.
+func _npcs_ajustes(v: VBoxContainer) -> void:
+	v.add_child(UI.etiqueta("NPC (Creador de NPC)", 9, UI.AMBAR))
+	var fila := HBoxContainer.new()
+	var campo := LineEdit.new()
+	campo.placeholder_text = "Pega aquí el código BTN1… (varios, separados por comas)"
+	campo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(campo)
+	var aviso := UI.etiqueta("", 7, UI.SUAVE)
+	fila.add_child(UI.boton("Añadir", func():
+		var ok := 0
+		var mal := 0
+		for c in campo.text.split(",", false):
+			if Datos.agregar_npc(c):
+				ok += 1
+			else:
+				mal += 1
+		Datos.guardar()
+		if ok > 0:
+			_mostrar("ajustes")
+		else:
+			aviso.text = "Código no válido" if mal > 0 else "Pega un código primero"))
+	v.add_child(fila)
+	v.add_child(aviso)
+	for i in Datos.npcs.size():
+		var n: Dictionary = Datos.npcs[i]
+		var f := HBoxContainer.new()
+		var l := UI.etiqueta("%s · %s · %d líneas" % [n["nombre"], Npc.NOMBRE_ROL.get(n["rol"], n["rol"]), n["dialogo"].size()], 8)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		f.add_child(l)
+		f.add_child(UI.boton("Quitar", func():
+			Datos.quitar_npc(i)
+			Datos.guardar()
+			_mostrar("ajustes")))
+		v.add_child(f)
 
 
 func _nueva_partida(b: Button) -> void:
