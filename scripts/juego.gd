@@ -140,8 +140,8 @@ func _poner_hojas() -> void:
 func _vestir() -> void:
 	if heroe == null or heroe.cuerpo == null:
 		return
-	for hueco in ["cabeza", "torso", "piernas", "pies"]:
-		var id: String = str(Datos.equipo.get(hueco, ""))
+	for hueco in Datos.HUECOS_VISIBLES:
+		var id: String = Datos.aspecto_hueco(hueco)  # lo social manda sobre lo de combate
 		var aspecto = Datos.ASPECTO.get(id)
 		var hoja: Texture2D = null
 		var color := Color.WHITE

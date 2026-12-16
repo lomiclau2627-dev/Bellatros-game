@@ -115,6 +115,7 @@ var piel := 0
 var piel_libre := ""  # tono de piel elegido a mano en el Creador (RRGGBB); "" = el tono de PIELES[piel]
 var color_ojos: Color = COLORES_OJOS[0]
 var pelo := ""
+var nombre_pj := "Viajero"  # nombre que sale en la cabecera del Inventario
 var color_pelo := Color8(40, 32, 30)
 var afinidad := ""  # elemento que tocó en la ruleta ("" = aún no ha girado)
 var sacudida := true
@@ -273,10 +274,16 @@ func atributo(a: String) -> int:
 
 
 # --- Ropa y equipo (fase 3 del diseño RPG) ---------------------------------------------------------
-## 6 huecos; cada objeto da atributos según su rareza. Los dibujos de la ropa llegarán de Lomi:
-## hasta entonces se muestran como iconos en el Inventario.
-const HUECOS := ["cabeza", "torso", "piernas", "pies", "amuleto", "anillo"]
-const NOMBRE_HUECO := {"cabeza": "Cabeza", "torso": "Torso", "piernas": "Piernas", "pies": "Pies", "amuleto": "Amuleto", "anillo": "Anillo"}
+## 6 huecos según la norma de ítems de Lomi (14/12): casco (casco + accesorio de cabeza), pechera (top
+## interior + pecho), pantalones (cinturón + pantalón), botas, guantes (brazos) y un accesorio extra.
+## Cada hueco tiene además su versión «social»: solo cambia el aspecto, no da estadísticas.
+const HUECOS := ["casco", "pechera", "pantalones", "botas", "guantes", "accesorio"]
+const NOMBRE_HUECO := {"casco": "Casco", "pechera": "Pechera", "pantalones": "Pantalones", "botas": "Botas", "guantes": "Guantes", "accesorio": "Accesorio"}
+const SOCIAL := "social_"  # prefijo de los huecos sociales en `equipo` (p. ej. "social_casco")
+## Huecos de partidas guardadas antes del 16/12 -> huecos nuevos.
+const HUECOS_VIEJOS := {"cabeza": "casco", "torso": "pechera", "piernas": "pantalones", "pies": "botas", "amuleto": "accesorio", "anillo": "accesorio"}
+## Pestañas de la mochila: [id, nombre]. La ropa y el equipo van en «items».
+const PESTANAS_MOCHILA := [["varios", "Varios"], ["bloques", "Bloques"], ["objetos", "Objetos"], ["items", "Items"], ["comida", "Comida"]]
 ## rareza -> [nombre, color, peso en el botín de los bandidos]
 const RAREZAS := {
 	"comun": ["Común", Color(0.78, 0.78, 0.82), 70.0],
@@ -284,26 +291,30 @@ const RAREZAS := {
 	"epica": ["Épica", Color(0.74, 0.45, 1.0), 5.0],
 	"legendaria": ["Legendaria", Color(1.0, 0.8, 0.3), 0.0],
 }
-const MOCHILA_MAX := 16
+const ORDEN_RAREZA := ["legendaria", "epica", "rara", "comun"]
+const MOCHILA_MAX := 28  # 4 x 7 casillas en el Inventario
 const PROB_BOTIN := 0.3  # probabilidad de que un bandido suelte algo
 ## Objetos de la Llanura del Orio. bonos: atributos y "defensa" (cada punto quita un 2% del daño recibido).
+## categoria: pestaña de la mochila (PESTANAS_MOCHILA); si falta, "items".
 const OBJETOS := {
-	"capucha_lana": {"nombre": "Capucha de lana", "hueco": "cabeza", "rareza": "comun", "bonos": {"vigor": 2}},
-	"yelmo_vigia": {"nombre": "Yelmo del vigía", "hueco": "cabeza", "rareza": "rara", "bonos": {"vigor": 2, "defensa": 3}},
-	"tunica_lana": {"nombre": "Túnica de lana", "hueco": "torso", "rareza": "comun", "bonos": {"defensa": 3}},
-	"cota_cuero": {"nombre": "Cota de cuero curtido", "hueco": "torso", "rareza": "rara", "bonos": {"defensa": 5, "fuerza": 1}},
-	"calzas_pastor": {"nombre": "Calzas del pastor", "hueco": "piernas", "rareza": "comun", "bonos": {"agilidad": 1}},
-	"grebas_hierro": {"nombre": "Grebas de hierro", "hueco": "piernas", "rareza": "rara", "bonos": {"defensa": 4, "vigor": 1}},
-	"botas_nieve": {"nombre": "Botas de nieve", "hueco": "pies", "rareza": "comun", "bonos": {"agilidad": 2}},
-	"botas_runicas": {"nombre": "Botas rúnicas", "hueco": "pies", "rareza": "rara", "bonos": {"agilidad": 1, "espiritu": 2}},
-	"colgante_hueso": {"nombre": "Colgante de hueso", "hueco": "amuleto", "rareza": "comun", "bonos": {"poder": 1}},
-	"amuleto_escarcha": {"nombre": "Amuleto de escarcha", "hueco": "amuleto", "rareza": "epica", "bonos": {"poder": 2, "espiritu": 2, "defensa": 2}},
-	"anillo_cobre": {"nombre": "Anillo de cobre", "hueco": "anillo", "rareza": "comun", "bonos": {"fuerza": 1}},
-	"anillo_vigia": {"nombre": "Anillo del vigía", "hueco": "anillo", "rareza": "rara", "bonos": {"fuerza": 2, "agilidad": 1}},
-	"colmillo_fenrak": {"nombre": "Colmillo de Fenrak", "hueco": "amuleto", "rareza": "legendaria", "bonos": {"fuerza": 3, "agilidad": 3, "vigor": 3}},
+	"capucha_lana": {"nombre": "Capucha de lana", "hueco": "casco", "rareza": "comun", "bonos": {"vigor": 2}},
+	"yelmo_vigia": {"nombre": "Yelmo del vigía", "hueco": "casco", "rareza": "rara", "bonos": {"vigor": 2, "defensa": 3}},
+	"tunica_lana": {"nombre": "Túnica de lana", "hueco": "pechera", "rareza": "comun", "bonos": {"defensa": 3}},
+	"cota_cuero": {"nombre": "Cota de cuero curtido", "hueco": "pechera", "rareza": "rara", "bonos": {"defensa": 5, "fuerza": 1}},
+	"calzas_pastor": {"nombre": "Calzas del pastor", "hueco": "pantalones", "rareza": "comun", "bonos": {"agilidad": 1}},
+	"grebas_hierro": {"nombre": "Grebas de hierro", "hueco": "pantalones", "rareza": "rara", "bonos": {"defensa": 4, "vigor": 1}},
+	"botas_nieve": {"nombre": "Botas de nieve", "hueco": "botas", "rareza": "comun", "bonos": {"agilidad": 2}},
+	"botas_runicas": {"nombre": "Botas rúnicas", "hueco": "botas", "rareza": "rara", "bonos": {"agilidad": 1, "espiritu": 2}},
+	"guantes_lana": {"nombre": "Guantes de lana", "hueco": "guantes", "rareza": "comun", "bonos": {"agilidad": 1}},
+	"guanteletes_hierro": {"nombre": "Guanteletes de hierro", "hueco": "guantes", "rareza": "rara", "bonos": {"defensa": 2, "fuerza": 1}},
+	"colgante_hueso": {"nombre": "Colgante de hueso", "hueco": "accesorio", "rareza": "comun", "bonos": {"poder": 1}},
+	"amuleto_escarcha": {"nombre": "Amuleto de escarcha", "hueco": "accesorio", "rareza": "epica", "bonos": {"poder": 2, "espiritu": 2, "defensa": 2}},
+	"anillo_cobre": {"nombre": "Anillo de cobre", "hueco": "accesorio", "rareza": "comun", "bonos": {"fuerza": 1}},
+	"anillo_vigia": {"nombre": "Anillo del vigía", "hueco": "accesorio", "rareza": "rara", "bonos": {"fuerza": 2, "agilidad": 1}},
+	"colmillo_fenrak": {"nombre": "Colmillo de Fenrak", "hueco": "accesorio", "rareza": "legendaria", "bonos": {"fuerza": 3, "agilidad": 3, "vigor": 3}},
 }
 ## Cómo se ve cada objeto puesto: capa de assets/sprites/equipo/ (tools/equipo_propio.py) y su color.
-## Amuletos y anillos no se ven sobre el cuerpo.
+## Guantes y accesorios aún no se ven sobre el cuerpo (faltan sus capas: docs/REGISTRO_RECURSOS.md).
 const ASPECTO := {
 	"capucha_lana": ["capucha", Color8(150, 120, 84)],
 	"yelmo_vigia": ["yelmo", Color8(168, 172, 184)],
@@ -315,7 +326,11 @@ const ASPECTO := {
 	"botas_runicas": ["pies", Color8(98, 72, 160)],
 }
 ## Orden de las capas sobre el cuerpo (más alto, más encima).
-const ORDEN_CAPA := {"ojos": 0, "piernas": 1, "pies": 2, "torso": 3, "pelo": 4, "cabeza": 5}
+## Las claves viejas (cabeza, torso, piernas, pies) las siguen usando los NPC.
+const ORDEN_CAPA := {"ojos": 0, "piernas": 1, "pies": 2, "torso": 3, "pelo": 4, "cabeza": 5,
+	"pantalones": 1, "botas": 2, "pechera": 3, "casco": 5}
+## Huecos que se ven sobre el cuerpo y la capa de assets/sprites/equipo/ que usan.
+const HUECOS_VISIBLES := ["casco", "pechera", "pantalones", "botas"]
 var mochila: Array = []  # ids de objetos
 var equipo := {}  # hueco -> id
 
@@ -323,6 +338,8 @@ var equipo := {}  # hueco -> id
 func bono_equipo(clave: String) -> int:
 	var t := 0
 	for h in equipo:
+		if str(h).begins_with(SOCIAL):
+			continue  # lo social solo es aspecto
 		var o = OBJETOS.get(equipo[h])
 		if o:
 			t += int(o["bonos"].get(clave, 0))
@@ -362,11 +379,12 @@ func botin_aleatorio() -> String:
 
 
 ## Pone el objeto de la posición i de la mochila; lo que hubiera en ese hueco vuelve a la mochila.
-func equipar(i: int) -> bool:
+## Con social = true va al hueco social del mismo tipo (solo aspecto).
+func equipar(i: int, social: bool = false) -> bool:
 	if i < 0 or i >= mochila.size():
 		return false
 	var id: String = mochila[i]
-	var hueco: String = OBJETOS[id]["hueco"]
+	var hueco: String = (SOCIAL if social else "") + str(OBJETOS[id]["hueco"])
 	mochila.remove_at(i)
 	if equipo.has(hueco):
 		mochila.append(equipo[hueco])
@@ -384,6 +402,39 @@ func quitar(hueco: String) -> bool:
 	cambio_estado.emit()
 	guardar()
 	return true
+
+
+## Lo que se ve en un hueco: lo social si hay algo puesto ahí; si no, lo de combate.
+func aspecto_hueco(hueco: String) -> String:
+	return str(equipo.get(SOCIAL + hueco, equipo.get(hueco, "")))
+
+
+func categoria_de(id: String) -> String:
+	return str(OBJETOS.get(id, {}).get("categoria", "items"))
+
+
+## Papelera: tira el objeto de la posición i de la mochila.
+func tirar(i: int) -> bool:
+	if i < 0 or i >= mochila.size():
+		return false
+	mochila.remove_at(i)
+	cambio_estado.emit()
+	guardar()
+	return true
+
+
+## Botón Ordenar: por pestaña, hueco, rareza (de mejor a peor) y nombre.
+func ordenar_mochila() -> void:
+	var cats := PESTANAS_MOCHILA.map(func(c): return c[0])
+	mochila.sort_custom(func(a, b):
+		var ka := [cats.find(categoria_de(a)), HUECOS.find(OBJETOS[a]["hueco"]), ORDEN_RAREZA.find(OBJETOS[a]["rareza"]), OBJETOS[a]["nombre"]]
+		var kb := [cats.find(categoria_de(b)), HUECOS.find(OBJETOS[b]["hueco"]), ORDEN_RAREZA.find(OBJETOS[b]["rareza"]), OBJETOS[b]["nombre"]]
+		for k in ka.size():
+			if ka[k] != kb[k]:
+				return ka[k] < kb[k]
+		return false)
+	cambio_estado.emit()
+	guardar()
 
 
 ## Texto corto de los bonos de un objeto: "+2 Vigor, +3 Defensa".
@@ -727,7 +778,7 @@ func guardar() -> void:
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"xp": xp, "tecnicas": t, "api_key": api_key, "modelo": modelo, "mejoras": mejoras,
-			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
+			"piel": piel, "piel_libre": piel_libre, "color_ojos": color_ojos.to_html(false), "pelo": pelo, "nombre_pj": nombre_pj, "color_pelo": color_pelo.to_html(false), "afinidad": afinidad, "sacudida": sacudida, "numeros": numeros, "tactil": tactil,
 			"nivel_pj": nivel_pj, "xp_pj": xp_pj, "puntos": puntos, "atributos": atributos,
 			"mochila": mochila, "equipo": equipo, "hojas": hojas, "npcs": npcs, "nucleos": nucleos.a_dict(), "creadas": creadas}))
 
@@ -776,6 +827,9 @@ func cargar() -> void:
 		piel_libre = ""
 	color_ojos = Color.from_string(str(d.get("color_ojos", "")), color_ojos)
 	pelo = str(d.get("pelo", ""))
+	nombre_pj = str(d.get("nombre_pj", "Viajero")).strip_edges().left(20)
+	if nombre_pj == "":
+		nombre_pj = "Viajero"
 	if not PELOS.any(func(x): return x[0] == pelo):
 		pelo = ""
 	color_pelo = Color.from_string(str(d.get("color_pelo", "")), color_pelo)
@@ -809,10 +863,19 @@ func cargar() -> void:
 	nucleos.desde_dict(d.get("nucleos") if d.get("nucleos") is Dictionary else {})
 	equipo = {}
 	if d.get("equipo") is Dictionary:
-		for h in d["equipo"]:
-			var id := str(d["equipo"][h])
-			if h in HUECOS and OBJETOS.has(id) and OBJETOS[id]["hueco"] == h:
-				equipo[h] = id
+		for h0 in d["equipo"]:
+			var id := str(d["equipo"][h0])
+			var social := str(h0).begins_with(SOCIAL)
+			var h := str(h0).trim_prefix(SOCIAL)
+			h = HUECOS_VIEJOS.get(h, h)  # partidas de antes del 16/12
+			if not (h in HUECOS and OBJETOS.has(id) and OBJETOS[id]["hueco"] == h):
+				continue
+			var clave := (SOCIAL if social else "") + h
+			if equipo.has(clave):
+				if mochila.size() < MOCHILA_MAX:
+					mochila.append(id)  # amuleto y anillo viejos comparten ahora el hueco de accesorio
+			else:
+				equipo[clave] = id
 
 
 func borrar_partida() -> void:

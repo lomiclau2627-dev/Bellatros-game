@@ -101,8 +101,8 @@ func _probar() -> void:
 	Datos.borrar_partida()
 	h.aplicar_atributos()
 	_ok(Datos.dar_objeto("capucha_lana") and Datos.dar_objeto("yelmo_vigia") and Datos.dar_objeto("cota_cuero"), "la mochila recibe objetos")
-	_ok(Datos.equipar(0) and Datos.equipo["cabeza"] == "capucha_lana" and h.vida_max == 120, "Capucha +2 Vigor = +20 de vida")
-	_ok(Datos.equipar(0) and Datos.equipo["cabeza"] == "yelmo_vigia" and Datos.mochila.has("capucha_lana"), "cambiar de casco devuelve el viejo a la mochila")
+	_ok(Datos.equipar(0) and Datos.equipo["casco"] == "capucha_lana" and h.vida_max == 120, "Capucha +2 Vigor = +20 de vida")
+	_ok(Datos.equipar(0) and Datos.equipo["casco"] == "yelmo_vigia" and Datos.mochila.has("capucha_lana"), "cambiar de casco devuelve el viejo a la mochila")
 	Datos.equipar(Datos.mochila.find("cota_cuero"))
 	_ok(Datos.defensa() == 8 and is_equal_approx(Datos.factor_defensa(), 0.84), "Defensa 8 = 16% menos daño")
 	var antes := h.vida
@@ -113,8 +113,8 @@ func _probar() -> void:
 	Datos.equipo = {}
 	Datos.mochila = []
 	Datos.cargar()
-	_ok(Datos.equipo.get("torso") == "cota_cuero" and Datos.mochila == ["capucha_lana"], "equipo y mochila se guardan")
-	_ok(Datos.quitar("torso") and not Datos.equipo.has("torso"), "quitar devuelve a la mochila")
+	_ok(Datos.equipo.get("pechera") == "cota_cuero" and Datos.mochila == ["capucha_lana"], "equipo y mochila se guardan")
+	_ok(Datos.quitar("pechera") and not Datos.equipo.has("pechera"), "quitar devuelve a la mochila")
 	var cuenta := {}
 	for i in 2000:
 		var r: String = Datos.OBJETOS[Datos.botin_aleatorio()]["rareza"]
@@ -124,7 +124,7 @@ func _probar() -> void:
 		Datos.dar_objeto(id)
 	Datos.equipar(Datos.mochila.find("amuleto_escarcha"))
 	juego.menu._pestana = "equipo"
-	juego.menu._sel = 0
+	juego.menu._sel = "m0"
 	juego.menu.abrir("inventario")
 	await _esperar(0.3)
 	_capturar("equipo")
