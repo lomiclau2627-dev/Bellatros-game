@@ -11,6 +11,7 @@ var _origen_x := 0.0
 var _patrulla := 1
 var _aturdido := 0.0
 var vel := 55.0
+var muneco := false  # muñeco de la zona de entrenamiento: no ataca, no muere y no da experiencia
 var _t_golpe := 0.0  # mientras dura la animación del golpe no se cambia de animación
 
 
@@ -50,6 +51,12 @@ func _al_recibir() -> void:
 func _physics_process(delta: float) -> void:
 	procesar_estados(delta)
 	velocity.y = min(velocity.y + 900 * delta, 420)
+	if muneco:
+		velocity.x = move_toward(velocity.x, 0, 400 * delta)
+		move_and_slide()
+		if not cuerpo.is_playing():
+			anim("quieto")
+		return
 	if muerto:
 		velocity.x = move_toward(velocity.x, 0, 500 * delta)
 		move_and_slide()

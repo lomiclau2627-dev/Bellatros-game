@@ -8,6 +8,8 @@ static func color_de(elem: String) -> Color:
 
 
 static func dano_de(r: Dictionary) -> int:
+	if Habilidades.naturaleza(r) == "fisica":
+		return int(round((5 + r["potencia"] * 5) * Datos.mult_fuerza()))
 	return int(round((5 + r["potencia"] * 5) * Datos.multiplicador(r["elemento"], r.get("ranura", ""))))
 
 
@@ -127,6 +129,23 @@ static func lanzar(h: Heroe, r: Dictionary, ranura: String) -> void:
 			VFX.sacudir(2.0)
 
 
+## Onda de corte de las habilidades físicas: media luna de acero dibujada (no usa hojas de elementos).
+static func _corte_fisico(padre: Node2D, tam: float) -> void:
+	var arco := Line2D.new()
+	var pts := PackedVector2Array()
+	for i in 9:
+		var a := lerpf(-1.1, 1.1, i / 8.0)
+		pts.append(Vector2(cos(a), sin(a)) * 8.0 * tam)
+	arco.points = pts
+	arco.width = 3.0 * tam
+	arco.width_curve = Curve.new()
+	arco.width_curve.add_point(Vector2(0, 0.1))
+	arco.width_curve.add_point(Vector2(0.5, 1.0))
+	arco.width_curve.add_point(Vector2(1, 0.1))
+	arco.default_color = Color(0.97, 0.95, 0.9, 0.95)
+	padre.add_child(arco)
+
+
 # --- Armas conjuradas ---------------------------------------------------------
 
 static func forma_arma(arma: String) -> PackedVector2Array:
@@ -173,7 +192,8 @@ static func conjurar_armas(h: Heroe, r: Dictionary) -> void:
 			hv.modulate.a = 0.7
 		else:
 			var ch := Estilos.fx(a, r["elemento"], "orbe", Vector2(0, -4), true, 0.4)
-			ch.modulate.a = 0.75
+			if ch:  # las armas físicas no tienen orbe: solo acero
+				ch.modulate.a = 0.75
 		h.armas.add_child(a)
 		VFX.estallido(h.mundo, h.global_position + Vector2(0, -26), color, 14, 100)
 
@@ -305,7 +325,10 @@ class Proyectil extends Node2D:
 	func _ready_estilo() -> void:
 		var e := Estilos.de(r["elemento"])
 		var nucleo := Estilos.fx(self, r["elemento"], "orbe", Vector2.ZERO, true)
-		nucleo.z_index = 1
+		if nucleo:
+			nucleo.z_index = 1
+		else:  # físico: onda de corte de acero (sin hoja de elemento)
+			Magia._corte_fisico(self, tam)
 		VFX.halo(self, Color(color, 0.35), 0.35 * tam)
 		var em := VFX.emisor(self, r["elemento"], 0.45 * tam)
 		em.amount = int(10 * tam)
@@ -835,7 +858,10 @@ class Oleada extends Node2D:
 					f.flip_h = lado < 0
 				elif Estilos.tiene(r["elemento"]):
 					var f := Estilos.fx(get_parent(), r["elemento"], "suelo", p + Vector2(0, 1), false, esc, true)
-					f.flip_h = lado < 0
+					if f:
+						f.flip_h = lado < 0
+					else:  # físico: polvo y piedras de la onda de choque
+						VFX.estallido(get_parent(), p + Vector2(0, -2), Color(0.8, 0.74, 0.62), 6, 70 * esc, 0.45, 1.6, -80)
 				else:
 					var g := VFX.anim(get_parent(), "viento_corte", p + Vector2(0, -5 * esc), 24.0, false, 0, -1, 0.45 * esc)
 					g.flip_h = lado < 0
@@ -909,7 +935,10 @@ class Embestida extends Node2D:
 				f.rotation = -PI / 2.0 * h.mirando
 			elif Estilos.tiene(r["elemento"]):
 				var f := Estilos.fx(get_parent(), r["elemento"], "chispa", p, false, 0.6)
-				f.flip_h = h.mirando < 0
+				if f:
+					f.flip_h = h.mirando < 0
+				else:  # físico: estela de aire y polvo
+					VFX.estallido(get_parent(), p, Color(0.95, 0.92, 0.85), 4, 60, 0.3, 1.4, 0, false)
 			else:
 				var g := VFX.anim(get_parent(), "viento_corte", p, 26.0, false, 0, -1, 0.5)
 				g.flip_h = h.mirando < 0

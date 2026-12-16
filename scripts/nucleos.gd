@@ -134,6 +134,10 @@ func conceder(r: Dictionary, motivo: String = "") -> Array:
 		partes.append("+%d PF" % int(r["pf"]))
 	if str(r.get("afinidad", "")) != "":
 		partes.append_array(obtener_afinidad(str(r["afinidad"])))
+	if str(r.get("tecnica", "")) != "":  # técnica exclusiva (maestros, libros, rituales...)
+		var t := Habilidades.conceder_exclusiva(str(r["tecnica"]))
+		if t != "":
+			partes.append(t)
 	if not partes.is_empty():
 		_anotar("%s: %s" % [motivo if motivo != "" else "Recompensa", ", ".join(partes)])
 	cambiado.emit()
@@ -141,9 +145,10 @@ func conceder(r: Dictionary, motivo: String = "") -> Array:
 
 
 func conceder_recompensa(id: String) -> Array:
-	if not D.RECOMPENSAS.has(id):
+	var tabla: Dictionary = D.RECOMPENSAS if D.RECOMPENSAS.has(id) else Habilidades.D.RECOMPENSAS_TECNICA
+	if not tabla.has(id):
 		return []
-	return conceder(D.RECOMPENSAS[id], D.RECOMPENSAS[id]["nombre"])
+	return conceder(tabla[id], tabla[id]["nombre"])
 
 
 # --- Mejoras y ciclos -------------------------------------------------------------
