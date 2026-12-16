@@ -16,6 +16,14 @@ Lee `docs/ESTRUCTURA_DE_TRABAJO.md` antes de trabajar. Resumen:
 - Un PR = una responsabilidad, con la plantilla `.github/pull_request_template.md`.
 - No cerrar PR ni borrar trabajo sin revisar su contenido.
 
+## Documentación (léela antes de preguntar en el chat)
+- `docs/CURRENT_STATUS.md`: qué está hecho, probado e integrado; versión vigente de cada animación.
+- `docs/TASKS.md`: pendientes por área. `docs/DECISIONS.md`: decisiones de Lomi con fecha.
+- `docs/ARCHITECTURE.md`: scripts, datos, pruebas y publicar la demo. `docs/PROJECT_OVERVIEW.md`: visión.
+- `docs/ANIMATION_STANDARDS.md`: reglas de poses, auditor y flujo de recursos.
+- Límites de los hilos (relevo a ~100k tokens, un hilo por entrega): `docs/ESTRUCTURA_DE_TRABAJO.md` §7.
+- Al cerrar un hilo: informe de 5 líneas en `CURRENT_STATUS.md`.
+
 ## Arte
 Referencia: `assets/sprites/heroe_poses.png`, solo desde la fila 5 (celda 48+). Poses nuevas = partes de sus
 celdas. Nunca usar sprites de juegos comerciales.
