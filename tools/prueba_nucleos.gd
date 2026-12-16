@@ -157,9 +157,13 @@ func _probar() -> void:
 	# 1-2. interfaz: abrir Meditar y cambiar de pestaña
 	nu.tiradas = 1
 	nu.experiencia = 300
-	juego.menu.abrir("meditar")
+	juego.menu.abrir("principal")
+	juego.menu._entrar("meditar")
+	await _esperar(0.3)
+	_ok(juego.menu.find_child("nucleo_visual", true, false).modo == "presentacion", "Meditar abre en la presentación de los núcleos")
+	juego.menu.find_child("tab_magico", true, false).pressed.emit()
 	await _esperar(0.6)
-	_ok(juego.menu.find_child("nucleo_visual", true, false) != null, "Meditar abre en el núcleo mágico")
+	_ok(juego.menu.find_child("nucleo_visual", true, false).modo == "magico", "pestaña mágica")
 	_capturar("meditar_magico")
 	var b: Button = juego.menu.find_child("tab_fisico", true, false)
 	b.pressed.emit()

@@ -69,6 +69,13 @@ func _mostrar(pagina: String) -> void:
 			_principal()
 
 
+## Desde el menú principal: al entrar en Meditar se ve primero la presentación de los núcleos.
+func _entrar(pagina: String) -> void:
+	if pagina == "meditar":
+		_tab_med = "inicio"
+	_mostrar(pagina)
+
+
 func _cabecera(v: VBoxContainer, titulo: String) -> void:
 	var fila := HBoxContainer.new()
 	var t := UI.etiqueta(titulo, 12, UI.AMBAR)
@@ -92,7 +99,7 @@ func _principal() -> void:
 	rejilla.add_theme_constant_override("h_separation", 6)
 	rejilla.add_theme_constant_override("v_separation", 6)
 	for op in [["Mapa", "mapa"], ["Inventario", "inventario"], ["Meditar", "meditar"], ["Ajustes", "ajustes"]]:
-		var b := UI.boton(op[0], _mostrar.bind(op[1]), 100)
+		var b := UI.boton(op[0], _entrar.bind(op[1]), 100)
 		b.custom_minimum_size.y = 30
 		b.add_theme_font_size_override("font_size", 10)
 		rejilla.add_child(b)
@@ -392,6 +399,18 @@ func _meditar() -> void:
 	sh.shader = load("res://assets/ui/meditacion.gdshader")
 	img.material = sh
 	_raiz.add_child(img)
+	if _tab_med != "elementos":  # núcleos: fondo oscuro para que destaquen
+		var oscuro := ColorRect.new()
+		oscuro.color = NucleoVisualDatos.COLOR_FONDO
+		oscuro.set_anchors_preset(Control.PRESET_FULL_RECT)
+		oscuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_raiz.add_child(oscuro)
+		if _tab_med == "inicio":
+			_presentacion_meditar()
+		else:
+			_pestanas_meditar()
+			_panel_nucleo(_tab_med)
+		return
 	_aura_meditacion()
 	var estrellas := CPUParticles2D.new()
 	estrellas.amount = 24
@@ -412,9 +431,6 @@ func _meditar() -> void:
 	estrellas.material = VFX.aditivo()
 	_raiz.add_child(estrellas)
 	_pestanas_meditar()
-	if _tab_med != "elementos":
-		_panel_nucleo(_tab_med)
-		return
 
 	# panel izquierdo: elemento, experiencia y detalle del nodo elegido
 	var panel := PanelContainer.new()
@@ -650,7 +666,7 @@ func _nueva_partida(b: Button) -> void:
 
 # --- Meditar: núcleos mágico y físico ----------------------------------------------
 
-var _tab_med := "magico"
+var _tab_med := "inicio"  # inicio (presentación), magico, fisico o elementos
 var _animar_evo := ""
 const SILUETA := Vector2(236, 132)  # centro de la figura que medita en assets/ui/meditacion.png
 
@@ -703,6 +719,42 @@ func _aura_meditacion() -> void:
 	luciernagas.color_ramp = g2
 	luciernagas.material = VFX.aditivo()
 	_raiz.add_child(luciernagas)
+
+
+## Presentación al entrar en Meditar: la composición completa (núcleo, estrellas, órbitas y destellos)
+## y los accesos a cada rama.
+func _presentacion_meditar() -> void:
+	var nu: Nucleos = Datos.nucleos
+	var vis := NucleoMeditar.new()
+	vis.modo = "presentacion"
+	vis.position = Vector2(0, 10)
+	vis.size = Vector2(420, 186)
+	vis.name = "nucleo_visual"
+	_raiz.add_child(vis)
+	var titulo := UI.etiqueta("Meditación", 12, Color(0.8, 0.86, 1.0))
+	titulo.position = Vector2(8, 6)
+	_raiz.add_child(titulo)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	fila.position = Vector2(8, 206)
+	_raiz.add_child(fila)
+	for op in [["Núcleo mágico", "magico", nu.nombre_etapa("magico")], ["Núcleo físico", "fisico", nu.nombre_etapa("fisico")], ["Elementos", "elementos", "Árbol e Iluminación"]]:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		var b := UI.boton(op[0], func(): _tab_med = op[1]; _mostrar("meditar"), 92)
+		b.add_theme_font_size_override("font_size", 8)
+		b.name = "tab_" + op[1]
+		col.add_child(b)
+		fila.add_child(col)
+		var et := UI.etiqueta(op[2], 6, UI.SUAVE)
+		et.position = Vector2(0, -9)
+		et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		et.custom_minimum_size.x = 92
+		b.add_child(et)
+	var volver := UI.boton("Volver", _mostrar.bind("principal"))
+	volver.add_theme_font_size_override("font_size", 8)
+	volver.position = Vector2(364, 206)
+	_raiz.add_child(volver)
 
 
 func _pestanas_meditar() -> void:
@@ -796,18 +848,16 @@ func _panel_nucleo(n: String) -> void:
 		v.add_child(rb)
 	v.add_child(UI.boton("Volver", _mostrar.bind("principal")))
 
-	# núcleo animado a la derecha y resumen de bonos
-	var vis := preload("res://scripts/nucleo_visual.gd").new()
-	vis.tipo = n
-	vis.color = col
-	vis.etapa = nu.etapa[n]
-	vis.position = Vector2(250, 22)
-	vis.size = Vector2(150, 120)
+	# núcleo a la derecha: solo el núcleo (mágico) o solo las estrellas (físico), según el grado real
+	var vis := NucleoMeditar.new()
+	vis.modo = n
+	vis.position = Vector2(198, 22)
+	vis.size = Vector2(218, 144)
 	vis.name = "nucleo_visual"
 	_raiz.add_child(vis)
 	if _animar_evo == n:
 		_animar_evo = ""
-		vis.evolucionar(col, nu.etapa[n])
+		vis.animar_evolucion()
 	var bonos := []
 	for a in NucleosDatos.ATRIBUTOS:
 		if NucleosDatos.ATRIBUTOS[a]["nucleo"] == n and not is_equal_approx(nu.bono(a), 1.0):
