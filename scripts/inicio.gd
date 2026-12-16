@@ -83,7 +83,9 @@ func _personaje() -> void:
 	ato.region = at.region
 	vo.texture = ato
 	_mat_ojos = ShaderMaterial.new()
-	_mat_ojos.shader = shp
+	var sho := Shader.new()
+	sho.code = Personaje.SHADER_OJOS  # solo el iris toma el color; el blanco del ojo sigue blanco
+	_mat_ojos.shader = sho
 	vo.material = _mat_ojos
 	marco.add_child(vo)
 	marco.move_child(vo, 1)

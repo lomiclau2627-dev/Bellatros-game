@@ -79,6 +79,23 @@ void fragment() {
 }
 """
 
+## Tinte de la capa de ojos: solo el iris (grises medio y sombra) toma el color elegido; el píxel claro de la
+## capa es el blanco del ojo y se queda blanco, con el mismo blanco que la hoja de Lomi (pose quieta).
+const SHADER_OJOS := """
+shader_type canvas_item;
+uniform vec4 tinte : source_color = vec4(1.0);
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	float l = max(t.r, max(t.g, t.b));
+	vec3 c;
+	if (l > 0.85) { c = vec3(1.0); }
+	else if (l > 0.58) { c = tinte.rgb; }
+	else if (l > 0.3) { c = tinte.rgb * 0.62; }
+	else { c = tinte.rgb * 0.16 + vec3(0.05, 0.04, 0.07); }
+	COLOR = vec4(c, t.a * COLOR.a);
+}
+"""
+
 var capas := {}  # nombre -> AnimatedSprite2D pegado encima del cuerpo
 var arma_id := ""  # arma equipada con animaciones propias (ArmasAnim), "" = sin arma
 var capa_arma: AnimatedSprite2D
@@ -147,7 +164,7 @@ func poner_capa(nombre: String, hoja: Texture2D, color: Color, orden: int = 0, t
 	c.z_index = orden
 	if tenir:
 		var sh := Shader.new()
-		sh.code = SHADER_TINTE
+		sh.code = SHADER_OJOS if nombre == "ojos" else SHADER_TINTE
 		var m := ShaderMaterial.new()
 		m.shader = sh
 		m.set_shader_parameter("tinte", color)

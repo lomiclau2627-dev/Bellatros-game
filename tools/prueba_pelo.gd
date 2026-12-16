@@ -55,12 +55,16 @@ func _probar() -> void:
 	inicio._cargar_codigo()
 	_ok(Datos.pelo == "corto", "un código malo no cambia nada")
 	_cap("codigo")
+	_ok((inicio._mat_ojos.shader as Shader).code == Personaje.SHADER_OJOS, "la vista previa de la personalización usa el mismo tinte de iris")
 	inicio._empezar_juego()
 	get_tree().paused = false
 	await _esperar(30)
 	var h: Heroe = juego.heroe
 	_ok(h.capas.has("pelo"), "el héroe lleva la capa de pelo")
 	_ok(h.capas.has("ojos") and (h.capas["ojos"].material as ShaderMaterial).get_shader_parameter("tinte").to_html(false) == "46963c", "el héroe lleva los ojos del color elegido")
+	var mo := h.capas["ojos"].material as ShaderMaterial
+	_ok(mo.shader.code == Personaje.SHADER_OJOS, "los ojos usan el tinte de iris (el blanco del ojo no se tiñe)")
+	_ok(Personaje.SHADER_OJOS.contains("c = vec3(1.0)"), "el píxel claro de la capa de ojos se pinta blanco, no del color elegido")
 	var c: AnimatedSprite2D = h.capas.get("pelo")
 	Input.action_press("izquierda")
 	await _esperar(20)
