@@ -815,6 +815,7 @@ func _panel_nucleo(n: String) -> void:
 	var txt := ", ".join(bonos) if bonos else "Sin bonos todavía"
 	if magico:
 		txt += "\nAfinidades: " + (", ".join(nu.afinidades.map(func(e): return Datos.nombre(e))) if nu.afinidades else "ninguna")
+		txt += " · %d técnicas de afinidad en la Iluminación" % Habilidades.de_afinidad().size()
 	var res := UI.etiqueta(txt, 7, UI.TINTA)
 	res.autowrap_mode = TextServer.AUTOWRAP_WORD
 	res.position = Vector2(200, 168)

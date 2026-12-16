@@ -45,7 +45,6 @@ const TECNICAS_BASE := {
 }
 const RANURAS := ["neutro", "lado", "arriba", "abajo"]
 const XP_POR_NIVEL := 50
-const COSTE_FORJA := 30
 const RUTA_GUARDADO := "user://belatross.json"
 
 const COLORES := {
@@ -464,21 +463,6 @@ func ganar_xp(elemento: String, cantidad: int) -> void:
 
 func tecnica(elemento: String, ranura: String):
 	return tecnicas.get(elemento, {}).get(ranura, null)
-
-
-func puede_forjar(elemento: String) -> bool:
-	return xp.get(elemento, 0) >= COSTE_FORJA
-
-
-func aprender(receta: Dictionary) -> void:
-	var e: String = receta["elemento"]
-	xp[e] = max(0, xp.get(e, 0) - COSTE_FORJA)
-	if not tecnicas.has(e):
-		tecnicas[e] = {}
-	receta["aprendida"] = true  # solo las aprendidas se guardan; las básicas salen siempre del código
-	tecnicas[e][receta["ranura"]] = receta
-	cambio_estado.emit()
-	guardar()
 
 
 func cambiar_elemento() -> void:
