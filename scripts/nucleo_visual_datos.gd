@@ -43,8 +43,10 @@ const CONEXIONES := {"activas": true, "color": Color(0.55, 0.8, 1.0), "opacidad"
 const PARTICULAS := 28
 const OPACIDAD_ANILLO_FISICO := 0.2  # en la rama física solo se insinúa la órbita
 
-## Presentación al entrar en Meditar: la composición de la referencia (núcleo original + 6 estrellas).
-const PRESENTACION := {"estrellas": 6, "tinte": "original"}
+## Presentación al entrar en Meditar: la composición de la referencia, pero con el núcleo y las estrellas
+## REALES del personaje (Lomi 16/12): al empezar, núcleo negro y una estrella. "actual" = según Datos.nucleos;
+## un número o "original" fuerzan la composición de la referencia (6 estrellas, colores originales).
+const PRESENTACION := {"estrellas": "actual", "tinte": "actual"}
 
 ## --- Núcleo mágico ---------------------------------------------------------------------------
 ## Tinte por color de NucleosDatos.COLORES_MAGICO (misma clave). El shader conserva luces y sombras:

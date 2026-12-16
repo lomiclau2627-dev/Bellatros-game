@@ -50,6 +50,17 @@ func _probar() -> void:
 	var nu: Nucleos = Datos.nucleos
 	var h: Heroe = juego.heroe
 
+	# 1. partida nueva: Meditar enseña TU núcleo y TUS estrellas (Lomi 16/12): negro oscuro y una estrella
+	juego.menu.abrir("principal")
+	juego.menu._entrar("meditar")
+	await _esperar(0.4)
+	var pres = juego.menu.find_child("nucleo_visual", true, false)
+	_ok(pres.modo == "presentacion" and pres.num_estrellas() == 1 and pres._estrellas.size() == 1, "partida nueva: la presentación tiene una sola estrella")
+	_ok(pres._tinte["color"] == NucleoVisualDatos.tinte_magico(0)["color"] and nu.nombre_etapa("magico") == "Núcleo negro oscuro", "partida nueva: el núcleo es negro oscuro, no el blanco de la referencia")
+	_capturar("presentacion_inicio")
+	juego.menu.cerrar()
+	await _esperar(0.2)
+
 	# 3. EXP por actividad: derrotar enemigos llega a Meditar
 	_ok(nu.experiencia == 0, "empieza sin EXP")
 	for i in 10:

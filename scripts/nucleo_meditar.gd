@@ -1,7 +1,8 @@
 class_name NucleoMeditar
 extends Control
 ## Representación visual de los núcleos de Meditar, fiel a las referencias de Lomi.
-##   "presentacion": composición completa (núcleo original + estrellas en órbita + anillos + partículas).
+##   "presentacion": composición completa (núcleo + estrellas en órbita + anillos + partículas), con el grado
+##                   mágico y las estrellas reales del personaje (NucleoVisualDatos.PRESENTACION).
 ##   "magico": solo el núcleo; su color sale del grado mágico real (NucleoVisualDatos.tinte_magico).
 ##   "fisico": solo las estrellas; una por grado físico real (NucleoVisualDatos.estrellas_fisico).
 ## Todo lo configurable está en scripts/nucleo_visual_datos.gd. Uso:
@@ -91,7 +92,7 @@ static func _con_mipmaps(ruta: String) -> Texture2D:
 
 ## Monta la escena según el modo y los grados actuales (sin animación).
 func _preparar() -> void:
-	_tinte = D.tinte_original() if modo == "presentacion" else D.tinte_magico(etapa_magica)
+	_tinte = D.tinte_original() if modo == "presentacion" and D.PRESENTACION["tinte"] == "original" else D.tinte_magico(etapa_magica)
 	_mezcla = 1.0
 	_estrellas.clear()
 	var n := num_estrellas()
@@ -104,7 +105,8 @@ func _preparar() -> void:
 func num_estrellas() -> int:
 	match modo:
 		"presentacion":
-			return int(D.PRESENTACION["estrellas"])
+			var e = D.PRESENTACION["estrellas"]
+			return D.estrellas_fisico(etapa_fisica) if str(e) == "actual" else int(e)
 		"fisico":
 			return D.estrellas_fisico(etapa_fisica)
 	return 0

@@ -77,8 +77,8 @@ func _probar() -> void:
 	await _esperar(1.2)
 	var v := _vis(juego)
 	_ok(v != null and v.modo == "presentacion", "al entrar en Meditar se ve la presentación")
-	_ok(v.num_estrellas() == int(NucleoVisualDatos.PRESENTACION["estrellas"]) and v._nucleo.visible, "presentación: núcleo y %d estrellas" % v.num_estrellas())
-	_ok(is_zero_approx(v._tinte["fuerza"]), "presentación: núcleo con sus colores originales")
+	_ok(v.num_estrellas() == nu.etapa["fisico"] + 1 and v._estrellas.size() == 3 and v._nucleo.visible, "presentación: tu núcleo y tus %d estrellas reales (%s)" % [v.num_estrellas(), nu.nombre_etapa("fisico")])
+	_ok(v._tinte["color"] == NucleoVisualDatos.tinte_magico(nu.grado_magico())["color"], "presentación: el núcleo con tu color real (%s)" % nu.nombre_etapa("magico"))
 	# coste por fotograma de la presentación (proceso + dibujo de las tres capas)
 	var t0 := Time.get_ticks_usec()
 	for i in 200:
