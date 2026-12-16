@@ -102,3 +102,50 @@ Reglas obligatorias:
 
 Ver [`docs/CLASIFICACION_PR.md`](CLASIFICACION_PR.md): clasificación de los PR 1-13, dependencias, orden de
 fusión recomendado y cómo separar los mixtos a partir de ahora.
+Después se abrieron PR 15 (Meditar Fase 1 completa, base PR 11) y PR 16 (`[visual]` fondo de Meditar, base PR 15):
+la cadena tiene dos ramas desde el PR 11. Estado al día: [`docs/CURRENT_STATUS.md`](CURRENT_STATUS.md).
+
+## 7. Límites de los hilos (Lomi, 16/12/2026)
+
+Regla central: **un hilo = una entrega, y se cierra al aprobarse.** Lo permanente vive en el repositorio
+(`docs/`), no en el chat. Motivo: cada paso de un hilo relee todo su contexto; un hilo largo cuesta por arrastrar
+su historia, no por lo que produce.
+
+1. **Un hilo por entrega**: una animación o familia de arma, o una tarea de sistemas. Si el objetivo cambia, se
+   abre otro hilo.
+2. **Relevo a ~100.000 tokens** de contexto o tras 2 entregas: el hilo se cierra y el siguiente empieza con un
+   resumen de 10-20 líneas, no con la historia.
+3. **No reabrir hilos largos tras horas** (la caché caduca a la hora y se reescribe todo el contexto): se abre uno
+   nuevo con el resumen.
+4. **Máximo 2 rondas de auditoría por entrega.** A la 3.ª sin aprobar, se para y se pregunta a Lomi con una sola
+   imagen comparativa.
+5. **Imágenes vistas una vez**: solo la versión actual y la referencia. Las versiones viejas no se vuelven a abrir.
+6. **El Auditor trabaja en sesiones cortas**: una sesión nueva del agente `auditor-animaciones` por revisión; su
+   criterio está en [`ANIMATION_STANDARDS.md`](ANIMATION_STANDARDS.md) y `tools/anim/auditor/PROCEDIMIENTO.md`,
+   no en la memoria del chat.
+7. **Informe final de 5 líneas** al cerrar un hilo (qué se hizo, dónde está, PR, qué falta, siguiente paso), que se
+   vuelca en [`CURRENT_STATUS.md`](CURRENT_STATUS.md) y, si hay decisiones nuevas, en [`DECISIONS.md`](DECISIONS.md).
+8. **Nunca en el chat**: historial de versiones, listas de archivos, decisiones antiguas ya superadas.
+
+Qué lee cada pieza al empezar:
+
+| Pieza | Vida | Lee | Entrega |
+|---|---|---|---|
+| Coordinación (chat del proyecto) | permanente | `CURRENT_STATUS.md`, `TASKS.md` | encargos de 5-10 líneas |
+| Hilo de entrega visual | horas, una entrega | `ANIMATION_STANDARDS.md`, su fila de CURRENT_STATUS §3, referencia de Lomi | GIF + tira + veredicto del auditor |
+| Auditor (agente) | una sesión por revisión | `ANIMATION_STANDARDS.md` + la entrega | veredicto en `registro_revisiones.json` |
+| Hilo de sistemas | una tarea | `ARCHITECTURE.md` + archivos afectados | PR pequeño con pruebas |
+| Hilo de integración | puntual | `CLASIFICACION_PR.md` | `main` actualizado |
+
+### Plantilla de encargo (para abrir un hilo)
+```
+Objetivo: <una entrega concreta>
+Área: A visual | B sistemas | docs
+Lee: <documentos y archivos>
+Referencia: <imagen o pose de Lomi, si aplica>
+Rama base: <rama>
+Terminado cuando: <criterio comprobable>
+No toca: <lo que queda fuera>
+Avisa a: <hilo que depende de esto>
+```
+
