@@ -1,7 +1,7 @@
-# Limpieza de producción intermedia (propuesta 16/12/2026, pendiente del visto bueno de Lomi)
+# Limpieza de producción intermedia (16/12/2026, aprobada por Lomi y ejecutada)
 
-Punto 9 del plan de la auditoría del 16/12. **Mover, nunca borrar.** Nada se mueve en los archivos del proyecto
-hasta que Lomi lo apruebe; este PR va en borrador y no se fusiona sin su visto bueno.
+Punto 9 del plan de la auditoría del 16/12. **Mover, nunca borrar.** Lomi lo aprobó el 16/12 a las 21:32 UTC;
+los pasos 1 a 3 de §3 están hechos (zip comprobado: 1.168 archivos idénticos; 25 carpetas movidas, 276 archivos).
 
 ## 1. Repositorio: `produccion_anim/`
 
