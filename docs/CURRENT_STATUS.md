@@ -104,6 +104,7 @@ intermedia (`produccion_anim/WORKING`, `GENERATED`, `VALIDATED`) ya no va en git
 | Editor de sprites (artefacto, 37 animaciones y 55 poses) | hecho | fuente `tools/editor_sprites/`; enlace en la memoria del proyecto |
 | Mezclador de poses (artefacto) | hecho | réplica `tools/anim/mezclador.py`; enlace en la memoria del proyecto |
 | Creador de personajes y de NPC (artefactos) | hechos | `tools/creador_personajes/`, `tools/creador_npc/` |
+| Creador de NPC final: encaje de brazos, pelos y cascos (16/12) | hecho, pendiente de confirmar por Lomi | `tools/creador_npc_final/` (metadato «ajustes», sin tocar PNG) |
 | Panel de armas (63 armas del vestuario clasificadas, propuesta sin aprobar) | hecho | artefacto; datos en archivos del proyecto |
 
 ## 6. Demo publicada
