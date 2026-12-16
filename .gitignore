@@ -2,3 +2,7 @@ build/
 .godot/
 *.import
 __pycache__/
+# Producción intermedia de animaciones: se regenera con tools/anim (producir.py / validar.py). Ver docs/LIMPIEZA_PRODUCCION.md
+produccion_anim/WORKING/
+produccion_anim/GENERATED/
+produccion_anim/VALIDATED/

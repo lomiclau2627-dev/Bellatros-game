@@ -8,9 +8,9 @@ Produce, valida, exporta e integra animaciones de arma a partir de la hoja maest
 |---|---|
 | `ORIGINAL/` | copias de los originales con su SHA-256 (`origen.json`). Nunca se editan. |
 | `REFERENCES/` | referencia anatómica |
-| `WORKING/` | poses clave de cada producción, para revisarlas |
-| `GENERATED/` | resultado de producir: fotogramas, hojas, `meta.json`, vistas previas |
-| `VALIDATED/` | lo que pasó el validador (pendiente de tu aprobación) |
+| `WORKING/` | poses clave de cada producción, para revisarlas (no va en git: se regenera) |
+| `GENERATED/` | resultado de producir: fotogramas, hojas, `meta.json`, vistas previas (no va en git: se regenera) |
+| `VALIDATED/` | lo que pasó el validador (pendiente de tu aprobación; no va en git: se regenera, valida antes de exportar) |
 | `APPROVED/` | lo aprobado: es lo único que usa el juego |
 | `REJECTED/` | lo que no pasó el validador o rechazaste, con su informe |
 | `ENTRADA/` | deja aquí PNG de armas nuevas o JSON de metadatos |
