@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belatross · Creador de NPC final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: el taller de personajes del propio juego: práctico, cálido, sin adornos.
+   IDEA: un probador con peana: el NPC de pie bajo un foco y, al lado, la silueta del héroe para medir el tamaño.
+   PICTURE: el NPC grande y en píxeles nítidos, animándose, con los tipos de cuerpo como miniaturas debajo.
+   COLOUR and TYPE: los morados y el ámbar de la interfaz de Belatross; Pixelify Sans + Nunito Sans.
+   LAYOUT: escenario, cuerpo y colores a la izquierda; piezas y archivo a la derecha; en móvil, en columna. */
+:root{color-scheme:dark;--bg:#120c1c;--panel:#1d1430;--panel2:#271b3f;--line:#3a2b57;--ink:#f2ebff;--soft:#b8acd6;--amber:#f5ad42;--bad:#ff8f7a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",system-ui,sans-serif;margin:0;line-height:1.1;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 40px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:clamp(28px,4vw,40px);color:var(--amber)}
+header p{margin:0;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:6px}
+.izq{display:grid;gap:0}
+@media(min-width:901px){.izq{position:sticky;top:12px}}
+#escena{position:relative;border-radius:4px 4px 0 0;overflow:hidden;line-height:0;background:#1b2346}
+#lienzo{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#carga{position:absolute;inset:0;display:grid;place-items:center;background:#120c1cd0;font:600 15px "Pixelify Sans",sans-serif;line-height:1.4;padding:16px;text-align:center}
+.bloque{padding:12px 14px;border-top:2px solid var(--line);display:grid;gap:8px}
+.bloque h3{font-size:15px;color:var(--soft);font-weight:500}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{font-size:13px;color:var(--soft);margin-right:2px}
+button,.boton{font:600 14px "Nunito Sans",sans-serif;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:5px;min-height:44px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.boton:hover{border-color:#5a4585}
+button:focus-visible,.boton:focus-within,input:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+button[aria-pressed=true]{background:var(--amber);color:#1a1020;border-color:var(--amber)}
+.chip{min-height:36px;font-size:13px;padding:0 10px}
+[hidden]{display:none!important}
+.cuerpos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media(max-width:560px){.cuerpos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cuerpos button{flex-direction:column;padding:4px 2px 6px;min-height:0;gap:2px;font-size:12px;font-weight:700}
+.cuerpos canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
+.cuerpos button[aria-pressed=true] canvas{background:#00000022;border-radius:3px}
+.medidas{display:grid;grid-template-columns:auto minmax(0,1fr) 46px;gap:4px 10px;align-items:center;font-size:14px}
+.medidas output{font:600 14px "Pixelify Sans",sans-serif;text-align:right}
+input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+input[type=color]{width:44px;height:40px;padding:2px;border:2px solid var(--line);border-radius:5px;background:var(--panel2);cursor:pointer}
+input[type=text]{font:inherit;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:5px;min-height:44px;padding:0 12px;width:100%}
+.mues{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid #0008}
+.mues[aria-pressed=true]{outline:3px solid var(--amber);outline-offset:1px}
+.der{padding:14px;display:grid;gap:12px}
+.der h2{font-size:22px;color:var(--amber)}
+.der>p{margin:-6px 0 0;font-size:13px;color:var(--soft)}
+.lista{display:grid;gap:4px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 40px 58px 40px 44px 44px 36px;gap:4px;align-items:center;padding:3px 4px 3px 10px;border-radius:5px;background:#ffffff06}
+.cat.on{background:#f5ad4214}
+.cat.oculta{background:repeating-linear-gradient(135deg,#ffffff06 0 6px,#ffffff0d 6px 12px)}
+.cat .nom{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
+.cat.on .nom{color:var(--ink);font-weight:700}
+.cat.oculta .nom{text-decoration:line-through;text-decoration-color:#fff6}
+.cat .num{text-align:center;font:600 14px "Pixelify Sans",sans-serif;white-space:nowrap}
+.cat button{padding:0;min-height:40px}
+.cat input[type=color]{width:44px}
+.cat .x{font-size:16px;min-height:36px;border-color:transparent;background:transparent;color:var(--soft)}
+.cat .x:hover{color:var(--ink)}
+.ojo svg{width:22px;height:22px}
+.pie{display:flex;gap:6px;flex-wrap:wrap}
+.pie>*{flex:1 1 150px}
+.nota{font-size:13px;color:var(--soft);margin:0}
+.aviso{font-size:13px;color:var(--bad);margin:0}
+.oculto{display:none!important}
+.colocar{display:grid;gap:8px;padding:10px;border:2px dashed var(--amber);border-radius:6px}
+.colocar select{font:inherit;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:5px;min-height:40px;padding:0 8px}
+.flechas{display:grid;grid-template-columns:repeat(3,minmax(0,110px));gap:4px;justify-content:start}
+.flechas button{font-size:18px}
+.dibujos{display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow:auto}
+.dibujos .mini{padding:0;min-height:0;width:60px;height:60px;background:#8f9bb8}
+.dibujos .mini canvas{width:56px;height:56px;image-rendering:pixelated;display:block;margin:auto}
+.dibujos .mini[aria-pressed=true]{outline:3px solid var(--amber);background:#c4cde0}
+#lienzo.moviendo{touch-action:none;cursor:grab}
+#lienzo.moviendo.agarrando{cursor:grabbing}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Creador de NPC</h1>
+    <p>Elige cuerpo, piel y piezas de tus hojas maestras. Guárdalo en un archivo y el juego lo carga como NPC.</p>
+  </header>
+  <div class="grid">
+    <section class="card izq" aria-label="Vista del NPC">
+      <div id="escena"><canvas id="lienzo" width="200" height="120" aria-label="El NPC en movimiento"></canvas><div id="carga">Cargando hojas…</div></div>
+      <div class="bloque">
+        <div class="fila" id="anims"><span class="lbl">Animación</span></div>
+        <div class="fila"><span class="lbl">Ver</span>
+          <button class="chip" id="voltear" aria-pressed="false">Mirar a la izquierda</button>
+          <button class="chip" id="comparar" aria-pressed="true">Silueta del héroe al lado</button>
+          <button class="chip" id="lento" aria-pressed="false">Cámara lenta</button>
+          <button class="chip" id="colocar" aria-pressed="false" hidden>Colocar piezas</button>
+        </div>
+        <div id="panelColocar" class="colocar oculto">
+          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). Con el ratón: pincha la pieza (o el brazo) para elegirla, arrástrala para moverla y usa la rueda para girarla. En «Dibujo» eliges qué dibujo de tu hoja usa, puedes copiar el otro brazo y voltearlo. El contorno naranja es lo que mueves. Se guarda solo.</p>
+          <div class="fila"><label class="lbl" for="capaColocar">Pieza</label><select id="capaColocar"></select></div>
+          <div class="fila oculto" id="partesColocar"><span class="lbl">Mover</span>
+            <button class="chip" data-parte="entera" aria-pressed="true">Entera</button>
+            <button class="chip" data-parte="izq" aria-pressed="false">Lado izquierdo</button>
+            <button class="chip" data-parte="der" aria-pressed="false">Lado derecho</button>
+          </div>
+          <div class="fila" id="alcanceColocar"><span class="lbl">Cambia</span>
+            <button class="chip" data-alcance="pieza" aria-pressed="true" title="Esta pieza en todos los fotogramas que usan la misma pose de tu hoja">Esta pieza (su pose)</button>
+            <button class="chip" data-alcance="fotograma" aria-pressed="false" title="Todas las piezas de esta capa, solo en este fotograma">Toda la capa, solo este fotograma</button>
+          </div>
+          <div class="fila"><button class="chip" id="fotoAnt" aria-label="Fotograma anterior">◀</button><span id="fotoColocar" class="lbl"></span><button class="chip" id="fotoSig" aria-label="Fotograma siguiente">▶</button></div>
+          <div class="flechas">
+            <span></span><button data-mover="0,-1" aria-label="Subir 1 píxel">▲</button><span></span>
+            <button data-mover="-1,0" aria-label="Izquierda 1 píxel">◀</button><button id="comoEstaba" class="chip" title="Deja esta pieza (o este fotograma) como venía">Como estaba</button><button data-mover="1,0" aria-label="Derecha 1 píxel">▶</button>
+            <span></span><button data-mover="0,1" aria-label="Bajar 1 píxel">▼</button><span></span>
+          </div>
+          <div class="fila"><span class="lbl">Dibujo</span>
+            <button class="chip" id="dibSuyo" title="Vuelve al dibujo de la hoja para esta pose">El suyo</button>
+            <button class="chip" id="dibOtro" aria-pressed="false" title="Copia el otro brazo y lo refleja a este lado">Duplicar el otro brazo</button>
+            <button class="chip" id="dibEsp" aria-pressed="false" title="Voltea el dibujo en su sitio">Espejo</button>
+          </div>
+          <div class="dibujos" id="dibujosColocar" aria-label="Dibujos de esta pieza en tu hoja"></div>
+          <div class="fila" id="girarColocar"><span class="lbl">Girar</span>
+            <button class="chip" data-girar="-5" aria-label="Girar 5 grados a la izquierda">⟲ 5°</button><button class="chip" data-girar="-1" aria-label="Girar 1 grado a la izquierda">⟲ 1°</button>
+            <button class="chip" data-girar="1" aria-label="Girar 1 grado a la derecha">⟳ 1°</button><button class="chip" data-girar="5" aria-label="Girar 5 grados a la derecha">⟳ 5°</button>
+          </div>
+          <p class="nota"><span id="infoColocar"></span> · <span id="estadoColocar"></span></p>
+          <p class="aviso oculto" id="avisoColocar" role="alert"></p>
+        </div>
+      </div>
+      <div class="bloque">
+        <h3>Cuerpo</h3>
+        <div class="cuerpos" id="cuerpos"></div>
+        <div class="medidas">
+          <label for="ancho">Ancho</label><input type="range" id="ancho" min="0.6" max="1.6" step="0.02"><output id="oAncho" for="ancho"></output>
+          <label for="alto">Alto</label><input type="range" id="alto" min="0.6" max="1.6" step="0.02"><output id="oAlto" for="alto"></output>
+        </div>
+        <div class="fila">
+          <label class="boton chip" id="lblHoja">Hoja de cuerpo propia…<input type="file" id="hojaCuerpo" accept="image/png"></label>
+          <button class="chip oculto" id="quitarHoja">Volver al cuerpo base</button>
+        </div>
+        <p class="nota" id="notaHoja">Las medidas estiran el cuerpo base y la ropa a la vez. Si dibujas un cuerpo distinto (rejilla de 72 px, 12 columnas, como heroe_poses.png), cárgalo aquí y se guarda dentro del NPC.</p>
+        <p class="aviso oculto" id="avisoHoja" role="alert"></p>
+      </div>
+      <div class="bloque">
+        <h3>Piel y ojos</h3>
+        <div class="fila" id="pieles"><span class="lbl">Piel</span></div>
+        <div class="fila" id="ojos"><span class="lbl">Ojos</span></div>
+      </div>
+    </section>
+    <section class="card der" aria-label="Piezas y archivo">
+      <h2>Piezas</h2>
+      <p>◀ ▶ cambian la pieza (antes de la primera: nada). El ojo la oculta sin quitarla. El color la tiñe; × le devuelve sus colores.</p>
+      <div class="lista" id="lista"></div>
+      <div class="pie"><button id="azar">Al azar</button><button id="mostrar">Mostrar todo</button><button id="quitar">Quitarlo todo</button></div>
+      <h2>Archivo</h2>
+      <div><label for="nombre" class="lbl">Nombre del NPC</label><input type="text" id="nombre" maxlength="40" autocomplete="off"></div>
+      <div class="pie">
+        <button id="guardar">Guardar NPC (.npc.json)</button>
+        <label class="boton">Abrir NPC…<input type="file" id="abrir" accept=".json,application/json"></label>
+        <button id="png">Hoja PNG</button>
+      </div>
+      <p class="aviso oculto" id="avisoArchivo" role="alert"></p>
+      <p class="nota">Copia el <code>.npc.json</code> a la carpeta <code>npcs/</code> del proyecto y crea el NPC con <code>Npc.crear(Npc.leer("res://npcs/nombre.npc.json"))</code>. Las piezas ocultas se guardan pero el juego no las pinta. La hoja PNG es el NPC ya compuesto (sin escalar), para usarlo en otras herramientas.</p>
+    </section>
+  </div>
+</div>
+<script>
+{
+// [capa, nombre, orden de pintado]: el mismo orden que Datos.CAPAS_HOJA del juego
+const CAPAS=[["espalda","Espalda",-1],["diseno","Detalle y diseño",0],["cara","Detalle de cara",0],["pantalon","Pantalón",1],["pies","Pies",2],["top","Top interior",3],["pecho","Pecho",3],["cinturon","Cinturón",3],["brazos","Brazos",3],["encima","Sobre encima",3],["pelo","Pelo",4],["casco","Casco",5],["cabeza","Accesorio de cabeza",5],["arma","Arma",6]];
+// tipos de cuerpo: [id, nombre, ancho, alto]
+const CUERPOS=[["delgado","Delgado",.88,1.02],["normal","Normal",1,1],["atletico","Atlético",1.06,1.04],["musculoso","Musculoso",1.18,1.06],["bruto","Bruto",1.38,1.3],["esbelta","Esbelta",.92,.97],["nino","Niño",.84,.72]];
+const PIELES=[["Original","f5f5fb"],["Clara","ffe4d0"],["Trigueña","ecc69e"],["Morena","c68e66"],["Oscura","865c42"],["Verdosa","9cc48a"],["Azulada","9ab4e0"]];
+const OJOS=["3c6ec8","46965a","784a2c","281e22","c83c32","e6aa28","9650c8","96a0b4"];
+const VISTA=[["quieto","Quieto"],["caminar","Caminar"],["correr","Correr"],["guardia","Guardia"],["golpe1_3","Puñetazo"],["golpe2_2","Patada"],["tecnica","Técnica"],["dano","Golpe"],["morir","Caer"]];
+const M=16,CM=72+2*M,W0=200,H0=120,SUELO=104;
+const $=s=>document.querySelector(s);
+const img=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error(src));i.src=src});
+const cv=$('#lienzo'),ctx=cv.getContext('2d');
+let D,A,heroe,ojosHoja,cuerpoPropio=null;
+const hojas={},capasHechas={},tenidas={};
+
+// --- el NPC: lo mismo que se guarda en el archivo ---
+const nuevo=()=>({formato:"belatross-npc",version:1,nombre:"Nuevo NPC",cuerpo:{tipo:"normal",ancho:1,alto:1,hoja:null},piel:"f5f5fb",ojos:"3c6ec8",
+  piezas:{pelo:{pieza:1,tenir:true,color:"6e4226",oculta:false},pantalon:{pieza:2,tenir:false,color:"466ed2",oculta:false},pies:{pieza:1,tenir:false,color:"282024",oculta:false},pecho:{pieza:3,tenir:false,color:"c44628",oculta:false}}});
+let npc=nuevo();
+try{const g=JSON.parse(localStorage.getItem('bt-npc')||'null');if(g&&g.formato==='belatross-npc')npc=g}catch(e){}
+const guardarLocal=()=>{try{localStorage.setItem('bt-npc',JSON.stringify(npc))}catch(e){}};
+const hex=v=>/^[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():null;
+
+// --- tintes: los mismos que los shaders de personaje.gd ---
+function rgb(h){return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function hsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;if(h<0)h+=1}return[h,mx?d/mx:0,mx]}
+function desdeHsv(h,s,v){const i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);
+  const [r,g,b]=[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][((i%6)+6)%6];return[r*255,g*255,b*255]}
+// Datos.tonos_de: luz, media y sombra de un color de piel
+function tonosPiel(h){const c=rgb(h),[hh,s,v]=hsv(...c);
+  return[c,desdeHsv(((hh-.012)%1+1)%1,Math.min(1,s+.07),v*.84),desdeHsv(((hh-.025)%1+1)%1,Math.min(1,s+.13),v*.66)]}
+function pielDe(base,h){const k='piel:'+h+':'+(cuerpoPropio?1:0);if(tenidas[k])return tenidas[k];
+  const o=document.createElement('canvas');o.width=base.width;o.height=base.height;const g=o.getContext('2d');g.drawImage(base,0,0);
+  const d=g.getImageData(0,0,o.width,o.height),p=d.data,[L,Me,S]=tonosPiel(h);
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const mx=Math.max(p[i],p[i+1],p[i+2])/255,mn=Math.min(p[i],p[i+1],p[i+2])/255;
+    if(mx-mn>=.05)continue;const t=mx>.88?L:mx>.7?Me:mx>.5?S:mx>.3?S.map(x=>x*.7):null;if(t){p[i]=t[0];p[i+1]=t[1];p[i+2]=t[2]}}
+  g.putImageData(d,0,0);return tenidas[k]=o}
+function tenir(base,h,k,iris){if(tenidas[k])return tenidas[k];
+  const o=document.createElement('canvas');o.width=base.width;o.height=base.height;const g=o.getContext('2d');g.drawImage(base,0,0);
+  const d=g.getImageData(0,0,o.width,o.height),p=d.data,t=rgb(h);
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=Math.max(p[i],p[i+1],p[i+2])/255;
+    // ojos (iris): el píxel claro es el blanco del ojo y se queda blanco, como Personaje.SHADER_OJOS del juego
+    for(let j=0;j<3;j++){const v=t[j];p[i+j]=l>.85?(iris?255:v+(255-v)*.38):l>.58?v:l>.3?v*.62:v*.16+[13,10,18][j]}}
+  g.putImageData(d,0,0);return tenidas[k]=o}
+
+// --- composición de piezas: igual que scripts/vestuario.gd (celdas con M px de margen) ---
+const hojasListas={};
+function hoja(capa){const n=D.capas[capa].archivo.split('/').pop();if(!hojas[capa])hojas[capa]=img('vestuario/'+n).then(i=>hojasListas[n]=i);return hojas[capa]}
+// media celda maestra: los píxeles con nx·x+ny·y>c (x, y desde el cuerpo de la celda) si lado, el resto si no
+function mediaCelda(h,sx,sy,cw,ch,ox,oy,[nx,ny,c],lado){
+  const o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');
+  g.drawImage(h,sx,sy,cw,ch,0,0,cw,ch);const d=g.getImageData(0,0,cw,ch),p=d.data;
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if((nx*(x-ox)+ny*(y-oy)>c)!==lado)p[(y*cw+x)*4+3]=0;
+  g.putImageData(d,0,0);return o}
+// trozos de una pieza en el fotograma f: [{sx,sy,x,y,li,lado,k}] (lado null = entera; false/true = cada mitad)
+// x, y = desplazamiento final; k = pose maestra. Aplica sustitutas, mantos y los ajustes de Lomi.
+const mitades=new Map();
+function lineaAuto(c,k2){// capas cortadas sin línea en esa pose: corte vertical por el centro de la figura de referencia
+  const key=c.archivo+':'+k2;if(mitades.has(key))return mitades.get(key);
+  const h=hojasListas[c.archivo.split('/').pop()],[cw,ch]=c.celda,[ox]=c.origen,b=c.poses.indexOf(k2);let li=null;
+  if(h&&b>=0){const i=b*c.periodo+c.referencia,o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');
+    g.drawImage(h,(i%c.columnas)*cw,Math.floor(i/c.columnas)*ch,cw,ch,0,0,cw,ch);const p=g.getImageData(0,0,cw,ch).data;let s=0,n=0;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(p[(y*cw+x)*4+3]>40){s+=x;n++}
+    if(n)li=[1,0,s/n-ox]}
+  mitades.set(key,li);return li}
+function trozosBase(capa,pieza,f,partir,forzarB){
+  const c=D.capas[capa],[cw,ch]=c.celda,bloque=c._bloque||(c._bloque=Object.fromEntries(c.poses.map((k2,b)=>[k2,b])));
+  const mapa=D[c.mapa]||(c.cabeza?D.fotogramas_cabeza:D.fotogramas);
+  // capas cortadas en dos (pies, manos, abrigos por la cintura): cada mitad con su mapa, igual que scripts/vestuario.gd
+  const corte=c.corte||{},mapaB=D[corte.mapa_b]||{},lineas=corte.lineas||{};
+  // poses en las que Lomi no dibujó esta pieza: pose sustituta más parecida y su desplazamiento (vestuario.py)
+  const sus=(c.sustitutas||{})[pieza]||{};
+  // ajustes por pieza y pose («ajustes» = pieza entera o primera mitad, «ajustes_b» = segunda mitad):
+  // [dx,dy] mueve la pieza; [pose,dx,dy] usa su dibujo de otra pose bien colocada
+  const ajp=(c.ajustes||{})[pieza]||{},ajb=(c.ajustes_b||{})[pieza]||{};
+  // ajustes de toda la capa en un fotograma: [dxA,dyA,dxB,dyB]
+  // giros (grados, alrededor del centro de la pieza o de la mitad): «giros» = entera o primera mitad, «giros_b» = segunda
+  const gp=(c.giros||{})[pieza]||{},gb=(c.giros_b||{})[pieza]||{};
+  // ajustes de toda la capa en un fotograma: [dxA,dyA,dxB,dyB,partir,giroA,giroB]
+  // + «encaje_fotograma»: lo mismo, calculado por Claude (no lo toca «Colocar piezas»)
+  const fl=(c.ajustes_fotograma||{})[f],fe=(c.encaje_fotograma||{})[f],fa=fl&&fe?fl.map((x,i)=>i===4?x||fe[4]:(x||0)+(fe[i]||0)).concat(fe.slice(fl.length)):fl||fe||[0,0,0,0];
+  // mantos grandes: en los fotogramas en que la pose del cuerpo encaja mal, enteros y en la pose del manto
+  const mt=c.mantos||{},mf=((mt.piezas||{})[pieza]||[]).some(x=>x==f)?mt.fotogramas[f]:null;
+  const w=mf||mapa[f];if(!w)return[];
+  const s=sus[w[0]],v0=s?[s[0],w[1]+s[1],w[2]+s[2]]:w;
+  // clave = pose del cuerpo (antes de sustituir), para que arreglar una pose sustituida no mueva otras;
+  // lo guardado antes con la pose sustituta sigue valiendo mientras no haya nada en la pose del cuerpo
+  const kp=w[0],kv=v0[0],de=o=>o[kp]!==undefined?o[kp]:(kv!==kp?o[kv]:undefined),aj=de(ajp);
+  const v=!aj?v0:aj.length>2?[aj[0],v0[1]+aj[1],v0[2]+aj[2]]:[v0[0],v0[1]+aj[0],v0[2]+aj[1]],[k2,dx,dy]=v,b=bloque[k2];
+  if(b===undefined)return[];
+  const i=b*c.periodo+pieza,sx=(i%c.columnas)*cw,sy=Math.floor(i/c.columnas)*ch,ir=b*c.periodo+c.referencia,rx=(ir%c.columnas)*cw,ry=Math.floor(ir/c.columnas)*ch;
+  let li=s||mf?null:lineas[k2],vb=li?(mapaB[f]||v):v;
+  const bb=de(ajb),gA=(de(gp)||0)+(fa[5]||0),gbp=de(gb),gB=(gbp||0)+(fa[6]||0);
+  if(!li&&c.corte&&!mf&&(partir||bb||gbp||fa[4]||fa[6])){li=lineas[k2]||lineaAuto(c,k2);vb=aj&&aj.length<3?v0:v}
+  if(!li)return[{sx,sy,x:dx+fa[0],y:dy+fa[1],li:null,lado:null,rol:null,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  const r=[{sx,sy,x:dx+fa[0],y:dy+fa[1],li,lado:false,rol:false,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  if(vb[0]<0&&forzarB)vb=v;// brazo escondido: aparece si Lomi le pone un dibujo
+  if(vb[0]>=0)r.push({sx,sy,x:vb[1]+(bb&&bb.length<3?bb[0]:0)+fa[2],y:vb[2]+(bb&&bb.length<3?bb[1]:0)+fa[3],li,lado:true,rol:true,rx,ry,k:k2,pose:kp,pv:kv,rot:gB});// si no: mano de atrás escondida tras la cabeza
+  return r}
+// dibujo elegido por Lomi para cada lado: «fuente»[pieza][pose] (entera o lado 1), «fuente_b» (lado 2),
+// «fuente_fotograma»[f] = [lado1, lado2] para toda la capa. Cada uno = [pose de la hoja, otro, espejo]:
+// otro = 1 copia el otro brazo, reflejado al otro lado del cuerpo (duplicar); espejo = 1 lo voltea en su sitio
+function fuentesDe(c,pieza,f,pose,pv){const de=k=>{const p=(c[k]||{})[pieza]||{};return p[pose]!==undefined?p[pose]:(pv!==pose?p[pv]:undefined)};
+  const ff=(c.fuente_fotograma||{})[f]||[];return[de('fuente')||ff[0]||null,de('fuente_b')||ff[1]||null]}
+function trozos(capa,pieza,f,partir,crudo,forzarB){
+  const c=D.capas[capa];let r=trozosBase(capa,pieza,f,partir,forzarB);if(crudo||!r.length)return r;
+  let [fA,fB]=fuentesDe(c,pieza,f,r[0].pose,r[0].pv);if(!fA&&!fB)return r;
+  if(r.length<2&&c.corte&&(fB||(fA&&fA[1]))){const r2=trozosBase(capa,pieza,f,true,!!fB);if(r2.length>1)r=r2}
+  const [cw,ch]=c.celda,bloque=c._bloque,lineas=(c.corte||{}).lineas||{},sus=(c.sustitutas||{})[pieza]||{};
+  return r.map(t=>{const fu=t.rol===true?fB:fA;if(!fu||bloque[fu[0]]===undefined)return t;
+    const P=sus[fu[0]]&&bloque[sus[fu[0]][0]]!==undefined?sus[fu[0]][0]:fu[0],b=bloque[P];
+    const i=b*c.periodo+pieza,ir=b*c.periodo+c.referencia;
+    const n={...t,sx:(i%c.columnas)*cw,sy:Math.floor(i/c.columnas)*ch,rx:(ir%c.columnas)*cw,ry:Math.floor(ir/c.columnas)*ch,
+      ks:P,otro:!!fu[1],esp:!!fu[2],fuente:fu};
+    if(t.li){n.li=lineas[P]||lineaAuto(c,P);n.lado=fu[1]?!t.lado:t.lado}
+    return n})}
+function mediaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy+':'+t.li.join(',')+':'+t.lado;let m=mitades.get(key);
+  if(!m){m=mediaCelda(h,t.sx,t.sy,c.celda[0],c.celda[1],c.origen[0],c.origen[1],t.li,t.lado);mitades.set(key,m)}return m}
+const celdas=new Map();
+function celdaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy;let m=celdas.get(key);
+  if(!m){const [cw,ch]=c.celda;m=document.createElement('canvas');m.width=cw;m.height=ch;m.getContext('2d').drawImage(h,t.sx,t.sy,cw,ch,0,0,cw,ch);celdas.set(key,m)}return m}
+function centroDe(m,otra){if(m._c)return m._c;const p=m.getContext('2d').getImageData(0,0,m.width,m.height).data;let sx=0,sy=0,n=0;
+  for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(p[(y*m.width+x)*4+3]>40){sx+=x;sy+=y;n++}
+  if(!n&&otra)return centroDe(otra);return m._c=n?[sx/n,sy/n]:[m.width/2,m.height/2]}
+const volteadas=new Map();
+// copia del otro brazo (reflejada por el eje del cuerpo de referencia) y/o espejo en su sitio: lienzo 3 celdas de ancho
+function volteada(h,t,c){const [cw,ch]=c.celda,key=c.archivo+':'+t.sx+':'+t.sy+':'+(t.li||[]).join(',')+':'+t.lado+':'+t.otro+':'+t.esp;
+  let m=volteadas.get(key);if(m)return m;
+  const m0=t.li?mediaCacheada(h,t,c):celdaCacheada(h,t,c),p=m0.getContext('2d').getImageData(0,0,cw,ch).data;
+  let mn=cw,mx=-1;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(p[(y*cw+x)*4+3]>40){if(x<mn)mn=x;if(x>mx)mx=x}
+  const A1=Math.round(2*centroDe(celdaCacheada(h,{sx:t.rx,sy:t.ry},c))[0]),S=mn+mx;
+  // x → A1−x (otro), S−x (espejo), x+A1−S (los dos)
+  const flip=t.otro!==t.esp,sh=t.otro&&t.esp?A1-S:t.otro?A1:S;
+  m=document.createElement('canvas');m.width=3*cw;m.height=ch;const g=m.getContext('2d');
+  if(flip){g.translate(cw+sh+1,0);g.scale(-1,1);g.drawImage(m0,0,0)}else g.drawImage(m0,cw+sh,0);
+  volteadas.set(key,m);return m}
+function pintarTrozo(g,h,c,t,fx,fy){const [cw,ch]=c.celda,[ox,oy]=c.origen;
+  g.save();g.beginPath();g.rect(fx-M,fy-M,CM,CM);g.clip();
+  if(t.otro||t.esp){const m=volteada(h,t,c);g.imageSmoothingEnabled=false;
+    if(t.rot){const [cx,cy]=centroDe(m);g.translate(fx+t.x-ox-cw+cx,fy+t.y-oy+cy);g.rotate(t.rot*Math.PI/180);g.drawImage(m,-cx,-cy)}
+    else g.drawImage(m,fx+t.x-ox-cw,fy+t.y-oy)}
+  else if(t.rot){// giro de Lomi: vecino más próximo, sin suavizar (no crea colores nuevos)
+    // centro del giro = centro del cuerpo de referencia de la hoja en esa pose (o de su mitad): igual para todas las piezas
+    const m=t.li?mediaCacheada(h,t,c):celdaCacheada(h,t,c),rt={...t,sx:t.rx,sy:t.ry},rm=t.li?mediaCacheada(h,rt,c):celdaCacheada(h,rt,c);
+    const [cx,cy]=centroDe(rm,m);g.imageSmoothingEnabled=false;
+    g.translate(fx+t.x-ox+cx,fy+t.y-oy+cy);g.rotate(t.rot*Math.PI/180);g.drawImage(m,-cx,-cy)}
+  else if(t.li)g.drawImage(mediaCacheada(h,t,c),fx+t.x-ox,fy+t.y-oy);else g.drawImage(h,t.sx,t.sy,cw,ch,fx+t.x-ox,fy+t.y-oy,cw,ch);
+  g.restore()}
+async function capaDe(capa,n){
+  const k=capa+':'+n;if(capasHechas[k])return capasHechas[k];
+  const c=D.capas[capa],h=await hoja(capa),pieza=c.piezas[n];
+  const mapa=D[c.mapa]||(c.cabeza?D.fotogramas_cabeza:D.fotogramas);
+  const o=document.createElement('canvas');o.width=12*CM;o.height=11*CM;const g=o.getContext('2d');
+  for(const f in mapa){const fx=(f%12)*CM+M,fy=Math.floor(f/12)*CM+M;for(const t of trozos(capa,pieza,+f))pintarTrozo(g,h,c,t,fx,fy)}
+  capasHechas[k]=o;return o}
+let dibujo=[],cuerpoPintado=null,ojosPintados=null;
+let turno=0;
+async function revestir(){
+  const mio=++turno,lista=[];
+  for(const [capa,,z] of CAPAS){const t=npc.piezas[capa];if(!t||t.oculta||!D.capas[capa])continue;
+    let c=await capaDe(capa,t.pieza);if(t.tenir)c=tenir(c,t.color,capa+':'+t.pieza+':'+t.color);lista.push([z,c])}
+  if(mio!==turno)return;
+  dibujo=lista;cuerpoPintado=pielDe(cuerpoPropio||heroe,npc.piel);ojosPintados=tenir(ojosHoja,npc.ojos,'iris:'+npc.ojos,true);guardarLocal()}
+// un fotograma del NPC completo en un lienzo de CM×CM (el cuerpo en el centro, con M px de margen)
+function componerFotograma(g,f,x,y){
+  const sx=(f%12)*72,sy=Math.floor(f/12)*72,lx=(f%12)*CM,ly=Math.floor(f/12)*CM;
+  for(const [z,c] of dibujo)if(z<0)g.drawImage(c,lx,ly,CM,CM,x,y,CM,CM);
+  g.drawImage(cuerpoPintado,sx,sy,72,72,x+M,y+M,72,72);
+  g.drawImage(ojosPintados,sx,sy,72,72,x+M,y+M,72,72);
+  for(const [z,c] of dibujo)if(z>=0)g.drawImage(c,lx,ly,CM,CM,x,y,CM,CM)}
+
+// --- escena ---
+let anim='quieto',t=0,mira=1,comparar=true,lento=1;
+const tmp=document.createElement('canvas');tmp.width=CM;tmp.height=CM;const tg=tmp.getContext('2d');
+function fotograma(n,tt){if(col.on&&n===anim)return fotoActual();const a=A[n];const i=Math.floor(tt*a[1]);return a[0][i%a[0].length]}
+function pintar(){
+  const W=cv.width;
+  const fondo=ctx.createLinearGradient(0,0,0,H0);fondo.addColorStop(0,'#2a3670');fondo.addColorStop(.75,'#1b2346');fondo.addColorStop(1,'#121733');
+  ctx.fillStyle=fondo;ctx.fillRect(0,0,W,H0);
+  const foco=ctx.createRadialGradient(W/2,SUELO-30,4,W/2,SUELO-30,90);foco.addColorStop(0,'#ffe9b840');foco.addColorStop(1,'#ffe9b800');
+  ctx.fillStyle=foco;ctx.fillRect(0,0,W,H0);
+  ctx.fillStyle='#3a2b57';ctx.fillRect(0,SUELO,W,H0-SUELO);ctx.fillStyle='#4b3a70';ctx.fillRect(0,SUELO,W,1);
+  ctx.fillStyle='#5a4585';ctx.beginPath();ctx.ellipse(W/2,SUELO+3,40,5,0,0,7);ctx.fill();
+  ctx.fillStyle='#00000040';ctx.beginPath();ctx.ellipse(W/2,SUELO,12*npc.cuerpo.ancho,2.5,0,0,7);ctx.fill();
+  if(!cuerpoPintado)return;
+  const cx=Math.round(W/2);
+  const Z=col.on?1.6:1;// al colocar, el NPC se ve más grande
+  if(comparar&&!col.on){ // silueta del héroe (tamaño normal) para medir
+    const f=fotograma('quieto',t);tg.clearRect(0,0,CM,CM);tg.drawImage(heroe,(f%12)*72,Math.floor(f/12)*72,72,72,M,M,72,72);
+    tg.globalCompositeOperation='source-in';tg.fillStyle='#ffffff26';tg.fillRect(0,0,CM,CM);tg.globalCompositeOperation='source-over';
+    ctx.drawImage(tmp,cx-62-36-M,SUELO-69-M)}
+  const f=fotograma(anim,t);tg.clearRect(0,0,CM,CM);componerFotograma(tg,f,0,0);const ct=contornoSel(f);if(ct)tg.drawImage(ct,0,0);
+  ctx.save();if(Z>1){ctx.translate(cx,H0-6);ctx.scale(Z,Z);ctx.translate(-cx,-SUELO)}ctx.translate(cx,SUELO);ctx.scale(mira*npc.cuerpo.ancho,npc.cuerpo.alto);ctx.drawImage(tmp,-36-M,-69-M);ctx.restore()}
+function medir(){const w=$('#escena').clientWidth,S=Math.max(2,Math.floor(w/W0));cv.width=Math.ceil(w/S);cv.height=H0;cv.style.height=H0*S+'px';ctx.imageSmoothingEnabled=false}
+let ult=0;function bucle(ts){const dt=Math.min(.05,(ts-ult)/1000||0);ult=ts;t+=dt*lento;pintar();requestAnimationFrame(bucle)}
+
+// --- cuerpo ---
+function miniaturas(){
+  $('#cuerpos').innerHTML=CUERPOS.map(([id,nom])=>`<button data-cuerpo="${id}" aria-pressed="${npc.cuerpo.tipo===id}"><canvas width="64" height="64"></canvas>${nom}</button>`).join('');
+  const base=pielDe(cuerpoPropio||heroe,npc.piel),f=A.quieto[0][0];
+  document.querySelectorAll('#cuerpos canvas').forEach((c,i)=>{const g=c.getContext('2d'),[, ,an,al]=CUERPOS[i];g.imageSmoothingEnabled=false;
+    g.save();g.translate(32,62);g.scale(an*.8,al*.8);g.drawImage(base,(f%12)*72,Math.floor(f/12)*72,72,72,-36,-69,72,72);g.restore()})}
+function medidas(){$('#ancho').value=npc.cuerpo.ancho;$('#alto').value=npc.cuerpo.alto;
+  $('#oAncho').textContent=Math.round(npc.cuerpo.ancho*100)+'%';$('#oAlto').textContent=Math.round(npc.cuerpo.alto*100)+'%'}
+$('#cuerpos').addEventListener('click',e=>{const b=e.target.closest('[data-cuerpo]');if(!b)return;const c=CUERPOS.find(x=>x[0]===b.dataset.cuerpo);
+  Object.assign(npc.cuerpo,{tipo:c[0],ancho:c[2],alto:c[3]});document.querySelectorAll('[data-cuerpo]').forEach(x=>x.setAttribute('aria-pressed',x===b));medidas();guardarLocal()});
+for(const k of['ancho','alto'])$('#'+k).addEventListener('input',e=>{npc.cuerpo[k]=+e.target.value;npc.cuerpo.tipo='propio';
+  document.querySelectorAll('[data-cuerpo]').forEach(x=>x.setAttribute('aria-pressed','false'));medidas();guardarLocal()});
+function avisar(id,txt){const p=$(id);p.textContent=txt||'';p.classList.toggle('oculto',!txt)}
+async function ponerHojaCuerpo(url){
+  if(!url){cuerpoPropio=null;npc.cuerpo.hoja=null}
+  else{const i=await img(url);if(i.width!==864){avisar('#avisoHoja',`La hoja mide ${i.width}×${i.height} px; tiene que medir 864 px de ancho (12 columnas de 72 px), como heroe_poses.png.`);return false}
+    cuerpoPropio=i;npc.cuerpo.hoja=url}
+  avisar('#avisoHoja','');$('#quitarHoja').classList.toggle('oculto',!cuerpoPropio);$('#lblHoja').firstChild.textContent=cuerpoPropio?'Cambiar hoja de cuerpo…':'Hoja de cuerpo propia…';
+  miniaturas();await revestir();return true}
+$('#hojaCuerpo').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>ponerHojaCuerpo(r.result).catch(()=>avisar('#avisoHoja','No se pudo leer esa imagen.'));r.readAsDataURL(f)});
+$('#quitarHoja').onclick=()=>ponerHojaCuerpo(null);
+
+// --- piel y ojos: muestras rápidas y selector libre ---
+function colores(){
+  const fila=(id,lista,actual,campo)=>{$(id).innerHTML=`<span class="lbl">${id==='#pieles'?'Piel':'Ojos'}</span>`+lista.map(([nom,c])=>`<button class="mues" data-${campo}="${c}" style="background:#${c}" aria-label="${nom}" title="${nom}" aria-pressed="${actual===c}"></button>`).join('')+
+    `<input type="color" data-libre="${campo}" value="#${actual}" aria-label="${id==='#pieles'?'Color de piel':'Color de ojos'} libre" title="Elegir cualquier color">`};
+  fila('#pieles',PIELES,npc.piel,'piel');fila('#ojos',OJOS.map((c,i)=>['Ojos '+(i+1),c]),npc.ojos,'ojo')}
+async function ponerColor(campo,c){if(campo==='piel'){npc.piel=c;miniaturas()}else npc.ojos=c;
+  document.querySelectorAll(`[data-${campo}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[campo]===c));
+  const libre=document.querySelector(`[data-libre="${campo}"]`);if(libre&&libre.value!=='#'+c)libre.value='#'+c;await revestir()}
+for(const id of['#pieles','#ojos']){$(id).addEventListener('click',e=>{const b=e.target.closest('.mues');if(!b)return;ponerColor(b.dataset.piel?'piel':'ojo',b.dataset.piel||b.dataset.ojo)});
+  $(id).addEventListener('input',e=>{if(e.target.dataset.libre)ponerColor(e.target.dataset.libre,e.target.value.slice(1))})}
+
+// --- piezas ---
+const OJO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OJO_NO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.3 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/></svg>';
+function lista(){
+  $('#lista').innerHTML=CAPAS.filter(c=>D.capas[c[0]]).map(([capa,nom])=>{const t=npc.piezas[capa],N=D.capas[capa].piezas.length;
+    return `<div class="cat${t?' on':''}${t&&t.oculta?' oculta':''}"><span class="nom" title="${nom}">${nom}</span>`+
+    `<button data-c="${capa}" data-p="-1" aria-label="${nom}: anterior">◀</button><span class="num">${t?(t.pieza+1)+'/'+N:'—'}</span><button data-c="${capa}" data-p="1" aria-label="${nom}: siguiente">▶</button>`+
+    (t?`<button class="ojo" data-ver="${capa}" aria-pressed="${!t.oculta}" aria-label="${t.oculta?'Mostrar':'Ocultar'} ${nom}" title="${t.oculta?'Mostrar':'Ocultar sin quitar'}">${t.oculta?OJO_NO:OJO}</button>`+
+      `<input type="color" data-color="${capa}" value="#${t.color}" aria-label="Color de ${nom}" title="Teñir de cualquier color">`+
+      (t.tenir?`<button class="x" data-sintinte="${capa}" aria-label="${nom}: sus colores" title="Devolverle sus colores">×</button>`:'<span></span>')
+     :'<span></span><span></span><span></span>')+`</div>`}).join('')}
+async function cambiar(foco){lista();if(foco)$(foco)?.focus();await revestir();if(col.on)listaColocar()}
+$('#lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.c){const capa=d.c,N=D.capas[capa].piezas.length,t=npc.piezas[capa],n=t?t.pieza:-1;
+    const i=((n+1+(+d.p))%(N+1)+N+1)%(N+1)-1;
+    if(i<0)delete npc.piezas[capa];else npc.piezas[capa]={pieza:i,tenir:t?t.tenir:false,color:t?t.color:'c44628',oculta:false};
+    cambiar(`[data-c="${capa}"][data-p="${d.p}"]`)}
+  else if(d.ver){const t=npc.piezas[d.ver];t.oculta=!t.oculta;cambiar(`[data-ver="${d.ver}"]`)}
+  else if(d.sintinte){npc.piezas[d.sintinte].tenir=false;cambiar(`[data-color="${d.sintinte}"]`)}});
+// el selector de color: mientras se arrastra se ve en vivo; al soltar se rehace la lista (aparece la ×)
+$('#lista').addEventListener('input',e=>{const capa=e.target.dataset.color;if(!capa)return;const t=npc.piezas[capa];t.color=e.target.value.slice(1);t.tenir=true;revestir()});
+$('#lista').addEventListener('change',e=>{const capa=e.target.dataset.color;if(capa)cambiar(`[data-color="${capa}"]`)});
+$('#azar').onclick=()=>{npc.piezas={};const azar=()=>Math.floor(Math.random()*16777216).toString(16).padStart(6,'0');
+  for(const [capa] of CAPAS){const c=D.capas[capa];if(!c)continue;const prob={pelo:.9,pantalon:.95,pies:.9,top:.5,pecho:.6,cinturon:.5,brazos:.4,encima:.35,espalda:.3,casco:.2,cabeza:.25,arma:.4,cara:.3,diseno:.25}[capa]||.3;
+    if(Math.random()<prob)npc.piezas[capa]={pieza:Math.floor(Math.random()*c.piezas.length),tenir:Math.random()<.5,color:azar(),oculta:false}}cambiar()};
+$('#mostrar').onclick=()=>{for(const k in npc.piezas)npc.piezas[k].oculta=false;cambiar()};
+$('#quitar').onclick=()=>{npc.piezas={};cambiar()};
+
+// --- animación y vista ---
+$('#anims').insertAdjacentHTML('beforeend',VISTA.map(([n,tt])=>`<button class="chip" data-a="${n}" aria-pressed="${n===anim}">${tt}</button>`).join(''));
+$('#anims').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!A[b.dataset.a])return;anim=b.dataset.a;t=0;col.i=0;textoColocar();document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#voltear').onclick=e=>{mira=-mira;e.currentTarget.setAttribute('aria-pressed',mira<0)};
+$('#comparar').onclick=e=>{comparar=!comparar;e.currentTarget.setAttribute('aria-pressed',comparar)};
+$('#lento').onclick=e=>{lento=lento===1?.3:1;e.currentTarget.setAttribute('aria-pressed',lento<1)};
+
+// --- colocar piezas a mano (Lomi): mover una pieza, o una mitad (brazo izquierdo / derecho), y guardarlo ---
+const col={on:false,capa:null,parte:'entera',alcance:'pieza',i:0};
+const D0={};// lo que trae vestuario.json, para «Como estaba»
+function framesAnim(){return [...new Set(A[anim][0])]}
+function fotoActual(){const fs=framesAnim();return fs[((col.i%fs.length)+fs.length)%fs.length]}
+function capasPuestas(){return CAPAS.filter(([capa])=>{const t=npc.piezas[capa];return t&&!t.oculta&&D.capas[capa]})}
+// qué mitad es la izquierda en la imagen (sin voltear): la de centro más a la izquierda
+function ladoDe(capa,pieza,f,cual){const ts=trozos(capa,pieza,f,true,true,true);if(ts.length<2)return null;
+  const c=D.capas[capa],h=hojasListas[c.archivo.split('/').pop()];
+  const cx=ts.map(t=>{const m=mediaCacheada(h,t,c),g=m.getContext('2d'),p=g.getImageData(0,0,m.width,m.height).data;let s=0,n=0;
+    for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(p[(y*m.width+x)*4+3]>40){s+=x;n++}return n?s/n+t.x:1e9});
+  const izqEsB=cx[1]<cx[0];const quiereIzq=(cual==='izq')!==(mira<0);return quiereIzq?izqEsB:!izqEsB}
+function invalidar(capa){for(const k in capasHechas)if(k.startsWith(capa+':'))delete capasHechas[k];for(const k in tenidas)if(k.startsWith(capa+':'))delete tenidas[k]}
+function suma(obj,pieza,pose,dx,dy,fija){const p=obj[pieza]||(obj[pieza]={});const a=p[pose];
+  if(a&&a.length>2){a[1]+=dx;a[2]+=dy;return}const v=a||[0,0];p[pose]=[v[0]+dx,v[1]+dy];if(!fija&&!p[pose][0]&&!p[pose][1])delete p[pose]}
+async function mover(dx,dy){if(!col.on||!col.capa||(!dx&&!dy))return;
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
+  const mitad=col.parte!=='entera'&&!!c.corte,ts=trozos(capa,pieza,f,mitad);if(!ts.length)return;
+  if(mira<0)dx=-dx;// las flechas van según se ve en pantalla
+  // a qué mitades toca: A = «ajustes» (o la pieza entera), B = «ajustes_b»
+  let A=true,B=!!c.corte;
+  if(mitad){if(ts.length<2){avisar('#avisoColocar','En este fotograma la pieza no se puede partir: muévela entera.');return}
+    const l=ladoDe(capa,pieza,f,col.parte);A=!l;B=!!l}
+  avisar('#avisoColocar','');
+  const partida=mitad&&!(c.corte.lineas||{})[ts[0].k];// pose sin línea de corte: se parte por el centro y hay que recordarlo
+  if(col.alcance==='pieza'){const pose=ts[0].pose;c.ajustes=c.ajustes||{};c.ajustes_b=c.ajustes_b||{};migrar(c,pieza,ts[0]);
+    if(A)suma(c.ajustes,pieza,pose,dx,dy);if(B)suma(c.ajustes_b,pieza,pose,dx,dy,partida);
+    else if(partida)suma(c.ajustes_b,pieza,pose,0,0,true)}
+  else{c.ajustes_fotograma=c.ajustes_fotograma||{};const a=c.ajustes_fotograma[f]||[0,0,0,0];
+    if(A){a[0]+=dx;a[1]+=dy}if(B){a[2]+=dx;a[3]+=dy}if(partida)a[4]=1;
+    if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+const CLAVES=['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b','ajustes_fotograma','fuente_fotograma'];
+const vacio=a=>[0,1,2,3,5,6].every(i=>!a[i])&&!a[4];
+// lo guardado antes con la pose sustituta pasa a la pose del cuerpo al tocarlo
+function migrar(c,pieza,t){if(t.pv===t.pose)return;for(const k of['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b']){const p=(c[k]||{})[pieza];
+  if(p&&p[t.pose]===undefined&&p[t.pv]!==undefined)p[t.pose]=JSON.parse(JSON.stringify(p[t.pv]))}}
+async function girar(d){if(!col.on||!col.capa||!d)return;
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
+  const mitad=col.parte!=='entera'&&!!c.corte,ts=trozos(capa,pieza,f,mitad);if(!ts.length)return;
+  if(mira<0)d=-d;// el giro va según se ve en pantalla
+  let A=true,B=!!c.corte;
+  if(mitad){if(ts.length<2){avisar('#avisoColocar','En este fotograma la pieza no se puede partir: gírala entera.');return}
+    const l=ladoDe(capa,pieza,f,col.parte);A=!l;B=!!l}
+  avisar('#avisoColocar','');
+  const partida=mitad&&!(c.corte.lineas||{})[ts[0].k];
+  const giro=(k,pose)=>{const o=c[k]||(c[k]={}),p=o[pieza]||(o[pieza]={}),v=((p[pose]||0)+d)%360;if(v)p[pose]=v;else delete p[pose]};
+  if(col.alcance==='pieza'){const pose=ts[0].pose;migrar(c,pieza,ts[0]);
+    if(A)giro('giros',pose);if(B)giro('giros_b',pose);
+    if(partida){c.ajustes_b=c.ajustes_b||{};suma(c.ajustes_b,pieza,pose,0,0,true)}}
+  else{c.ajustes_fotograma=c.ajustes_fotograma||{};const a=c.ajustes_fotograma[f]||[0,0,0,0];while(a.length<7)a.push(0);
+    if(A)a[5]=(a[5]+d)%360;if(B)a[6]=(a[6]+d)%360;if(partida)a[4]=1;
+    if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+// elegir el dibujo (pose de la hoja) del lado elegido, o de los dos con «Entera»; cambio = {pose}|{otro}|{esp}|null (= el suyo)
+async function elegirDibujo(cambio){if(!col.on||!col.capa)return;
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
+  const ts=trozos(capa,pieza,f,col.parte!=='entera',true,true);if(!ts.length)return;
+  let roles=[false];if(c.corte)roles=col.parte==='entera'?[false,true]:[ladoDe(capa,pieza,f,col.parte)];
+  if(roles[0]===null){avisar('#avisoColocar','En este fotograma la pieza no se puede partir.');return}
+  if(cambio&&cambio.otro!==undefined&&col.parte==='entera'&&c.corte){avisar('#avisoColocar','Elige primero el lado izquierdo o el derecho.');return}
+  avisar('#avisoColocar','');const pose=ts[0].pose,act=fuentesDe(c,pieza,f,pose,ts[0].pv);
+  const nuevo=rol=>{if(!cambio)return null;const v=[...(act[rol?1:0]||[ts[0].k,0,0])];
+    if(cambio.pose!==undefined)v[0]=cambio.pose;if(cambio.otro!==undefined)v[1]=v[1]?0:1;if(cambio.esp!==undefined)v[2]=v[2]?0:1;return v};
+  const partida=c.corte&&!(c.corte.lineas||{})[ts[0].k];
+  if(col.alcance==='pieza'){migrar(c,pieza,ts[0]);
+    for(const rol of roles){const k=rol?'fuente_b':'fuente',o=c[k]||(c[k]={}),p=o[pieza]||(o[pieza]={}),v=nuevo(rol);if(v)p[pose]=v;else delete p[pose]}
+    if(partida&&roles.includes(true)){c.ajustes_b=c.ajustes_b||{};suma(c.ajustes_b,pieza,pose,0,0,true)}}
+  else{const o=c.fuente_fotograma||(c.fuente_fotograma={}),a=o[f]||[null,null];for(const rol of roles)a[rol?1:0]=nuevo(rol);
+    if(!a[0]&&!a[1])delete o[f];else o[f]=a;
+    if(partida&&roles.includes(true)){c.ajustes_fotograma=c.ajustes_fotograma||{};const x=c.ajustes_fotograma[f]||[0,0,0,0];x[4]=1;c.ajustes_fotograma[f]=x}}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+// miniaturas de la pieza en cada pose de la hoja
+function pintarDibujos(){const caja=$('#dibujosColocar');if(!col.on||!col.capa){caja.innerHTML='';return}
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa],h=hojasListas[c.archivo.split('/').pop()];if(!t||!h){caja.innerHTML='';return}
+  const pieza=c.piezas[t.pieza],f=fotoActual(),ts=trozos(capa,pieza,f,col.parte!=='entera',true,true);if(!ts.length){caja.innerHTML='';return}
+  const act=fuentesDe(c,pieza,f,ts[0].pose,ts[0].pv);let rol=false;if(c.corte&&col.parte!=='entera')rol=!!ladoDe(capa,pieza,f,col.parte);
+  const sel=(act[rol?1:0]||[ts[0].k])[0],[cw,ch]=c.celda,sus=(c.sustitutas||{})[pieza]||{};
+  caja.innerHTML='';for(const k of c.poses){if(sus[k])continue;const b=c._bloque[k],i=b*c.periodo+pieza;
+    const bt=document.createElement('button');bt.className='mini';bt.dataset.dibujo=k;bt.title='Pose '+k+' de tu hoja';bt.setAttribute('aria-pressed',k===sel);
+    // cuerpo de referencia en tenue y la pieza encima, recortado al cuerpo para que se vea grande
+    const ir=b*c.periodo+c.referencia,tmp=document.createElement('canvas');tmp.width=cw;tmp.height=ch;const tg=tmp.getContext('2d');
+    tg.globalAlpha=.35;tg.drawImage(h,(ir%c.columnas)*cw,Math.floor(ir/c.columnas)*ch,cw,ch,0,0,cw,ch);tg.globalAlpha=1;
+    tg.drawImage(h,(i%c.columnas)*cw,Math.floor(i/c.columnas)*ch,cw,ch,0,0,cw,ch);
+    const px=tg.getImageData(0,0,cw,ch).data;let x0=cw,y0=ch,x1=-1,y1=-1;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(px[(y*cw+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<0){x0=0;y0=0;x1=cw-1;y1=ch-1}const L=Math.max(x1-x0,y1-y0)+3,cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const cv2=document.createElement('canvas');cv2.width=L;cv2.height=L;const g=cv2.getContext('2d');
+    g.drawImage(tmp,Math.round(L/2-cx),Math.round(L/2-cy));
+    bt.appendChild(cv2);caja.appendChild(bt)}
+  const v=act[rol?1:0]||[];$('#dibOtro').setAttribute('aria-pressed',!!v[1]);$('#dibEsp').setAttribute('aria-pressed',!!v[2]);
+  $('#dibOtro').disabled=!c.corte}
+async function comoEstaba(){if(!col.capa)return;const capa=col.capa,c=D.capas[capa],o=D0[capa],t=npc.piezas[capa];if(!t)return;
+  const pieza=c.piezas[t.pieza],f=fotoActual(),ts=trozos(capa,pieza,f);
+  if(col.alcance==='pieza'){const pose=ts[0]&&ts[0].pose;for(const k of['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b']){const vo=((o[k]||{})[pieza]||{})[pose];
+      if(!c[k])c[k]={};if(!c[k][pieza])c[k][pieza]={};if(vo)c[k][pieza][pose]=JSON.parse(JSON.stringify(vo));else delete c[k][pieza][pose]}}
+  else for(const k of['ajustes_fotograma','fuente_fotograma']){const vo=(o[k]||{})[f];c[k]=c[k]||{};if(vo)c[k][f]=JSON.parse(JSON.stringify(vo));else delete c[k][f]}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+// guardar: en el navegador y, si se puede, en la base de datos del artefacto (Claude la lee para pasarlo al juego)
+const baseDatos=window.claude&&window.claude.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
+const pendientes={};let escribiendo=Promise.resolve();
+function guardarColocado(capa){const c=D.capas[capa],d={t:Date.now()};for(const k of CLAVES)d[k]=c[k]||{};
+  try{localStorage.setItem('bt-colocar-'+capa,JSON.stringify(d))}catch(e){}
+  clearTimeout(pendientes[capa]);$('#estadoColocar').textContent='Guardando…';
+  pendientes[capa]=setTimeout(()=>{escribiendo=escribiendo.then(async()=>{const db=await baseDatos;
+    if(!db){$('#estadoColocar').textContent='Guardado en este navegador';return}
+    try{await db.doc('colocar/'+capa).set(d);$('#estadoColocar').textContent='Guardado ✓'}
+    catch(e){$('#estadoColocar').textContent='Guardado solo en este navegador ('+(e&&e.code||'error')+')'}})},700)}
+async function cargarColocado(){
+  for(const capa in D.capas){const c=D.capas[capa],o={};for(const k of CLAVES)o[k]=c[k]||{};D0[capa]=JSON.parse(JSON.stringify(o))}
+  const usar=(capa,d)=>{if(!d||!D.capas[capa])return;const c=D.capas[capa];for(const k of CLAVES)if(d[k]&&typeof d[k]==='object')c[k]=JSON.parse(JSON.stringify(d[k]))};
+  const local={};for(const capa in D.capas){try{const d=JSON.parse(localStorage.getItem('bt-colocar-'+capa)||'null');if(d)local[capa]=d}catch(e){}}
+  for(const capa in local)usar(capa,local[capa]);
+  const db=await Promise.race([baseDatos,new Promise(ok=>setTimeout(()=>ok(null),4000))]);if(!db)return;
+  try{const q=await Promise.race([db.collection('colocar').get(),new Promise((ok,ko)=>setTimeout(()=>ko(new Error('tiempo')),8000))]);
+    let cambio=false;for(const doc of q.docs){const d=doc.data();if(!d)continue;const l=local[doc.id];if(l&&(l.t||0)>(d.t||0))continue;usar(doc.id,d);cambio=true}
+    if(cambio){for(const capa in D.capas)invalidar(capa);await revestir()}}catch(e){}}
+function textoColocar(){if(!col.on)return;const fs=framesAnim(),f=fotoActual(),c=D.capas[col.capa];
+  $('#fotoColocar').textContent=`Fotograma ${((col.i%fs.length)+fs.length)%fs.length+1} de ${fs.length}`;
+  let info='';if(c){const t=npc.piezas[col.capa],pieza=c.piezas[t.pieza],ts=trozos(col.capa,pieza,f,col.parte!=='entera');
+    if(ts.length){const pose=ts[0].pose,de=k=>{const p=(c[k]||{})[pieza]||{};return p[pose]!==undefined?p[pose]:p[ts[0].pv]};
+      const a=de('ajustes'),b=de('ajustes_b'),ga=de('giros'),gb=de('giros_b'),fa=(c.ajustes_fotograma||{})[f]||[];
+      const fmt=(v,g)=>(v?(v.length>2?`pose ${v[0]} ${v[1]},${v[2]}`:`${v[0]},${v[1]}`):'0,0')+(g?` ${g}°`:'');
+      info=col.alcance==='pieza'?`Pose ${pose}: ${c.corte?`mitad 1 ${fmt(a,ga)} · mitad 2 ${fmt(b,gb)}`:fmt(a,ga)}`
+        :`Fotograma ${f}: ${c.corte?`mitad 1 ${fmt([fa[0]||0,fa[1]||0],fa[5])} · mitad 2 ${fmt([fa[2]||0,fa[3]||0],fa[6])}`:fmt([fa[0]||0,fa[1]||0],fa[5])}`}
+    }
+  if(c){const t=npc.piezas[col.capa],pieza=c.piezas[t.pieza],ts=trozos(col.capa,pieza,f,false,true);
+    if(ts.length){const fu=fuentesDe(c,pieza,f,ts[0].pose,ts[0].pv),d=x=>x?`pose ${x[0]}${x[1]?' (el otro brazo)':''}${x[2]?' en espejo':''}`:'el suyo';
+      if(fu[0]||fu[1])info+=` · Dibujo: ${c.corte?`lado 1 ${d(fu[0])}, lado 2 ${d(fu[1])}`:d(fu[0])}`}}
+  $('#infoColocar').textContent=info;pintarDibujos()}
+function listaColocar(){const ps=capasPuestas();if(!ps.some(([capa])=>capa===col.capa))col.capa=ps.length?ps[ps.length-1][0]:null;
+  $('#capaColocar').innerHTML=ps.length?ps.map(([capa,nom])=>`<option value="${capa}"${capa===col.capa?' selected':''}>${nom} ${npc.piezas[capa].pieza+1}</option>`).join(''):'<option value="">Pon alguna pieza</option>';
+  const c=D.capas[col.capa];$('#partesColocar').classList.toggle('oculto',!(c&&c.corte));if(!(c&&c.corte))col.parte='entera';
+  document.querySelectorAll('[data-parte]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.parte===col.parte));
+  document.querySelectorAll('[data-alcance]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.alcance===col.alcance));
+  textoColocar()}
+// contorno ámbar de lo que se está moviendo
+const selC=document.createElement('canvas');selC.width=CM;selC.height=CM;const selG=selC.getContext('2d');
+const bordeC=document.createElement('canvas');bordeC.width=CM;bordeC.height=CM;const bordeG=bordeC.getContext('2d');
+function contornoSel(f){if(!col.on||!col.capa)return null;const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t||t.oculta)return null;
+  const h=hojasListas[c.archivo.split('/').pop()];if(!h)return null;
+  let ts=trozos(capa,c.piezas[t.pieza],f,col.parte!=='entera');
+  if(col.parte!=='entera'&&ts.length>1){const l=ladoDe(capa,c.piezas[t.pieza],f,col.parte);ts=ts.filter(x=>x.rol===l)}
+  selG.clearRect(0,0,CM,CM);for(const x of ts)pintarTrozo(selG,h,c,x,M,M);
+  bordeG.clearRect(0,0,CM,CM);for(const [ax,ay] of[[1,0],[-1,0],[0,1],[0,-1]])bordeG.drawImage(selC,ax,ay);
+  bordeG.globalCompositeOperation='source-in';bordeG.fillStyle=(performance.now()/400|0)%2?'#ffd24a':'#ff7a1a';bordeG.fillRect(0,0,CM,CM);
+  bordeG.globalCompositeOperation='destination-out';bordeG.drawImage(selC,0,0);bordeG.globalCompositeOperation='source-over';return bordeC}
+$('#colocar').onclick=e=>{col.on=!col.on;cv.classList.toggle('moviendo',col.on);e.currentTarget.setAttribute('aria-pressed',col.on);$('#panelColocar').classList.toggle('oculto',!col.on);
+  if(col.on){col.i=0;listaColocar()}};
+$('#capaColocar').onchange=e=>{col.capa=e.target.value||null;listaColocar()};
+$('#partesColocar').onclick=e=>{const b=e.target.closest('[data-parte]');if(!b)return;col.parte=b.dataset.parte;listaColocar()};
+$('#alcanceColocar').onclick=e=>{const b=e.target.closest('[data-alcance]');if(!b)return;col.alcance=b.dataset.alcance;listaColocar()};
+$('#fotoAnt').onclick=()=>{col.i--;textoColocar()};$('#fotoSig').onclick=()=>{col.i++;textoColocar()};
+document.querySelectorAll('[data-mover]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.mover.split(',').map(Number);mover(x,y)});
+document.querySelectorAll('[data-girar]').forEach(b=>b.onclick=()=>girar(+b.dataset.girar));
+$('#dibujosColocar').onclick=e=>{const b=e.target.closest('[data-dibujo]');if(b)elegirDibujo({pose:+b.dataset.dibujo})};
+$('#dibSuyo').onclick=()=>elegirDibujo(null);$('#dibOtro').onclick=()=>elegirDibujo({otro:1});$('#dibEsp').onclick=()=>elegirDibujo({esp:1});
+$('#comoEstaba').onclick=comoEstaba;
+$('#panelColocar').addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(k&&e.target.tagName!=='SELECT'){e.preventDefault();mover(...k);return}
+  const q={q:-1,e:1}[e.key.toLowerCase()];if(q&&e.target.tagName!=='SELECT'){e.preventDefault();girar(e.shiftKey?q*5:q)}});
+// ratón: pinchar una pieza la elige (y el brazo o lado pinchado), arrastrar la mueve, la rueda la gira
+let arr=null,colaX=0,colaY=0,moviendo=false;
+async function vaciarCola(){if(moviendo)return;moviendo=true;
+  while(colaX||colaY){const dx=colaX,dy=colaY;colaX=0;colaY=0;try{await mover(dx,dy)}catch(e){}}moviendo=false}
+// del ratón al punto del fotograma (deshace el zoom, el espejo y el tamaño del cuerpo de pintar())
+function puntoFotograma(e){const rc=cv.getBoundingClientRect(),X=(e.clientX-rc.left)*cv.width/rc.width,Y=(e.clientY-rc.top)*cv.height/rc.height;
+  const cx=Math.round(cv.width/2),Z=1.6,x1=(X-cx)/Z+cx,y1=(Y-(H0-6))/Z+SUELO;
+  return[Math.floor((x1-cx)/(mira*npc.cuerpo.ancho)+36+M),Math.floor((y1-SUELO)/npc.cuerpo.alto+69+M)]}
+const tocaC=document.createElement('canvas');tocaC.width=CM;tocaC.height=CM;const tocaG=tocaC.getContext('2d',{willReadFrequently:true});
+function piezaEn(px,py){const f=fotoActual();if(px<0||py<0||px>=CM||py>=CM)return null;
+  const ps=capasPuestas().map(([capa])=>capa).reverse();if(col.capa&&ps.includes(col.capa)){ps.splice(ps.indexOf(col.capa),1);ps.unshift(col.capa)}
+  for(const capa of ps){const c=D.capas[capa],t=npc.piezas[capa],h=hojasListas[c.archivo.split('/').pop()];if(!h)continue;
+    const pieza=c.piezas[t.pieza],ts=trozos(capa,pieza,f,!!c.corte);
+    for(const tr of ts){tocaG.clearRect(0,0,CM,CM);pintarTrozo(tocaG,h,c,tr,M,M);
+      const d=tocaG.getImageData(Math.max(0,px-1),Math.max(0,py-1),3,3).data;let hay=false;for(let i=3;i<d.length;i+=4)if(d[i]>40)hay=true;
+      if(hay){let parte='entera';if(c.corte&&ts.length>1){const l=ladoDe(capa,pieza,f,'izq');parte=tr.rol===l?'izq':'der'}return{capa,parte}}}}
+  return null}
+cv.addEventListener('pointerdown',e=>{if(!col.on||e.button>0)return;
+  const [px,py]=puntoFotograma(e),hit=piezaEn(px,py);
+  // otra pieza: se elige con el lado pinchado; la misma con «Entera» puesta: sigue entera
+  if(hit){if(hit.capa!==col.capa)col.parte=hit.capa==='pantalon'?'entera':hit.parte;else if(col.parte!=='entera')col.parte=hit.parte;col.capa=hit.capa;listaColocar()}
+  if(!col.capa)return;cv.setPointerCapture(e.pointerId);cv.classList.add('agarrando');arr={x:e.clientX,y:e.clientY,hx:0,hy:0}});
+cv.addEventListener('pointermove',e=>{if(!arr)return;const s=cv.getBoundingClientRect().width/cv.width;
+  const gx=Math.round((e.clientX-arr.x)/s/1.6/npc.cuerpo.ancho),gy=Math.round((e.clientY-arr.y)/s/1.6/npc.cuerpo.alto);
+  const dx=gx-arr.hx,dy=gy-arr.hy;if(dx||dy){arr.hx=gx;arr.hy=gy;colaX+=dx;colaY+=dy;vaciarCola()}});
+for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{arr=null;cv.classList.remove('agarrando')});
+let ruedaLista=0;
+cv.addEventListener('wheel',e=>{if(!col.on||!col.capa)return;e.preventDefault();const ahora=performance.now();if(ahora<ruedaLista)return;ruedaLista=ahora+60;
+  girar((e.deltaY>0?1:-1)*(e.shiftKey?5:1))},{passive:false});
+
+// --- archivo ---
+const nombreArchivo=()=>(npc.nombre||'npc').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'npc';
+// dentro del visor de Claude las descargas pasan por la capacidad «downloads»; abierta como página normal, por un enlace
+const descargas=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function bajar(blob,nombre){const d=await descargas;
+  if(d){try{await d.save({filename:nombre,data:blob});avisar('#avisoArchivo','')}catch(e){if(e&&e.code!=='declined')avisar('#avisoArchivo','No se pudo guardar el archivo aquí ('+(e.code||e)+'). Abre la página en el navegador para guardarlo.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#nombre').addEventListener('input',e=>{npc.nombre=e.target.value;guardarLocal()});
+$('#guardar').onclick=()=>{avisar('#avisoArchivo','');bajar(new Blob([JSON.stringify(npc,null,1)],{type:'application/json'}),nombreArchivo()+'.npc.json')};
+$('#png').onclick=()=>{const o=document.createElement('canvas');o.width=12*CM;o.height=11*CM;const g=o.getContext('2d');
+  const usados=new Set(Object.keys(D.fotogramas).map(Number));for(const n in A)for(const f of A[n][0])usados.add(f);
+  for(const f of usados)componerFotograma(g,f,(f%12)*CM,Math.floor(f/12)*CM);
+  o.toBlob(b=>bajar(b,nombreArchivo()+'_hoja.png'))};
+// valida un NPC leído de un archivo: lo que no se entiende se descarta
+function limpiar(d){
+  if(!d||d.formato!=='belatross-npc')throw new Error('no es un archivo de NPC de Belatross');
+  const n=nuevo();n.nombre=String(d.nombre||'NPC').slice(0,40);n.piel=hex(d.piel)||n.piel;n.ojos=hex(d.ojos)||n.ojos;
+  const c=d.cuerpo||{},num=(v,def)=>Number.isFinite(+v)&&+v>=.5&&+v<=2?+v:def;
+  n.cuerpo={tipo:String(c.tipo||'normal'),ancho:num(c.ancho,1),alto:num(c.alto,1),hoja:typeof c.hoja==='string'&&c.hoja.startsWith('data:image/png;base64,')?c.hoja:null};
+  n.piezas={};for(const [capa] of CAPAS){const p=(d.piezas||{})[capa];if(!p||!D.capas[capa])continue;const i=+p.pieza;
+    if(Number.isInteger(i)&&i>=0&&i<D.capas[capa].piezas.length)n.piezas[capa]={pieza:i,tenir:!!p.tenir,color:hex(p.color)||'c44628',oculta:!!p.oculta}}
+  return n}
+async function cargarNpc(n){npc=n;$('#nombre').value=npc.nombre;colores();medidas();miniaturas();lista();
+  if(!(await ponerHojaCuerpo(npc.cuerpo.hoja).catch(()=>false))){cuerpoPropio=null;npc.cuerpo.hoja=null;await revestir()}}
+$('#abrir').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();
+  r.onload=async()=>{try{await cargarNpc(limpiar(JSON.parse(r.result)));avisar('#avisoArchivo','')}catch(err){avisar('#avisoArchivo','No se pudo abrir: '+err.message)}};r.readAsText(f)});
+new ResizeObserver(medir).observe($('#escena'));
+
+(async()=>{try{
+  [D,A,heroe,ojosHoja]=await Promise.all([fetch('vestuario/vestuario.json').then(r=>r.json()),fetch('anims.json').then(r=>r.json()),img('heroe_poses.png'),img('ojos.png')]);
+  try{npc=limpiar(npc)}catch(e){npc=nuevo()}
+  medir();requestAnimationFrame(bucle);
+  $('#carga').textContent='Vistiendo al NPC…';await cargarNpc(npc);$('#carga').remove();
+}catch(err){$('#carga').textContent='No se pudieron cargar las hojas: '+err.message}})();
+}
+</script>
+</body>
+</html>
