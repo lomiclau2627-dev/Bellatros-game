@@ -86,27 +86,211 @@ func _cabecera(v: VBoxContainer, titulo: String) -> void:
 
 
 # --- Principal ----------------------------------------------------------------
+## Menú en forma de pergamino (diseño de Lomi, 17/12): rollos arriba y abajo, papel con adornos en las esquinas,
+## las cuatro entradas separadas por filetes y una espada que señala la elegida. Sin fondo propio (Lomi pidió
+## omitirlo): se ve el juego oscurecido detrás. Dibujado por código como provisional (UI-MENU-PERGAMINO en
+## docs/REGISTRO_RECURSOS.md).
+
+const PAPEL := Color(0.92, 0.84, 0.66)
+const PAPEL_SOMBRA := Color(0.78, 0.66, 0.47)
+const TINTA_PERGAMINO := Color(0.3, 0.17, 0.11)
+const ADORNO := Color(0.55, 0.41, 0.28)
+const PERGAMINO_PNG := "res://assets/ui/menu/pergamino.png"  # tools/preparar_pergamino.py
+const ENTRADAS := [["Mapa", "mapa"], ["Ajustes", "ajustes"], ["Meditar", "meditar"], ["Inventario", "inventario"]]
+var _espada: Control
+static var _fuente_pergamino: FontVariation
+
+
+## Letra de las entradas: Cinzel (OFL, assets/fuentes) en negrita, sin suavizado y sin sobremuestreo, para que
+## se vea en píxeles como la serif del diseño de Lomi.
+static func fuente_pergamino() -> FontVariation:
+	if _fuente_pergamino:
+		return _fuente_pergamino
+	var base := (load("res://assets/fuentes/Cinzel.ttf") as FontFile).duplicate() as FontFile
+	base.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	base.hinting = TextServer.HINTING_NONE
+	base.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	base.oversampling = 1.0
+	_fuente_pergamino = FontVariation.new()
+	_fuente_pergamino.base_font = base
+	_fuente_pergamino.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 900}
+	return _fuente_pergamino
+
 
 func _principal() -> void:
-	var p := UI.pantalla(self, 220)
-	_raiz = p[0]
-	var v: VBoxContainer = p[1]
-	var t := UI.etiqueta("Menú", 13, UI.AMBAR)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var rejilla := GridContainer.new()
-	rejilla.columns = 2
-	rejilla.add_theme_constant_override("h_separation", 6)
-	rejilla.add_theme_constant_override("v_separation", 6)
-	for op in [["Mapa", "mapa"], ["Inventario", "inventario"], ["Meditar", "meditar"], ["Ajustes", "ajustes"]]:
-		var b := UI.boton(op[0], _entrar.bind(op[1]), 100)
-		b.custom_minimum_size.y = 30
-		b.add_theme_font_size_override("font_size", 10)
-		rejilla.add_child(b)
-	v.add_child(rejilla)
-	var volver := UI.boton("Volver al juego", cerrar)
-	v.add_child(volver)
-	rejilla.get_child(0).grab_focus()
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.theme = UI.tema()
+	var fondo := ColorRect.new()
+	fondo.color = Color(0.03, 0.01, 0.06, 0.6)
+	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fondo)
+	var centro := CenterContainer.new()
+	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(centro)
+	var perg := Control.new()
+	perg.name = "Pergamino"
+	var tex: Texture2D = load(PERGAMINO_PNG) if ResourceLoader.exists(PERGAMINO_PNG) else null
+	if tex:
+		# el pergamino de Lomi (UI-MENU-PERGAMINO): sus rollos y adornos ya vienen dibujados
+		perg.custom_minimum_size = Vector2(round(206.0 * tex.get_width() / tex.get_height()), 206)
+		var tr := TextureRect.new()
+		tr.name = "Papel"
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		tr.size = perg.custom_minimum_size
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		perg.add_child(tr)
+	else:
+		perg.custom_minimum_size = Vector2(236, 206)
+		perg.draw.connect(_dibujar_pergamino.bind(perg))
+	centro.add_child(perg)
+	add_child(raiz)
+	_raiz = raiz
+	var lista := VBoxContainer.new()
+	lista.add_theme_constant_override("separation", 0)
+	lista.size = Vector2(180, 112)
+	lista.position = Vector2(round((perg.custom_minimum_size.x - 180) / 2.0), 50 if tex else 40)
+	perg.add_child(lista)
+	_espada = Control.new()
+	_espada.name = "Espada"
+	_espada.custom_minimum_size = Vector2(22, 8)
+	_espada.size = _espada.custom_minimum_size
+	_espada.draw.connect(_dibujar_espada)
+	_espada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	perg.add_child(_espada)
+	var primero: Button = null
+	for i in ENTRADAS.size():
+		if i > 0:
+			var filete := Control.new()
+			filete.custom_minimum_size = Vector2(180, 6)
+			filete.draw.connect(_dibujar_filete.bind(filete, 34.0))
+			lista.add_child(filete)
+		var b := Button.new()
+		b.name = "Entrada_" + ENTRADAS[i][1]
+		b.text = ENTRADAS[i][0].to_upper()
+		b.focus_mode = Control.FOCUS_ALL
+		b.custom_minimum_size = Vector2(180, 20)
+		b.add_theme_font_override("font", fuente_pergamino())
+		b.add_theme_font_size_override("font_size", 13)
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(c, TINTA_PERGAMINO if c == "font_color" else Color(0.55, 0.12, 0.08))
+		b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+		var vacia := StyleBoxEmpty.new()
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, vacia)
+		b.pressed.connect(_entrar.bind(ENTRADAS[i][1]))
+		b.focus_entered.connect(_senalar.bind(b))
+		b.mouse_entered.connect(b.grab_focus)
+		lista.add_child(b)
+		if primero == null:
+			primero = b
+	var cerrar_b := UI.boton("X", cerrar, 16)
+	cerrar_b.name = "Cerrar"
+	cerrar_b.tooltip_text = "Volver al juego"
+	cerrar_b.add_theme_font_size_override("font_size", 8)
+	cerrar_b.add_theme_color_override("font_color", TINTA_PERGAMINO)
+	var caja := StyleBoxFlat.new()
+	caja.bg_color = PAPEL_SOMBRA
+	caja.border_color = ADORNO
+	caja.set_border_width_all(1)
+	caja.set_corner_radius_all(8)
+	caja.set_content_margin_all(0)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		cerrar_b.add_theme_stylebox_override(st, caja)
+	cerrar_b.custom_minimum_size = Vector2(15, 15)
+	cerrar_b.position = Vector2(perg.custom_minimum_size.x - 62, 13) if tex else Vector2(196, 26)
+	cerrar_b.size = Vector2(15, 15)
+	perg.add_child(cerrar_b)
+	primero.grab_focus()
+	_senalar.call_deferred(primero)
+
+
+## Coloca la espada a la izquierda del texto de la entrada elegida.
+func _senalar(b: Button) -> void:
+	if not is_instance_valid(_espada) or not is_instance_valid(b):
+		return
+	var fuente := b.get_theme_font("font")
+	var ancho := fuente.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	var lista := b.get_parent() as Control
+	_espada.position = lista.position + b.position + Vector2((b.size.x - ancho) / 2.0 - 26, b.size.y / 2.0 - 4)
+
+
+func _dibujar_espada() -> void:
+	var c := _espada
+	c.draw_rect(Rect2(10, 3, 12, 2), Color(0.85, 0.87, 0.92))  # hoja
+	c.draw_rect(Rect2(10, 5, 12, 1), Color(0.55, 0.58, 0.66))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(22, 3), Vector2(24, 4), Vector2(22, 6)]), Color(0.85, 0.87, 0.92))  # punta
+	c.draw_rect(Rect2(8, 0, 2, 8), Color(0.78, 0.6, 0.22))  # guarda
+	c.draw_rect(Rect2(3, 3, 5, 2), Color(0.55, 0.16, 0.14))  # empuñadura
+	c.draw_circle(Vector2(2, 4), 1.6, Color(0.78, 0.6, 0.22))  # pomo
+
+
+## Filete con un rombo en el centro, como en el diseño.
+func _dibujar_filete(c: Control, medio: float) -> void:
+	var y := c.size.y / 2.0
+	var cx := c.size.x / 2.0
+	c.draw_line(Vector2(cx - medio, y), Vector2(cx - 4, y), ADORNO, 1.0)
+	c.draw_line(Vector2(cx + 4, y), Vector2(cx + medio, y), ADORNO, 1.0)
+	c.draw_colored_polygon(PackedVector2Array([Vector2(cx, y - 2.5), Vector2(cx + 3, y), Vector2(cx, y + 2.5), Vector2(cx - 3, y)]), ADORNO)
+	c.draw_circle(Vector2(cx - medio, y), 1.0, ADORNO)
+	c.draw_circle(Vector2(cx + medio, y), 1.0, ADORNO)
+
+
+func _dibujar_pergamino(c: Control) -> void:
+	var w := c.size.x
+	var h := c.size.y
+	# papel con los bordes laterales rasgados
+	var papel := Rect2(18, 16, w - 36, h - 32)
+	var borde := PackedVector2Array()
+	var paso := 7.0
+	var y := papel.position.y
+	var i := 0
+	while y <= papel.end.y:
+		borde.append(Vector2(papel.position.x + (1.5 if i % 3 == 1 else (-1.0 if i % 3 == 2 else 0.0)), y))
+		y += paso
+		i += 1
+	y = papel.end.y
+	i = 0
+	while y >= papel.position.y:
+		borde.append(Vector2(papel.end.x + (-1.5 if i % 3 == 1 else (1.0 if i % 3 == 2 else 0.0)), y))
+		y -= paso
+		i += 1
+	c.draw_colored_polygon(borde, PAPEL_SOMBRA)
+	c.draw_rect(papel.grow(-3), PAPEL)
+	c.draw_rect(papel.grow(-3), Color(PAPEL_SOMBRA, 0.35), false, 2.0)
+	# adornos de las esquinas
+	var r := papel.grow(-9)
+	for esq in [[r.position, Vector2(1, 1)], [Vector2(r.end.x, r.position.y), Vector2(-1, 1)], [Vector2(r.position.x, r.end.y), Vector2(1, -1)], [r.end, Vector2(-1, -1)]]:
+		var p: Vector2 = esq[0]
+		var d: Vector2 = esq[1]
+		c.draw_line(p, p + Vector2(18 * d.x, 0), ADORNO, 1.0)
+		c.draw_line(p, p + Vector2(0, 18 * d.y), ADORNO, 1.0)
+		c.draw_arc(p + Vector2(5 * d.x, 5 * d.y), 3.0, 0, TAU, 10, ADORNO, 1.0)
+		c.draw_circle(p + Vector2(18 * d.x, 0), 1.0, ADORNO)
+		c.draw_circle(p + Vector2(0, 18 * d.y), 1.0, ADORNO)
+	# filetes grandes arriba y abajo de la lista
+	for fy in [34.0, h - 38.0]:
+		c.draw_set_transform(Vector2(0, fy - 4))
+		var cx := w / 2.0
+		c.draw_line(Vector2(cx - 56, 4), Vector2(cx - 5, 4), ADORNO, 1.0)
+		c.draw_line(Vector2(cx + 5, 4), Vector2(cx + 56, 4), ADORNO, 1.0)
+		c.draw_colored_polygon(PackedVector2Array([Vector2(cx, 1), Vector2(cx + 4, 4), Vector2(cx, 7), Vector2(cx - 4, 4)]), ADORNO)
+		c.draw_set_transform(Vector2.ZERO)
+	# rollos arriba y abajo
+	for ry in [6.0, h - 22.0]:
+		var rollo := Rect2(14, ry, w - 28, 16)
+		c.draw_rect(rollo, PAPEL_SOMBRA)
+		c.draw_rect(Rect2(rollo.position + Vector2(0, 2), Vector2(rollo.size.x, 6)), PAPEL)
+		c.draw_line(Vector2(rollo.position.x, rollo.end.y), Vector2(rollo.end.x, rollo.end.y), ADORNO, 1.0)
+		for lado in [-1, 1]:
+			var x: float = rollo.position.x - 2 if lado < 0 else rollo.end.x + 2
+			c.draw_rect(Rect2(x - 3, ry + 1, 6, 14), Color(0.6, 0.62, 0.66))  # aro de metal
+			c.draw_rect(Rect2(x + 3 * lado - (6 if lado < 0 else 0), ry + 3, 6, 10), Color(0.5, 0.3, 0.16))  # varilla
+			c.draw_circle(Vector2(x + 11 * lado, ry + 8), 4.0, Color(0.62, 0.4, 0.22))  # pomo
+			c.draw_circle(Vector2(x + 11 * lado - 1, ry + 7), 1.5, Color(0.8, 0.6, 0.38))
 
 
 # --- Mapa ---------------------------------------------------------------------
