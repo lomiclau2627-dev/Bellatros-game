@@ -95,6 +95,7 @@ const PAPEL := Color(0.92, 0.84, 0.66)
 const PAPEL_SOMBRA := Color(0.78, 0.66, 0.47)
 const TINTA_PERGAMINO := Color(0.3, 0.17, 0.11)
 const ADORNO := Color(0.55, 0.41, 0.28)
+const PERGAMINO_PNG := "res://assets/ui/menu/pergamino.png"  # tools/preparar_pergamino.py
 const ENTRADAS := [["Mapa", "mapa"], ["Ajustes", "ajustes"], ["Meditar", "meditar"], ["Inventario", "inventario"]]
 var _espada: Control
 static var _fuente_pergamino: FontVariation
@@ -129,15 +130,29 @@ func _principal() -> void:
 	raiz.add_child(centro)
 	var perg := Control.new()
 	perg.name = "Pergamino"
-	perg.custom_minimum_size = Vector2(236, 206)
-	perg.draw.connect(_dibujar_pergamino.bind(perg))
+	var tex: Texture2D = load(PERGAMINO_PNG) if ResourceLoader.exists(PERGAMINO_PNG) else null
+	if tex:
+		# el pergamino de Lomi (UI-MENU-PERGAMINO): sus rollos y adornos ya vienen dibujados
+		perg.custom_minimum_size = Vector2(round(206.0 * tex.get_width() / tex.get_height()), 206)
+		var tr := TextureRect.new()
+		tr.name = "Papel"
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		tr.size = perg.custom_minimum_size
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		perg.add_child(tr)
+	else:
+		perg.custom_minimum_size = Vector2(236, 206)
+		perg.draw.connect(_dibujar_pergamino.bind(perg))
 	centro.add_child(perg)
 	add_child(raiz)
 	_raiz = raiz
 	var lista := VBoxContainer.new()
 	lista.add_theme_constant_override("separation", 0)
-	lista.position = Vector2(28, 40)
-	lista.size = Vector2(180, 126)
+	lista.size = Vector2(180, 112)
+	lista.position = Vector2(round((perg.custom_minimum_size.x - 180) / 2.0), 50 if tex else 40)
 	perg.add_child(lista)
 	_espada = Control.new()
 	_espada.name = "Espada"
@@ -150,14 +165,14 @@ func _principal() -> void:
 	for i in ENTRADAS.size():
 		if i > 0:
 			var filete := Control.new()
-			filete.custom_minimum_size = Vector2(180, 8)
+			filete.custom_minimum_size = Vector2(180, 6)
 			filete.draw.connect(_dibujar_filete.bind(filete, 34.0))
 			lista.add_child(filete)
 		var b := Button.new()
 		b.name = "Entrada_" + ENTRADAS[i][1]
 		b.text = ENTRADAS[i][0].to_upper()
 		b.focus_mode = Control.FOCUS_ALL
-		b.custom_minimum_size = Vector2(180, 22)
+		b.custom_minimum_size = Vector2(180, 20)
 		b.add_theme_font_override("font", fuente_pergamino())
 		b.add_theme_font_size_override("font_size", 13)
 		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -186,7 +201,7 @@ func _principal() -> void:
 	for st in ["normal", "hover", "pressed", "focus"]:
 		cerrar_b.add_theme_stylebox_override(st, caja)
 	cerrar_b.custom_minimum_size = Vector2(15, 15)
-	cerrar_b.position = Vector2(196, 26)
+	cerrar_b.position = Vector2(perg.custom_minimum_size.x - 62, 13) if tex else Vector2(196, 26)
 	cerrar_b.size = Vector2(15, 15)
 	perg.add_child(cerrar_b)
 	primero.grab_focus()
