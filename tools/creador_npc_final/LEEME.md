@@ -55,6 +55,11 @@ ese fotograma aparece al ponerle dibujo.
 - `fuente_fotograma[f]` = [lado1, lado2] para toda la capa en ese fotograma (lo de la pieza manda).
 - El juego aún no lo lee (igual que los giros).
 
+## Ratón (17/12/2026)
+En «Colocar piezas»: pinchar una pieza en el escenario la elige (en capas cortadas, el lado pinchado;
+el pantalón, entero), arrastrar la mueve (movimientos en cola, sin saltos) y la rueda la gira 1° (5° con
+Mayúsculas). Detección por píxel en `piezaEn` (la pieza elegida primero, luego de arriba abajo).
+
 ## Pendiente
 Mangas largas en la patada (la hoja no tiene brazos abiertos en cruz): las gira Lomi a mano.
 Capas de «Sobre encima» con bufanda.

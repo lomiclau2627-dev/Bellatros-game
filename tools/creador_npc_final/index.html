@@ -79,7 +79,8 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--panel2);border:2
 .dibujos .mini{padding:0;min-height:0;width:60px;height:60px;background:#8f9bb8}
 .dibujos .mini canvas{width:56px;height:56px;image-rendering:pixelated;display:block;margin:auto}
 .dibujos .mini[aria-pressed=true]{outline:3px solid var(--amber);background:#c4cde0}
-#lienzo.moviendo{touch-action:none}
+#lienzo.moviendo{touch-action:none;cursor:grab}
+#lienzo.moviendo.agarrando{cursor:grabbing}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 </style>
 </head>
@@ -101,7 +102,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
           <button class="chip" id="colocar" aria-pressed="false">Colocar piezas</button>
         </div>
         <div id="panelColocar" class="colocar oculto">
-          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). En «Dibujo» eliges qué dibujo de tu hoja usa, puedes copiar el otro brazo y voltearlo. El contorno naranja es lo que mueves. Se guarda solo.</p>
+          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). Con el ratón: pincha la pieza (o el brazo) para elegirla, arrástrala para moverla y usa la rueda para girarla. En «Dibujo» eliges qué dibujo de tu hoja usa, puedes copiar el otro brazo y voltearlo. El contorno naranja es lo que mueves. Se guarda solo.</p>
           <div class="fila"><label class="lbl" for="capaColocar">Pieza</label><select id="capaColocar"></select></div>
           <div class="fila oculto" id="partesColocar"><span class="lbl">Mover</span>
             <button class="chip" data-parte="entera" aria-pressed="true">Entera</button>
@@ -595,13 +596,35 @@ $('#comoEstaba').onclick=comoEstaba;
 $('#panelColocar').addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(k&&e.target.tagName!=='SELECT'){e.preventDefault();mover(...k);return}
   const q={q:-1,e:1}[e.key.toLowerCase()];if(q&&e.target.tagName!=='SELECT'){e.preventDefault();girar(e.shiftKey?q*5:q)}});
-// arrastrar sobre el escenario
-let arr=null;
-cv.addEventListener('pointerdown',e=>{if(!col.on||!col.capa)return;cv.setPointerCapture(e.pointerId);arr={x:e.clientX,y:e.clientY,hx:0,hy:0}});
-cv.addEventListener('pointermove',e=>{if(!arr)return;const s=cv.clientWidth/cv.width;
+// ratón: pinchar una pieza la elige (y el brazo o lado pinchado), arrastrar la mueve, la rueda la gira
+let arr=null,colaX=0,colaY=0,moviendo=false;
+async function vaciarCola(){if(moviendo)return;moviendo=true;
+  while(colaX||colaY){const dx=colaX,dy=colaY;colaX=0;colaY=0;try{await mover(dx,dy)}catch(e){}}moviendo=false}
+// del ratón al punto del fotograma (deshace el zoom, el espejo y el tamaño del cuerpo de pintar())
+function puntoFotograma(e){const rc=cv.getBoundingClientRect(),X=(e.clientX-rc.left)*cv.width/rc.width,Y=(e.clientY-rc.top)*cv.height/rc.height;
+  const cx=Math.round(cv.width/2),Z=1.6,x1=(X-cx)/Z+cx,y1=(Y-(H0-6))/Z+SUELO;
+  return[Math.floor((x1-cx)/(mira*npc.cuerpo.ancho)+36+M),Math.floor((y1-SUELO)/npc.cuerpo.alto+69+M)]}
+const tocaC=document.createElement('canvas');tocaC.width=CM;tocaC.height=CM;const tocaG=tocaC.getContext('2d',{willReadFrequently:true});
+function piezaEn(px,py){const f=fotoActual();if(px<0||py<0||px>=CM||py>=CM)return null;
+  const ps=capasPuestas().map(([capa])=>capa).reverse();if(col.capa&&ps.includes(col.capa)){ps.splice(ps.indexOf(col.capa),1);ps.unshift(col.capa)}
+  for(const capa of ps){const c=D.capas[capa],t=npc.piezas[capa],h=hojasListas[c.archivo.split('/').pop()];if(!h)continue;
+    const pieza=c.piezas[t.pieza],ts=trozos(capa,pieza,f,!!c.corte);
+    for(const tr of ts){tocaG.clearRect(0,0,CM,CM);pintarTrozo(tocaG,h,c,tr,M,M);
+      const d=tocaG.getImageData(Math.max(0,px-1),Math.max(0,py-1),3,3).data;let hay=false;for(let i=3;i<d.length;i+=4)if(d[i]>40)hay=true;
+      if(hay){let parte='entera';if(c.corte&&ts.length>1){const l=ladoDe(capa,pieza,f,'izq');parte=tr.rol===l?'izq':'der'}return{capa,parte}}}}
+  return null}
+cv.addEventListener('pointerdown',e=>{if(!col.on||e.button>0)return;
+  const [px,py]=puntoFotograma(e),hit=piezaEn(px,py);
+  // otra pieza: se elige con el lado pinchado; la misma con «Entera» puesta: sigue entera
+  if(hit){if(hit.capa!==col.capa)col.parte=hit.capa==='pantalon'?'entera':hit.parte;else if(col.parte!=='entera')col.parte=hit.parte;col.capa=hit.capa;listaColocar()}
+  if(!col.capa)return;cv.setPointerCapture(e.pointerId);cv.classList.add('agarrando');arr={x:e.clientX,y:e.clientY,hx:0,hy:0}});
+cv.addEventListener('pointermove',e=>{if(!arr)return;const s=cv.getBoundingClientRect().width/cv.width;
   const gx=Math.round((e.clientX-arr.x)/s/1.6/npc.cuerpo.ancho),gy=Math.round((e.clientY-arr.y)/s/1.6/npc.cuerpo.alto);
-  const dx=gx-arr.hx,dy=gy-arr.hy;if(dx||dy){arr.hx=gx;arr.hy=gy;mover(dx,dy)}});
-for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{arr=null});
+  const dx=gx-arr.hx,dy=gy-arr.hy;if(dx||dy){arr.hx=gx;arr.hy=gy;colaX+=dx;colaY+=dy;vaciarCola()}});
+for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{arr=null;cv.classList.remove('agarrando')});
+let ruedaLista=0;
+cv.addEventListener('wheel',e=>{if(!col.on||!col.capa)return;e.preventDefault();const ahora=performance.now();if(ahora<ruedaLista)return;ruedaLista=ahora+60;
+  girar((e.deltaY>0?1:-1)*(e.shiftKey?5:1))},{passive:false});
 
 // --- archivo ---
 const nombreArchivo=()=>(npc.nombre||'npc').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'npc';
