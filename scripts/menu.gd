@@ -97,6 +97,23 @@ const TINTA_PERGAMINO := Color(0.3, 0.17, 0.11)
 const ADORNO := Color(0.55, 0.41, 0.28)
 const ENTRADAS := [["Mapa", "mapa"], ["Ajustes", "ajustes"], ["Meditar", "meditar"], ["Inventario", "inventario"]]
 var _espada: Control
+static var _fuente_pergamino: FontVariation
+
+
+## Letra de las entradas: Cinzel (OFL, assets/fuentes) en negrita, sin suavizado y sin sobremuestreo, para que
+## se vea en píxeles como la serif del diseño de Lomi.
+static func fuente_pergamino() -> FontVariation:
+	if _fuente_pergamino:
+		return _fuente_pergamino
+	var base := (load("res://assets/fuentes/Cinzel.ttf") as FontFile).duplicate() as FontFile
+	base.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	base.hinting = TextServer.HINTING_NONE
+	base.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	base.oversampling = 1.0
+	_fuente_pergamino = FontVariation.new()
+	_fuente_pergamino.base_font = base
+	_fuente_pergamino.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 900}
+	return _fuente_pergamino
 
 
 func _principal() -> void:
@@ -141,6 +158,7 @@ func _principal() -> void:
 		b.text = ENTRADAS[i][0].to_upper()
 		b.focus_mode = Control.FOCUS_ALL
 		b.custom_minimum_size = Vector2(180, 22)
+		b.add_theme_font_override("font", fuente_pergamino())
 		b.add_theme_font_size_override("font_size", 13)
 		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(c, TINTA_PERGAMINO if c == "font_color" else Color(0.55, 0.12, 0.08))
