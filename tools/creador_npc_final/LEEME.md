@@ -46,6 +46,15 @@ Se guarda en el navegador y en la base de datos del artefacto (`colocar/<capa>`)
   una pierna sola (pierna levantada de la patada, que falta en muchas piezas de la hoja).
 - El juego (scripts/vestuario.gd) aún no lee giros ni `encaje_fotograma`: hay que añadirlo al pasarlo.
 
+## Elegir el dibujo de cada brazo (17/12/2026)
+En «Colocar piezas», fila «Dibujo»: miniaturas de la pieza en cada pose de la hoja (con el cuerpo de
+referencia en tenue). Con «Entera» cambia los dos lados; con un lado, solo ese. «Duplicar el otro brazo»
+copia el otro lado reflejado por el eje del cuerpo; «Espejo» lo voltea en su sitio. Un brazo escondido en
+ese fotograma aparece al ponerle dibujo.
+- `fuente[pieza][pose]` (entera o lado 1), `fuente_b` (lado 2) = [pose de la hoja, otro 0/1, espejo 0/1].
+- `fuente_fotograma[f]` = [lado1, lado2] para toda la capa en ese fotograma (lo de la pieza manda).
+- El juego aún no lo lee (igual que los giros).
+
 ## Pendiente
 Mangas largas en la patada (la hoja no tiene brazos abiertos en cruz): las gira Lomi a mano.
 Capas de «Sobre encima» con bufanda.

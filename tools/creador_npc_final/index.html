@@ -75,6 +75,10 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--panel2);border:2
 .colocar select{font:inherit;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:5px;min-height:40px;padding:0 8px}
 .flechas{display:grid;grid-template-columns:repeat(3,minmax(0,110px));gap:4px;justify-content:start}
 .flechas button{font-size:18px}
+.dibujos{display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow:auto}
+.dibujos .mini{padding:0;min-height:0;width:60px;height:60px;background:#8f9bb8}
+.dibujos .mini canvas{width:56px;height:56px;image-rendering:pixelated;display:block;margin:auto}
+.dibujos .mini[aria-pressed=true]{outline:3px solid var(--amber);background:#c4cde0}
 #lienzo.moviendo{touch-action:none}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 </style>
@@ -97,7 +101,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
           <button class="chip" id="colocar" aria-pressed="false">Colocar piezas</button>
         </div>
         <div id="panelColocar" class="colocar oculto">
-          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). El contorno naranja es lo que mueves. Se guarda solo.</p>
+          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). En «Dibujo» eliges qué dibujo de tu hoja usa, puedes copiar el otro brazo y voltearlo. El contorno naranja es lo que mueves. Se guarda solo.</p>
           <div class="fila"><label class="lbl" for="capaColocar">Pieza</label><select id="capaColocar"></select></div>
           <div class="fila oculto" id="partesColocar"><span class="lbl">Mover</span>
             <button class="chip" data-parte="entera" aria-pressed="true">Entera</button>
@@ -114,6 +118,12 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
             <button data-mover="-1,0" aria-label="Izquierda 1 píxel">◀</button><button id="comoEstaba" class="chip" title="Deja esta pieza (o este fotograma) como venía">Como estaba</button><button data-mover="1,0" aria-label="Derecha 1 píxel">▶</button>
             <span></span><button data-mover="0,1" aria-label="Bajar 1 píxel">▼</button><span></span>
           </div>
+          <div class="fila"><span class="lbl">Dibujo</span>
+            <button class="chip" id="dibSuyo" title="Vuelve al dibujo de la hoja para esta pose">El suyo</button>
+            <button class="chip" id="dibOtro" aria-pressed="false" title="Copia el otro brazo y lo refleja a este lado">Duplicar el otro brazo</button>
+            <button class="chip" id="dibEsp" aria-pressed="false" title="Voltea el dibujo en su sitio">Espejo</button>
+          </div>
+          <div class="dibujos" id="dibujosColocar" aria-label="Dibujos de esta pieza en tu hoja"></div>
           <div class="fila" id="girarColocar"><span class="lbl">Girar</span>
             <button class="chip" data-girar="-5" aria-label="Girar 5 grados a la izquierda">⟲ 5°</button><button class="chip" data-girar="-1" aria-label="Girar 1 grado a la izquierda">⟲ 1°</button>
             <button class="chip" data-girar="1" aria-label="Girar 1 grado a la derecha">⟳ 1°</button><button class="chip" data-girar="5" aria-label="Girar 5 grados a la derecha">⟳ 5°</button>
@@ -225,7 +235,7 @@ function lineaAuto(c,k2){// capas cortadas sin línea en esa pose: corte vertica
     for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(p[(y*cw+x)*4+3]>40){s+=x;n++}
     if(n)li=[1,0,s/n-ox]}
   mitades.set(key,li);return li}
-function trozos(capa,pieza,f,partir){
+function trozosBase(capa,pieza,f,partir,forzarB){
   const c=D.capas[capa],[cw,ch]=c.celda,bloque=c._bloque||(c._bloque=Object.fromEntries(c.poses.map((k2,b)=>[k2,b])));
   const mapa=D[c.mapa]||(c.cabeza?D.fotogramas_cabeza:D.fotogramas);
   // capas cortadas en dos (pies, manos, abrigos por la cintura): cada mitad con su mapa, igual que scripts/vestuario.gd
@@ -254,10 +264,28 @@ function trozos(capa,pieza,f,partir){
   let li=s||mf?null:lineas[k2],vb=li?(mapaB[f]||v):v;
   const bb=de(ajb),gA=(de(gp)||0)+(fa[5]||0),gbp=de(gb),gB=(gbp||0)+(fa[6]||0);
   if(!li&&c.corte&&!mf&&(partir||bb||gbp||fa[4]||fa[6])){li=lineas[k2]||lineaAuto(c,k2);vb=aj&&aj.length<3?v0:v}
-  if(!li)return[{sx,sy,x:dx+fa[0],y:dy+fa[1],li:null,lado:null,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
-  const r=[{sx,sy,x:dx+fa[0],y:dy+fa[1],li,lado:false,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
-  if(vb[0]>=0)r.push({sx,sy,x:vb[1]+(bb&&bb.length<3?bb[0]:0)+fa[2],y:vb[2]+(bb&&bb.length<3?bb[1]:0)+fa[3],li,lado:true,rx,ry,k:k2,pose:kp,pv:kv,rot:gB});// si no: mano de atrás escondida tras la cabeza
+  if(!li)return[{sx,sy,x:dx+fa[0],y:dy+fa[1],li:null,lado:null,rol:null,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  const r=[{sx,sy,x:dx+fa[0],y:dy+fa[1],li,lado:false,rol:false,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  if(vb[0]<0&&forzarB)vb=v;// brazo escondido: aparece si Lomi le pone un dibujo
+  if(vb[0]>=0)r.push({sx,sy,x:vb[1]+(bb&&bb.length<3?bb[0]:0)+fa[2],y:vb[2]+(bb&&bb.length<3?bb[1]:0)+fa[3],li,lado:true,rol:true,rx,ry,k:k2,pose:kp,pv:kv,rot:gB});// si no: mano de atrás escondida tras la cabeza
   return r}
+// dibujo elegido por Lomi para cada lado: «fuente»[pieza][pose] (entera o lado 1), «fuente_b» (lado 2),
+// «fuente_fotograma»[f] = [lado1, lado2] para toda la capa. Cada uno = [pose de la hoja, otro, espejo]:
+// otro = 1 copia el otro brazo, reflejado al otro lado del cuerpo (duplicar); espejo = 1 lo voltea en su sitio
+function fuentesDe(c,pieza,f,pose,pv){const de=k=>{const p=(c[k]||{})[pieza]||{};return p[pose]!==undefined?p[pose]:(pv!==pose?p[pv]:undefined)};
+  const ff=(c.fuente_fotograma||{})[f]||[];return[de('fuente')||ff[0]||null,de('fuente_b')||ff[1]||null]}
+function trozos(capa,pieza,f,partir,crudo,forzarB){
+  const c=D.capas[capa];let r=trozosBase(capa,pieza,f,partir,forzarB);if(crudo||!r.length)return r;
+  let [fA,fB]=fuentesDe(c,pieza,f,r[0].pose,r[0].pv);if(!fA&&!fB)return r;
+  if(r.length<2&&c.corte&&(fB||(fA&&fA[1]))){const r2=trozosBase(capa,pieza,f,true,!!fB);if(r2.length>1)r=r2}
+  const [cw,ch]=c.celda,bloque=c._bloque,lineas=(c.corte||{}).lineas||{},sus=(c.sustitutas||{})[pieza]||{};
+  return r.map(t=>{const fu=t.rol===true?fB:fA;if(!fu||bloque[fu[0]]===undefined)return t;
+    const P=sus[fu[0]]&&bloque[sus[fu[0]][0]]!==undefined?sus[fu[0]][0]:fu[0],b=bloque[P];
+    const i=b*c.periodo+pieza,ir=b*c.periodo+c.referencia;
+    const n={...t,sx:(i%c.columnas)*cw,sy:Math.floor(i/c.columnas)*ch,rx:(ir%c.columnas)*cw,ry:Math.floor(ir/c.columnas)*ch,
+      ks:P,otro:!!fu[1],esp:!!fu[2],fuente:fu};
+    if(t.li){n.li=lineas[P]||lineaAuto(c,P);n.lado=fu[1]?!t.lado:t.lado}
+    return n})}
 function mediaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy+':'+t.li.join(',')+':'+t.lado;let m=mitades.get(key);
   if(!m){m=mediaCelda(h,t.sx,t.sy,c.celda[0],c.celda[1],c.origen[0],c.origen[1],t.li,t.lado);mitades.set(key,m)}return m}
 const celdas=new Map();
@@ -266,9 +294,24 @@ function celdaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy;let m=celdas
 function centroDe(m,otra){if(m._c)return m._c;const p=m.getContext('2d').getImageData(0,0,m.width,m.height).data;let sx=0,sy=0,n=0;
   for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(p[(y*m.width+x)*4+3]>40){sx+=x;sy+=y;n++}
   if(!n&&otra)return centroDe(otra);return m._c=n?[sx/n,sy/n]:[m.width/2,m.height/2]}
+const volteadas=new Map();
+// copia del otro brazo (reflejada por el eje del cuerpo de referencia) y/o espejo en su sitio: lienzo 3 celdas de ancho
+function volteada(h,t,c){const [cw,ch]=c.celda,key=c.archivo+':'+t.sx+':'+t.sy+':'+(t.li||[]).join(',')+':'+t.lado+':'+t.otro+':'+t.esp;
+  let m=volteadas.get(key);if(m)return m;
+  const m0=t.li?mediaCacheada(h,t,c):celdaCacheada(h,t,c),p=m0.getContext('2d').getImageData(0,0,cw,ch).data;
+  let mn=cw,mx=-1;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(p[(y*cw+x)*4+3]>40){if(x<mn)mn=x;if(x>mx)mx=x}
+  const A1=Math.round(2*centroDe(celdaCacheada(h,{sx:t.rx,sy:t.ry},c))[0]),S=mn+mx;
+  // x → A1−x (otro), S−x (espejo), x+A1−S (los dos)
+  const flip=t.otro!==t.esp,sh=t.otro&&t.esp?A1-S:t.otro?A1:S;
+  m=document.createElement('canvas');m.width=3*cw;m.height=ch;const g=m.getContext('2d');
+  if(flip){g.translate(cw+sh+1,0);g.scale(-1,1);g.drawImage(m0,0,0)}else g.drawImage(m0,cw+sh,0);
+  volteadas.set(key,m);return m}
 function pintarTrozo(g,h,c,t,fx,fy){const [cw,ch]=c.celda,[ox,oy]=c.origen;
   g.save();g.beginPath();g.rect(fx-M,fy-M,CM,CM);g.clip();
-  if(t.rot){// giro de Lomi: vecino más próximo, sin suavizar (no crea colores nuevos)
+  if(t.otro||t.esp){const m=volteada(h,t,c);g.imageSmoothingEnabled=false;
+    if(t.rot){const [cx,cy]=centroDe(m);g.translate(fx+t.x-ox-cw+cx,fy+t.y-oy+cy);g.rotate(t.rot*Math.PI/180);g.drawImage(m,-cx,-cy)}
+    else g.drawImage(m,fx+t.x-ox-cw,fy+t.y-oy)}
+  else if(t.rot){// giro de Lomi: vecino más próximo, sin suavizar (no crea colores nuevos)
     // centro del giro = centro del cuerpo de referencia de la hoja en esa pose (o de su mitad): igual para todas las piezas
     const m=t.li?mediaCacheada(h,t,c):celdaCacheada(h,t,c),rt={...t,sx:t.rx,sy:t.ry},rm=t.li?mediaCacheada(h,rt,c):celdaCacheada(h,rt,c);
     const [cx,cy]=centroDe(rm,m);g.imageSmoothingEnabled=false;
@@ -398,7 +441,7 @@ function framesAnim(){return [...new Set(A[anim][0])]}
 function fotoActual(){const fs=framesAnim();return fs[((col.i%fs.length)+fs.length)%fs.length]}
 function capasPuestas(){return CAPAS.filter(([capa])=>{const t=npc.piezas[capa];return t&&!t.oculta&&D.capas[capa]})}
 // qué mitad es la izquierda en la imagen (sin voltear): la de centro más a la izquierda
-function ladoDe(capa,pieza,f,cual){const ts=trozos(capa,pieza,f,true);if(ts.length<2)return null;
+function ladoDe(capa,pieza,f,cual){const ts=trozos(capa,pieza,f,true,true,true);if(ts.length<2)return null;
   const c=D.capas[capa],h=hojasListas[c.archivo.split('/').pop()];
   const cx=ts.map(t=>{const m=mediaCacheada(h,t,c),g=m.getContext('2d'),p=g.getImageData(0,0,m.width,m.height).data;let s=0,n=0;
     for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(p[(y*m.width+x)*4+3]>40){s+=x;n++}return n?s/n+t.x:1e9});
@@ -423,10 +466,10 @@ async function mover(dx,dy){if(!col.on||!col.capa||(!dx&&!dy))return;
     if(A){a[0]+=dx;a[1]+=dy}if(B){a[2]+=dx;a[3]+=dy}if(partida)a[4]=1;
     if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
   invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
-const CLAVES=['ajustes','ajustes_b','giros','giros_b','ajustes_fotograma'];
+const CLAVES=['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b','ajustes_fotograma','fuente_fotograma'];
 const vacio=a=>[0,1,2,3,5,6].every(i=>!a[i])&&!a[4];
 // lo guardado antes con la pose sustituta pasa a la pose del cuerpo al tocarlo
-function migrar(c,pieza,t){if(t.pv===t.pose)return;for(const k of['ajustes','ajustes_b','giros','giros_b']){const p=(c[k]||{})[pieza];
+function migrar(c,pieza,t){if(t.pv===t.pose)return;for(const k of['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b']){const p=(c[k]||{})[pieza];
   if(p&&p[t.pose]===undefined&&p[t.pv]!==undefined)p[t.pose]=JSON.parse(JSON.stringify(p[t.pv]))}}
 async function girar(d){if(!col.on||!col.capa||!d)return;
   const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
@@ -445,11 +488,49 @@ async function girar(d){if(!col.on||!col.capa||!d)return;
     if(A)a[5]=(a[5]+d)%360;if(B)a[6]=(a[6]+d)%360;if(partida)a[4]=1;
     if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
   invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+// elegir el dibujo (pose de la hoja) del lado elegido, o de los dos con «Entera»; cambio = {pose}|{otro}|{esp}|null (= el suyo)
+async function elegirDibujo(cambio){if(!col.on||!col.capa)return;
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
+  const ts=trozos(capa,pieza,f,col.parte!=='entera',true,true);if(!ts.length)return;
+  let roles=[false];if(c.corte)roles=col.parte==='entera'?[false,true]:[ladoDe(capa,pieza,f,col.parte)];
+  if(roles[0]===null){avisar('#avisoColocar','En este fotograma la pieza no se puede partir.');return}
+  if(cambio&&cambio.otro!==undefined&&col.parte==='entera'&&c.corte){avisar('#avisoColocar','Elige primero el lado izquierdo o el derecho.');return}
+  avisar('#avisoColocar','');const pose=ts[0].pose,act=fuentesDe(c,pieza,f,pose,ts[0].pv);
+  const nuevo=rol=>{if(!cambio)return null;const v=[...(act[rol?1:0]||[ts[0].k,0,0])];
+    if(cambio.pose!==undefined)v[0]=cambio.pose;if(cambio.otro!==undefined)v[1]=v[1]?0:1;if(cambio.esp!==undefined)v[2]=v[2]?0:1;return v};
+  const partida=c.corte&&!(c.corte.lineas||{})[ts[0].k];
+  if(col.alcance==='pieza'){migrar(c,pieza,ts[0]);
+    for(const rol of roles){const k=rol?'fuente_b':'fuente',o=c[k]||(c[k]={}),p=o[pieza]||(o[pieza]={}),v=nuevo(rol);if(v)p[pose]=v;else delete p[pose]}
+    if(partida&&roles.includes(true)){c.ajustes_b=c.ajustes_b||{};suma(c.ajustes_b,pieza,pose,0,0,true)}}
+  else{const o=c.fuente_fotograma||(c.fuente_fotograma={}),a=o[f]||[null,null];for(const rol of roles)a[rol?1:0]=nuevo(rol);
+    if(!a[0]&&!a[1])delete o[f];else o[f]=a;
+    if(partida&&roles.includes(true)){c.ajustes_fotograma=c.ajustes_fotograma||{};const x=c.ajustes_fotograma[f]||[0,0,0,0];x[4]=1;c.ajustes_fotograma[f]=x}}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+// miniaturas de la pieza en cada pose de la hoja
+function pintarDibujos(){const caja=$('#dibujosColocar');if(!col.on||!col.capa){caja.innerHTML='';return}
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa],h=hojasListas[c.archivo.split('/').pop()];if(!t||!h){caja.innerHTML='';return}
+  const pieza=c.piezas[t.pieza],f=fotoActual(),ts=trozos(capa,pieza,f,col.parte!=='entera',true,true);if(!ts.length){caja.innerHTML='';return}
+  const act=fuentesDe(c,pieza,f,ts[0].pose,ts[0].pv);let rol=false;if(c.corte&&col.parte!=='entera')rol=!!ladoDe(capa,pieza,f,col.parte);
+  const sel=(act[rol?1:0]||[ts[0].k])[0],[cw,ch]=c.celda,sus=(c.sustitutas||{})[pieza]||{};
+  caja.innerHTML='';for(const k of c.poses){if(sus[k])continue;const b=c._bloque[k],i=b*c.periodo+pieza;
+    const bt=document.createElement('button');bt.className='mini';bt.dataset.dibujo=k;bt.title='Pose '+k+' de tu hoja';bt.setAttribute('aria-pressed',k===sel);
+    // cuerpo de referencia en tenue y la pieza encima, recortado al cuerpo para que se vea grande
+    const ir=b*c.periodo+c.referencia,tmp=document.createElement('canvas');tmp.width=cw;tmp.height=ch;const tg=tmp.getContext('2d');
+    tg.globalAlpha=.35;tg.drawImage(h,(ir%c.columnas)*cw,Math.floor(ir/c.columnas)*ch,cw,ch,0,0,cw,ch);tg.globalAlpha=1;
+    tg.drawImage(h,(i%c.columnas)*cw,Math.floor(i/c.columnas)*ch,cw,ch,0,0,cw,ch);
+    const px=tg.getImageData(0,0,cw,ch).data;let x0=cw,y0=ch,x1=-1,y1=-1;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(px[(y*cw+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<0){x0=0;y0=0;x1=cw-1;y1=ch-1}const L=Math.max(x1-x0,y1-y0)+3,cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const cv2=document.createElement('canvas');cv2.width=L;cv2.height=L;const g=cv2.getContext('2d');
+    g.drawImage(tmp,Math.round(L/2-cx),Math.round(L/2-cy));
+    bt.appendChild(cv2);caja.appendChild(bt)}
+  const v=act[rol?1:0]||[];$('#dibOtro').setAttribute('aria-pressed',!!v[1]);$('#dibEsp').setAttribute('aria-pressed',!!v[2]);
+  $('#dibOtro').disabled=!c.corte}
 async function comoEstaba(){if(!col.capa)return;const capa=col.capa,c=D.capas[capa],o=D0[capa],t=npc.piezas[capa];if(!t)return;
   const pieza=c.piezas[t.pieza],f=fotoActual(),ts=trozos(capa,pieza,f);
-  if(col.alcance==='pieza'){const pose=ts[0]&&ts[0].pose;for(const k of['ajustes','ajustes_b','giros','giros_b']){const vo=((o[k]||{})[pieza]||{})[pose];
+  if(col.alcance==='pieza'){const pose=ts[0]&&ts[0].pose;for(const k of['ajustes','ajustes_b','giros','giros_b','fuente','fuente_b']){const vo=((o[k]||{})[pieza]||{})[pose];
       if(!c[k])c[k]={};if(!c[k][pieza])c[k][pieza]={};if(vo)c[k][pieza][pose]=JSON.parse(JSON.stringify(vo));else delete c[k][pieza][pose]}}
-  else{const vo=(o.ajustes_fotograma||{})[f];c.ajustes_fotograma=c.ajustes_fotograma||{};if(vo)c.ajustes_fotograma[f]=[...vo];else delete c.ajustes_fotograma[f]}
+  else for(const k of['ajustes_fotograma','fuente_fotograma']){const vo=(o[k]||{})[f];c[k]=c[k]||{};if(vo)c[k][f]=JSON.parse(JSON.stringify(vo));else delete c[k][f]}
   invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
 // guardar: en el navegador y, si se puede, en la base de datos del artefacto (Claude la lee para pasarlo al juego)
 const baseDatos=window.claude&&window.claude.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
@@ -479,7 +560,10 @@ function textoColocar(){if(!col.on)return;const fs=framesAnim(),f=fotoActual(),c
       info=col.alcance==='pieza'?`Pose ${pose}: ${c.corte?`mitad 1 ${fmt(a,ga)} · mitad 2 ${fmt(b,gb)}`:fmt(a,ga)}`
         :`Fotograma ${f}: ${c.corte?`mitad 1 ${fmt([fa[0]||0,fa[1]||0],fa[5])} · mitad 2 ${fmt([fa[2]||0,fa[3]||0],fa[6])}`:fmt([fa[0]||0,fa[1]||0],fa[5])}`}
     }
-  $('#infoColocar').textContent=info}
+  if(c){const t=npc.piezas[col.capa],pieza=c.piezas[t.pieza],ts=trozos(col.capa,pieza,f,false,true);
+    if(ts.length){const fu=fuentesDe(c,pieza,f,ts[0].pose,ts[0].pv),d=x=>x?`pose ${x[0]}${x[1]?' (el otro brazo)':''}${x[2]?' en espejo':''}`:'el suyo';
+      if(fu[0]||fu[1])info+=` · Dibujo: ${c.corte?`lado 1 ${d(fu[0])}, lado 2 ${d(fu[1])}`:d(fu[0])}`}}
+  $('#infoColocar').textContent=info;pintarDibujos()}
 function listaColocar(){const ps=capasPuestas();if(!ps.some(([capa])=>capa===col.capa))col.capa=ps.length?ps[ps.length-1][0]:null;
   $('#capaColocar').innerHTML=ps.length?ps.map(([capa,nom])=>`<option value="${capa}"${capa===col.capa?' selected':''}>${nom} ${npc.piezas[capa].pieza+1}</option>`).join(''):'<option value="">Pon alguna pieza</option>';
   const c=D.capas[col.capa];$('#partesColocar').classList.toggle('oculto',!(c&&c.corte));if(!(c&&c.corte))col.parte='entera';
@@ -492,7 +576,7 @@ const bordeC=document.createElement('canvas');bordeC.width=CM;bordeC.height=CM;c
 function contornoSel(f){if(!col.on||!col.capa)return null;const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t||t.oculta)return null;
   const h=hojasListas[c.archivo.split('/').pop()];if(!h)return null;
   let ts=trozos(capa,c.piezas[t.pieza],f,col.parte!=='entera');
-  if(col.parte!=='entera'&&ts.length>1){const l=ladoDe(capa,c.piezas[t.pieza],f,col.parte);ts=ts.filter(x=>x.lado===l)}
+  if(col.parte!=='entera'&&ts.length>1){const l=ladoDe(capa,c.piezas[t.pieza],f,col.parte);ts=ts.filter(x=>x.rol===l)}
   selG.clearRect(0,0,CM,CM);for(const x of ts)pintarTrozo(selG,h,c,x,M,M);
   bordeG.clearRect(0,0,CM,CM);for(const [ax,ay] of[[1,0],[-1,0],[0,1],[0,-1]])bordeG.drawImage(selC,ax,ay);
   bordeG.globalCompositeOperation='source-in';bordeG.fillStyle=(performance.now()/400|0)%2?'#ffd24a':'#ff7a1a';bordeG.fillRect(0,0,CM,CM);
@@ -505,6 +589,8 @@ $('#alcanceColocar').onclick=e=>{const b=e.target.closest('[data-alcance]');if(!
 $('#fotoAnt').onclick=()=>{col.i--;textoColocar()};$('#fotoSig').onclick=()=>{col.i++;textoColocar()};
 document.querySelectorAll('[data-mover]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.mover.split(',').map(Number);mover(x,y)});
 document.querySelectorAll('[data-girar]').forEach(b=>b.onclick=()=>girar(+b.dataset.girar));
+$('#dibujosColocar').onclick=e=>{const b=e.target.closest('[data-dibujo]');if(b)elegirDibujo({pose:+b.dataset.dibujo})};
+$('#dibSuyo').onclick=()=>elegirDibujo(null);$('#dibOtro').onclick=()=>elegirDibujo({otro:1});$('#dibEsp').onclick=()=>elegirDibujo({esp:1});
 $('#comoEstaba').onclick=comoEstaba;
 $('#panelColocar').addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(k&&e.target.tagName!=='SELECT'){e.preventDefault();mover(...k);return}
