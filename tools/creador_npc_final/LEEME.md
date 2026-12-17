@@ -60,6 +60,13 @@ En «Colocar piezas»: pinchar una pieza en el escenario la elige (en capas cort
 el pantalón, entero), arrastrar la mueve (movimientos en cola, sin saltos) y la rueda la gira 1° (5° con
 Mayúsculas). Detección por píxel en `piezaEn` (la pieza elegida primero, luego de arriba abajo).
 
+## Fin de «Colocar piezas» (17/12/2026, 17:10)
+Lomi pidió quitar el modo: lo que colocó (db del artefacto, docs colocar/brazos v569 y colocar/casco v34)
+está copiado en `vestuario.json` (ajustes, ajustes_b, giros, giros_b, fuente, fuente_b), con el mismo
+resultado píxel a píxel. El botón está oculto y la página ya no lee la db ni el navegador: lo que manda es
+`vestuario.json`. La asociación de piezas por centro se hará en el Mezclador de poses.
+Ojos: como en el juego (Personaje.SHADER_OJOS), el color solo tiñe el iris y el blanco del ojo queda blanco.
+
 ## Pendiente
 Mangas largas en la patada (la hoja no tiene brazos abiertos en cruz): las gira Lomi a mano.
 Capas de «Sobre encima» con bufanda.

@@ -38,6 +38,7 @@ button:hover,.boton:hover{border-color:#5a4585}
 button:focus-visible,.boton:focus-within,input:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
 button[aria-pressed=true]{background:var(--amber);color:#1a1020;border-color:var(--amber)}
 .chip{min-height:36px;font-size:13px;padding:0 10px}
+[hidden]{display:none!important}
 .cuerpos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 @media(max-width:560px){.cuerpos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cuerpos button{flex-direction:column;padding:4px 2px 6px;min-height:0;gap:2px;font-size:12px;font-weight:700}
@@ -99,7 +100,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
           <button class="chip" id="voltear" aria-pressed="false">Mirar a la izquierda</button>
           <button class="chip" id="comparar" aria-pressed="true">Silueta del héroe al lado</button>
           <button class="chip" id="lento" aria-pressed="false">Cámara lenta</button>
-          <button class="chip" id="colocar" aria-pressed="false">Colocar piezas</button>
+          <button class="chip" id="colocar" aria-pressed="false" hidden>Colocar piezas</button>
         </div>
         <div id="panelColocar" class="colocar oculto">
           <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). Con el ratón: pincha la pieza (o el brazo) para elegirla, arrástrala para moverla y usa la rueda para girarla. En «Dibujo» eliges qué dibujo de tu hoja usa, puedes copiar el otro brazo y voltearlo. El contorno naranja es lo que mueves. Se guarda solo.</p>
@@ -209,11 +210,12 @@ function pielDe(base,h){const k='piel:'+h+':'+(cuerpoPropio?1:0);if(tenidas[k])r
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const mx=Math.max(p[i],p[i+1],p[i+2])/255,mn=Math.min(p[i],p[i+1],p[i+2])/255;
     if(mx-mn>=.05)continue;const t=mx>.88?L:mx>.7?Me:mx>.5?S:mx>.3?S.map(x=>x*.7):null;if(t){p[i]=t[0];p[i+1]=t[1];p[i+2]=t[2]}}
   g.putImageData(d,0,0);return tenidas[k]=o}
-function tenir(base,h,k){if(tenidas[k])return tenidas[k];
+function tenir(base,h,k,iris){if(tenidas[k])return tenidas[k];
   const o=document.createElement('canvas');o.width=base.width;o.height=base.height;const g=o.getContext('2d');g.drawImage(base,0,0);
   const d=g.getImageData(0,0,o.width,o.height),p=d.data,t=rgb(h);
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=Math.max(p[i],p[i+1],p[i+2])/255;
-    for(let j=0;j<3;j++){const v=t[j];p[i+j]=l>.85?v+(255-v)*.38:l>.58?v:l>.3?v*.62:v*.16+[13,10,18][j]}}
+    // ojos (iris): el píxel claro es el blanco del ojo y se queda blanco, como Personaje.SHADER_OJOS del juego
+    for(let j=0;j<3;j++){const v=t[j];p[i+j]=l>.85?(iris?255:v+(255-v)*.38):l>.58?v:l>.3?v*.62:v*.16+[13,10,18][j]}}
   g.putImageData(d,0,0);return tenidas[k]=o}
 
 // --- composición de piezas: igual que scripts/vestuario.gd (celdas con M px de margen) ---
@@ -333,7 +335,7 @@ async function revestir(){
   for(const [capa,,z] of CAPAS){const t=npc.piezas[capa];if(!t||t.oculta||!D.capas[capa])continue;
     let c=await capaDe(capa,t.pieza);if(t.tenir)c=tenir(c,t.color,capa+':'+t.pieza+':'+t.color);lista.push([z,c])}
   if(mio!==turno)return;
-  dibujo=lista;cuerpoPintado=pielDe(cuerpoPropio||heroe,npc.piel);ojosPintados=tenir(ojosHoja,npc.ojos,'ojos:'+npc.ojos);guardarLocal()}
+  dibujo=lista;cuerpoPintado=pielDe(cuerpoPropio||heroe,npc.piel);ojosPintados=tenir(ojosHoja,npc.ojos,'iris:'+npc.ojos,true);guardarLocal()}
 // un fotograma del NPC completo en un lienzo de CM×CM (el cuerpo en el centro, con M px de margen)
 function componerFotograma(g,f,x,y){
   const sx=(f%12)*72,sy=Math.floor(f/12)*72,lx=(f%12)*CM,ly=Math.floor(f/12)*CM;
@@ -658,7 +660,7 @@ new ResizeObserver(medir).observe($('#escena'));
   [D,A,heroe,ojosHoja]=await Promise.all([fetch('vestuario/vestuario.json').then(r=>r.json()),fetch('anims.json').then(r=>r.json()),img('heroe_poses.png'),img('ojos.png')]);
   try{npc=limpiar(npc)}catch(e){npc=nuevo()}
   medir();requestAnimationFrame(bucle);
-  $('#carga').textContent='Vistiendo al NPC…';await cargarColocado();await cargarNpc(npc);$('#carga').remove();
+  $('#carga').textContent='Vistiendo al NPC…';await cargarNpc(npc);$('#carga').remove();
 }catch(err){$('#carga').textContent='No se pudieron cargar las hojas: '+err.message}})();
 }
 </script>
