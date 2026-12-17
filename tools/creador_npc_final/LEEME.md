@@ -31,5 +31,21 @@ Si la pose no tiene línea de corte, se parte por el centro de la figura de refe
 Se guarda en el navegador y en la base de datos del artefacto (`colocar/<capa>`), que pisa lo de
 `vestuario.json` al cargar. Para pasarlo al juego: leer `colocar/*` (db_list) y copiarlo a `vestuario.json`.
 
+## Girar piezas y Patada (17/12/2026)
+- «Colocar piezas» también gira (⟲ ⟳ de 1° y 5°, teclas Q/E): `giros[pieza][pose]` y `giros_b` (grados),
+  y en un fotograma los índices 5 y 6 de `ajustes_fotograma`. Centro del giro = centro del cuerpo de
+  referencia de la hoja en esa pose (o de su mitad), igual para todas las piezas. Vecino más próximo.
+- Las claves por pose son ahora la pose del CUERPO (antes de sustituir): arreglar una pose sustituida
+  (p. ej. 17 → 19 en pantalones) ya no mueve los fotogramas que usan la 19 de verdad. Lo guardado antes
+  con la pose sustituta sigue valiendo y se copia a la nueva clave al tocarlo.
+- `encaje_fotograma` (por capa, mismo formato que `ajustes_fotograma`) = ajuste calculado por Claude, que
+  «Colocar piezas» no toca y se suma a lo de Lomi. Patada: f80/f123 cuerpo inclinado −12° (IoU con el
+  héroe, `ajuste/global.py`, `ajuste/aplicar_patada.py`); brazos de f80/f123 de la pose 7 (tumbado) a la
+  9 (patada) con cada mano en su sitio, y en f124 la mano de atrás bajada 7 px.
+- Pantalón con `corte: {lineas: {}}`: entero como siempre, pero en «Colocar piezas» se puede mover o girar
+  una pierna sola (pierna levantada de la patada, que falta en muchas piezas de la hoja).
+- El juego (scripts/vestuario.gd) aún no lee giros ni `encaje_fotograma`: hay que añadirlo al pasarlo.
+
 ## Pendiente
-Algunos fotogramas de la patada (golpe2_2) y capas de «Sobre encima» con bufanda siguen algo sueltos.
+Mangas largas en la patada (la hoja no tiene brazos abiertos en cruz): las gira Lomi a mano.
+Capas de «Sobre encima» con bufanda.

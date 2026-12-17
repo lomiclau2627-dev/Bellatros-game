@@ -97,7 +97,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
           <button class="chip" id="colocar" aria-pressed="false">Colocar piezas</button>
         </div>
         <div id="panelColocar" class="colocar oculto">
-          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario. El contorno naranja es lo que mueves. Se guarda solo.</p>
+          <p class="nota">Elige la pieza y el fotograma; muévela con las flechas, con el teclado o arrastrando sobre el escenario, y gírala con ⟲ ⟳ (teclas Q y E; con Mayúsculas, de 5 en 5). El contorno naranja es lo que mueves. Se guarda solo.</p>
           <div class="fila"><label class="lbl" for="capaColocar">Pieza</label><select id="capaColocar"></select></div>
           <div class="fila oculto" id="partesColocar"><span class="lbl">Mover</span>
             <button class="chip" data-parte="entera" aria-pressed="true">Entera</button>
@@ -113,6 +113,10 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
             <span></span><button data-mover="0,-1" aria-label="Subir 1 píxel">▲</button><span></span>
             <button data-mover="-1,0" aria-label="Izquierda 1 píxel">◀</button><button id="comoEstaba" class="chip" title="Deja esta pieza (o este fotograma) como venía">Como estaba</button><button data-mover="1,0" aria-label="Derecha 1 píxel">▶</button>
             <span></span><button data-mover="0,1" aria-label="Bajar 1 píxel">▼</button><span></span>
+          </div>
+          <div class="fila" id="girarColocar"><span class="lbl">Girar</span>
+            <button class="chip" data-girar="-5" aria-label="Girar 5 grados a la izquierda">⟲ 5°</button><button class="chip" data-girar="-1" aria-label="Girar 1 grado a la izquierda">⟲ 1°</button>
+            <button class="chip" data-girar="1" aria-label="Girar 1 grado a la derecha">⟳ 1°</button><button class="chip" data-girar="5" aria-label="Girar 5 grados a la derecha">⟳ 5°</button>
           </div>
           <p class="nota"><span id="infoColocar"></span> · <span id="estadoColocar"></span></p>
           <p class="aviso oculto" id="avisoColocar" role="alert"></p>
@@ -232,26 +236,44 @@ function trozos(capa,pieza,f,partir){
   // [dx,dy] mueve la pieza; [pose,dx,dy] usa su dibujo de otra pose bien colocada
   const ajp=(c.ajustes||{})[pieza]||{},ajb=(c.ajustes_b||{})[pieza]||{};
   // ajustes de toda la capa en un fotograma: [dxA,dyA,dxB,dyB]
-  const fa=(c.ajustes_fotograma||{})[f]||[0,0,0,0];
+  // giros (grados, alrededor del centro de la pieza o de la mitad): «giros» = entera o primera mitad, «giros_b» = segunda
+  const gp=(c.giros||{})[pieza]||{},gb=(c.giros_b||{})[pieza]||{};
+  // ajustes de toda la capa en un fotograma: [dxA,dyA,dxB,dyB,partir,giroA,giroB]
+  // + «encaje_fotograma»: lo mismo, calculado por Claude (no lo toca «Colocar piezas»)
+  const fl=(c.ajustes_fotograma||{})[f],fe=(c.encaje_fotograma||{})[f],fa=fl&&fe?fl.map((x,i)=>i===4?x||fe[4]:(x||0)+(fe[i]||0)).concat(fe.slice(fl.length)):fl||fe||[0,0,0,0];
   // mantos grandes: en los fotogramas en que la pose del cuerpo encaja mal, enteros y en la pose del manto
   const mt=c.mantos||{},mf=((mt.piezas||{})[pieza]||[]).some(x=>x==f)?mt.fotogramas[f]:null;
   const w=mf||mapa[f];if(!w)return[];
-  const s=sus[w[0]],v0=s?[s[0],w[1]+s[1],w[2]+s[2]]:w,aj=ajp[v0[0]];
+  const s=sus[w[0]],v0=s?[s[0],w[1]+s[1],w[2]+s[2]]:w;
+  // clave = pose del cuerpo (antes de sustituir), para que arreglar una pose sustituida no mueva otras;
+  // lo guardado antes con la pose sustituta sigue valiendo mientras no haya nada en la pose del cuerpo
+  const kp=w[0],kv=v0[0],de=o=>o[kp]!==undefined?o[kp]:(kv!==kp?o[kv]:undefined),aj=de(ajp);
   const v=!aj?v0:aj.length>2?[aj[0],v0[1]+aj[1],v0[2]+aj[2]]:[v0[0],v0[1]+aj[0],v0[2]+aj[1]],[k2,dx,dy]=v,b=bloque[k2];
   if(b===undefined)return[];
-  const i=b*c.periodo+pieza,sx=(i%c.columnas)*cw,sy=Math.floor(i/c.columnas)*ch;
+  const i=b*c.periodo+pieza,sx=(i%c.columnas)*cw,sy=Math.floor(i/c.columnas)*ch,ir=b*c.periodo+c.referencia,rx=(ir%c.columnas)*cw,ry=Math.floor(ir/c.columnas)*ch;
   let li=s||mf?null:lineas[k2],vb=li?(mapaB[f]||v):v;
-  const bb=ajb[v0[0]];
-  if(!li&&c.corte&&!mf&&(partir||bb||fa[4])){li=lineas[k2]||lineaAuto(c,k2);vb=aj&&aj.length<3?v0:v}
-  if(!li)return[{sx,sy,x:dx+fa[0],y:dy+fa[1],li:null,lado:null,k:k2,pose:v0[0]}];
-  const r=[{sx,sy,x:dx+fa[0],y:dy+fa[1],li,lado:false,k:k2,pose:v0[0]}];
-  if(vb[0]>=0)r.push({sx,sy,x:vb[1]+(bb&&bb.length<3?bb[0]:0)+fa[2],y:vb[2]+(bb&&bb.length<3?bb[1]:0)+fa[3],li,lado:true,k:k2,pose:v0[0]});// si no: mano de atrás escondida tras la cabeza
+  const bb=de(ajb),gA=(de(gp)||0)+(fa[5]||0),gbp=de(gb),gB=(gbp||0)+(fa[6]||0);
+  if(!li&&c.corte&&!mf&&(partir||bb||gbp||fa[4]||fa[6])){li=lineas[k2]||lineaAuto(c,k2);vb=aj&&aj.length<3?v0:v}
+  if(!li)return[{sx,sy,x:dx+fa[0],y:dy+fa[1],li:null,lado:null,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  const r=[{sx,sy,x:dx+fa[0],y:dy+fa[1],li,lado:false,rx,ry,k:k2,pose:kp,pv:kv,rot:gA}];
+  if(vb[0]>=0)r.push({sx,sy,x:vb[1]+(bb&&bb.length<3?bb[0]:0)+fa[2],y:vb[2]+(bb&&bb.length<3?bb[1]:0)+fa[3],li,lado:true,rx,ry,k:k2,pose:kp,pv:kv,rot:gB});// si no: mano de atrás escondida tras la cabeza
   return r}
 function mediaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy+':'+t.li.join(',')+':'+t.lado;let m=mitades.get(key);
   if(!m){m=mediaCelda(h,t.sx,t.sy,c.celda[0],c.celda[1],c.origen[0],c.origen[1],t.li,t.lado);mitades.set(key,m)}return m}
+const celdas=new Map();
+function celdaCacheada(h,t,c){const key=c.archivo+':'+t.sx+':'+t.sy;let m=celdas.get(key);
+  if(!m){const [cw,ch]=c.celda;m=document.createElement('canvas');m.width=cw;m.height=ch;m.getContext('2d').drawImage(h,t.sx,t.sy,cw,ch,0,0,cw,ch);celdas.set(key,m)}return m}
+function centroDe(m,otra){if(m._c)return m._c;const p=m.getContext('2d').getImageData(0,0,m.width,m.height).data;let sx=0,sy=0,n=0;
+  for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(p[(y*m.width+x)*4+3]>40){sx+=x;sy+=y;n++}
+  if(!n&&otra)return centroDe(otra);return m._c=n?[sx/n,sy/n]:[m.width/2,m.height/2]}
 function pintarTrozo(g,h,c,t,fx,fy){const [cw,ch]=c.celda,[ox,oy]=c.origen;
   g.save();g.beginPath();g.rect(fx-M,fy-M,CM,CM);g.clip();
-  if(t.li)g.drawImage(mediaCacheada(h,t,c),fx+t.x-ox,fy+t.y-oy);else g.drawImage(h,t.sx,t.sy,cw,ch,fx+t.x-ox,fy+t.y-oy,cw,ch);
+  if(t.rot){// giro de Lomi: vecino más próximo, sin suavizar (no crea colores nuevos)
+    // centro del giro = centro del cuerpo de referencia de la hoja en esa pose (o de su mitad): igual para todas las piezas
+    const m=t.li?mediaCacheada(h,t,c):celdaCacheada(h,t,c),rt={...t,sx:t.rx,sy:t.ry},rm=t.li?mediaCacheada(h,rt,c):celdaCacheada(h,rt,c);
+    const [cx,cy]=centroDe(rm,m);g.imageSmoothingEnabled=false;
+    g.translate(fx+t.x-ox+cx,fy+t.y-oy+cy);g.rotate(t.rot*Math.PI/180);g.drawImage(m,-cx,-cy)}
+  else if(t.li)g.drawImage(mediaCacheada(h,t,c),fx+t.x-ox,fy+t.y-oy);else g.drawImage(h,t.sx,t.sy,cw,ch,fx+t.x-ox,fy+t.y-oy,cw,ch);
   g.restore()}
 async function capaDe(capa,n){
   const k=capa+':'+n;if(capasHechas[k])return capasHechas[k];
@@ -394,23 +416,45 @@ async function mover(dx,dy){if(!col.on||!col.capa||(!dx&&!dy))return;
     const l=ladoDe(capa,pieza,f,col.parte);A=!l;B=!!l}
   avisar('#avisoColocar','');
   const partida=mitad&&!(c.corte.lineas||{})[ts[0].k];// pose sin línea de corte: se parte por el centro y hay que recordarlo
-  if(col.alcance==='pieza'){const pose=ts[0].pose;c.ajustes=c.ajustes||{};c.ajustes_b=c.ajustes_b||{};
+  if(col.alcance==='pieza'){const pose=ts[0].pose;c.ajustes=c.ajustes||{};c.ajustes_b=c.ajustes_b||{};migrar(c,pieza,ts[0]);
     if(A)suma(c.ajustes,pieza,pose,dx,dy);if(B)suma(c.ajustes_b,pieza,pose,dx,dy,partida);
     else if(partida)suma(c.ajustes_b,pieza,pose,0,0,true)}
   else{c.ajustes_fotograma=c.ajustes_fotograma||{};const a=c.ajustes_fotograma[f]||[0,0,0,0];
     if(A){a[0]+=dx;a[1]+=dy}if(B){a[2]+=dx;a[3]+=dy}if(partida)a[4]=1;
-    if(a.slice(0,4).every(x=>!x)&&!a[4])delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
+    if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
+  invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
+const CLAVES=['ajustes','ajustes_b','giros','giros_b','ajustes_fotograma'];
+const vacio=a=>[0,1,2,3,5,6].every(i=>!a[i])&&!a[4];
+// lo guardado antes con la pose sustituta pasa a la pose del cuerpo al tocarlo
+function migrar(c,pieza,t){if(t.pv===t.pose)return;for(const k of['ajustes','ajustes_b','giros','giros_b']){const p=(c[k]||{})[pieza];
+  if(p&&p[t.pose]===undefined&&p[t.pv]!==undefined)p[t.pose]=JSON.parse(JSON.stringify(p[t.pv]))}}
+async function girar(d){if(!col.on||!col.capa||!d)return;
+  const capa=col.capa,c=D.capas[capa],t=npc.piezas[capa];if(!t)return;const pieza=c.piezas[t.pieza],f=fotoActual();
+  const mitad=col.parte!=='entera'&&!!c.corte,ts=trozos(capa,pieza,f,mitad);if(!ts.length)return;
+  if(mira<0)d=-d;// el giro va según se ve en pantalla
+  let A=true,B=!!c.corte;
+  if(mitad){if(ts.length<2){avisar('#avisoColocar','En este fotograma la pieza no se puede partir: gírala entera.');return}
+    const l=ladoDe(capa,pieza,f,col.parte);A=!l;B=!!l}
+  avisar('#avisoColocar','');
+  const partida=mitad&&!(c.corte.lineas||{})[ts[0].k];
+  const giro=(k,pose)=>{const o=c[k]||(c[k]={}),p=o[pieza]||(o[pieza]={}),v=((p[pose]||0)+d)%360;if(v)p[pose]=v;else delete p[pose]};
+  if(col.alcance==='pieza'){const pose=ts[0].pose;migrar(c,pieza,ts[0]);
+    if(A)giro('giros',pose);if(B)giro('giros_b',pose);
+    if(partida){c.ajustes_b=c.ajustes_b||{};suma(c.ajustes_b,pieza,pose,0,0,true)}}
+  else{c.ajustes_fotograma=c.ajustes_fotograma||{};const a=c.ajustes_fotograma[f]||[0,0,0,0];while(a.length<7)a.push(0);
+    if(A)a[5]=(a[5]+d)%360;if(B)a[6]=(a[6]+d)%360;if(partida)a[4]=1;
+    if(vacio(a))delete c.ajustes_fotograma[f];else c.ajustes_fotograma[f]=a}
   invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
 async function comoEstaba(){if(!col.capa)return;const capa=col.capa,c=D.capas[capa],o=D0[capa],t=npc.piezas[capa];if(!t)return;
   const pieza=c.piezas[t.pieza],f=fotoActual(),ts=trozos(capa,pieza,f);
-  if(col.alcance==='pieza'){const pose=ts[0]&&ts[0].pose;for(const k of['ajustes','ajustes_b']){const vo=((o[k]||{})[pieza]||{})[pose];
+  if(col.alcance==='pieza'){const pose=ts[0]&&ts[0].pose;for(const k of['ajustes','ajustes_b','giros','giros_b']){const vo=((o[k]||{})[pieza]||{})[pose];
       if(!c[k])c[k]={};if(!c[k][pieza])c[k][pieza]={};if(vo)c[k][pieza][pose]=JSON.parse(JSON.stringify(vo));else delete c[k][pieza][pose]}}
   else{const vo=(o.ajustes_fotograma||{})[f];c.ajustes_fotograma=c.ajustes_fotograma||{};if(vo)c.ajustes_fotograma[f]=[...vo];else delete c.ajustes_fotograma[f]}
   invalidar(capa);await revestir();textoColocar();guardarColocado(capa)}
 // guardar: en el navegador y, si se puede, en la base de datos del artefacto (Claude la lee para pasarlo al juego)
 const baseDatos=window.claude&&window.claude.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
 const pendientes={};let escribiendo=Promise.resolve();
-function guardarColocado(capa){const c=D.capas[capa],d={ajustes:c.ajustes||{},ajustes_b:c.ajustes_b||{},ajustes_fotograma:c.ajustes_fotograma||{},t:Date.now()};
+function guardarColocado(capa){const c=D.capas[capa],d={t:Date.now()};for(const k of CLAVES)d[k]=c[k]||{};
   try{localStorage.setItem('bt-colocar-'+capa,JSON.stringify(d))}catch(e){}
   clearTimeout(pendientes[capa]);$('#estadoColocar').textContent='Guardando…';
   pendientes[capa]=setTimeout(()=>{escribiendo=escribiendo.then(async()=>{const db=await baseDatos;
@@ -418,8 +462,8 @@ function guardarColocado(capa){const c=D.capas[capa],d={ajustes:c.ajustes||{},aj
     try{await db.doc('colocar/'+capa).set(d);$('#estadoColocar').textContent='Guardado ✓'}
     catch(e){$('#estadoColocar').textContent='Guardado solo en este navegador ('+(e&&e.code||'error')+')'}})},700)}
 async function cargarColocado(){
-  for(const capa in D.capas){const c=D.capas[capa];D0[capa]=JSON.parse(JSON.stringify({ajustes:c.ajustes||{},ajustes_b:c.ajustes_b||{},ajustes_fotograma:c.ajustes_fotograma||{}}))}
-  const usar=(capa,d)=>{if(!d||!D.capas[capa])return;const c=D.capas[capa];for(const k of['ajustes','ajustes_b','ajustes_fotograma'])if(d[k]&&typeof d[k]==='object')c[k]=JSON.parse(JSON.stringify(d[k]))};
+  for(const capa in D.capas){const c=D.capas[capa],o={};for(const k of CLAVES)o[k]=c[k]||{};D0[capa]=JSON.parse(JSON.stringify(o))}
+  const usar=(capa,d)=>{if(!d||!D.capas[capa])return;const c=D.capas[capa];for(const k of CLAVES)if(d[k]&&typeof d[k]==='object')c[k]=JSON.parse(JSON.stringify(d[k]))};
   const local={};for(const capa in D.capas){try{const d=JSON.parse(localStorage.getItem('bt-colocar-'+capa)||'null');if(d)local[capa]=d}catch(e){}}
   for(const capa in local)usar(capa,local[capa]);
   const db=await Promise.race([baseDatos,new Promise(ok=>setTimeout(()=>ok(null),4000))]);if(!db)return;
@@ -429,9 +473,11 @@ async function cargarColocado(){
 function textoColocar(){if(!col.on)return;const fs=framesAnim(),f=fotoActual(),c=D.capas[col.capa];
   $('#fotoColocar').textContent=`Fotograma ${((col.i%fs.length)+fs.length)%fs.length+1} de ${fs.length}`;
   let info='';if(c){const t=npc.piezas[col.capa],pieza=c.piezas[t.pieza],ts=trozos(col.capa,pieza,f,col.parte!=='entera');
-    if(ts.length){const pose=ts[0].pose;const a=((c.ajustes||{})[pieza]||{})[pose],b=((c.ajustes_b||{})[pieza]||{})[pose],fa=(c.ajustes_fotograma||{})[f];
-      const fmt=v=>v?(v.length>2?`pose ${v[0]} ${v[1]},${v[2]}`:`${v[0]},${v[1]}`):'0,0';
-      info=col.alcance==='pieza'?`Pose maestra ${pose}: ${c.corte?`mitad 1 ${fmt(a)} · mitad 2 ${fmt(b)}`:fmt(a)}`:`Fotograma ${f}: ${fa?fa.join(','):'0,0,0,0'}`}
+    if(ts.length){const pose=ts[0].pose,de=k=>{const p=(c[k]||{})[pieza]||{};return p[pose]!==undefined?p[pose]:p[ts[0].pv]};
+      const a=de('ajustes'),b=de('ajustes_b'),ga=de('giros'),gb=de('giros_b'),fa=(c.ajustes_fotograma||{})[f]||[];
+      const fmt=(v,g)=>(v?(v.length>2?`pose ${v[0]} ${v[1]},${v[2]}`:`${v[0]},${v[1]}`):'0,0')+(g?` ${g}°`:'');
+      info=col.alcance==='pieza'?`Pose ${pose}: ${c.corte?`mitad 1 ${fmt(a,ga)} · mitad 2 ${fmt(b,gb)}`:fmt(a,ga)}`
+        :`Fotograma ${f}: ${c.corte?`mitad 1 ${fmt([fa[0]||0,fa[1]||0],fa[5])} · mitad 2 ${fmt([fa[2]||0,fa[3]||0],fa[6])}`:fmt([fa[0]||0,fa[1]||0],fa[5])}`}
     }
   $('#infoColocar').textContent=info}
 function listaColocar(){const ps=capasPuestas();if(!ps.some(([capa])=>capa===col.capa))col.capa=ps.length?ps[ps.length-1][0]:null;
@@ -458,9 +504,11 @@ $('#partesColocar').onclick=e=>{const b=e.target.closest('[data-parte]');if(!b)r
 $('#alcanceColocar').onclick=e=>{const b=e.target.closest('[data-alcance]');if(!b)return;col.alcance=b.dataset.alcance;listaColocar()};
 $('#fotoAnt').onclick=()=>{col.i--;textoColocar()};$('#fotoSig').onclick=()=>{col.i++;textoColocar()};
 document.querySelectorAll('[data-mover]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.mover.split(',').map(Number);mover(x,y)});
+document.querySelectorAll('[data-girar]').forEach(b=>b.onclick=()=>girar(+b.dataset.girar));
 $('#comoEstaba').onclick=comoEstaba;
 $('#panelColocar').addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-  if(k&&e.target.tagName!=='SELECT'){e.preventDefault();mover(...k)}});
+  if(k&&e.target.tagName!=='SELECT'){e.preventDefault();mover(...k);return}
+  const q={q:-1,e:1}[e.key.toLowerCase()];if(q&&e.target.tagName!=='SELECT'){e.preventDefault();girar(e.shiftKey?q*5:q)}});
 // arrastrar sobre el escenario
 let arr=null;
 cv.addEventListener('pointerdown',e=>{if(!col.on||!col.capa)return;cv.setPointerCapture(e.pointerId);arr={x:e.clientX,y:e.clientY,hx:0,hy:0}});
