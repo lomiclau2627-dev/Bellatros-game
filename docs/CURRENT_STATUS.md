@@ -102,7 +102,7 @@ intermedia (`produccion_anim/WORKING`, `GENERATED`, `VALIDATED`) ya no va en git
 | Pipeline de animación (recetas, producir, validar, aprobar, biblioteca, trasplante, mezclador.py) | hecho | `tools/anim/` (PR 12), guía `tools/anim/LEEME.md` |
 | Auditor automático | hecho | `tools/anim/auditor/` (PR 13) |
 | Editor de sprites (artefacto, 37 animaciones y 55 poses) | hecho | fuente `tools/editor_sprites/`; enlace en la memoria del proyecto |
-| Mezclador de poses (artefacto) | hecho | réplica `tools/anim/mezclador.py`; enlace en la memoria del proyecto |
+| Mezclador de poses (artefacto) + «Asociar piezas» por centro (17/12, sin probar por Lomi; el Creador y el juego aún no leen sus metadatos) | hecho | fuente `tools/mezclador_poses/` (LEEME), réplica `tools/anim/mezclador.py` |
 | Creador de personajes y de NPC (artefactos) | hechos | `tools/creador_personajes/`, `tools/creador_npc/` |
 | Panel de armas (63 armas del vestuario clasificadas, propuesta sin aprobar) | hecho | artefacto; datos en archivos del proyecto |
 
